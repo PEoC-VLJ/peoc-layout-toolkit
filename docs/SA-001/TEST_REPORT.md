@@ -43,8 +43,9 @@ two extra files:
   added after the baseline.
 
 Neither is code. The fix is to move both files out of the project root, not to
-change the test. That is left to the project owner, because SA-001 forbids
-discarding baseline content.
+change the test. With the project owner's approval, both were moved unchanged to
+the parent folder (same SHA-256 as in BASELINE.md). After the move,
+`tests/test_source_layout.py` passes (6/6); the full suite is therefore 270/270.
 
 ## What the suite does not cover
 
