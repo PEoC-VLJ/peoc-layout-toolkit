@@ -1,0 +1,283 @@
+{
+  "classification": "EXPLORATORY - measurement reference plane not established; not silicon validation",
+  "structures": {
+    "gds": "libs.doc/meas/MOS/test_structures/S540_S565.gds (cells S540, S542)",
+    "pad_table": "libs.doc/meas/MOS/test_structures/S540_565.pdf: per device Sub/Gate/Source/Drain pads; S540: W 10 um, L 0.12/0.13/0.14/0.15/0.18 um; S542: W 5 um L 0.13/5/10, W 2 um L 0.13/2",
+    "lvs": "Official LVS on cell S540: 5 single-finger sg13_lv_nmos, W 10 um, AS = AD = 3.4 pm^2, PS = PD = 20.68 um, equal to the MDM header values"
+  },
+  "reference_plane": {
+    "arrangement": "two-wire: one force SMU per terminal (MDM ICCAP_INPUTS), one pad per terminal (pad table); no sense pads, no Kelvin connection",
+    "de_embedding": "none documented in the MDM header or pad table",
+    "included_in_measurement": "probe needle + pad contact, pad stack, access straps, Contact/diffusion, device",
+    "used_for_psp_extraction": "not established: the PDK documents these data as model-vs-measurement comparison (libs.doc/meas/MOS/doc/report_nmos_lv.pdf); whether they entered the fit is not stated",
+    "temperature_c": 27.0,
+    "bias": "VS = VB = 0 V; VG 0.474-1.35 V; VD 0-1.35 V (MDM)",
+    "observation": "Measured I_D at VDS = 0 is not zero (e.g. 68 nA, S540_2, VG 0.474 V): SMU offset/leakage floor; low-VDS points carry this absolute error"
+  },
+  "beol_bound_S540_2": {
+    "straps": {
+      "left_strap": {
+        "status": "OK",
+        "R_metal1_only_ohm": 0.6450172646992973,
+        "diagnostics": [
+          "A and B lie on the same conductor island."
+        ]
+      },
+      "right_strap": {
+        "status": "OK",
+        "R_metal1_only_ohm": 0.5933170095820159,
+        "diagnostics": [
+          "A and B lie on the same conductor island."
+        ]
+      }
+    },
+    "smoothing_relative_area_change": 0.0,
+    "upper_bound_ohm": 1.2383342742813133,
+    "lower_bound_ohm": 0.05600506768106441,
+    "parallel_stack_sheet_ohm_sq": 0.004974874371859296,
+    "note": "Both straps in series with the device (drain and source). The device-side marker is the Metal1 over the diffusion contact row (ideal), the pad-side marker the strap edge at the pad (pad stack ideal)."
+  },
+  "duts": {
+    "S540_1": {
+      "mdm": "SG13_nmos~W10u0_L0u12_S540_1~dc_idvd~300K.mdm",
+      "mdm_header": {
+        "MODULE": "S540",
+        "PIN_D": "20",
+        "PIN_G": "1",
+        "PIN_S": "2",
+        "PIN_B": "19",
+        "TEMP": "27.0000"
+      },
+      "smu_force_only": {
+        "vd": "SMU1",
+        "vg": "SMU2",
+        "vb": "SMU4",
+        "vs": "SMU3"
+      },
+      "w_um": 10.0,
+      "l_um": 0.12,
+      "geometry_um": {
+        "AS": 3.4,
+        "AD": 3.4,
+        "PS": 20.68,
+        "PD": 20.68
+      },
+      "points": [],
+      "status": "UNSUPPORTED_GEOMETRY",
+      "diagnostic": "L = 0.12 um outside the pinned PSP card validity [0.13, 10.0] um: no model comparison."
+    },
+    "S540_2": {
+      "mdm": "SG13_nmos~W10u0_L0u13_S540_2~dc_idvd~300K.mdm",
+      "mdm_header": {
+        "MODULE": "S540",
+        "PIN_D": "18",
+        "PIN_G": "3",
+        "PIN_S": "4",
+        "PIN_B": "17",
+        "TEMP": "27.0000"
+      },
+      "smu_force_only": {
+        "vd": "SMU1",
+        "vg": "SMU2",
+        "vb": "SMU4",
+        "vs": "SMU3"
+      },
+      "w_um": 10.0,
+      "l_um": 0.13,
+      "geometry_um": {
+        "AS": 3.4,
+        "AD": 3.4,
+        "PS": 20.68,
+        "PD": 20.68
+      },
+      "points": [
+        {
+          "vgs_v": 0.693,
+          "vds_v": 0.05,
+          "id_measured_a": 0.00021262,
+          "id_M0_a": 0.0002180635616518919,
+          "M0_minus_measured_relative": 0.025602302943711318,
+          "R_measured_ohm": 235.16132066597686,
+          "R_M0_ohm": 229.2909444440701,
+          "R_M1_bounds_ohm": [
+            229.34694951175118,
+            230.5292787183514
+          ],
+          "BEOL_share_of_R_bounds": [
+            0.00024425329058176334,
+            0.005400711647307879
+          ]
+        },
+        {
+          "vgs_v": 0.693,
+          "vds_v": 0.1,
+          "id_measured_a": 0.00036078,
+          "id_M0_a": 0.0003603332851842232,
+          "M0_minus_measured_relative": -0.0012381917394999815,
+          "R_measured_ohm": 277.1772271190199,
+          "R_M0_ohm": 277.520851144446,
+          "R_M1_bounds_ohm": [
+            277.57685621212704,
+            278.7591854187273
+          ],
+          "BEOL_share_of_R_bounds": [
+            0.00020180490024482702,
+            0.004462130572080065
+          ]
+        },
+        {
+          "vgs_v": 0.912,
+          "vds_v": 0.05,
+          "id_measured_a": 0.00046624,
+          "id_M0_a": 0.000492863443272094,
+          "M0_minus_measured_relative": 0.057102443531430236,
+          "R_measured_ohm": 107.24090597117366,
+          "R_M0_ohm": 101.44797850709455,
+          "R_M1_bounds_ohm": [
+            101.50398357477562,
+            102.68631278137586
+          ],
+          "BEOL_share_of_R_bounds": [
+            0.0005520570099595215,
+            0.012206593886882753
+          ]
+        },
+        {
+          "vgs_v": 0.912,
+          "vds_v": 0.1,
+          "id_measured_a": 0.00085194,
+          "id_M0_a": 0.0008899769847521021,
+          "M0_minus_measured_relative": 0.04464749249020131,
+          "R_measured_ohm": 117.3791581566777,
+          "R_M0_ohm": 112.36245623571313,
+          "R_M1_bounds_ohm": [
+            112.4184613033942,
+            113.60079050999444
+          ],
+          "BEOL_share_of_R_bounds": [
+            0.0004984322126563111,
+            0.011020890035400658
+          ]
+        },
+        {
+          "vgs_v": 1.131,
+          "vds_v": 0.05,
+          "id_measured_a": 0.00067616,
+          "id_M0_a": 0.0007393548524072895,
+          "M0_minus_measured_relative": 0.09346138843955504,
+          "R_measured_ohm": 73.94699479413157,
+          "R_M0_ohm": 67.62652579773214,
+          "R_M1_bounds_ohm": [
+            67.68253086541321,
+            68.86486007201346
+          ],
+          "BEOL_share_of_R_bounds": [
+            0.0008281523709878727,
+            0.018311369091842965
+          ]
+        },
+        {
+          "vgs_v": 1.131,
+          "vds_v": 0.1,
+          "id_measured_a": 0.0012762,
+          "id_M0_a": 0.001388089824233402,
+          "M0_minus_measured_relative": 0.08767420798730766,
+          "R_measured_ohm": 78.35762419683437,
+          "R_M0_ohm": 72.04144735750573,
+          "R_M1_bounds_ohm": [
+            72.0974524251868,
+            73.27978163178705
+          ],
+          "BEOL_share_of_R_bounds": [
+            0.0007774006455358848,
+            0.017189192051293455
+          ]
+        }
+      ],
+      "status": "COMPARED_EXPLORATORY"
+    },
+    "S542_1": {
+      "mdm": "SG13_nmos~W05u0_L0u13_S542_1~dc_idvd~300K.mdm",
+      "mdm_header": {
+        "MODULE": "S542",
+        "PIN_D": "20",
+        "PIN_G": "1",
+        "PIN_S": "2",
+        "PIN_B": "19",
+        "TEMP": "27.0000"
+      },
+      "smu_force_only": {
+        "vd": "SMU1",
+        "vg": "SMU2",
+        "vb": "SMU4",
+        "vs": "SMU3"
+      },
+      "w_um": 5.0,
+      "l_um": 0.13,
+      "geometry_um": {
+        "AS": 1.7,
+        "AD": 1.7,
+        "PS": 10.68,
+        "PD": 10.68
+      },
+      "points": [
+        {
+          "vgs_v": 0.702,
+          "vds_v": 0.05,
+          "id_measured_a": 0.00010836,
+          "id_M0_a": 0.0001018701380693953,
+          "M0_minus_measured_relative": -0.05989167525474992,
+          "R_measured_ohm": 461.4248800295312,
+          "R_M0_ohm": 490.82097018401345
+        },
+        {
+          "vgs_v": 0.702,
+          "vds_v": 0.1,
+          "id_measured_a": 0.0001842,
+          "id_M0_a": 0.0001676431058200801,
+          "M0_minus_measured_relative": -0.08988541900065089,
+          "R_measured_ohm": 542.8881650380022,
+          "R_M0_ohm": 596.5052932586633
+        },
+        {
+          "vgs_v": 0.918,
+          "vds_v": 0.05,
+          "id_measured_a": 0.00023428,
+          "id_M0_a": 0.0002333833341394056,
+          "M0_minus_measured_relative": -0.0038273256812122423,
+          "R_measured_ohm": 213.4198395082807,
+          "R_M0_ohm": 214.23980501595616
+        },
+        {
+          "vgs_v": 0.918,
+          "vds_v": 0.1,
+          "id_measured_a": 0.00042754,
+          "id_M0_a": 0.0004202001921445257,
+          "M0_minus_measured_relative": -0.017167534863344564,
+          "R_measured_ohm": 233.89624362632736,
+          "R_M0_ohm": 237.98180455282971
+        },
+        {
+          "vgs_v": 1.134,
+          "vds_v": 0.05,
+          "id_measured_a": 0.00034058,
+          "id_M0_a": 0.0003539650755029637,
+          "M0_minus_measured_relative": 0.03930082653991346,
+          "R_measured_ohm": 146.8083856949909,
+          "R_M0_ohm": 141.25687380019886
+        },
+        {
+          "vgs_v": 1.134,
+          "vds_v": 0.1,
+          "id_measured_a": 0.00064088,
+          "id_M0_a": 0.0006631715101751618,
+          "M0_minus_measured_relative": 0.034782658493262064,
+          "R_measured_ohm": 156.03545125452504,
+          "R_M0_ohm": 150.7905548801203
+        }
+      ],
+      "status": "COMPARED_EXPLORATORY"
+    }
+  },
+  "conclusion": "The BEOL access of S540_2 is bounded between the full-stack and Metal1-only estimates; both are small compared with the device resistance, and the unknown two-wire probe/pad contact resistance is of the same order or larger. M1 cannot be distinguished from M0 with these data; no series resistance was fitted."
+}

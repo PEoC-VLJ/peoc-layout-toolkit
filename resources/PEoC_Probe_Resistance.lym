@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <klayout-macro>
- <description>Probe-to-probe resistance (SA-002)</description>
+ <description>Probe resistance / MOSFET R_DS(on) (SA-002/SA-003)</description>
  <version/>
  <category>pymacros</category>
  <prolog/>
@@ -15,7 +15,7 @@
  <menu-path>tools_menu.end</menu-path>
  <interpreter>python</interpreter>
  <dsl-interpreter-name/>
- <text># Opens the SA-002 marker-probe resistance dialog for the layout in the current view.
+ <text># Opens the marker-probe dialog (passive resistance SA-002 / MOSFET R_DS(on) SA-003) for the layout in the current view.
 import os, sys
 from pathlib import Path
 _here = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()

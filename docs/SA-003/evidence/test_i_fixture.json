@@ -1,0 +1,139 @@
+{
+  "classification": "Constructed fixture; NOT fabrication-ready (SA-001); numerical regression only.",
+  "layout": "Examples\\sa003_fixture\\constructed_dev5_markers.gds",
+  "rows": [
+    {
+      "h_um": 0.2,
+      "status": "OK",
+      "R_DS_on_ohm": 10.685666167032958,
+      "I_D_a": 0.004679165455707221,
+      "P_metals_w": 3.974054283116694e-06,
+      "P_vias_w": 4.609054069616794e-05,
+      "P_metal_by_layer_w": {
+        "8/0": 4.1783510708776356e-30,
+        "10/0": 3.974054283116694e-06
+      },
+      "finger_current_spread": 0.04896252072483105,
+      "vgs_range_v": [
+        0.9910211252618399,
+        0.9911985396312978
+      ],
+      "kcl": 3.2855595533741584e-10,
+      "power_balance": 1.0426836632949773e-14,
+      "nodes": 1963,
+      "gate": {
+        "terminal": "G",
+        "mode": "all_recognised",
+        "ideal": true,
+        "location": null,
+        "net_name": [
+          "$10",
+          "$11",
+          "$12",
+          "$13",
+          "$4",
+          "$5",
+          "$6",
+          "$7",
+          "$8",
+          "$9"
+        ],
+        "cluster_id": null,
+        "assumption": "Every recognised G terminal is held at the applied G bias as an ideal node, whether or not the layout connects them (10 distinct LVS net(s)).",
+        "fingers_reached": 10
+      },
+      "body": {
+        "terminal": "B",
+        "mode": "lvs_net",
+        "ideal": true,
+        "location": null,
+        "net_name": "$1",
+        "cluster_id": 1,
+        "fingers_reached": 10
+      },
+      "sa002": {
+        "R_on_ohm": 10.689415270887247,
+        "I_D_a": 0.004677524329714799,
+        "metal_loss_w": 4.051069762689175e-06,
+        "via_loss_w": 4.605819891825204e-05,
+        "finger_current_spread": 0.048968493283048205
+      },
+      "relative_difference_R": -0.000350730489861344
+    },
+    {
+      "h_um": 0.1,
+      "status": "OK",
+      "R_DS_on_ohm": 10.690273521746173,
+      "I_D_a": 0.004677148802440828,
+      "P_metals_w": 4.0716118027737124e-06,
+      "P_vias_w": 4.6051253054137855e-05,
+      "P_metal_by_layer_w": {
+        "8/0": 3.400459152210809e-29,
+        "10/0": 4.0716118027737124e-06
+      },
+      "finger_current_spread": 0.049101106284309436,
+      "vgs_range_v": [
+        0.9910112504159954,
+        0.9911919588389846
+      ],
+      "kcl": 1.1663372266867543e-09,
+      "power_balance": 6.513787546081427e-14,
+      "nodes": 5430,
+      "gate": {
+        "terminal": "G",
+        "mode": "all_recognised",
+        "ideal": true,
+        "location": null,
+        "net_name": [
+          "$10",
+          "$11",
+          "$12",
+          "$13",
+          "$4",
+          "$5",
+          "$6",
+          "$7",
+          "$8",
+          "$9"
+        ],
+        "cluster_id": null,
+        "assumption": "Every recognised G terminal is held at the applied G bias as an ideal node, whether or not the layout connects them (10 distinct LVS net(s)).",
+        "fingers_reached": 10
+      },
+      "body": {
+        "terminal": "B",
+        "mode": "lvs_net",
+        "ideal": true,
+        "location": null,
+        "net_name": "$1",
+        "cluster_id": 1,
+        "fingers_reached": 10
+      },
+      "sa002": {
+        "R_on_ohm": 10.692847546957703,
+        "I_D_a": 0.004676022900394372,
+        "metal_loss_w": 4.124403465920836e-06,
+        "via_loss_w": 4.602907394276379e-05,
+        "finger_current_spread": 0.049104853592502405
+      },
+      "relative_difference_R": -0.00024072401670611893
+    }
+  ],
+  "discrepancy_investigation": {
+    "question": "SA-003 marker workflow gives 10.68567 Ohm at h = 0.2 um vs 10.68942 Ohm reported in SA-002 (-0.035 %).",
+    "method": "Re-ran the archived SA-002 pipeline (tools/sa002/run_test_j.py: build_multifinger_pilot + MultifingerPspBackend, full-mesh SPICE export) on the current code, same profile, mesh and bias.",
+    "archived_pipeline_current_code": {
+      "R_on_ohm": 10.685666166655661,
+      "metal_loss_w": 3.974054283245977e-06,
+      "via_loss_w": 4.609054069649842e-05,
+      "status": "EXECUTED_MULTIFINGER_UNVALIDATED"
+    },
+    "sa003_marker_workflow": {
+      "R_on_ohm": 10.685666167032958,
+      "P_metals_w": 3.974054283116694e-06,
+      "P_vias_w": 4.609054069616794e-05
+    },
+    "relative_difference_same_code": 3.5308647158482015e-11,
+    "conclusion": "The two independent implementations (full-mesh SPICE export vs Schur-reduced multiport) agree to ~4e-11 on the same code. The -0.035 % change relative to the SA-002 number is caused entirely by the isolated terminal-rounding fix (commit 5853d0f): mesh nodes on Metal2 footprint/via-landing edges that were previously missed are now included in the ideal patches, lowering the metal loss by 1.9 % (4.051 -> 3.974 uW) while via loss is unchanged within 0.07 %."
+  }
+}

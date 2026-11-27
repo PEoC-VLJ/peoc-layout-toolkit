@@ -1,0 +1,3727 @@
+{
+  "schema": "peoc.mos_gui_result/1",
+  "mode": "MOSFET_ON_RESISTANCE",
+  "status": "OK",
+  "prepare": {
+    "schema": "peoc.mos_extraction/1",
+    "mode": "MOSFET_ON_RESISTANCE",
+    "status": "PREPARED",
+    "diagnostics": [],
+    "warnings": [],
+    "model_boundary": {
+      "production": "official PSP (unmodified, RSW1 unchanged) + extracted metal layers + inter-metal vias",
+      "excluded": "Contact and diffusion between the Metal1 landing and the PSP terminals (reference plane unresolved, SA-001 amendment)",
+      "gate_body": "ideal equipotential bias at the bound LVS net; not a physical metal route"
+    },
+    "layout": {
+      "path": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/Examples/sa003_nmos/NMOS_NG10_W5_L013.gds",
+      "sha256": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+      "cell": "NMOS_NG10_W5_L013"
+    },
+    "configuration": {
+      "drain": {
+        "marker": "9000/0",
+        "layer": null
+      },
+      "source": {
+        "marker": "9001/0",
+        "layer": null
+      },
+      "gate": {
+        "mode": "marker",
+        "marker": "9002/0",
+        "layer": null,
+        "net": null
+      },
+      "body": {
+        "mode": "marker",
+        "marker": "9003/0",
+        "layer": null,
+        "net": null
+      },
+      "device_model": "sg13_lv_nmos",
+      "corner": "mos_tt",
+      "temperature_c": 27.0,
+      "mesh_size_um": 0.3,
+      "spice_options": {
+        "reltol": 1e-09,
+        "abstol": 1e-15,
+        "vntol": 1e-12
+      }
+    },
+    "technology": {
+      "profile_id": "ihp_sg13g2_spec_rev1p2",
+      "classification": "CANONICAL",
+      "value_set": "target"
+    },
+    "probes": {
+      "D": {
+        "name": "D",
+        "marker": "9000/0",
+        "layer": "Metal2",
+        "gds": "10/0",
+        "binding": "automatic (only overlapped conductor)",
+        "islands": [
+          2
+        ],
+        "marker_shapes": 1,
+        "overlapped_layers": [
+          "Metal2"
+        ],
+        "footprint_area_um2": 4.000000000000001,
+        "marker_area_um2": 4.000000000000001
+      },
+      "S": {
+        "name": "S",
+        "marker": "9001/0",
+        "layer": "Metal2",
+        "gds": "10/0",
+        "binding": "automatic (only overlapped conductor)",
+        "islands": [
+          1
+        ],
+        "marker_shapes": 1,
+        "overlapped_layers": [
+          "Metal2"
+        ],
+        "footprint_area_um2": 4.000000000000001,
+        "marker_area_um2": 4.000000000000001
+      }
+    },
+    "lvs": {
+      "status": "RECOGNIZED",
+      "classification": "official_lvs_rules_recognition_only_not_schematic_lvs_signoff",
+      "gds_sha256": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+      "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+      "pdk_manifest_sha256": "a6604cc6bbd1f767178c557d44d7dea65ba4026dd3101b626740e525efe05dc7",
+      "klayout_executable_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3",
+      "lvs_database_sha256": "1a2ca6d4e15a633aee8e54ba1d06300aea2484249be79c9278a27caf95bf827b",
+      "serialization_wrapper_sha256": "57d31de051e3ff6130afcd1ebf25579c6c22cd8ef9ec13c660b774954a222155",
+      "probe_layers": {
+        "8/0": "PEOC_GDS_8_0",
+        "10/0": "PEOC_GDS_10_0",
+        "30/0": "PEOC_GDS_30_0",
+        "50/0": "PEOC_GDS_50_0",
+        "67/0": "PEOC_GDS_67_0",
+        "126/0": "PEOC_GDS_126_0",
+        "134/0": "PEOC_GDS_134_0",
+        "6/0": "PEOC_GDS_6_0"
+      },
+      "contact_layer_id": "6/0",
+      "first_metal_layer_id": "8/0",
+      "extracted_netlist_sha256": "1b0cbeeb1dc9740970d7e0679f424810b44d0f450f9404fbe7cac01bc8dfd9bf",
+      "terminal_ron_ohm": null,
+      "limitation": "LVS net identities are not a calibrated contact/diffusion-to-PEX landing map"
+    },
+    "gate": {
+      "terminal": "G",
+      "mode": "marker",
+      "ideal": true,
+      "location": {
+        "marker": "9002/0",
+        "layer": "Metal2",
+        "footprint_area_um2": 4.000000000000001,
+        "probe_point_um": [
+          2.7,
+          10.180000000000001
+        ]
+      },
+      "net_name": "G",
+      "cluster_id": 4,
+      "fingers_reached": 10
+    },
+    "body": {
+      "terminal": "B",
+      "mode": "marker",
+      "ideal": true,
+      "location": {
+        "marker": "9003/0",
+        "layer": "Metal2",
+        "footprint_area_um2": 4.000000000000001,
+        "probe_point_um": [
+          2.7300000000000004,
+          -6.62
+        ]
+      },
+      "net_name": "sub!",
+      "cluster_id": 1,
+      "fingers_reached": 10
+    },
+    "probe_lvs_nets": {
+      "D": {
+        "name": "D",
+        "cluster_id": 3,
+        "probe_point_um": [
+          15.330000000000002,
+          3.825
+        ],
+        "layer": "10/0"
+      },
+      "S": {
+        "name": "S",
+        "cluster_id": 2,
+        "probe_point_um": [
+          -9.930000000000001,
+          1.175
+        ],
+        "layer": "10/0"
+      }
+    },
+    "fingers": [
+      {
+        "device_id": "NMOS_NG10_W5_L013:1",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          0.405,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "D",
+          "G": "G",
+          "S": "S",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 1.7000000000000002,
+          "AD_um2": 0.9500000000000001,
+          "PS_um": 10.68,
+          "PD_um": 5.38
+        },
+        "roles": {
+          "drain_side_lvs_pin": "D",
+          "sides": {
+            "D": "drain",
+            "S": "source"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p749",
+            "p829",
+            "p931",
+            "p951"
+          ],
+          "S": [
+            "p114",
+            "p140",
+            "p202",
+            "p260"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.3584000000000006,
+          "S": 0.3583999999999999
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:2",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          0.915,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "S",
+          "G": "G",
+          "S": "D",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 0.9500000000000001,
+          "AD_um2": 0.9500000000000001,
+          "PS_um": 5.38,
+          "PD_um": 5.38
+        },
+        "roles": {
+          "drain_side_lvs_pin": "S",
+          "sides": {
+            "D": "source",
+            "S": "drain"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p1571",
+            "p1597",
+            "p1659",
+            "p1717"
+          ],
+          "S": [
+            "p749",
+            "p829",
+            "p931",
+            "p951"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.35839999999999933,
+          "S": 0.3584000000000006
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:3",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          1.425,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "D",
+          "G": "G",
+          "S": "S",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 0.9500000000000001,
+          "AD_um2": 0.9500000000000001,
+          "PS_um": 5.38,
+          "PD_um": 5.38
+        },
+        "roles": {
+          "drain_side_lvs_pin": "D",
+          "sides": {
+            "D": "drain",
+            "S": "source"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p2194",
+            "p2274",
+            "p2376",
+            "p2396"
+          ],
+          "S": [
+            "p1571",
+            "p1597",
+            "p1659",
+            "p1717"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.35840000000000105,
+          "S": 0.35839999999999933
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:4",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          1.935,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "S",
+          "G": "G",
+          "S": "D",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 0.9500000000000001,
+          "AD_um2": 0.9500000000000001,
+          "PS_um": 5.38,
+          "PD_um": 5.38
+        },
+        "roles": {
+          "drain_side_lvs_pin": "S",
+          "sides": {
+            "D": "source",
+            "S": "drain"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p2997",
+            "p3022",
+            "p3081",
+            "p3133"
+          ],
+          "S": [
+            "p2194",
+            "p2274",
+            "p2376",
+            "p2396"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.3583999999999996,
+          "S": 0.35840000000000105
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:5",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          2.445,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "D",
+          "G": "G",
+          "S": "S",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 0.9500000000000001,
+          "AD_um2": 0.9500000000000001,
+          "PS_um": 5.38,
+          "PD_um": 5.38
+        },
+        "roles": {
+          "drain_side_lvs_pin": "D",
+          "sides": {
+            "D": "drain",
+            "S": "source"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p3563",
+            "p3643",
+            "p3745",
+            "p3765"
+          ],
+          "S": [
+            "p2997",
+            "p3022",
+            "p3081",
+            "p3133"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.35840000000000316,
+          "S": 0.3583999999999996
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:6",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          2.955,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "S",
+          "G": "G",
+          "S": "D",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 0.9500000000000001,
+          "AD_um2": 0.9500000000000001,
+          "PS_um": 5.38,
+          "PD_um": 5.38
+        },
+        "roles": {
+          "drain_side_lvs_pin": "S",
+          "sides": {
+            "D": "source",
+            "S": "drain"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p4370",
+            "p4396",
+            "p4458",
+            "p4516"
+          ],
+          "S": [
+            "p3563",
+            "p3643",
+            "p3745",
+            "p3765"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.35840000000000205,
+          "S": 0.35840000000000316
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:7",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          3.465,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "D",
+          "G": "G",
+          "S": "S",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 0.9500000000000001,
+          "AD_um2": 0.9500000000000001,
+          "PS_um": 5.38,
+          "PD_um": 5.38
+        },
+        "roles": {
+          "drain_side_lvs_pin": "D",
+          "sides": {
+            "D": "drain",
+            "S": "source"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p5009",
+            "p5089",
+            "p5191",
+            "p5211"
+          ],
+          "S": [
+            "p4370",
+            "p4396",
+            "p4458",
+            "p4516"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.35840000000000005,
+          "S": 0.35840000000000205
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:8",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          3.975,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "S",
+          "G": "G",
+          "S": "D",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 0.9500000000000001,
+          "AD_um2": 0.9500000000000001,
+          "PS_um": 5.38,
+          "PD_um": 5.38
+        },
+        "roles": {
+          "drain_side_lvs_pin": "S",
+          "sides": {
+            "D": "source",
+            "S": "drain"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p5816",
+            "p5842",
+            "p5904",
+            "p5962"
+          ],
+          "S": [
+            "p5009",
+            "p5089",
+            "p5191",
+            "p5211"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.3583999999999895,
+          "S": 0.35840000000000005
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:9",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          4.485,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "D",
+          "G": "G",
+          "S": "S",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 0.9500000000000001,
+          "AD_um2": 0.9500000000000001,
+          "PS_um": 5.38,
+          "PD_um": 5.38
+        },
+        "roles": {
+          "drain_side_lvs_pin": "D",
+          "sides": {
+            "D": "drain",
+            "S": "source"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p6449",
+            "p6529",
+            "p6631",
+            "p6651"
+          ],
+          "S": [
+            "p5816",
+            "p5842",
+            "p5904",
+            "p5962"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.35839999999999483,
+          "S": 0.3583999999999895
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:10",
+        "model": "sg13_lv_nmos",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "ng": 1,
+        "m": 1,
+        "position_um": [
+          4.995,
+          2.5
+        ],
+        "lvs_nets": {
+          "D": "S",
+          "G": "G",
+          "S": "D",
+          "B": "sub!"
+        },
+        "diffusion_geometry": {
+          "AS_um2": 0.9500000000000001,
+          "AD_um2": 1.7000000000000002,
+          "PS_um": 5.38,
+          "PD_um": 10.68
+        },
+        "roles": {
+          "drain_side_lvs_pin": "S",
+          "sides": {
+            "D": "source",
+            "S": "drain"
+          }
+        },
+        "access_ports": {
+          "D": [
+            "p7241",
+            "p7266",
+            "p7327",
+            "p7381"
+          ],
+          "S": [
+            "p6449",
+            "p6529",
+            "p6631",
+            "p6651"
+          ]
+        },
+        "landing_area_um2": {
+          "D": 0.3583999999999918,
+          "S": 0.35839999999999483
+        }
+      }
+    ],
+    "multiplier_semantics": "Each LVS finger is one sg13_lv_nmos instance with w = finger width, ng = 1, m = 1 and its own LVS AS/AD/PS/PD (shared diffusions split by the official extractor, audited below). Width segmentation k = 4: each finger is evaluated as 4 instances with the full finger W, L, AS/AD/PS/PD and m = 1/4, each connected to the Contact landings of its 1/4 of the finger width (exact for equal local bias; Test C).",
+    "terminal_idealisation": "Each finger D/S terminal = ideal equipotential union of its Contact landings on Metal1 per width segment (1/4 of the finger); Metal1 between segments is resolved.",
+    "width_segments": 4,
+    "shared_junction_audit": {
+      "status": "SHARED_JUNCTION_PARTITION_MATCHES_PHYSICAL_REGIONS",
+      "groups": [
+        {
+          "physical_area_um2": 1.9000000000000001,
+          "physical_perimeter_um": 10.76,
+          "lvs_area_sum_um2": 1.9000000000000001,
+          "lvs_perimeter_sum_um": 10.76,
+          "terminals": [
+            "NMOS_NG10_W5_L013:1:D",
+            "NMOS_NG10_W5_L013:2:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.7,
+          "physical_perimeter_um": 10.68,
+          "lvs_area_sum_um2": 1.7000000000000002,
+          "lvs_perimeter_sum_um": 10.68,
+          "terminals": [
+            "NMOS_NG10_W5_L013:1:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.9000000000000001,
+          "physical_perimeter_um": 10.76,
+          "lvs_area_sum_um2": 1.9000000000000001,
+          "lvs_perimeter_sum_um": 10.76,
+          "terminals": [
+            "NMOS_NG10_W5_L013:2:D",
+            "NMOS_NG10_W5_L013:3:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.9000000000000001,
+          "physical_perimeter_um": 10.76,
+          "lvs_area_sum_um2": 1.9000000000000001,
+          "lvs_perimeter_sum_um": 10.76,
+          "terminals": [
+            "NMOS_NG10_W5_L013:3:D",
+            "NMOS_NG10_W5_L013:4:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.9000000000000001,
+          "physical_perimeter_um": 10.76,
+          "lvs_area_sum_um2": 1.9000000000000001,
+          "lvs_perimeter_sum_um": 10.76,
+          "terminals": [
+            "NMOS_NG10_W5_L013:4:D",
+            "NMOS_NG10_W5_L013:5:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.9000000000000001,
+          "physical_perimeter_um": 10.76,
+          "lvs_area_sum_um2": 1.9000000000000001,
+          "lvs_perimeter_sum_um": 10.76,
+          "terminals": [
+            "NMOS_NG10_W5_L013:5:D",
+            "NMOS_NG10_W5_L013:6:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.9000000000000001,
+          "physical_perimeter_um": 10.76,
+          "lvs_area_sum_um2": 1.9000000000000001,
+          "lvs_perimeter_sum_um": 10.76,
+          "terminals": [
+            "NMOS_NG10_W5_L013:6:D",
+            "NMOS_NG10_W5_L013:7:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.9000000000000001,
+          "physical_perimeter_um": 10.76,
+          "lvs_area_sum_um2": 1.9000000000000001,
+          "lvs_perimeter_sum_um": 10.76,
+          "terminals": [
+            "NMOS_NG10_W5_L013:7:D",
+            "NMOS_NG10_W5_L013:8:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.9000000000000001,
+          "physical_perimeter_um": 10.76,
+          "lvs_area_sum_um2": 1.9000000000000001,
+          "lvs_perimeter_sum_um": 10.76,
+          "terminals": [
+            "NMOS_NG10_W5_L013:8:D",
+            "NMOS_NG10_W5_L013:9:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.9000000000000001,
+          "physical_perimeter_um": 10.76,
+          "lvs_area_sum_um2": 1.9000000000000001,
+          "lvs_perimeter_sum_um": 10.76,
+          "terminals": [
+            "NMOS_NG10_W5_L013:9:D",
+            "NMOS_NG10_W5_L013:10:S"
+          ]
+        },
+        {
+          "physical_area_um2": 1.7,
+          "physical_perimeter_um": 10.68,
+          "lvs_area_sum_um2": 1.7000000000000002,
+          "lvs_perimeter_sum_um": 10.68,
+          "terminals": [
+            "NMOS_NG10_W5_L013:10:D"
+          ]
+        }
+      ],
+      "max_area_delta_um2": 2.220446049250313e-16,
+      "max_perimeter_delta_um": 0.0,
+      "scope": "Official per-device AS/AD/PS/PD preserved; shared areas/perimeters checked once, not empirical resistance calibration"
+    },
+    "numerics": {
+      "mesh_size_um": 0.3,
+      "network_nodes": 1801,
+      "matrix_nnz": 11201,
+      "triangles": 25498,
+      "vias": 55,
+      "reduction": {
+        "full_nodes": 1801,
+        "retained_ports": 46,
+        "interior_nodes": 1755,
+        "excluded_floating_nodes": 0,
+        "excluded_floating_components": 0,
+        "port_components": 2,
+        "interior_factorisation": "MMD_AT_PLUS_A/no-pivot",
+        "interior_factor_nnz": 22360,
+        "interior_fallback": null,
+        "schur_solve_relative_residual": 2.109883913774724e-16,
+        "asymmetry_relative": 3.1270567017486374e-16,
+        "max_row_sum_relative": 3.019417546843134e-13,
+        "diagonal_roundoff_correction_relative": 3.0194338335967887e-13,
+        "diagonal_policy": "diagonal = -(sum of off-diagonals), recorded; refused above 1e-6",
+        "smallest_eigenvalue": -1.759284262879475e-15,
+        "eigenvalue_tolerance": 3.4813185465944375e-10,
+        "zero_modes": 2,
+        "symmetrised": true,
+        "negative_off_diagonals": 22,
+        "operator_scale_s": 34.08361936782762
+      },
+      "conductors_meshed": [
+        "10/0",
+        "8/0"
+      ]
+    },
+    "timings_s": {
+      "probes_s": 0.0014873000036459416,
+      "lvs_s": 2.723438699998951,
+      "connectivity_s": 0.005233900003076997,
+      "mesh_s": 8.437478600004397,
+      "assembly_s": 0.016609099999186583,
+      "reduction_s": 0.03270310000516474,
+      "prepare_total_s": 11.205367700000352
+    }
+  },
+  "point": {
+    "schema": "peoc.mos_operating_point/1",
+    "mode": "MOSFET_ON_RESISTANCE",
+    "bias": {
+      "VDS_v": 0.05,
+      "VGS_v": 1.2,
+      "VBS_v": 0.0,
+      "VS_v": 0.0,
+      "reference": "external source = 0 V"
+    },
+    "prepare_status": "PREPARED",
+    "bias_external_v": {
+      "D": 0.05,
+      "S": 0.0,
+      "G": 1.2,
+      "B": 0.0
+    },
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "spice_options": {
+      "reltol": 1e-09,
+      "abstol": 1e-15,
+      "vntol": 1e-12
+    },
+    "netlist": {
+      "resistors": 177,
+      "signed_vccs": 11,
+      "representation": "pairwise exact: K_ij = -g -> R = 1/g (g > 0) or VCCS gm = g (g < 0); no clipping",
+      "netlist_vs_matrix_max_relative": 4.169408935664959e-16
+    },
+    "simulator": {
+      "status": "SOLVED",
+      "returncode": 0,
+      "wall_s": 0.29985080000187736,
+      "diagnostics": {
+        "active_model_types": [
+          "psp103va"
+        ],
+        "classified_model_warnings": [
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          },
+          {
+            "category": "UNUSED_RF_NQS_DECLARATION",
+            "model_type": "pspnqs103va",
+            "message": "Unknown model type pspnqs103va - ignored\r",
+            "justification": "Pinned LV instances use QS psp103va with rfmode=0; no RF/NQS instance is exported"
+          }
+        ],
+        "other_warning_lines": []
+      },
+      "workdir": "C:/Users/jduro/AppData/Local/Temp/peoc_mos_yvw5ecil/op_002",
+      "circuit_sha256": "bd653bb94e4d6fed7c884b0b504901d7c7a93ba5ccafb4fa71ca6e818ec08158",
+      "newton": "ngspice DC operating point: Newton-Raphson with its default gmin and source stepping fallbacks"
+    },
+    "external": {
+      "voltages_v": {
+        "D": 0.05,
+        "S": 0.0,
+        "G": 1.2,
+        "B": 0.0
+      },
+      "currents_into_network_a": {
+        "D": 0.00347154217781851,
+        "S": -0.003471543722344007,
+        "G": 1.546523993936622e-09,
+        "B": -1.99754116570465e-12
+      }
+    },
+    "fingers": [
+      {
+        "device_id": "NMOS_NG10_W5_L013:1#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          0.405,
+          0.6775
+        ],
+        "pins": {
+          "D": "p749",
+          "S": "p114",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.793370550327483e-05,
+          "G": 3.875352296012213e-11,
+          "S": -8.793374420767021e-05,
+          "B": -4.912778279415375e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.0472715984309984,
+          "G": 1.2,
+          "S": 0.001773389839383052,
+          "B": 0.0
+        },
+        "power_w": 4.000872510811244e-06,
+        "id_a": 8.793370550327483e-05,
+        "vds_v": 0.04549820859161535,
+        "current_closure_a": -1.9711405607429427e-19,
+        "vgs_v": 1.198226610160617,
+        "vbs_v": -0.001773389839383052,
+        "ig_a": 3.875352296012213e-11,
+        "ib_a": -4.912778279415375e-14,
+        "psp_opvars": {
+          "vth": 0.4362001739692744,
+          "vgt": 0.7620264330850989,
+          "vdss": 0.5147590468149483,
+          "ids": 8.793372406041894e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:1#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          0.405,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p829",
+          "S": "p140",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.793968707833989e-05,
+          "G": 3.875186803392605e-11,
+          "S": -8.7939725781052e-05,
+          "B": -4.914362662984325e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04728133330982735,
+          "G": 1.2,
+          "S": 0.001779471199517978,
+          "B": 0.0
+        },
+        "power_w": 4.001465948833657e-06,
+        "id_a": 8.793968707833989e-05,
+        "vds_v": 0.04550186211030938,
+        "current_closure_a": 1.2297384537765671e-17,
+        "vgs_v": 1.198220528800482,
+        "vbs_v": -0.001779471199517978,
+        "ig_a": 3.875186803392605e-11,
+        "ib_a": -4.914362662984325e-14,
+        "psp_opvars": {
+          "vth": 0.4362008088434115,
+          "vgt": 0.7620197168509595,
+          "vdss": 0.51475575263216,
+          "ids": 8.79397056346148e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:1#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          0.405,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p931",
+          "S": "p202",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.796267370707949e-05,
+          "G": 3.874765265587943e-11,
+          "S": -8.796271240554474e-05,
+          "B": -4.918427924316777e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04730831305946578,
+          "G": 1.2,
+          "S": 0.001793075030617648,
+          "B": 0.0
+        },
+        "power_w": 4.003688459225559e-06,
+        "id_a": 8.796267370707949e-05,
+        "vds_v": 0.04551523802884813,
+        "current_closure_a": 3.1272917967886893e-18,
+        "vgs_v": 1.1982069249693823,
+        "vbs_v": -0.001793075030617648,
+        "ig_a": 3.874765265587943e-11,
+        "ib_a": -4.918427924316777e-14,
+        "psp_opvars": {
+          "vth": 0.4362022222066521,
+          "vgt": 0.7620046996569569,
+          "vdss": 0.5147483809927924,
+          "ids": 8.796269226107169e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:1#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          0.405,
+          4.3225
+        ],
+        "pins": {
+          "D": "p951",
+          "S": "p260",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.797458956938319e-05,
+          "G": 3.874595956576687e-11,
+          "S": -8.797462826613346e-05,
+          "B": -4.920068381991801e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04731989208155881,
+          "G": 1.2,
+          "S": 0.001797873342532278,
+          "B": 0.0
+        },
+        "power_w": 4.0048273405152525e-06,
+        "id_a": 8.797458956938319e-05,
+        "vds_v": 0.04552201873902653,
+        "current_closure_a": 8.610046403602802e-18,
+        "vgs_v": 1.1982021266574676,
+        "vbs_v": -0.001797873342532278,
+        "ig_a": 3.874595956576687e-11,
+        "ib_a": -4.920068381991801e-14,
+        "psp_opvars": {
+          "vth": 0.4362027180156697,
+          "vgt": 0.7619994055361604,
+          "vdss": 0.5147457798385788,
+          "ids": 8.797460812243597e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:2#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          0.915,
+          0.6775
+        ],
+        "pins": {
+          "D": "p1571",
+          "S": "p749",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.653447806846704e-05,
+          "G": 3.8672657090566e-11,
+          "S": 8.653443944565107e-05,
+          "B": -4.983840363014947e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002483060753642834,
+          "G": 1.2,
+          "S": 0.0472715984309984,
+          "B": 0.0
+        },
+        "power_w": 3.875797312786097e-06,
+        "id_a": 8.653443944565107e-05,
+        "vds_v": 0.04478853767735557,
+        "current_closure_a": 2.7226047152256478e-18,
+        "vgs_v": 1.1975169392463572,
+        "vbs_v": -0.002483060753642834,
+        "ig_a": 3.8672657090566e-11,
+        "ib_a": -4.983840363014947e-14,
+        "psp_opvars": {
+          "vth": 0.4362757318583756,
+          "vgt": 0.7612412042882195,
+          "vdss": 0.5143751830001588,
+          "ids": 8.653445797574318e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:2#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          0.915,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p1597",
+          "S": "p829",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.652886987480907e-05,
+          "G": 3.867033256110819e-11,
+          "S": 8.652883125424217e-05,
+          "B": -4.986014472616155e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002495029290699228,
+          "G": 1.2,
+          "S": 0.04728133330982735,
+          "B": 0.0
+        },
+        "power_w": 3.875352851011953e-06,
+        "id_a": 8.652883125424217e-05,
+        "vds_v": 0.04478630401912813,
+        "current_closure_a": -9.449251502899776e-17,
+        "vgs_v": 1.1975049707093006,
+        "vbs_v": -0.002495029290699228,
+        "ig_a": 3.867033256110819e-11,
+        "ib_a": -4.986014472616155e-14,
+        "psp_opvars": {
+          "vth": 0.4362769932049468,
+          "vgt": 0.7612279744047781,
+          "vdss": 0.5143687037143146,
+          "ids": 8.652884978333723e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:2#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          0.915,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p1659",
+          "S": "p931",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.652594117109969e-05,
+          "G": 3.866462879031918e-11,
+          "S": 8.652590255585059e-05,
+          "B": -4.991398722630199e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002521800464934445,
+          "G": 1.2,
+          "S": 0.04730831305946578,
+          "B": 0.0
+        },
+        "power_w": 3.8752397247453884e-06,
+        "id_a": 8.652590255585059e-05,
+        "vds_v": 0.044786512594531334,
+        "current_closure_a": -5.342974360471266e-16,
+        "vgs_v": 1.1974781995350654,
+        "vbs_v": -0.002521800464934445,
+        "ig_a": 3.866462879031918e-11,
+        "ib_a": -4.991398722630199e-14,
+        "psp_opvars": {
+          "vth": 0.4362798078127083,
+          "vgt": 0.7611983886232386,
+          "vdss": 0.5143542081003909,
+          "ids": 8.65259210826076e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:2#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          0.915,
+          4.3225
+        ],
+        "pins": {
+          "D": "p1717",
+          "S": "p951",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.652871977642136e-05,
+          "G": 3.866241181371688e-11,
+          "S": 8.652868116372629e-05,
+          "B": -4.993504361254365e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002531242638533245,
+          "G": 1.2,
+          "S": 0.04731989208155881,
+          "B": 0.0
+        },
+        "power_w": 3.875549064565543e-06,
+        "id_a": 8.652868116372629e-05,
+        "vds_v": 0.04478864944302557,
+        "current_closure_a": -2.1830247191735085e-16,
+        "vgs_v": 1.1974687573614666,
+        "vbs_v": -0.002531242638533245,
+        "ig_a": 3.866241181371688e-11,
+        "ib_a": -4.993504361254365e-14,
+        "psp_opvars": {
+          "vth": 0.4362807978419883,
+          "vgt": 0.7611879564205379,
+          "vdss": 0.5143490944122827,
+          "ids": 8.652869968905081e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:3#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          1.425,
+          0.6775
+        ],
+        "pins": {
+          "D": "p2194",
+          "S": "p1571",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.65952343947171e-05,
+          "G": 3.866941142294245e-11,
+          "S": -8.65952730142589e-05,
+          "B": -4.987135815845038e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04730450675088685,
+          "G": 1.2,
+          "S": 0.002483060753642834,
+          "B": 0.0
+        },
+        "power_w": 3.881369929440539e-06,
+        "id_a": 8.65952343947171e-05,
+        "vds_v": 0.04482144599724402,
+        "current_closure_a": -1.7309589764726528e-18,
+        "vgs_v": 1.1975169392463572,
+        "vbs_v": -0.002483060753642834,
+        "ig_a": 3.866941142294245e-11,
+        "ib_a": -4.987135815845038e-14,
+        "psp_opvars": {
+          "vth": 0.4362756892343673,
+          "vgt": 0.7612412469124881,
+          "vdss": 0.5143751658133552,
+          "ids": 8.659525292266235e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:3#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          1.425,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p2274",
+          "S": "p1597",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.658947832389573e-05,
+          "G": 3.866709383237854e-11,
+          "S": -8.65895169410964e-05,
+          "B": -4.989301952314076e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04731416201226923,
+          "G": 1.2,
+          "S": 0.002495029290699228,
+          "B": 0.0
+        },
+        "power_w": 3.880911625451743e-06,
+        "id_a": 8.658947832389573e-05,
+        "vds_v": 0.044819132721569996,
+        "current_closure_a": 1.484160032410564e-19,
+        "vgs_v": 1.1975049707093006,
+        "vbs_v": -0.002495029290699228,
+        "ig_a": 3.866709383237854e-11,
+        "ib_a": -4.989301952314076e-14,
+        "psp_opvars": {
+          "vth": 0.4362769506855139,
+          "vgt": 0.7612280169244705,
+          "vdss": 0.514368686568926,
+          "ids": 8.658949685075479e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:3#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          1.425,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p2376",
+          "S": "p1659",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.658613781301945e-05,
+          "G": 3.866141261299472e-11,
+          "S": -8.658617642448859e-05,
+          "B": -4.994664013279653e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04734092018824661,
+          "G": 1.2,
+          "S": 0.002521800464934445,
+          "B": 0.0
+        },
+        "power_w": 3.8807607733456395e-06,
+        "id_a": 8.658613781301945e-05,
+        "vds_v": 0.044819119723312165,
+        "current_closure_a": -3.1652128492043512e-18,
+        "vgs_v": 1.1974781995350654,
+        "vbs_v": -0.002521800464934445,
+        "ig_a": 3.866141261299472e-11,
+        "ib_a": -4.994664013279653e-14,
+        "psp_opvars": {
+          "vth": 0.436279765579442,
+          "vgt": 0.7611984308567626,
+          "vdss": 0.5143541910749956,
+          "ids": 8.65861563371112e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:3#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          1.425,
+          4.3225
+        ],
+        "pins": {
+          "D": "p2396",
+          "S": "p1717",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.658873930190295e-05,
+          "G": 3.865920777945675e-11,
+          "S": -8.658877791112563e-05,
+          "B": -4.996760112954946e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04735240395702567,
+          "G": 1.2,
+          "S": 0.002531242638533245,
+          "B": 0.0
+        },
+        "power_w": 3.881054145935502e-06,
+        "id_a": 8.658873930190295e-05,
+        "vds_v": 0.044821161318492425,
+        "current_closure_a": 1.7493601294154277e-17,
+        "vgs_v": 1.1974687573614666,
+        "vbs_v": -0.002531242638533245,
+        "ig_a": 3.865920777945675e-11,
+        "ib_a": -4.996760112954946e-14,
+        "psp_opvars": {
+          "vth": 0.436280755730213,
+          "vgt": 0.7611879985325697,
+          "vdss": 0.5143490774399593,
+          "ids": 8.658875782488458e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:4#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          1.935,
+          0.6775
+        ],
+        "pins": {
+          "D": "p2997",
+          "S": "p2194",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.644604368616599e-05,
+          "G": 3.866079678616074e-11,
+          "S": 8.644600507547839e-05,
+          "B": -4.994721585800032e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002558766635353503,
+          "G": 1.2,
+          "S": 0.04730450675088685,
+          "B": 0.0
+        },
+        "power_w": 3.8681367712938365e-06,
+        "id_a": 8.644600507547839e-05,
+        "vds_v": 0.044745740115533346,
+        "current_closure_a": 1.6196581148426439e-16,
+        "vgs_v": 1.1974412333646465,
+        "vbs_v": -0.002558766635353503,
+        "ig_a": 3.866079678616074e-11,
+        "ib_a": -4.994721585800032e-14,
+        "psp_opvars": {
+          "vth": 0.4362837473636444,
+          "vgt": 0.7611574829021905,
+          "vdss": 0.5143342136200806,
+          "ids": 8.644602360037863e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:4#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          1.935,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p3022",
+          "S": "p2274",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.64403106932797e-05,
+          "G": 3.865848613449074e-11,
+          "S": 8.644027208467837e-05,
+          "B": -4.996886657775619e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002570724569692546,
+          "G": 1.2,
+          "S": 0.04731416201226923,
+          "B": 0.0
+        },
+        "power_w": 3.8676811974713956e-06,
+        "id_a": 8.644027208467837e-05,
+        "vds_v": 0.04474343744257668,
+        "current_closure_a": -8.40605478674825e-17,
+        "vgs_v": 1.1974292754303073,
+        "vbs_v": -0.002570724569692546,
+        "ig_a": 3.865848613449074e-11,
+        "ib_a": -4.996886657775619e-14,
+        "psp_opvars": {
+          "vth": 0.4362850076344879,
+          "vgt": 0.7611442646971931,
+          "vdss": 0.5143277400174938,
+          "ids": 8.644029060874027e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:4#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          1.935,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p3081",
+          "S": "p2376",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.643702310908668e-05,
+          "G": 3.86528066498304e-11,
+          "S": 8.643698450644113e-05,
+          "B": -5.002246299392315e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002597471645595794,
+          "G": 1.2,
+          "S": 0.04734092018824661,
+          "B": 0.0
+        },
+        "power_w": 3.867535051544557e-06,
+        "id_a": 8.643698450644113e-05,
+        "vds_v": 0.04474344854265081,
+        "current_closure_a": 1.3863840709633288e-16,
+        "vgs_v": 1.197402528354404,
+        "vbs_v": -0.002597471645595794,
+        "ig_a": 3.86528066498304e-11,
+        "ib_a": -5.002246299392315e-14,
+        "psp_opvars": {
+          "vth": 0.4362878198567009,
+          "vgt": 0.7611147053995324,
+          "vdss": 0.5143132573411852,
+          "ids": 8.643700302751745e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:4#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          1.935,
+          4.3225
+        ],
+        "pins": {
+          "D": "p3133",
+          "S": "p2396",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.643964391102754e-05,
+          "G": 3.865060008156895e-11,
+          "S": 8.643960531027154e-05,
+          "B": -5.004341524072748e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002606905103225349,
+          "G": 1.2,
+          "S": 0.04735240395702567,
+          "B": 0.0
+        },
+        "power_w": 3.867829540425297e-06,
+        "id_a": 8.643960531027154e-05,
+        "vds_v": 0.04474549885380032,
+        "current_closure_a": -1.9933455494275946e-16,
+        "vgs_v": 1.1973930948967746,
+        "vbs_v": -0.002606905103225349,
+        "ig_a": 3.865060008156895e-11,
+        "ib_a": -5.004341524072748e-14,
+        "psp_opvars": {
+          "vth": 0.4362888090457042,
+          "vgt": 0.7611042827530763,
+          "vdss": 0.514308148340548,
+          "ids": 8.643962383057525e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:5#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          2.4450000000000003,
+          0.6775
+        ],
+        "pins": {
+          "D": "p3563",
+          "S": "p2997",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.65282831146675e-05,
+          "G": 3.865640793576652e-11,
+          "S": -8.652832172107732e-05,
+          "B": -4.999181687985748e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04734904524501253,
+          "G": 1.2,
+          "S": 0.002558766635353503,
+          "B": 0.0
+        },
+        "power_w": 3.8756721972261415e-06,
+        "id_a": 8.65282831146675e-05,
+        "vds_v": 0.04479027860965903,
+        "current_closure_a": 6.301829583118359e-18,
+        "vgs_v": 1.1974412333646465,
+        "vbs_v": -0.002558766635353503,
+        "ig_a": 3.865640793576652e-11,
+        "ib_a": -4.999181687985748e-14,
+        "psp_opvars": {
+          "vth": 0.4362836897123576,
+          "vgt": 0.7611575405538293,
+          "vdss": 0.5143341903301758,
+          "ids": 8.652830163682212e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:5#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          2.4450000000000003,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p3643",
+          "S": "p3022",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.65225395262835e-05,
+          "G": 3.865409554937305e-11,
+          "S": -8.652257813036693e-05,
+          "B": -5.00134624319013e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04735869534872931,
+          "G": 1.2,
+          "S": 0.002570724569692546,
+          "B": 0.0
+        },
+        "power_w": 3.875215257705432e-06,
+        "id_a": 8.65225395262835e-05,
+        "vds_v": 0.04478797077903676,
+        "current_closure_a": -1.343961908485878e-18,
+        "vgs_v": 1.1974292754303073,
+        "vbs_v": -0.002570724569692546,
+        "ig_a": 3.865409554937305e-11,
+        "ib_a": -5.00134624319013e-14,
+        "psp_opvars": {
+          "vth": 0.4362849499918827,
+          "vgt": 0.7611443223401506,
+          "vdss": 0.5143277167300175,
+          "ids": 8.652255804735246e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:5#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          2.4450000000000003,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p3745",
+          "S": "p3081",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.651922217406001e-05,
+          "G": 3.864841432998922e-11,
+          "S": -8.651926077242032e-05,
+          "B": -5.006704452644002e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04738543923091298,
+          "G": 1.2,
+          "S": 0.002597471645595794,
+          "B": 0.0
+        },
+        "power_w": 3.875066396077704e-06,
+        "id_a": 8.651922217406001e-05,
+        "vds_v": 0.04478796758531718,
+        "current_closure_a": -1.3021642480636288e-17,
+        "vgs_v": 1.197402528354404,
+        "vbs_v": -0.002597471645595794,
+        "ig_a": 3.864841432998922e-11,
+        "ib_a": -5.006704452644002e-14,
+        "psp_opvars": {
+          "vth": 0.4362877622315881,
+          "vgt": 0.761114763024997,
+          "vdss": 0.5143132340668997,
+          "ids": 8.651924069236434e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:5#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          2.4450000000000003,
+          4.3225
+        ],
+        "pins": {
+          "D": "p3765",
+          "S": "p3133",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.652183013938293e-05,
+          "G": 3.864620949645126e-11,
+          "S": -8.652186873549403e-05,
+          "B": -5.008799066366799e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04739691690200628,
+          "G": 1.2,
+          "S": 0.002606905103225349,
+          "B": 0.0
+        },
+        "power_w": 3.875360067630078e-06,
+        "id_a": 8.652183013938293e-05,
+        "vds_v": 0.04479001179878093,
+        "current_closure_a": 1.0403194200359062e-17,
+        "vgs_v": 1.1973930948967746,
+        "vbs_v": -0.002606905103225349,
+        "ig_a": 3.864620949645126e-11,
+        "ib_a": -5.008799066366799e-14,
+        "psp_opvars": {
+          "vth": 0.4362887514259507,
+          "vgt": 0.7611043403731816,
+          "vdss": 0.5143081250739698,
+          "ids": 8.652184865657844e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:6#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          2.955,
+          0.6775
+        ],
+        "pins": {
+          "D": "p4370",
+          "S": "p3563",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.642055946171875e-05,
+          "G": 3.865018374793472e-11,
+          "S": 8.642052086173475e-05,
+          "B": -5.004659959803177e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002613439796371941,
+          "G": 1.2,
+          "S": 0.04734904524501253,
+          "B": 0.0
+        },
+        "power_w": 3.866120603278342e-06,
+        "id_a": 8.642052086173475e-05,
+        "vds_v": 0.04473560544864059,
+        "current_closure_a": 1.531536104368174e-16,
+        "vgs_v": 1.197386560203628,
+        "vbs_v": -0.002613439796371941,
+        "ig_a": 3.865018374793472e-11,
+        "ib_a": -5.004659959803177e-14,
+        "psp_opvars": {
+          "vth": 0.4362895089063137,
+          "vgt": 0.7610970481993535,
+          "vdss": 0.5143046151778504,
+          "ids": 8.642053938165191e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:6#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          2.955,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p4396",
+          "S": "p3643",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.641481949014774e-05,
+          "G": 3.864787830043515e-11,
+          "S": 8.641478089236477e-05,
+          "B": -5.006824409544667e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002625396693263626,
+          "G": 1.2,
+          "S": 0.04735869534872931,
+          "B": 0.0
+        },
+        "power_w": 3.865664478024252e-06,
+        "id_a": 8.641478089236477e-05,
+        "vds_v": 0.04473329865546568,
+        "current_closure_a": 2.7086891284410685e-17,
+        "vgs_v": 1.1973746033067363,
+        "vbs_v": -0.002625396693263626,
+        "ig_a": 3.864787830043515e-11,
+        "ib_a": -5.006824409544667e-14,
+        "psp_opvars": {
+          "vth": 0.4362907690380593,
+          "vgt": 0.7610838311709012,
+          "vdss": 0.5142981420713209,
+          "ids": 8.641479941132906e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:6#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          2.955,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p4458",
+          "S": "p3745",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.641150991656348e-05,
+          "G": 3.86421988157748e-11,
+          "S": 8.641147132482097e-05,
+          "B": -5.01218241927774e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.00265214180964851,
+          "G": 1.2,
+          "S": 0.04738543923091298,
+          "B": 0.0
+        },
+        "power_w": 3.865516315670087e-06,
+        "id_a": 8.641147132482097e-05,
+        "vds_v": 0.044733297421264466,
+        "current_closure_a": 3.3447835475556924e-16,
+        "vgs_v": 1.1973478581903514,
+        "vbs_v": -0.00265214180964851,
+        "ig_a": 3.86421988157748e-11,
+        "ib_a": -5.01218241927774e-14,
+        "psp_opvars": {
+          "vth": 0.4362935809921535,
+          "vgt": 0.7610542741008772,
+          "vdss": 0.5142836603106437,
+          "ids": 8.641148984071225e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:6#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          2.955,
+          4.3225
+        ],
+        "pins": {
+          "D": "p4516",
+          "S": "p3765",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.641412036529937e-05,
+          "G": 3.863999224751336e-11,
+          "S": 8.641408177576567e-05,
+          "B": -5.014276983849136e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002661574788625463,
+          "G": 1.2,
+          "S": 0.04739691690200628,
+          "B": 0.0
+        },
+        "power_w": 3.865809776934311e-06,
+        "id_a": 8.641408177576567e-05,
+        "vds_v": 0.044735342113380816,
+        "current_closure_a": 3.157824285495208e-16,
+        "vgs_v": 1.1973384252113746,
+        "vbs_v": -0.002661574788625463,
+        "ig_a": 3.863999224751336e-11,
+        "ib_a": -5.014276983849136e-14,
+        "psp_opvars": {
+          "vth": 0.436294570110977,
+          "vgt": 0.7610438520032534,
+          "vdss": 0.5142785515185313,
+          "ids": 8.641410029056454e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:7#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          3.465,
+          0.6775
+        ],
+        "pins": {
+          "D": "p5009",
+          "S": "p4370",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.65411739430582e-05,
+          "G": 3.864374618911537e-11,
+          "S": -8.654121253668088e-05,
+          "B": -5.011200833252866e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04741436230408338,
+          "G": 1.2,
+          "S": 0.002613439796371941,
+          "B": 0.0
+        },
+        "power_w": 3.8771706991826445e-06,
+        "id_a": 8.65411739430582e-05,
+        "vds_v": 0.044800922507711435,
+        "current_closure_a": 1.1498358159883912e-17,
+        "vgs_v": 1.197386560203628,
+        "vbs_v": -0.002613439796371941,
+        "ig_a": 3.864374618911537e-11,
+        "ib_a": -5.011200833252866e-14,
+        "psp_opvars": {
+          "vth": 0.4362894243555347,
+          "vgt": 0.7610971327506485,
+          "vdss": 0.5143045810400749,
+          "ids": 8.654119245886602e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:7#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          3.465,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p5089",
+          "S": "p4396",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.65354392673949e-05,
+          "G": 3.864143380272189e-11,
+          "S": -8.653547785869516e-05,
+          "B": -5.013365654631411e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04742401612306395,
+          "G": 1.2,
+          "S": 0.002625396693263626,
+          "B": 0.0
+        },
+        "power_w": 3.876714479333714e-06,
+        "id_a": 8.65354392673949e-05,
+        "vds_v": 0.04479861942980032,
+        "current_closure_a": -1.0743300291695569e-19,
+        "vgs_v": 1.1973746033067363,
+        "vbs_v": -0.002625396693263626,
+        "ig_a": 3.864143380272189e-11,
+        "ib_a": -5.013365654631411e-14,
+        "psp_opvars": {
+          "vth": 0.4362906844854123,
+          "vgt": 0.7610839157240646,
+          "vdss": 0.5142981079312136,
+          "ids": 8.653545778211741e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:7#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          3.465,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p5191",
+          "S": "p4458",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.653214377569452e-05,
+          "G": 3.863575605278502e-11,
+          "S": -8.653218236125189e-05,
+          "B": -5.018724694320489e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.0474507703017362,
+          "G": 1.2,
+          "S": 0.00265214180964851,
+          "B": 0.0
+        },
+        "power_w": 3.87656762220415e-06,
+        "id_a": 8.653214377569452e-05,
+        "vds_v": 0.04479862849208769,
+        "current_closure_a": 1.1435615618371542e-17,
+        "vgs_v": 1.1973478581903514,
+        "vbs_v": -0.00265214180964851,
+        "ig_a": 3.863575605278502e-11,
+        "ib_a": -5.018724694320489e-14,
+        "psp_opvars": {
+          "vth": 0.436293496424698,
+          "vgt": 0.7610543586688492,
+          "vdss": 0.5142836261735396,
+          "ids": 8.653216228765274e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:7#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          3.465,
+          4.3225
+        ],
+        "pins": {
+          "D": "p5211",
+          "S": "p4516",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.653475997093992e-05,
+          "G": 3.863355295397053e-11,
+          "S": -8.653479855429033e-05,
+          "B": -5.02081969515273e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.0474622523341987,
+          "G": 1.2,
+          "S": 0.002661574788625463,
+          "B": 0.0
+        },
+        "power_w": 3.87686213551273e-06,
+        "id_a": 8.653475997093992e-05,
+        "vds_v": 0.044800677545573236,
+        "current_closure_a": -5.651922464557714e-18,
+        "vgs_v": 1.1973384252113746,
+        "vbs_v": -0.002661574788625463,
+        "ig_a": 3.863355295397053e-11,
+        "ib_a": -5.02081969515273e-14,
+        "psp_opvars": {
+          "vth": 0.4362944855341579,
+          "vgt": 0.761043936580589,
+          "vdss": 0.5142785173857777,
+          "ids": 8.653477848178955e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:8#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          3.9750000000000005,
+          0.6775
+        ],
+        "pins": {
+          "D": "p5816",
+          "S": "p5009",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.647425344525919e-05,
+          "G": 3.863988989882827e-11,
+          "S": 8.647421485561893e-05,
+          "B": -5.014605062280335e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002647414041917887,
+          "G": 1.2,
+          "S": 0.04741436230408338,
+          "B": 0.0
+        },
+        "power_w": 3.871232968157998e-06,
+        "id_a": 8.647421485561893e-05,
+        "vds_v": 0.04476694826216549,
+        "current_closure_a": 1.0358943812673133e-16,
+        "vgs_v": 1.197352585958082,
+        "vbs_v": -0.002647414041917887,
+        "ig_a": 3.863988989882827e-11,
+        "ib_a": -5.014605062280335e-14,
+        "psp_opvars": {
+          "vth": 0.4362930403763033,
+          "vgt": 0.7610595424846432,
+          "vdss": 0.5142862026762884,
+          "ids": 8.647423337003785e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:8#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          3.9750000000000005,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p5842",
+          "S": "p5089",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.646850204371429e-05,
+          "G": 3.863757230826437e-11,
+          "S": 8.646846345632323e-05,
+          "B": -5.016770782722286e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002659379920834279,
+          "G": 1.2,
+          "S": 0.04742401612306395,
+          "B": 0.0
+        },
+        "power_w": 3.870775572056337e-06,
+        "id_a": 8.646846345632323e-05,
+        "vds_v": 0.04476463620222967,
+        "current_closure_a": 1.3546181677692862e-17,
+        "vgs_v": 1.1973406200791656,
+        "vbs_v": -0.002659379920834279,
+        "ig_a": 3.863757230826437e-11,
+        "ib_a": -5.016770782722286e-14,
+        "psp_opvars": {
+          "vth": 0.4362943014389492,
+          "vgt": 0.7610463155432666,
+          "vdss": 0.5142797246665757,
+          "ids": 8.646848196974089e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:8#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          3.9750000000000005,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p5904",
+          "S": "p5191",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.646516962068817e-05,
+          "G": 3.863188935415707e-11,
+          "S": 8.646513103930515e-05,
+          "B": -5.022131821729337e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002686145011382916,
+          "G": 1.2,
+          "S": 0.0474507703017362,
+          "B": 0.0
+        },
+        "power_w": 3.870625446287825e-06,
+        "id_a": 8.646513103930515e-05,
+        "vds_v": 0.044764625290353285,
+        "current_closure_a": 2.8500670797264884e-16,
+        "vgs_v": 1.197313854988617,
+        "vbs_v": -0.002686145011382916,
+        "ig_a": 3.863188935415707e-11,
+        "ib_a": -5.022131821729337e-14,
+        "psp_opvars": {
+          "vth": 0.4362971154562211,
+          "vgt": 0.7610167364359015,
+          "vdss": 0.5142652320058096,
+          "ids": 8.646514954968388e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:8#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          3.9750000000000005,
+          4.3225
+        ],
+        "pins": {
+          "D": "p5962",
+          "S": "p5211",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.646777288185873e-05,
+          "G": 3.862968625534258e-11,
+          "S": 8.646773430277735e-05,
+          "B": -5.024227528118049e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002695585039212183,
+          "G": 1.2,
+          "S": 0.0474622523341987,
+          "B": 0.0
+        },
+        "power_w": 3.870918544914038e-06,
+        "id_a": 8.646773430277735e-05,
+        "vds_v": 0.04476666729498652,
+        "current_closure_a": 3.62603621564462e-16,
+        "vgs_v": 1.1973044149607879,
+        "vbs_v": -0.002695585039212183,
+        "ig_a": 3.862968625534258e-11,
+        "ib_a": -5.024227528118049e-14,
+        "psp_opvars": {
+          "vth": 0.4362981053006007,
+          "vgt": 0.7610063065638693,
+          "vdss": 0.5142601193687732,
+          "ids": 8.646775281197171e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:9#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          4.485,
+          0.6775
+        ],
+        "pins": {
+          "D": "p6449",
+          "S": "p5816",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.661611712993731e-05,
+          "G": 3.863230915723825e-11,
+          "S": -8.66161557120272e-05,
+          "B": -5.022298955505657e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04749119343593567,
+          "G": 1.2,
+          "S": 0.002647414041917887,
+          "B": 0.0
+        },
+        "power_w": 3.884240305169535e-06,
+        "id_a": 8.661611712993731e-05,
+        "vds_v": 0.044843779394017784,
+        "current_closure_a": -3.720707483244062e-18,
+        "vgs_v": 1.197352585958082,
+        "vbs_v": -0.002647414041917887,
+        "ig_a": 3.863230915723825e-11,
+        "ib_a": -5.022298955505657e-14,
+        "psp_opvars": {
+          "vth": 0.4362929408505878,
+          "vgt": 0.7610596420109663,
+          "vdss": 0.5142861626115292,
+          "ids": 8.661613563943536e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:9#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          4.485,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p6529",
+          "S": "p5842",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.661050819483718e-05,
+          "G": 3.862998983195087e-11,
+          "S": -8.661054677454593e-05,
+          "B": -5.024472500667658e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04750092539732276,
+          "G": 1.2,
+          "S": 0.002659379920834279,
+          "B": 0.0
+        },
+        "power_w": 3.8837952953502654e-06,
+        "id_a": 8.661050819483718e-05,
+        "vds_v": 0.04484154547648848,
+        "current_closure_a": 3.63569172555768e-17,
+        "vgs_v": 1.1973406200791656,
+        "vbs_v": -0.002659379920834279,
+        "ig_a": 3.862998983195087e-11,
+        "ib_a": -5.024472500667658e-14,
+        "psp_opvars": {
+          "vth": 0.4362942018154108,
+          "vgt": 0.7610464151674128,
+          "vdss": 0.5142796845606774,
+          "ids": 8.661052670324497e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:9#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          4.485,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p6631",
+          "S": "p5904",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.660757158456059e-05,
+          "G": 3.862428953060881e-11,
+          "S": -8.660761015854059e-05,
+          "B": -5.029855317471751e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04752789706228912,
+          "G": 1.2,
+          "S": 0.002686145011382916,
+          "B": 0.0
+        },
+        "power_w": 3.883681496258108e-06,
+        "id_a": 8.660757158456059e-05,
+        "vds_v": 0.0448417520509062,
+        "current_closure_a": 1.0975503715234361e-17,
+        "vgs_v": 1.197313854988617,
+        "vbs_v": -0.002686145011382916,
+        "ig_a": 3.862428953060881e-11,
+        "ib_a": -5.029855317471751e-14,
+        "psp_opvars": {
+          "vth": 0.4362970155490408,
+          "vgt": 0.7610168363436912,
+          "vdss": 0.5142651917966,
+          "ids": 8.660759009019027e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:9#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          4.485,
+          4.3225
+        ],
+        "pins": {
+          "D": "p6651",
+          "S": "p5962",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "D",
+        "currents_into_pins_a": {
+          "D": 8.661034455671057e-05,
+          "G": 3.862207255400651e-11,
+          "S": -8.661038312846075e-05,
+          "B": -5.03196037431504e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.04753947247408132,
+          "G": 1.2,
+          "S": 0.002695585039212183,
+          "B": 0.0
+        },
+        "power_w": 3.883990784509992e-06,
+        "id_a": 8.661034455671057e-05,
+        "vds_v": 0.04484388743486914,
+        "current_closure_a": 2.7727310262995034e-18,
+        "vgs_v": 1.1973044149607879,
+        "vbs_v": -0.002695585039212183,
+        "ig_a": 3.862207255400651e-11,
+        "ib_a": -5.03196037431504e-14,
+        "psp_opvars": {
+          "vth": 0.4362980052679891,
+          "vgt": 0.7610064065970913,
+          "vdss": 0.514260079118806,
+          "ids": 8.661036306122509e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:10#0",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          4.995,
+          0.6775
+        ],
+        "pins": {
+          "D": "p7241",
+          "S": "p6449",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.77997802232408e-05,
+          "G": 3.870066073163869e-11,
+          "S": 8.779974157217544e-05,
+          "B": -4.962185349202109e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002046931881958391,
+          "G": 1.2,
+          "S": 0.04749119343593567,
+          "B": 0.0
+        },
+        "power_w": 3.990040782054334e-06,
+        "id_a": 8.779974157217544e-05,
+        "vds_v": 0.04544426155397728,
+        "current_closure_a": -2.6475232077385972e-17,
+        "vgs_v": 1.1979530681180415,
+        "vbs_v": -0.002046931881958391,
+        "ig_a": 3.870066073163869e-11,
+        "ib_a": -4.962185349202109e-14,
+        "psp_opvars": {
+          "vth": 0.436229015090249,
+          "vgt": 0.7617240499257858,
+          "vdss": 0.5146109799417877,
+          "ids": 8.779976010457103e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:10#1",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          4.995,
+          1.8924999999999998
+        ],
+        "pins": {
+          "D": "p7266",
+          "S": "p6529",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.78057730013734e-05,
+          "G": 3.869900754016609e-11,
+          "S": 8.780573435193014e-05,
+          "B": -4.963768525025479e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.00205300416579406,
+          "G": 1.2,
+          "S": 0.04750092539732276,
+          "B": 0.0
+        },
+        "power_w": 3.9906344579646345e-06,
+        "id_a": 8.780573435193014e-05,
+        "vds_v": 0.045447921231528694,
+        "current_closure_a": -7.34100401342686e-17,
+        "vgs_v": 1.197946995834206,
+        "vbs_v": -0.00205300416579406,
+        "ig_a": 3.869900754016609e-11,
+        "ib_a": -4.963768525025479e-14,
+        "psp_opvars": {
+          "vth": 0.436229648916715,
+          "vgt": 0.7617173438156168,
+          "vdss": 0.5146076904970356,
+          "ids": 8.780575288348726e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:10#2",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          4.995,
+          3.1074999999999995
+        ],
+        "pins": {
+          "D": "p7327",
+          "S": "p6631",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.782877978586248e-05,
+          "G": 3.869479736628989e-11,
+          "S": 8.782874114116266e-05,
+          "B": -4.96783088721088e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002066587287859077,
+          "G": 1.2,
+          "S": 0.04752789706228912,
+          "B": 0.0
+        },
+        "power_w": 3.992855962010818e-06,
+        "id_a": 8.782874114116266e-05,
+        "vds_v": 0.04546130977443004,
+        "current_closure_a": 4.1923117654871707e-16,
+        "vgs_v": 1.1979334127121408,
+        "vbs_v": -0.002066587287859077,
+        "ig_a": 3.869479736628989e-11,
+        "ib_a": -4.96783088721088e-14,
+        "psp_opvars": {
+          "vth": 0.4362310599006554,
+          "vgt": 0.7617023497099489,
+          "vdss": 0.5146003296758566,
+          "ids": 8.782875966995265e-05
+        }
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:10#3",
+        "model": "sg13_lv_nmos",
+        "kind": "psp",
+        "w_um": 5.0,
+        "l_um": 0.13,
+        "position_um": [
+          4.995,
+          4.3225
+        ],
+        "pins": {
+          "D": "p7381",
+          "S": "p6651",
+          "G": "nG",
+          "B": "nB"
+        },
+        "drain_side_pin": "S",
+        "currents_into_pins_a": {
+          "D": -8.784070042278135e-05,
+          "G": 3.869311121507124e-11,
+          "S": 8.78406617792753e-05,
+          "B": -4.969470236539196e-14
+        },
+        "pin_voltages_v": {
+          "D": 0.002071378200569561,
+          "G": 1.2,
+          "S": 0.04753947247408132,
+          "B": 0.0
+        },
+        "power_w": 3.993993842515893e-06,
+        "id_a": 8.78406617792753e-05,
+        "vds_v": 0.04546809427351176,
+        "current_closure_a": -8.953918084157616e-17,
+        "vgs_v": 1.1979286217994305,
+        "vbs_v": -0.002071378200569561,
+        "ig_a": 3.869311121507124e-11,
+        "ib_a": -4.969470236539196e-14,
+        "psp_opvars": {
+          "vth": 0.4362315548635167,
+          "vgt": 0.761697063834512,
+          "vdss": 0.5145977323887163,
+          "ids": 8.784068030763645e-05
+        }
+      }
+    ],
+    "finger_current_statistics": {
+      "n": 10,
+      "min_a": 0.0003456608548546862,
+      "max_a": 0.0003518106558580774,
+      "mean_a": 0.00034715421778187334,
+      "std_a": 2.2095807765234343e-06,
+      "spread_relative": 0.017714896401619724,
+      "cv": 0.006364839207892832,
+      "definitions": "per finger: id = sum over its width segments of the drain-side pin current"
+    },
+    "kcl": {
+      "recovered_interior_kcl_max_abs_a": 3.552713678800501e-15,
+      "reduced_vs_original_port_current_max_abs_a": 5.19601722759333e-13,
+      "node_kcl_max_abs_a": 6.536654897915106e-16,
+      "nodes_checked": 48,
+      "terminal_current_sum_a": 9.556884122242736e-16,
+      "current_scale_a": 0.003471543722344007,
+      "normalisation": "relative = max |residual| / max(|external currents|, |finger drain currents|, 1e-12 A)",
+      "max_relative": 1.4967454375268385e-10
+    },
+    "power": {
+      "P_external_w": 0.00017357896471971825,
+      "P_devices_w": 0.00015596659773343255,
+      "P_metal_by_layer_w": {
+        "8/0": 1.310940063693805e-07,
+        "10/0": 9.248582752773693e-06
+      },
+      "P_metals_w": 9.379676759143074e-06,
+      "P_vias_w": 8.232690227153485e-06,
+      "balance_abs_w": -1.0869126779167182e-17,
+      "balance_relative": 6.261776475460098e-14,
+      "normalisation": "relative = |P_ext - (P_metals + P_vias + sum P_dev)| / max(|P_ext|, sum |parts|, 1e-15 W)"
+    },
+    "on_state_check": {
+      "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+      "min_vgt_v": 0.7610063065638693,
+      "saturated_fingers": [],
+      "on_state": true
+    },
+    "R_DS_on_ohm": 14.402820832619009,
+    "R_DS_on_definition": "(V_D,ext - V_S,ext) / I_D,ext with I_D,ext into the network at the external drain",
+    "energy_equivalent_resistance_ohm": {
+      "components": {
+        "metals": 0.7782927408631406,
+        "vias": 0.6831198138382181,
+        "devices": 12.941562268094842,
+        "metal_8/0": 0.010877721711305173,
+        "metal_10/0": 0.7674150191518354
+      },
+      "sum_metals_vias_devices": 14.4029748227962,
+      "gate_body_supplied_power_w": 1.8558287927239463e-09,
+      "gate_body_term_ohm": 0.00015399017628767536,
+      "identity": "R_DS(on) = R_eq,metals + R_eq,vias + R_eq,devices - (V_G I_G + V_B I_B) / I_D^2 (V_S = 0)",
+      "identity_residual_ohm": -9.041656312547275e-13
+    },
+    "status": "OK",
+    "diagnostics": [],
+    "timings_s": {
+      "ngspice_wall": 0.29985080000187736,
+      "total": 0.31331589999899734
+    },
+    "segment_current_statistics": {
+      "n": 40,
+      "min_a": 8.641147132482097e-05,
+      "max_a": 8.797458956938319e-05,
+      "mean_a": 8.678855444546833e-05,
+      "std_a": 5.524530914709815e-07,
+      "spread_relative": 0.018010649613300976,
+      "cv": 0.006365506315906013,
+      "definitions": "id = current into the drain-side pin of each finger; spread = (max - min) / mean; cv = std (population) / mean"
+    },
+    "finger_totals": [
+      {
+        "device_id": "NMOS_NG10_W5_L013:1",
+        "segments": 4,
+        "id_a": 0.0003518106558580774,
+        "ig_a": 1.5499900321569449e-10,
+        "ib_a": -1.9665637248708277e-13,
+        "power_w": 1.6010854259385714e-05,
+        "vds_v_range": [
+          0.04549820859161535,
+          0.04552201873902653
+        ],
+        "vgs_v_range": [
+          1.1982021266574676,
+          1.198226610160617
+        ],
+        "vbs_v_range": [
+          -0.001797873342532278,
+          -0.001773389839383052
+        ]
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:2",
+        "segments": 4,
+        "id_a": 0.0003461178544194701,
+        "ig_a": 1.5467003025571024e-10,
+        "ib_a": -1.9954757919515667e-13,
+        "power_w": 1.5501938953108983e-05,
+        "vds_v_range": [
+          0.04478630401912813,
+          0.04478864944302557
+        ],
+        "vgs_v_range": [
+          1.1974687573614666,
+          1.1975169392463572
+        ],
+        "vbs_v_range": [
+          -0.002531242638533245,
+          -0.002483060753642834
+        ]
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:3",
+        "segments": 4,
+        "id_a": 0.0003463595898335353,
+        "ig_a": 1.5465712564777245e-10,
+        "ib_a": -1.9967861894393712e-13,
+        "power_w": 1.5524096474173423e-05,
+        "vds_v_range": [
+          0.044819119723312165,
+          0.04482144599724402
+        ],
+        "vgs_v_range": [
+          1.1974687573614666,
+          1.1975169392463572
+        ],
+        "vbs_v_range": [
+          -0.002531242638533245,
+          -0.002483060753642834
+        ]
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:4",
+        "segments": 4,
+        "id_a": 0.0003457628669768694,
+        "ig_a": 1.5462268965205084e-10,
+        "ib_a": -1.9998196067040714e-13,
+        "power_w": 1.5471182560735085e-05,
+        "vds_v_range": [
+          0.04474343744257668,
+          0.044745740115533346
+        ],
+        "vgs_v_range": [
+          1.1973930948967746,
+          1.1974412333646465
+        ],
+        "vbs_v_range": [
+          -0.002606905103225349,
+          -0.002558766635353503
+        ]
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:5",
+        "segments": 4,
+        "id_a": 0.00034609187495439396,
+        "ig_a": 1.5460512731158005e-10,
+        "ib_a": -2.0016031450186678e-13,
+        "power_w": 1.5501313918639353e-05,
+        "vds_v_range": [
+          0.04478796758531718,
+          0.04479027860965903
+        ],
+        "vgs_v_range": [
+          1.1973930948967746,
+          1.1974412333646465
+        ],
+        "vbs_v_range": [
+          -0.002606905103225349,
+          -0.002558766635353503
+        ]
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:6",
+        "segments": 4,
+        "id_a": 0.0003456608548546862,
+        "ig_a": 1.5458025311165802e-10,
+        "ib_a": -2.003794377247472e-13,
+        "power_w": 1.5463111173906992e-05,
+        "vds_v_range": [
+          0.044733297421264466,
+          0.04473560544864059
+        ],
+        "vgs_v_range": [
+          1.1973384252113746,
+          1.197386560203628
+        ],
+        "vbs_v_range": [
+          -0.002661574788625463,
+          -0.002613439796371941
+        ]
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:7",
+        "segments": 4,
+        "id_a": 0.0003461435169570875,
+        "ig_a": 1.545544889985928e-10,
+        "ib_a": -2.0064110877357495e-13,
+        "power_w": 1.550731493623324e-05,
+        "vds_v_range": [
+          0.04479861942980032,
+          0.044800922507711435
+        ],
+        "vgs_v_range": [
+          1.1973384252113746,
+          1.197386560203628
+        ],
+        "vbs_v_range": [
+          -0.002661574788625463,
+          -0.002613439796371941
+        ]
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:8",
+        "segments": 4,
+        "id_a": 0.0003458755436540246,
+        "ig_a": 1.5453903781659228e-10,
+        "ib_a": -2.0077735194850008e-13,
+        "power_w": 1.54835525314162e-05,
+        "vds_v_range": [
+          0.044764625290353285,
+          0.04476694826216549
+        ],
+        "vgs_v_range": [
+          1.1973044149607879,
+          1.197352585958082
+        ],
+        "vbs_v_range": [
+          -0.002695585039212183,
+          -0.002647414041917887
+        ]
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:9",
+        "segments": 4,
+        "id_a": 0.00034644454146604567,
+        "ig_a": 1.5450866107380445e-10,
+        "ib_a": -2.0108587147960107e-13,
+        "power_w": 1.55357078812879e-05,
+        "vds_v_range": [
+          0.04484154547648848,
+          0.04484388743486914
+        ],
+        "vgs_v_range": [
+          1.1973044149607879,
+          1.197352585958082
+        ],
+        "vbs_v_range": [
+          -0.002695585039212183,
+          -0.002647414041917887
+        ]
+      },
+      {
+        "device_id": "NMOS_NG10_W5_L013:10",
+        "segments": 4,
+        "id_a": 0.0003512748788445435,
+        "ig_a": 1.547875768531659e-10,
+        "ib_a": -1.9863254997977663e-13,
+        "power_w": 1.5967525044545677e-05,
+        "vds_v_range": [
+          0.04544426155397728,
+          0.04546809427351176
+        ],
+        "vgs_v_range": [
+          1.1979286217994305,
+          1.1979530681180415
+        ],
+        "vbs_v_range": [
+          -0.002071378200569561,
+          -0.002046931881958391
+        ]
+      }
+    ],
+    "backend": {
+      "ngspice": "ngspice-47",
+      "ngspice_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+      "osdi_sha256": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14",
+      "osdi_build": {
+        "compiler": "openvaf 23.5.0 / osdi_0.3-31-gf47d557",
+        "source": "verilog-a/psp103/psp103.va",
+        "source_sha256": "9bab5086f8e203a820043538ede898d0812d07371b1aa6f081d806aaad95cd50"
+      },
+      "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+      "model_validity_um": {
+        "length": [
+          0.13,
+          10.0
+        ],
+        "width": [
+          0.15,
+          10.0
+        ]
+      },
+      "model_card_version": "PSP 103.6",
+      "corners": [
+        "mos_ff",
+        "mos_ff_mismatch",
+        "mos_fs",
+        "mos_fs_mismatch",
+        "mos_sf",
+        "mos_sf_mismatch",
+        "mos_ss",
+        "mos_ss_mismatch",
+        "mos_tt",
+        "mos_tt_mismatch",
+        "mos_tt_stat"
+      ],
+      "model_lib_sha256": {
+        "cornerMOSlv.lib": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+        "sg13g2_moslv_mismatch.lib": "2d3251e2d42eadb0f8af152a4915fdc60a68bceb95a2d17a52f90cfb34b7e63e",
+        "sg13g2_moslv_mod.lib": "84ec57080b9dd4666417f05db6f7b34c8dd3f12118929f9b308018613bece16e",
+        "sg13g2_moslv_mod_mismatch.lib": "fac66b4344da4e31dece9a95c32d7af5aac7b40a60b4e029201e1904fb4e8acd",
+        "sg13g2_moslv_parm.lib": "cbf10b8453a18bb70b8ad0d6e40faa0937338e699b5460947a94900db6c92a6e",
+        "sg13g2_moslv_stat.lib": "8d807e0ae41be381e655bf51f0eecf72269c8eaa022a2da59a1c90b0772e229a"
+      }
+    },
+    "model_boundary": {
+      "production": "official PSP (unmodified, RSW1 unchanged) + extracted metal layers + inter-metal vias",
+      "excluded": "Contact and diffusion between the Metal1 landing and the PSP terminals (reference plane unresolved, SA-001 amendment)",
+      "gate_body": "ideal equipotential bias at the bound LVS net; not a physical metal route"
+    },
+    "fields": {
+      "scale_applied": 1.0,
+      "per_layer": {
+        "Metal1": {
+          "max_sheet_current_mA_per_um": 1.4289815847959828,
+          "thickness_um": 0.42,
+          "max_current_density_MA_per_cm2": 0.34023371066571023
+        },
+        "Metal2": {
+          "max_sheet_current_mA_per_um": 2.0426405375102004,
+          "thickness_um": 0.49,
+          "max_current_density_MA_per_cm2": 0.4168654158184083
+        }
+      },
+      "max_via_current_mA": 0.14040205524218594,
+      "note": "Fields at the solved operating point (physical volts/amperes; no rescaling)."
+    }
+  },
+  "fields": {
+    "scale_applied": 1.0,
+    "per_layer": {
+      "Metal1": {
+        "max_sheet_current_mA_per_um": 1.4289815847959828,
+        "thickness_um": 0.42,
+        "max_current_density_MA_per_cm2": 0.34023371066571023
+      },
+      "Metal2": {
+        "max_sheet_current_mA_per_um": 2.0426405375102004,
+        "thickness_um": 0.49,
+        "max_current_density_MA_per_cm2": 0.4168654158184083
+      }
+    },
+    "max_via_current_mA": 0.14040205524218594,
+    "note": "Fields at the solved operating point (physical volts/amperes; no rescaling)."
+  },
+  "layout": {
+    "path": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/Examples/sa003_nmos/NMOS_NG10_W5_L013.gds",
+    "sha256": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+    "note": "GDS read only"
+  }
+}

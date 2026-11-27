@@ -1,0 +1,2731 @@
+{
+  "NMOS_NG10_W5_L013": {
+    "drc": {
+      "rule_values": "third_party\\ihp_sg13g2_pycell\\libs.tech\\klayout\\python\\sg13g2_pycell_lib\\sg13g2_tech_mod.json",
+      "rule_values_sha256": "229029e23785f3ae58c9645d47acfe326c56f0ec41d940bf9383c7063380f9ff",
+      "gds_sha256": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+      "cell": "NMOS_NG10_W5_L013",
+      "device_and_routing_violations": {},
+      "chip_level_density_fill_violations": {
+        "AFil.g": 1,
+        "GFil.g": 1,
+        "M1.j": 1,
+        "M2.j": 1,
+        "M3.j": 1,
+        "M4.j": 1,
+        "M5.j": 1,
+        "TM1.c": 1,
+        "TM2.c": 1
+      },
+      "clean_device_and_routing": true,
+      "klayout_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3",
+      "scope": "Density/fill windows (chip-level) cannot apply to an isolated device test cell; their violations are listed in chip_level_density_fill_violations and are not part of the device/routing verdict."
+    },
+    "drc_decks": {
+      "main": {
+        "deck": "third_party\\ihp_sg13g2_drc\\tech\\drc\\ihp-sg13g2.drc",
+        "deck_sha256": "22a570bfb43d564b7ce3de9d7df0795197be79f86c8a484b4959932c8dd75961",
+        "rules_checked": 560,
+        "violations": {}
+      },
+      "density": {
+        "deck": "third_party\\ihp_sg13g2_drc\\tech\\drc\\rule_decks\\density.drc",
+        "deck_sha256": "ef143b293fbbb1722f590d59cd3d942fec5bde6ae216e8a8224d46b87010f8dd",
+        "rules_checked": 25,
+        "violations": {
+          "AFil.g": 1,
+          "GFil.g": 1,
+          "M1.j": 1,
+          "M2.j": 1,
+          "M3.j": 1,
+          "M4.j": 1,
+          "M5.j": 1,
+          "TM1.c": 1,
+          "TM2.c": 1
+        }
+      },
+      "antenna": {
+        "deck": "third_party\\ihp_sg13g2_drc\\tech\\drc\\rule_decks\\antenna.drc",
+        "deck_sha256": "e3e925d918d2d4e2067751326122fd1a9be9bc3cb4fa10a8aca2fc9349975362",
+        "rules_checked": 31,
+        "violations": {}
+      }
+    },
+    "lvs": {
+      "deck": "third_party\\ihp_sg13g2\\lvs\\sg13g2.lvs",
+      "deck_sha256": "866c32c88e6e3fbf25fefaf2c19bb710cfce74645a313d91ec06ae05aa051c10",
+      "gds_sha256": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+      "cdl": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG10_W5_L013.cdl",
+      "cdl_sha256": "49c5882d0d9b5ec9454575cb4a7c370be56be36796fb1981089d2f06ab3022cb",
+      "cell": "NMOS_NG10_W5_L013",
+      "match": true,
+      "extracted_netlist": "* Extracted by KLayout with SG13G2 LVS runset on : 28/11/2026 00:28\n\n.SUBCKT NMOS_NG10_W5_L013 D G S sub!\nM$1 S G D sub! sg13_lv_nmos L=0.13u W=50u AS=10.25p AD=10.25p PS=59.1u PD=59.1u\n+ rfmode=0\n.ENDS NMOS_NG10_W5_L013\n",
+      "options": {
+        "run_mode": "flat",
+        "disable_tap_extraction": true
+      },
+      "klayout_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3"
+    },
+    "prepare": {
+      "schema": "peoc.mos_extraction/1",
+      "mode": "MOSFET_ON_RESISTANCE",
+      "status": "PREPARED",
+      "diagnostics": [],
+      "warnings": [],
+      "model_boundary": {
+        "production": "official PSP (unmodified, RSW1 unchanged) + extracted metal layers + inter-metal vias",
+        "excluded": "Contact and diffusion between the Metal1 landing and the PSP terminals (reference plane unresolved, SA-001 amendment)",
+        "gate_body": "ideal equipotential bias at the bound LVS net; not a physical metal route"
+      },
+      "layout": {
+        "path": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG10_W5_L013.gds",
+        "sha256": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+        "cell": "NMOS_NG10_W5_L013"
+      },
+      "configuration": {
+        "drain": {
+          "marker": "9000/0",
+          "layer": null
+        },
+        "source": {
+          "marker": "9001/0",
+          "layer": null
+        },
+        "gate": {
+          "mode": "marker",
+          "marker": "9002/0",
+          "layer": null,
+          "net": null
+        },
+        "body": {
+          "mode": "marker",
+          "marker": "9003/0",
+          "layer": null,
+          "net": null
+        },
+        "device_model": "sg13_lv_nmos",
+        "corner": "mos_tt",
+        "temperature_c": 27.0,
+        "mesh_size_um": 0.3,
+        "spice_options": {
+          "reltol": 1e-09,
+          "abstol": 1e-15,
+          "vntol": 1e-12
+        }
+      },
+      "technology": {
+        "profile_id": "ihp_sg13g2_spec_rev1p2",
+        "classification": "CANONICAL",
+        "value_set": "target"
+      },
+      "probes": {
+        "D": {
+          "name": "D",
+          "marker": "9000/0",
+          "layer": "Metal2",
+          "gds": "10/0",
+          "binding": "automatic (only overlapped conductor)",
+          "islands": [
+            2
+          ],
+          "marker_shapes": 1,
+          "overlapped_layers": [
+            "Metal2"
+          ],
+          "footprint_area_um2": 4.000000000000001,
+          "marker_area_um2": 4.000000000000001
+        },
+        "S": {
+          "name": "S",
+          "marker": "9001/0",
+          "layer": "Metal2",
+          "gds": "10/0",
+          "binding": "automatic (only overlapped conductor)",
+          "islands": [
+            1
+          ],
+          "marker_shapes": 1,
+          "overlapped_layers": [
+            "Metal2"
+          ],
+          "footprint_area_um2": 4.000000000000001,
+          "marker_area_um2": 4.000000000000001
+        }
+      },
+      "lvs": {
+        "status": "RECOGNIZED",
+        "classification": "official_lvs_rules_recognition_only_not_schematic_lvs_signoff",
+        "gds_sha256": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+        "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+        "pdk_manifest_sha256": "a6604cc6bbd1f767178c557d44d7dea65ba4026dd3101b626740e525efe05dc7",
+        "klayout_executable_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3",
+        "lvs_database_sha256": "1a2ca6d4e15a633aee8e54ba1d06300aea2484249be79c9278a27caf95bf827b",
+        "serialization_wrapper_sha256": "57d31de051e3ff6130afcd1ebf25579c6c22cd8ef9ec13c660b774954a222155",
+        "probe_layers": {
+          "8/0": "PEOC_GDS_8_0",
+          "10/0": "PEOC_GDS_10_0",
+          "30/0": "PEOC_GDS_30_0",
+          "50/0": "PEOC_GDS_50_0",
+          "67/0": "PEOC_GDS_67_0",
+          "126/0": "PEOC_GDS_126_0",
+          "134/0": "PEOC_GDS_134_0",
+          "6/0": "PEOC_GDS_6_0"
+        },
+        "contact_layer_id": "6/0",
+        "first_metal_layer_id": "8/0",
+        "extracted_netlist_sha256": "d365d1218b2c979da920f11dcaf62d345086cf60482175b594ca62d5c7e3b702",
+        "terminal_ron_ohm": null,
+        "limitation": "LVS net identities are not a calibrated contact/diffusion-to-PEX landing map"
+      },
+      "gate": {
+        "terminal": "G",
+        "mode": "marker",
+        "ideal": true,
+        "location": {
+          "marker": "9002/0",
+          "layer": "Metal2",
+          "footprint_area_um2": 4.000000000000001,
+          "probe_point_um": [
+            2.7,
+            10.180000000000001
+          ]
+        },
+        "net_name": "G",
+        "cluster_id": 4,
+        "fingers_reached": 10
+      },
+      "body": {
+        "terminal": "B",
+        "mode": "marker",
+        "ideal": true,
+        "location": {
+          "marker": "9003/0",
+          "layer": "Metal2",
+          "footprint_area_um2": 4.000000000000001,
+          "probe_point_um": [
+            2.7300000000000004,
+            -6.62
+          ]
+        },
+        "net_name": "sub!",
+        "cluster_id": 1,
+        "fingers_reached": 10
+      },
+      "probe_lvs_nets": {
+        "D": {
+          "name": "D",
+          "cluster_id": 3,
+          "probe_point_um": [
+            15.330000000000002,
+            3.825
+          ],
+          "layer": "10/0"
+        },
+        "S": {
+          "name": "S",
+          "cluster_id": 2,
+          "probe_point_um": [
+            -9.930000000000001,
+            1.175
+          ],
+          "layer": "10/0"
+        }
+      },
+      "fingers": [
+        {
+          "device_id": "NMOS_NG10_W5_L013:1",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            0.405,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "D",
+            "G": "G",
+            "S": "S",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 1.7000000000000002,
+            "AD_um2": 0.9500000000000001,
+            "PS_um": 10.68,
+            "PD_um": 5.38
+          },
+          "roles": {
+            "drain_side_lvs_pin": "D",
+            "sides": {
+              "D": "drain",
+              "S": "source"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p749",
+              "p829",
+              "p931",
+              "p951"
+            ],
+            "S": [
+              "p114",
+              "p140",
+              "p202",
+              "p260"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.3584000000000006,
+            "S": 0.35839999999999994
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:2",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            0.915,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "S",
+            "G": "G",
+            "S": "D",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 0.9500000000000001,
+            "AD_um2": 0.9500000000000001,
+            "PS_um": 5.38,
+            "PD_um": 5.38
+          },
+          "roles": {
+            "drain_side_lvs_pin": "S",
+            "sides": {
+              "D": "source",
+              "S": "drain"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p1571",
+              "p1597",
+              "p1659",
+              "p1717"
+            ],
+            "S": [
+              "p749",
+              "p829",
+              "p931",
+              "p951"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.35839999999999933,
+            "S": 0.3584000000000006
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:3",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            1.425,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "D",
+            "G": "G",
+            "S": "S",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 0.9500000000000001,
+            "AD_um2": 0.9500000000000001,
+            "PS_um": 5.38,
+            "PD_um": 5.38
+          },
+          "roles": {
+            "drain_side_lvs_pin": "D",
+            "sides": {
+              "D": "drain",
+              "S": "source"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p2194",
+              "p2274",
+              "p2376",
+              "p2396"
+            ],
+            "S": [
+              "p1571",
+              "p1597",
+              "p1659",
+              "p1717"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.35840000000000105,
+            "S": 0.35839999999999933
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:4",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            1.935,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "S",
+            "G": "G",
+            "S": "D",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 0.9500000000000001,
+            "AD_um2": 0.9500000000000001,
+            "PS_um": 5.38,
+            "PD_um": 5.38
+          },
+          "roles": {
+            "drain_side_lvs_pin": "S",
+            "sides": {
+              "D": "source",
+              "S": "drain"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p2997",
+              "p3022",
+              "p3081",
+              "p3133"
+            ],
+            "S": [
+              "p2194",
+              "p2274",
+              "p2376",
+              "p2396"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.3583999999999996,
+            "S": 0.35840000000000105
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:5",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            2.445,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "D",
+            "G": "G",
+            "S": "S",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 0.9500000000000001,
+            "AD_um2": 0.9500000000000001,
+            "PS_um": 5.38,
+            "PD_um": 5.38
+          },
+          "roles": {
+            "drain_side_lvs_pin": "D",
+            "sides": {
+              "D": "drain",
+              "S": "source"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p3563",
+              "p3643",
+              "p3745",
+              "p3765"
+            ],
+            "S": [
+              "p2997",
+              "p3022",
+              "p3081",
+              "p3133"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.35840000000000316,
+            "S": 0.3583999999999996
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:6",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            2.955,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "S",
+            "G": "G",
+            "S": "D",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 0.9500000000000001,
+            "AD_um2": 0.9500000000000001,
+            "PS_um": 5.38,
+            "PD_um": 5.38
+          },
+          "roles": {
+            "drain_side_lvs_pin": "S",
+            "sides": {
+              "D": "source",
+              "S": "drain"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p4370",
+              "p4396",
+              "p4458",
+              "p4516"
+            ],
+            "S": [
+              "p3563",
+              "p3643",
+              "p3745",
+              "p3765"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.35840000000000205,
+            "S": 0.35840000000000316
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:7",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            3.465,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "D",
+            "G": "G",
+            "S": "S",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 0.9500000000000001,
+            "AD_um2": 0.9500000000000001,
+            "PS_um": 5.38,
+            "PD_um": 5.38
+          },
+          "roles": {
+            "drain_side_lvs_pin": "D",
+            "sides": {
+              "D": "drain",
+              "S": "source"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p5009",
+              "p5089",
+              "p5191",
+              "p5211"
+            ],
+            "S": [
+              "p4370",
+              "p4396",
+              "p4458",
+              "p4516"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.35840000000000005,
+            "S": 0.35840000000000205
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:8",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            3.975,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "S",
+            "G": "G",
+            "S": "D",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 0.9500000000000001,
+            "AD_um2": 0.9500000000000001,
+            "PS_um": 5.38,
+            "PD_um": 5.38
+          },
+          "roles": {
+            "drain_side_lvs_pin": "S",
+            "sides": {
+              "D": "source",
+              "S": "drain"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p5816",
+              "p5842",
+              "p5904",
+              "p5962"
+            ],
+            "S": [
+              "p5009",
+              "p5089",
+              "p5191",
+              "p5211"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.3583999999999895,
+            "S": 0.35840000000000005
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:9",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            4.485,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "D",
+            "G": "G",
+            "S": "S",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 0.9500000000000001,
+            "AD_um2": 0.9500000000000001,
+            "PS_um": 5.38,
+            "PD_um": 5.38
+          },
+          "roles": {
+            "drain_side_lvs_pin": "D",
+            "sides": {
+              "D": "drain",
+              "S": "source"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p6449",
+              "p6529",
+              "p6631",
+              "p6651"
+            ],
+            "S": [
+              "p5816",
+              "p5842",
+              "p5904",
+              "p5962"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.35839999999999483,
+            "S": 0.3583999999999895
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:10",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            4.995,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "S",
+            "G": "G",
+            "S": "D",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 0.9500000000000001,
+            "AD_um2": 1.7000000000000002,
+            "PS_um": 5.38,
+            "PD_um": 10.68
+          },
+          "roles": {
+            "drain_side_lvs_pin": "S",
+            "sides": {
+              "D": "source",
+              "S": "drain"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p7241",
+              "p7266",
+              "p7327",
+              "p7381"
+            ],
+            "S": [
+              "p6449",
+              "p6529",
+              "p6631",
+              "p6651"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.3583999999999918,
+            "S": 0.35839999999999483
+          }
+        }
+      ],
+      "multiplier_semantics": "Each LVS finger is one sg13_lv_nmos instance with w = finger width, ng = 1, m = 1 and its own LVS AS/AD/PS/PD (shared diffusions split by the official extractor, audited below). Width segmentation k = 4: each finger is evaluated as 4 instances with the full finger W, L, AS/AD/PS/PD and m = 1/4, each connected to the Contact landings of its 1/4 of the finger width (exact for equal local bias; Test C).",
+      "terminal_idealisation": "Each finger D/S terminal = ideal equipotential union of its Contact landings on Metal1 per width segment (1/4 of the finger); Metal1 between segments is resolved.",
+      "width_segments": 4,
+      "shared_junction_audit": {
+        "status": "SHARED_JUNCTION_PARTITION_MATCHES_PHYSICAL_REGIONS",
+        "groups": [
+          {
+            "physical_area_um2": 1.9000000000000001,
+            "physical_perimeter_um": 10.76,
+            "lvs_area_sum_um2": 1.9000000000000001,
+            "lvs_perimeter_sum_um": 10.76,
+            "terminals": [
+              "NMOS_NG10_W5_L013:1:D",
+              "NMOS_NG10_W5_L013:2:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.7,
+            "physical_perimeter_um": 10.68,
+            "lvs_area_sum_um2": 1.7000000000000002,
+            "lvs_perimeter_sum_um": 10.68,
+            "terminals": [
+              "NMOS_NG10_W5_L013:1:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.9000000000000001,
+            "physical_perimeter_um": 10.76,
+            "lvs_area_sum_um2": 1.9000000000000001,
+            "lvs_perimeter_sum_um": 10.76,
+            "terminals": [
+              "NMOS_NG10_W5_L013:2:D",
+              "NMOS_NG10_W5_L013:3:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.9000000000000001,
+            "physical_perimeter_um": 10.76,
+            "lvs_area_sum_um2": 1.9000000000000001,
+            "lvs_perimeter_sum_um": 10.76,
+            "terminals": [
+              "NMOS_NG10_W5_L013:3:D",
+              "NMOS_NG10_W5_L013:4:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.9000000000000001,
+            "physical_perimeter_um": 10.76,
+            "lvs_area_sum_um2": 1.9000000000000001,
+            "lvs_perimeter_sum_um": 10.76,
+            "terminals": [
+              "NMOS_NG10_W5_L013:4:D",
+              "NMOS_NG10_W5_L013:5:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.9000000000000001,
+            "physical_perimeter_um": 10.76,
+            "lvs_area_sum_um2": 1.9000000000000001,
+            "lvs_perimeter_sum_um": 10.76,
+            "terminals": [
+              "NMOS_NG10_W5_L013:5:D",
+              "NMOS_NG10_W5_L013:6:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.9000000000000001,
+            "physical_perimeter_um": 10.76,
+            "lvs_area_sum_um2": 1.9000000000000001,
+            "lvs_perimeter_sum_um": 10.76,
+            "terminals": [
+              "NMOS_NG10_W5_L013:6:D",
+              "NMOS_NG10_W5_L013:7:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.9000000000000001,
+            "physical_perimeter_um": 10.76,
+            "lvs_area_sum_um2": 1.9000000000000001,
+            "lvs_perimeter_sum_um": 10.76,
+            "terminals": [
+              "NMOS_NG10_W5_L013:7:D",
+              "NMOS_NG10_W5_L013:8:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.9000000000000001,
+            "physical_perimeter_um": 10.76,
+            "lvs_area_sum_um2": 1.9000000000000001,
+            "lvs_perimeter_sum_um": 10.76,
+            "terminals": [
+              "NMOS_NG10_W5_L013:8:D",
+              "NMOS_NG10_W5_L013:9:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.9000000000000001,
+            "physical_perimeter_um": 10.76,
+            "lvs_area_sum_um2": 1.9000000000000001,
+            "lvs_perimeter_sum_um": 10.76,
+            "terminals": [
+              "NMOS_NG10_W5_L013:9:D",
+              "NMOS_NG10_W5_L013:10:S"
+            ]
+          },
+          {
+            "physical_area_um2": 1.7,
+            "physical_perimeter_um": 10.68,
+            "lvs_area_sum_um2": 1.7000000000000002,
+            "lvs_perimeter_sum_um": 10.68,
+            "terminals": [
+              "NMOS_NG10_W5_L013:10:D"
+            ]
+          }
+        ],
+        "max_area_delta_um2": 2.220446049250313e-16,
+        "max_perimeter_delta_um": 0.0,
+        "scope": "Official per-device AS/AD/PS/PD preserved; shared areas/perimeters checked once, not empirical resistance calibration"
+      },
+      "numerics": {
+        "mesh_size_um": 0.3,
+        "network_nodes": 1801,
+        "matrix_nnz": 11201,
+        "triangles": 25498,
+        "vias": 55,
+        "reduction": {
+          "full_nodes": 1801,
+          "retained_ports": 46,
+          "interior_nodes": 1755,
+          "excluded_floating_nodes": 0,
+          "excluded_floating_components": 0,
+          "port_components": 2,
+          "interior_factorisation": "MMD_AT_PLUS_A/no-pivot",
+          "interior_factor_nnz": 22360,
+          "interior_fallback": null,
+          "schur_solve_relative_residual": 2.109883913774724e-16,
+          "asymmetry_relative": 3.1270567017486374e-16,
+          "max_row_sum_relative": 3.019417546843134e-13,
+          "smallest_eigenvalue": 6.790289226948213e-13,
+          "eigenvalue_tolerance": 3.4813185465944375e-10,
+          "zero_modes": 2,
+          "symmetrised": true,
+          "negative_off_diagonals": 22,
+          "operator_scale_s": 34.08361936782762
+        },
+        "conductors_meshed": [
+          "10/0",
+          "8/0"
+        ]
+      },
+      "timings_s": {
+        "probes_s": 0.0014692000040668063,
+        "lvs_s": 2.6614236000023084,
+        "connectivity_s": 0.006003200003760867,
+        "mesh_s": 4.153759400003764,
+        "assembly_s": 0.016120100000989623,
+        "reduction_s": 0.02299660000426229,
+        "prepare_total_s": 6.85140870000032
+      }
+    },
+    "point": {
+      "status": "OK",
+      "diagnostics": [],
+      "bias": {
+        "VDS_v": 0.05,
+        "VGS_v": 1.0,
+        "VBS_v": 0.0,
+        "VS_v": 0.0,
+        "reference": "external source = 0 V"
+      },
+      "R_DS_on_ohm": 19.17680486501156,
+      "external": {
+        "voltages_v": {
+          "D": 0.05,
+          "S": 0.0,
+          "G": 1.0,
+          "B": 0.0
+        },
+        "currents_into_network_a": {
+          "D": 0.002607316513462883,
+          "S": -0.00260731699226084,
+          "G": 4.807954312457952e-10,
+          "B": -1.998988059683752e-12
+        }
+      },
+      "finger_current_statistics": {
+        "n": 10,
+        "min_a": 0.00025989224681822483,
+        "max_a": 0.0002633697415517464,
+        "mean_a": 0.00026073165134629634,
+        "std_a": 1.242669231901553e-06,
+        "spread_relative": 0.013337447584769254,
+        "cv": 0.00476608507438583,
+        "definitions": "per finger: id = sum over its width segments of the drain-side pin current"
+      },
+      "kcl": {
+        "recovered_interior_kcl_max_abs_a": 3.497202527569243e-15,
+        "reduced_vs_original_port_current_max_abs_a": 1.3021701772419902e-14,
+        "node_kcl_max_abs_a": 5.145801319772492e-13,
+        "nodes_checked": 48,
+        "terminal_current_sum_a": -1.5138250563797979e-15,
+        "current_scale_a": 0.00260731699226084,
+        "normalisation": "relative = max |residual| / max(|external currents|, |finger drain currents|, 1e-12 A)",
+        "max_relative": 1.973600193243284e-10
+      },
+      "power": {
+        "P_external_w": 0.0001303663064685754,
+        "P_devices_w": 0.00012042971547029195,
+        "P_metal_by_layer_w": {
+          "8/0": 7.397245309608363e-08,
+          "10/0": 5.217191914290167e-06
+        },
+        "P_metals_w": 5.291164367386251e-06,
+        "P_vias_w": 4.645426630901428e-06,
+        "balance_abs_w": -4.228388472693467e-18,
+        "balance_relative": 3.243467263309003e-14,
+        "normalisation": "relative = |P_ext - (P_metals + P_vias + sum P_dev)| / max(|P_ext|, sum |parts|, 1e-15 W)"
+      },
+      "energy_equivalent_resistance_ohm": {
+        "components": {
+          "metals": 0.778329950032075,
+          "vias": 0.6833419690746185,
+          "devices": 17.715203670883586,
+          "metal_8/0": 0.010881343259133317,
+          "metal_10/0": 0.7674486067729416
+        },
+        "sum_metals_vias_devices": 19.176875589990278,
+        "gate_body_supplied_power_w": 4.807954312457952e-10,
+        "gate_body_term_ohm": 7.072497809438625e-05,
+        "identity": "R_DS(on) = R_eq,metals + R_eq,vias + R_eq,devices - (V_G I_G + V_B I_B) / I_D^2 (V_S = 0)",
+        "identity_residual_ohm": -6.217248937900877e-13
+      },
+      "on_state_check": {
+        "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+        "min_vgt_v": 0.5617488841616133,
+        "saturated_fingers": [],
+        "on_state": true
+      },
+      "netlist": {
+        "resistors": 177,
+        "signed_vccs": 11,
+        "representation": "pairwise exact: K_ij = -g -> R = 1/g (g > 0) or VCCS gm = g (g < 0); no clipping",
+        "netlist_vs_matrix_max_relative": 3.0193686865821686e-13
+      },
+      "spice_options": {
+        "reltol": 1e-09,
+        "abstol": 1e-15,
+        "vntol": 1e-12
+      },
+      "timings_s": {
+        "ngspice_wall": 0.2403104999975767,
+        "total": 0.2976617999956943
+      },
+      "finger_totals": [
+        {
+          "device_id": "NMOS_NG10_W5_L013:1",
+          "segments": 4,
+          "id_a": 0.0002633697415517464,
+          "ig_a": 4.81729985762902e-11,
+          "ib_a": -1.9756930613554947e-13,
+          "power_w": 1.2280979500236873e-05,
+          "vds_v_range": [
+            0.04662163599757036,
+            0.046639536726999824
+          ],
+          "vgs_v_range": [
+            0.9986513014225636,
+            0.9986696289396537
+          ],
+          "vbs_v_range": [
+            -0.001348698577436402,
+            -0.001330371060346229
+          ]
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:2",
+          "segments": 4,
+          "id_a": 0.000260174087234835,
+          "ig_a": 4.808373144093991e-11,
+          "ib_a": -1.9974996745693082e-13,
+          "power_w": 1.1990320390230744e-05,
+          "vds_v_range": [
+            0.04608469527308293,
+            0.046086402992654645
+          ],
+          "vgs_v_range": [
+            0.9980981676882185,
+            0.9981343809694402
+          ],
+          "vbs_v_range": [
+            -0.001901832311781576,
+            -0.001865619030559783
+          ]
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:3",
+          "segments": 4,
+          "id_a": 0.00026029267229261033,
+          "ig_a": 4.808063149008835e-11,
+          "ib_a": -1.9984048518991572e-13,
+          "power_w": 1.2001667491206875e-05,
+          "vds_v_range": [
+            0.04610735061373942,
+            0.046109096070871505
+          ],
+          "vgs_v_range": [
+            0.9980981676882185,
+            0.9981343809694402
+          ],
+          "vbs_v_range": [
+            -0.001901832311781576,
+            -0.001865619030559783
+          ]
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:4",
+          "segments": 4,
+          "id_a": 0.00025995808371564067,
+          "ig_a": 4.807129694306411e-11,
+          "ib_a": -2.0006905029292138e-13,
+          "power_w": 1.1971415813257728e-05,
+          "vds_v_range": [
+            0.04605032504347572,
+            0.04605205660176731
+          ],
+          "vgs_v_range": [
+            0.9980411543993016,
+            0.998077341500336
+          ],
+          "vbs_v_range": [
+            -0.001958845600698374,
+            -0.00192265849966398
+          ]
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:5",
+          "segments": 4,
+          "id_a": 0.0002601330288668862,
+          "ig_a": 4.806673288559882e-11,
+          "ib_a": -2.002025942911006e-13,
+          "power_w": 1.1988144897362834e-05,
+          "vds_v_range": [
+            0.04608366716406891,
+            0.046085403589184615
+          ],
+          "vgs_v_range": [
+            0.9980411543993016,
+            0.998077341500336
+          ],
+          "vbs_v_range": [
+            -0.001958845600698374,
+            -0.00192265849966398
+          ]
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:6",
+          "segments": 4,
+          "id_a": 0.00025989224681822483,
+          "ig_a": 4.806001777102331e-11,
+          "ib_a": -2.003670935764579e-13,
+          "power_w": 1.1966382078779269e-05,
+          "vds_v_range": [
+            0.04604262607683252,
+            0.046044359817964724
+          ],
+          "vgs_v_range": [
+            0.9980001139768827,
+            0.9980362977291162
+          ],
+          "vbs_v_range": [
+            -0.001999886023117309,
+            -0.001963702270883869
+          ]
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:7",
+          "segments": 4,
+          "id_a": 0.00026015042032460055,
+          "ig_a": 4.805327143142524e-11,
+          "ib_a": -2.0056419076354442e-13,
+          "power_w": 1.1991070087033715e-05,
+          "vds_v_range": [
+            0.04609182899369367,
+            0.046093560961941685
+          ],
+          "vgs_v_range": [
+            0.9980001139768827,
+            0.9980362977291162
+          ],
+          "vbs_v_range": [
+            -0.001999886023117309,
+            -0.001963702270883869
+          ]
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:8",
+          "segments": 4,
+          "id_a": 0.00026000194016363455,
+          "ig_a": 4.8049132381211557e-11,
+          "ib_a": -2.0066563946193519e-13,
+          "power_w": 1.197764530100614e-05,
+          "vds_v_range": [
+            0.04606651737293282,
+            0.04606825972566921
+          ],
+          "vgs_v_range": [
+            0.9979747935224106,
+            0.9980109964928436
+          ],
+          "vbs_v_range": [
+            -0.002025206477589411,
+            -0.001989003507156339
+          ]
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:9",
+          "segments": 4,
+          "id_a": 0.00026031596724434105,
+          "ig_a": 4.804094448640494e-11,
+          "ib_a": -2.0090541759370435e-13,
+          "power_w": 1.2007694404379616e-05,
+          "vds_v_range": [
+            0.04612632072385429,
+            0.046128025097358076
+          ],
+          "vgs_v_range": [
+            0.9979747935224106,
+            0.9980109964928436
+          ],
+          "vbs_v_range": [
+            -0.002025206477589411,
+            -0.001989003507156339
+          ]
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:10",
+          "segments": 4,
+          "id_a": 0.00026302832525044333,
+          "ig_a": 4.8116673839748714e-11,
+          "ib_a": -1.9905431492169197e-13,
+          "power_w": 1.2254395506798161e-05,
+          "vds_v_range": [
+            0.04658108872875071,
+            0.04659899922979205
+          ],
+          "vgs_v_range": [
+            0.9984457676548446,
+            0.9984640714863646
+          ],
+          "vbs_v_range": [
+            -0.001554232345155445,
+            -0.00153592851363541
+          ]
+        }
+      ],
+      "fingers": [
+        {
+          "device_id": "NMOS_NG10_W5_L013:1#0",
+          "position_um": [
+            0.405,
+            0.6775
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.583294140348864e-05,
+          "vds_v": 0.04662163599757036,
+          "vgs_v": 0.9986696289396537,
+          "vbs_v": -0.001330371060346229,
+          "ig_a": 1.204424407430515e-11,
+          "ib_a": -4.936510784030116e-14,
+          "power_w": 3.069251459049247e-06,
+          "psp_opvars": {
+            "vth": 0.4361520825053669,
+            "vgt": 0.5625175454688942,
+            "vdss": 0.4117002908010847,
+            "ids": 6.583294710872503e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:1#1",
+          "position_um": [
+            0.405,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.583583468474871e-05,
+          "vds_v": 0.0466243864456962,
+          "vgs_v": 0.9986650765937489,
+          "vbs_v": -0.001334923406251082,
+          "ig_a": 1.204380692398921e-11,
+          "ib_a": -4.937698368328894e-14,
+          "power_w": 3.0695674261119727e-06,
+          "psp_opvars": {
+            "vth": 0.4361525577672273,
+            "vgt": 0.5625125178611642,
+            "vdss": 0.4116977165610072,
+            "ids": 6.583584038975224e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:1#2",
+          "position_um": [
+            0.405,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.58474243878407e-05,
+          "vds_v": 0.046634442324527126,
+          "vgs_v": 0.9986548932067907,
+          "vbs_v": -0.001345106793209276,
+          "ig_a": 1.204269843568806e-11,
+          "ib_a": -4.940745810790169e-14,
+          "power_w": 3.070769941399599e-06,
+          "psp_opvars": {
+            "vth": 0.4361536156806617,
+            "vgt": 0.5625012765608604,
+            "vdss": 0.4116919587800179,
+            "ids": 6.584743009223466e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:1#3",
+          "position_um": [
+            0.405,
+            4.3225
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.585354107566835e-05,
+          "vds_v": 0.046639536726999824,
+          "vgs_v": 0.9986513014225636,
+          "vbs_v": -0.001348698577436402,
+          "ig_a": 1.204224914230778e-11,
+          "ib_a": -4.941975650405769e-14,
+          "power_w": 3.0713906736760546e-06,
+          "psp_opvars": {
+            "vth": 0.4361539867454312,
+            "vgt": 0.5624973137118998,
+            "vdss": 0.4116899282213952,
+            "ids": 6.585354677981121e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:2#0",
+          "position_um": [
+            0.915,
+            0.6775
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.504746770505021e-05,
+          "vds_v": 0.04608638802735681,
+          "vgs_v": 0.9981343809694402,
+          "vbs_v": -0.001865619030559783,
+          "ig_a": 1.202230155705752e-11,
+          "ib_a": -4.990107980922764e-14,
+          "power_w": 2.997814836817403e-06,
+          "psp_opvars": {
+            "vth": 0.43620909951075,
+            "vgt": 0.5619252804950564,
+            "vdss": 0.4113974350856343,
+            "ids": 6.504747340287463e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:2#1",
+          "position_um": [
+            0.915,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.504385298687712e-05,
+          "vds_v": 0.04608469527308293,
+          "vgs_v": 0.9981253854211356,
+          "vbs_v": -0.001874614578864346,
+          "ig_a": 1.202168399550008e-11,
+          "ib_a": -4.991740655031291e-14,
+          "power_w": 2.997538143529031e-06,
+          "psp_opvars": {
+            "vth": 0.4362100478959799,
+            "vgt": 0.5619153365615714,
+            "vdss": 0.4113923458444506,
+            "ids": 6.504385868431806e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:2#2",
+          "position_um": [
+            0.915,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.504089039793384e-05,
+          "vds_v": 0.046084813443186226,
+          "vgs_v": 0.9981052643254499,
+          "vbs_v": -0.001894735674550172,
+          "ig_a": 1.202016784718207e-11,
+          "ib_a": -4.995783589065056e-14,
+          "power_w": 2.9974092976550144e-06,
+          "psp_opvars": {
+            "vth": 0.4362121640390418,
+            "vgt": 0.5618930993229454,
+            "vdss": 0.4113809628994398,
+            "ids": 6.504089609462719e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:2#3",
+          "position_um": [
+            0.915,
+            4.3225
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.504187614497378e-05,
+          "vds_v": 0.046086402992654645,
+          "vgs_v": 0.9980981676882185,
+          "vbs_v": -0.001901832311781576,
+          "ig_a": 1.201957804120024e-11,
+          "ib_a": -4.997364520673971e-14,
+          "power_w": 2.9975581122292965e-06,
+          "psp_opvars": {
+            "vth": 0.4362129083386862,
+            "vgt": 0.5618852583861168,
+            "vdss": 0.4113769484138398,
+            "ids": 6.504188184147348e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:3#0",
+          "position_um": [
+            1.425,
+            0.6775
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.507725992678025e-05,
+          "vds_v": 0.046109096070871505,
+          "vgs_v": 0.9981343809694402,
+          "vbs_v": -0.001865619030559783,
+          "ig_a": 1.202152266621681e-11,
+          "ib_a": -4.992381963929265e-14,
+          "power_w": 3.000665629181211e-06,
+          "psp_opvars": {
+            "vth": 0.436209069413791,
+            "vgt": 0.561925310592078,
+            "vdss": 0.4113974389296938,
+            "ids": 6.507726562401536e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:3#1",
+          "position_um": [
+            1.425,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.507358543722652e-05,
+          "vds_v": 0.0461073581453808,
+          "vgs_v": 0.9981253854211356,
+          "vbs_v": -0.001874614578864346,
+          "ig_a": 1.202090683938284e-11,
+          "ib_a": -4.994010114487521e-14,
+          "power_w": 3.000383108024144e-06,
+          "psp_opvars": {
+            "vth": 0.4362100178596297,
+            "vgt": 0.5619153665979839,
+            "vdss": 0.4113923496809268,
+            "ids": 6.507359113416811e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:3#2",
+          "position_um": [
+            1.425,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.507045639219968e-05,
+          "vds_v": 0.04610735061373942,
+          "vgs_v": 0.9981052643254499,
+          "vbs_v": -0.001894735674550172,
+          "ig_a": 1.201939416051179e-11,
+          "ib_a": -4.998040460460969e-14,
+          "power_w": 3.0002383441864674e-06,
+          "psp_opvars": {
+            "vth": 0.4362121341688687,
+            "vgt": 0.5618931291931805,
+            "vdss": 0.4113809667164636,
+            "ids": 6.507046208839694e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:3#3",
+          "position_um": [
+            1.425,
+            4.3225
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.507137053640385e-05,
+          "vds_v": 0.046108886120530684,
+          "vgs_v": 0.9980981676882185,
+          "vbs_v": -0.001901832311781576,
+          "ig_a": 1.201880782397691e-11,
+          "ib_a": -4.999615980113818e-14,
+          "power_w": 3.000380409815053e-06,
+          "psp_opvars": {
+            "vth": 0.4362128785391738,
+            "vgt": 0.5618852881856908,
+            "vdss": 0.4113769522230232,
+            "ids": 6.507137623230238e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:4#0",
+          "position_um": [
+            1.935,
+            0.6775
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.499358977520946e-05,
+          "vds_v": 0.04605205660176731,
+          "vgs_v": 0.998077341500336,
+          "vbs_v": -0.00192265849966398,
+          "ig_a": 1.201918599369467e-11,
+          "ib_a": -4.998097432751523e-14,
+          "power_w": 2.9931004712532915e-06,
+          "psp_opvars": {
+            "vth": 0.4362151442687223,
+            "vgt": 0.5618621962682298,
+            "vdss": 0.4113651606150678,
+            "ids": 6.499359547164535e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:4#1",
+          "position_um": [
+            1.935,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.498992617961878e-05,
+          "vds_v": 0.04605032504347572,
+          "vgs_v": 0.9980683523192305,
+          "vbs_v": -0.001931647680769426,
+          "ig_a": 1.201857363630765e-11,
+          "ib_a": -4.999724944097923e-14,
+          "power_w": 2.99281922057654e-06,
+          "psp_opvars": {
+            "vth": 0.4362160920071491,
+            "vgt": 0.5618522593487466,
+            "vdss": 0.4113600748403788,
+            "ids": 6.498993187626329e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:4#2",
+          "position_um": [
+            1.935,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.498682221101396e-05,
+          "vds_v": 0.04605033203960745,
+          "vgs_v": 0.9980482457513179,
+          "vbs_v": -0.001951754248682144,
+          "ig_a": 1.20170609574366e-11,
+          "ib_a": -5.003753831664412e-14,
+          "power_w": 2.9926767347203798e-06,
+          "psp_opvars": {
+            "vth": 0.4362182067086786,
+            "vgt": 0.5618300380794257,
+            "vdss": 0.4113486998050848,
+            "ids": 6.498682790642474e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:4#3",
+          "position_um": [
+            1.935,
+            4.3225
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.498774554979846e-05,
+          "vds_v": 0.04605187283161389,
+          "vgs_v": 0.9980411543993016,
+          "vbs_v": -0.001958845600698374,
+          "ig_a": 1.201647635562519e-11,
+          "ib_a": -5.005328820778279e-14,
+          "power_w": 2.9928193867075162e-06,
+          "psp_opvars": {
+            "vth": 0.4362189504967686,
+            "vgt": 0.5618222029393662,
+            "vdss": 0.4113446881982167,
+            "ids": 6.498775124544601e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:5#0",
+          "position_um": [
+            2.4450000000000003,
+            0.6775
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.503733804806153e-05,
+          "vds_v": 0.046085403589184615,
+          "vgs_v": 0.998077341500336,
+          "vbs_v": -0.00192265849966398,
+          "ig_a": 1.201804628037095e-11,
+          "ib_a": -5.001436798781985e-14,
+          "power_w": 2.997283967346986e-06,
+          "psp_opvars": {
+            "vth": 0.436215100092194,
+            "vgt": 0.5618622404448493,
+            "vdss": 0.4113651662490641,
+            "ids": 6.503734374373102e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:5#1",
+          "position_um": [
+            2.4450000000000003,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.503366958217008e-05,
+          "vds_v": 0.046083668885356234,
+          "vgs_v": 0.9980683523192305,
+          "vbs_v": -0.001931647680769426,
+          "ig_a": 1.201743392298393e-11,
+          "ib_a": -5.003063994979798e-14,
+          "power_w": 2.9970020897415554e-06,
+          "psp_opvars": {
+            "vth": 0.4362160478358905,
+            "vgt": 0.5618523035200965,
+            "vdss": 0.4113600804739245,
+            "ids": 6.503367527754662e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:5#2",
+          "position_um": [
+            2.4450000000000003,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.503055190542972e-05,
+          "vds_v": 0.04608366716406891,
+          "vgs_v": 0.9980482457513179,
+          "vbs_v": -0.001951754248682144,
+          "ig_a": 1.201591950938941e-11,
+          "ib_a": -5.007092009156012e-14,
+          "power_w": 2.9968583020706428e-06,
+          "psp_opvars": {
+            "vth": 0.4362181625483857,
+            "vgt": 0.56183008223981,
+            "vdss": 0.4113487054398269,
+            "ids": 6.503055760006141e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:5#3",
+          "position_um": [
+            2.4450000000000003,
+            4.3225
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.503146933122488e-05,
+          "vds_v": 0.04608520424233352,
+          "vgs_v": 0.9980411543993016,
+          "vbs_v": -0.001958845600698374,
+          "ig_a": 1.201533317285453e-11,
+          "ib_a": -5.008666626192265e-14,
+          "power_w": 2.99700053820365e-06,
+          "psp_opvars": {
+            "vth": 0.4362189063399817,
+            "vgt": 0.5618222470962447,
+            "vdss": 0.4113446938342591,
+            "ids": 6.503147502555881e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:6#0",
+          "position_um": [
+            2.955,
+            0.6775
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.497713745893525e-05,
+          "vds_v": 0.046044359817964724,
+          "vgs_v": 0.9980362977291162,
+          "vbs_v": -0.001963702270883869,
+          "ig_a": 1.201636880276968e-11,
+          "ib_a": -5.0055494619718e-14,
+          "power_w": 2.991842689971016e-06,
+          "psp_opvars": {
+            "vth": 0.4362194712420668,
+            "vgt": 0.5618168255238913,
+            "vdss": 0.4113419393071113,
+            "ids": 6.49771431540736e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:6#1",
+          "position_um": [
+            2.955,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.497347152336881e-05,
+          "vds_v": 0.04604262607683252,
+          "vgs_v": 0.9980273095107068,
+          "vbs_v": -0.001972690489293141,
+          "ig_a": 1.201575297593571e-11,
+          "ib_a": -5.007176560839355e-14,
+          "power_w": 2.9915612464124857e-06,
+          "psp_opvars": {
+            "vth": 0.4362204188621691,
+            "vgt": 0.5618068896854289,
+            "vdss": 0.4113368539838939,
+            "ids": 6.497347721822603e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:6#2",
+          "position_um": [
+            2.955,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.497035931629647e-05,
+          "vds_v": 0.04604262623758605,
+          "vgs_v": 0.998007204824835,
+          "vbs_v": -0.001992795175165006,
+          "ig_a": 1.201424203178814e-11,
+          "ib_a": -5.011204384494691e-14,
+          "power_w": 2.9914179609211875e-06,
+          "psp_opvars": {
+            "vth": 0.4362225333307233,
+            "vgt": 0.561784670531124,
+            "vdss": 0.4113254798046895,
+            "ids": 6.497036501070362e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:6#3",
+          "position_um": [
+            2.955,
+            4.3225
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.497127851962431e-05,
+          "vds_v": 0.04604416381991459,
+          "vgs_v": 0.9980001139768827,
+          "vbs_v": -0.001999886023117309,
+          "ig_a": 1.201365396052978e-11,
+          "ib_a": -5.012778950339944e-14,
+          "power_w": 2.9915601814745796e-06,
+          "psp_opvars": {
+            "vth": 0.4362232770547272,
+            "vgt": 0.5617768359592149,
+            "vdss": 0.4113214684092865,
+            "ids": 6.497128421367093e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:7#0",
+          "position_um": [
+            3.465,
+            0.6775
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.504167807561919e-05,
+          "vds_v": 0.046093560961941685,
+          "vgs_v": 0.9980362977291162,
+          "vbs_v": -0.001963702270883869,
+          "ig_a": 1.201468265155103e-11,
+          "ib_a": -5.010476461329746e-14,
+          "power_w": 2.998014544633323e-06,
+          "psp_opvars": {
+            "vth": 0.4362194060606788,
+            "vgt": 0.5618168907054144,
+            "vdss": 0.411341947627933,
+            "ids": 6.504168376958052e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:7#1",
+          "position_um": [
+            3.465,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.503801336767669e-05,
+          "vds_v": 0.04609182899369367,
+          "vgs_v": 0.9980273095107068,
+          "vbs_v": -0.001972690489293141,
+          "ig_a": 1.201406508999359e-11,
+          "ib_a": -5.012103737505915e-14,
+          "power_w": 2.9977329806964456e-06,
+          "psp_opvars": {
+            "vth": 0.4362203536800593,
+            "vgt": 0.5618069548676741,
+            "vdss": 0.4113368623051354,
+            "ids": 6.503801906134545e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:7#2",
+          "position_um": [
+            3.465,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.503490425335385e-05,
+          "vds_v": 0.046091834067813704,
+          "vgs_v": 0.998007204824835,
+          "vbs_v": -0.001992795175165006,
+          "ig_a": 1.201255414584601e-11,
+          "ib_a": -5.016132052554055e-14,
+          "power_w": 2.9975900041772595e-06,
+          "psp_opvars": {
+            "vth": 0.436222468141245,
+            "vgt": 0.5617847357207375,
+            "vdss": 0.4113254881306995,
+            "ids": 6.50349099462781e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:7#3",
+          "position_um": [
+            3.465,
+            4.3225
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.503582462795081e-05,
+          "vds_v": 0.046093373715615046,
+          "vgs_v": 0.9980001139768827,
+          "vbs_v": -0.001999886023117309,
+          "ig_a": 1.201196954403461e-11,
+          "ib_a": -5.017706824964727e-14,
+          "power_w": 2.9977325575266867e-06,
+          "psp_opvars": {
+            "vth": 0.4362232118604253,
+            "vgt": 0.5617769011536518,
+            "vdss": 0.4113214767384923,
+            "ids": 6.503583032057674e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:8#0",
+          "position_um": [
+            3.9750000000000005,
+            0.6775
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.500457099727757e-05,
+          "vds_v": 0.04606825972566921,
+          "vgs_v": 0.9980109964928436,
+          "vbs_v": -0.001989003507156339,
+          "ig_a": 1.201364875635935e-11,
+          "ib_a": -5.013011690893549e-14,
+          "power_w": 2.9946594499115007e-06,
+          "psp_opvars": {
+            "vth": 0.4362221006000495,
+            "vgt": 0.561788894929854,
+            "vdss": 0.4113276292708035,
+            "ids": 6.50045766909182e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:8#1",
+          "position_um": [
+            3.9750000000000005,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.500089993403928e-05,
+          "vds_v": 0.046066522953951444,
+          "vgs_v": 0.9980020034709647,
+          "vbs_v": -0.001997996529035366,
+          "ig_a": 1.201302946007843e-11,
+          "ib_a": -5.014639447852261e-14,
+          "power_w": 2.9943774379662082e-06,
+          "psp_opvars": {
+            "vth": 0.4362230487180001,
+            "vgt": 0.5617789537900739,
+            "vdss": 0.4113225411723644,
+            "ids": 6.500090562754028e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:8#2",
+          "position_um": [
+            3.9750000000000005,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.499777686579388e-05,
+          "vds_v": 0.04606651737293282,
+          "vgs_v": 0.9979818881299541,
+          "vbs_v": -0.002018111870045894,
+          "ig_a": 1.201152025065433e-11,
+          "ib_a": -5.01866882937026e-14,
+          "power_w": 2.994233204572487e-06,
+          "psp_opvars": {
+            "vth": 0.4362251642870939,
+            "vgt": 0.5617567228800906,
+            "vdss": 0.4113111608383044,
+            "ids": 6.49977825576507e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:8#3",
+          "position_um": [
+            3.9750000000000005,
+            4.3225
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.499869236652383e-05,
+          "vds_v": 0.04606805326114294,
+          "vgs_v": 0.9979747935224106,
+          "vbs_v": -0.002025206477589411,
+          "ig_a": 1.201093391411945e-11,
+          "ib_a": -5.020243978077449e-14,
+          "power_w": 2.994375208555944e-06,
+          "psp_opvars": {
+            "vth": 0.4362259083980747,
+            "vgt": 0.5617488841616133,
+            "vdss": 0.4113071472721141,
+            "ids": 6.499869805913409e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:9#0",
+          "position_um": [
+            4.485,
+            0.6775
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.50829412422416e-05,
+          "vds_v": 0.04612801373522978,
+          "vgs_v": 0.9980109964928436,
+          "vbs_v": -0.001989003507156339,
+          "ig_a": 1.201160525210465e-11,
+          "ib_a": -5.018995451448191e-14,
+          "power_w": 3.0021587953652283e-06,
+          "psp_opvars": {
+            "vth": 0.4362220213958854,
+            "vgt": 0.5617889741341819,
+            "vdss": 0.4113276394158606,
+            "ids": 6.508294693447107e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:9#1",
+          "position_um": [
+            4.485,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.507932623251627e-05,
+          "vds_v": 0.04612632072385429,
+          "vgs_v": 0.9980020034709647,
+          "vbs_v": -0.001997996529035366,
+          "ig_a": 1.201098595582373e-11,
+          "ib_a": -5.02062759028585e-14,
+          "power_w": 3.0018818613817588e-06,
+          "psp_opvars": {
+            "vth": 0.4362229694577824,
+            "vgt": 0.5617790330504556,
+            "vdss": 0.4113225513250177,
+            "ids": 6.507933192445232e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:9#2",
+          "position_um": [
+            4.485,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.507635879679773e-05,
+          "vds_v": 0.046126436934556744,
+          "vgs_v": 0.9979818881299541,
+          "vbs_v": -0.002018111870045894,
+          "ig_a": 1.200946980750572e-11,
+          "ib_a": -5.024669167244167e-14,
+          "power_w": 3.001752545305829e-06,
+          "psp_opvars": {
+            "vth": 0.4362250848643225,
+            "vgt": 0.5617568023030264,
+            "vdss": 0.4113111710164967,
+            "ids": 6.50763644879862e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:9#3",
+          "position_um": [
+            4.485,
+            4.3225
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.507734097278548e-05,
+          "vds_v": 0.046128025097358076,
+          "vgs_v": 0.9979747935224106,
+          "vbs_v": -0.002025206477589411,
+          "ig_a": 1.200888347097084e-11,
+          "ib_a": -5.026249550392227e-14,
+          "power_w": 3.0019012023268005e-06,
+          "psp_opvars": {
+            "vth": 0.4362258289034375,
+            "vgt": 0.5617489636564148,
+            "vdss": 0.4113071574626782,
+            "ids": 6.50773466636745e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:10#0",
+          "position_um": [
+            4.995,
+            0.6775
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.574758162224405e-05,
+          "vds_v": 0.04658108872875071,
+          "vgs_v": 0.9984640714863646,
+          "vbs_v": -0.00153592851363541,
+          "ig_a": 1.203016158912718e-11,
+          "ib_a": -4.973637904644727e-14,
+          "power_w": 3.062605945007017e-06,
+          "psp_opvars": {
+            "vth": 0.4361737617474257,
+            "vgt": 0.5622903087746751,
+            "vdss": 0.4115840187140589,
+            "ids": 6.57475873208175e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:10#1",
+          "position_um": [
+            4.995,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.57504788468347e-05,
+          "vds_v": 0.04658384215591632,
+          "vgs_v": 0.9984595249030267,
+          "vbs_v": -0.001540475096973333,
+          "ig_a": 1.20297261735347e-11,
+          "ib_a": -4.974824629291525e-14,
+          "power_w": 3.062921939548162e-06,
+          "psp_opvars": {
+            "vth": 0.4361742363511972,
+            "vgt": 0.5622852875876008,
+            "vdss": 0.4115814474993129,
+            "ids": 6.575048454517269e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:10#2",
+          "position_um": [
+            4.995,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.576207389829913e-05,
+          "vds_v": 0.0465939035177401,
+          "vgs_v": 0.9984493547131374,
+          "vbs_v": -0.00155064528686254,
+          "ig_a": 1.202861595051008e-11,
+          "ib_a": -4.977869968671346e-14,
+          "power_w": 3.0641237363851693e-06,
+          "psp_opvars": {
+            "vth": 0.4361752927648715,
+            "vgt": 0.5622740609841261,
+            "vdss": 0.411575696659182,
+            "ids": 6.576207959581616e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG10_W5_L013:10#3",
+          "position_um": [
+            4.995,
+            4.3225
+          ],
+          "drain_side_pin": "S",
+          "id_a": 6.576819088306548e-05,
+          "vds_v": 0.04659899922979205,
+          "vgs_v": 0.9984457676548446,
+          "vbs_v": -0.001554232345155445,
+          "ig_a": 1.202817012657675e-11,
+          "ib_a": -4.979098989561598e-14,
+          "power_w": 3.0647438858578135e-06,
+          "psp_opvars": {
+            "vth": 0.4361756632951999,
+            "vgt": 0.5622701033955406,
+            "vdss": 0.4115736685889012,
+            "ids": 6.576819658047076e-05
+          }
+        }
+      ],
+      "fields": {
+        "scale_applied": 1.0,
+        "per_layer": {
+          "Metal1": {
+            "max_sheet_current_mA_per_um": 1.0719720738480618,
+            "thickness_um": 0.42,
+            "max_current_density_MA_per_cm2": 0.25523144615430043
+          },
+          "Metal2": {
+            "max_sheet_current_mA_per_um": 1.534133860888943,
+            "thickness_um": 0.49,
+            "max_current_density_MA_per_cm2": 0.3130885430385598
+          }
+        },
+        "max_via_current_mA": 0.10532116822182,
+        "note": "Fields at the solved operating point (physical volts/amperes; no rescaling)."
+      }
+    }
+  },
+  "NMOS_NG1_W5_L013": {
+    "drc": {
+      "rule_values": "third_party\\ihp_sg13g2_pycell\\libs.tech\\klayout\\python\\sg13g2_pycell_lib\\sg13g2_tech_mod.json",
+      "rule_values_sha256": "229029e23785f3ae58c9645d47acfe326c56f0ec41d940bf9383c7063380f9ff",
+      "gds_sha256": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+      "cell": "NMOS_NG1_W5_L013",
+      "device_and_routing_violations": {},
+      "chip_level_density_fill_violations": {
+        "AFil.g": 1,
+        "GFil.g": 1,
+        "M1.j": 1,
+        "M2.j": 1,
+        "M3.j": 1,
+        "M4.j": 1,
+        "M5.j": 1,
+        "TM1.c": 1,
+        "TM2.c": 1
+      },
+      "clean_device_and_routing": true,
+      "klayout_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3",
+      "scope": "Density/fill windows (chip-level) cannot apply to an isolated device test cell; their violations are listed in chip_level_density_fill_violations and are not part of the device/routing verdict."
+    },
+    "drc_decks": {
+      "main": {
+        "deck": "third_party\\ihp_sg13g2_drc\\tech\\drc\\ihp-sg13g2.drc",
+        "deck_sha256": "22a570bfb43d564b7ce3de9d7df0795197be79f86c8a484b4959932c8dd75961",
+        "rules_checked": 560,
+        "violations": {}
+      },
+      "density": {
+        "deck": "third_party\\ihp_sg13g2_drc\\tech\\drc\\rule_decks\\density.drc",
+        "deck_sha256": "ef143b293fbbb1722f590d59cd3d942fec5bde6ae216e8a8224d46b87010f8dd",
+        "rules_checked": 25,
+        "violations": {
+          "AFil.g": 1,
+          "GFil.g": 1,
+          "M1.j": 1,
+          "M2.j": 1,
+          "M3.j": 1,
+          "M4.j": 1,
+          "M5.j": 1,
+          "TM1.c": 1,
+          "TM2.c": 1
+        }
+      },
+      "antenna": {
+        "deck": "third_party\\ihp_sg13g2_drc\\tech\\drc\\rule_decks\\antenna.drc",
+        "deck_sha256": "e3e925d918d2d4e2067751326122fd1a9be9bc3cb4fa10a8aca2fc9349975362",
+        "rules_checked": 31,
+        "violations": {}
+      }
+    },
+    "lvs": {
+      "deck": "third_party\\ihp_sg13g2\\lvs\\sg13g2.lvs",
+      "deck_sha256": "866c32c88e6e3fbf25fefaf2c19bb710cfce74645a313d91ec06ae05aa051c10",
+      "gds_sha256": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+      "cdl": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG1_W5_L013.cdl",
+      "cdl_sha256": "61f012774b00bfb61b234cc7e68cb38c37592bea35f66ce8797856ea4d63aee0",
+      "cell": "NMOS_NG1_W5_L013",
+      "match": true,
+      "extracted_netlist": "* Extracted by KLayout with SG13G2 LVS runset on : 28/11/2026 00:28\n\n.SUBCKT NMOS_NG1_W5_L013 D G S sub!\nM$1 S G D sub! sg13_lv_nmos L=0.13u W=5u AS=1.7p AD=1.7p PS=10.68u PD=10.68u\n+ rfmode=0\n.ENDS NMOS_NG1_W5_L013\n",
+      "options": {
+        "run_mode": "flat",
+        "disable_tap_extraction": true
+      },
+      "klayout_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3"
+    },
+    "prepare": {
+      "schema": "peoc.mos_extraction/1",
+      "mode": "MOSFET_ON_RESISTANCE",
+      "status": "PREPARED",
+      "diagnostics": [],
+      "warnings": [],
+      "model_boundary": {
+        "production": "official PSP (unmodified, RSW1 unchanged) + extracted metal layers + inter-metal vias",
+        "excluded": "Contact and diffusion between the Metal1 landing and the PSP terminals (reference plane unresolved, SA-001 amendment)",
+        "gate_body": "ideal equipotential bias at the bound LVS net; not a physical metal route"
+      },
+      "layout": {
+        "path": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG1_W5_L013.gds",
+        "sha256": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+        "cell": "NMOS_NG1_W5_L013"
+      },
+      "configuration": {
+        "drain": {
+          "marker": "9000/0",
+          "layer": null
+        },
+        "source": {
+          "marker": "9001/0",
+          "layer": null
+        },
+        "gate": {
+          "mode": "marker",
+          "marker": "9002/0",
+          "layer": null,
+          "net": null
+        },
+        "body": {
+          "mode": "marker",
+          "marker": "9003/0",
+          "layer": null,
+          "net": null
+        },
+        "device_model": "sg13_lv_nmos",
+        "corner": "mos_tt",
+        "temperature_c": 27.0,
+        "mesh_size_um": 0.3,
+        "spice_options": {
+          "reltol": 1e-09,
+          "abstol": 1e-15,
+          "vntol": 1e-12
+        }
+      },
+      "technology": {
+        "profile_id": "ihp_sg13g2_spec_rev1p2",
+        "classification": "CANONICAL",
+        "value_set": "target"
+      },
+      "probes": {
+        "D": {
+          "name": "D",
+          "marker": "9000/0",
+          "layer": "Metal2",
+          "gds": "10/0",
+          "binding": "automatic (only overlapped conductor)",
+          "islands": [
+            2
+          ],
+          "marker_shapes": 1,
+          "overlapped_layers": [
+            "Metal2"
+          ],
+          "footprint_area_um2": 4.000000000000001,
+          "marker_area_um2": 4.000000000000001
+        },
+        "S": {
+          "name": "S",
+          "marker": "9001/0",
+          "layer": "Metal2",
+          "gds": "10/0",
+          "binding": "automatic (only overlapped conductor)",
+          "islands": [
+            1
+          ],
+          "marker_shapes": 1,
+          "overlapped_layers": [
+            "Metal2"
+          ],
+          "footprint_area_um2": 4.000000000000001,
+          "marker_area_um2": 4.000000000000001
+        }
+      },
+      "lvs": {
+        "status": "RECOGNIZED",
+        "classification": "official_lvs_rules_recognition_only_not_schematic_lvs_signoff",
+        "gds_sha256": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+        "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+        "pdk_manifest_sha256": "a6604cc6bbd1f767178c557d44d7dea65ba4026dd3101b626740e525efe05dc7",
+        "klayout_executable_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3",
+        "lvs_database_sha256": "85ebbb4ad3241db941a7f93a3d15686e80ee1a1914935e70faf077d7febfd1a3",
+        "serialization_wrapper_sha256": "57d31de051e3ff6130afcd1ebf25579c6c22cd8ef9ec13c660b774954a222155",
+        "probe_layers": {
+          "8/0": "PEOC_GDS_8_0",
+          "10/0": "PEOC_GDS_10_0",
+          "30/0": "PEOC_GDS_30_0",
+          "50/0": "PEOC_GDS_50_0",
+          "67/0": "PEOC_GDS_67_0",
+          "126/0": "PEOC_GDS_126_0",
+          "134/0": "PEOC_GDS_134_0",
+          "6/0": "PEOC_GDS_6_0"
+        },
+        "contact_layer_id": "6/0",
+        "first_metal_layer_id": "8/0",
+        "extracted_netlist_sha256": "1034741f47669ea8a55202b2dab8cc5570f8ca263d8add8147178918cd65af8e",
+        "terminal_ron_ohm": null,
+        "limitation": "LVS net identities are not a calibrated contact/diffusion-to-PEX landing map"
+      },
+      "gate": {
+        "terminal": "G",
+        "mode": "marker",
+        "ideal": true,
+        "location": {
+          "marker": "9002/0",
+          "layer": "Metal2",
+          "footprint_area_um2": 4.000000000000001,
+          "probe_point_um": [
+            0.405,
+            10.180000000000001
+          ]
+        },
+        "net_name": "G",
+        "cluster_id": 4,
+        "fingers_reached": 1
+      },
+      "body": {
+        "terminal": "B",
+        "mode": "marker",
+        "ideal": true,
+        "location": {
+          "marker": "9003/0",
+          "layer": "Metal2",
+          "footprint_area_um2": 4.000000000000001,
+          "probe_point_um": [
+            0.43500000000000005,
+            -6.62
+          ]
+        },
+        "net_name": "sub!",
+        "cluster_id": 1,
+        "fingers_reached": 1
+      },
+      "probe_lvs_nets": {
+        "D": {
+          "name": "D",
+          "cluster_id": 3,
+          "probe_point_um": [
+            10.74,
+            3.825
+          ],
+          "layer": "10/0"
+        },
+        "S": {
+          "name": "S",
+          "cluster_id": 2,
+          "probe_point_um": [
+            -9.930000000000001,
+            1.175
+          ],
+          "layer": "10/0"
+        }
+      },
+      "fingers": [
+        {
+          "device_id": "NMOS_NG1_W5_L013:1",
+          "model": "sg13_lv_nmos",
+          "w_um": 5.0,
+          "l_um": 0.13,
+          "ng": 1,
+          "m": 1,
+          "position_um": [
+            0.405,
+            2.5
+          ],
+          "lvs_nets": {
+            "D": "D",
+            "G": "G",
+            "S": "S",
+            "B": "sub!"
+          },
+          "diffusion_geometry": {
+            "AS_um2": 1.7000000000000002,
+            "AD_um2": 1.7000000000000002,
+            "PS_um": 10.68,
+            "PD_um": 10.68
+          },
+          "roles": {
+            "drain_side_lvs_pin": "D",
+            "sides": {
+              "D": "drain",
+              "S": "source"
+            }
+          },
+          "access_ports": {
+            "D": [
+              "p749",
+              "p829",
+              "p931",
+              "p951"
+            ],
+            "S": [
+              "p114",
+              "p140",
+              "p202",
+              "p260"
+            ]
+          },
+          "landing_area_um2": {
+            "D": 0.3584000000000006,
+            "S": 0.35839999999999994
+          }
+        }
+      ],
+      "multiplier_semantics": "Each LVS finger is one sg13_lv_nmos instance with w = finger width, ng = 1, m = 1 and its own LVS AS/AD/PS/PD (shared diffusions split by the official extractor, audited below). Width segmentation k = 4: each finger is evaluated as 4 instances with the full finger W, L, AS/AD/PS/PD and m = 1/4, each connected to the Contact landings of its 1/4 of the finger width (exact for equal local bias; Test C).",
+      "terminal_idealisation": "Each finger D/S terminal = ideal equipotential union of its Contact landings on Metal1 per width segment (1/4 of the finger); Metal1 between segments is resolved.",
+      "width_segments": 4,
+      "shared_junction_audit": {
+        "status": "SHARED_JUNCTION_PARTITION_MATCHES_PHYSICAL_REGIONS",
+        "groups": [
+          {
+            "physical_area_um2": 1.7,
+            "physical_perimeter_um": 10.68,
+            "lvs_area_sum_um2": 1.7000000000000002,
+            "lvs_perimeter_sum_um": 10.68,
+            "terminals": [
+              "NMOS_NG1_W5_L013:1:D"
+            ]
+          },
+          {
+            "physical_area_um2": 1.7,
+            "physical_perimeter_um": 10.68,
+            "lvs_area_sum_um2": 1.7000000000000002,
+            "lvs_perimeter_sum_um": 10.68,
+            "terminals": [
+              "NMOS_NG1_W5_L013:1:S"
+            ]
+          }
+        ],
+        "max_area_delta_um2": 2.220446049250313e-16,
+        "max_perimeter_delta_um": 0.0,
+        "scope": "Official per-device AS/AD/PS/PD preserved; shared areas/perimeters checked once, not empirical resistance calibration"
+      },
+      "numerics": {
+        "mesh_size_um": 0.3,
+        "network_nodes": 1080,
+        "matrix_nnz": 6932,
+        "triangles": 9296,
+        "vias": 10,
+        "reduction": {
+          "full_nodes": 1080,
+          "retained_ports": 10,
+          "interior_nodes": 1070,
+          "excluded_floating_nodes": 0,
+          "excluded_floating_components": 0,
+          "port_components": 2,
+          "interior_factorisation": "MMD_AT_PLUS_A/no-pivot",
+          "interior_factor_nnz": 15566,
+          "interior_fallback": null,
+          "schur_solve_relative_residual": 4.014806091655356e-16,
+          "asymmetry_relative": 3.1274845272548853e-16,
+          "max_row_sum_relative": 2.396907399484527e-13,
+          "smallest_eigenvalue": 1.388479666870845e-12,
+          "eigenvalue_tolerance": 7.567048517871572e-11,
+          "zero_modes": 2,
+          "symmetrised": true,
+          "negative_off_diagonals": 4,
+          "operator_scale_s": 34.078956885380876
+        },
+        "conductors_meshed": [
+          "10/0",
+          "8/0"
+        ]
+      },
+      "timings_s": {
+        "probes_s": 0.0008560999995097518,
+        "lvs_s": 2.6646086999971885,
+        "connectivity_s": 0.0008301000052597374,
+        "mesh_s": 0.6913342000043485,
+        "assembly_s": 0.005708600001526065,
+        "reduction_s": 0.009686700002930593,
+        "prepare_total_s": 3.3688918000043486
+      }
+    },
+    "point": {
+      "status": "OK",
+      "diagnostics": [],
+      "bias": {
+        "VDS_v": 0.05,
+        "VGS_v": 1.0,
+        "VBS_v": 0.0,
+        "VS_v": 0.0,
+        "reference": "external source = 0 V"
+      },
+      "R_DS_on_ohm": 181.64727795917787,
+      "external": {
+        "voltages_v": {
+          "D": 0.05,
+          "S": 0.0,
+          "G": 1.0,
+          "B": 0.0
+        },
+        "currents_into_network_a": {
+          "D": 0.0002752587352904713,
+          "S": -0.0002752587831893631,
+          "G": 4.809949660788959e-11,
+          "B": -2.003740499067654e-13
+        }
+      },
+      "finger_current_statistics": {
+        "n": 1,
+        "min_a": 0.00027525873529007905,
+        "max_a": 0.00027525873529007905,
+        "mean_a": 0.00027525873529007905,
+        "std_a": 0.0,
+        "spread_relative": 0.0,
+        "cv": 0.0,
+        "definitions": "per finger: id = sum over its width segments of the drain-side pin current"
+      },
+      "kcl": {
+        "recovered_interior_kcl_max_abs_a": 2.220446049250313e-15,
+        "reduced_vs_original_port_current_max_abs_a": 7.97539118080337e-15,
+        "node_kcl_max_abs_a": 4.0841635629007556e-13,
+        "nodes_checked": 12,
+        "terminal_current_sum_a": 2.3078231801680423e-16,
+        "current_scale_a": 0.0002752587831893631,
+        "normalisation": "relative = max |residual| / max(|external currents|, |finger drain currents|, 1e-12 A)",
+        "max_relative": 1.48375412968787e-09
+      },
+      "power": {
+        "P_external_w": 1.3762984864020174e-05,
+        "P_devices_w": 1.343597420810593e-05,
+        "P_metal_by_layer_w": {
+          "8/0": 4.344205639264517e-09,
+          "10/0": 4.9897931166761156e-08
+        },
+        "P_metals_w": 5.4242136806025674e-08,
+        "P_vias_w": 2.7276851908885153e-07,
+        "balance_abs_w": 1.9368255371916832e-17,
+        "balance_relative": 1.40727142863829e-12,
+        "normalisation": "relative = |P_ext - (P_metals + P_vias + sum P_dev)| / max(|P_ext|, sum |parts|, 1e-15 W)"
+      },
+      "energy_equivalent_resistance_ohm": {
+        "components": {
+          "metals": 0.715903638161123,
+          "vias": 3.6000789550355186,
+          "devices": 177.33193019699593,
+          "metal_8/0": 0.05733610077330224,
+          "metal_10/0": 0.6585675373878208
+        },
+        "sum_metals_vias_devices": 181.64791279019258,
+        "gate_body_supplied_power_w": 4.809949660788959e-11,
+        "gate_body_term_ohm": 0.0006348312703544059,
+        "identity": "R_DS(on) = R_eq,metals + R_eq,vias + R_eq,devices - (V_G I_G + V_B I_B) / I_D^2 (V_S = 0)",
+        "identity_residual_ohm": 2.5565327632648405e-10
+      },
+      "on_state_check": {
+        "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+        "min_vgt_v": 0.5633240486443958,
+        "saturated_fingers": [],
+        "on_state": true
+      },
+      "netlist": {
+        "resistors": 14,
+        "signed_vccs": 2,
+        "representation": "pairwise exact: K_ij = -g -> R = 1/g (g > 0) or VCCS gm = g (g < 0); no clipping",
+        "netlist_vs_matrix_max_relative": 2.3968911105026137e-13
+      },
+      "spice_options": {
+        "reltol": 1e-09,
+        "abstol": 1e-15,
+        "vntol": 1e-12
+      },
+      "timings_s": {
+        "ngspice_wall": 0.3177657999985968,
+        "total": 0.3294298999971943
+      },
+      "finger_totals": [
+        {
+          "device_id": "NMOS_NG1_W5_L013:1",
+          "segments": 4,
+          "id_a": 0.00027525873529007905,
+          "ig_a": 4.809949660788959e-11,
+          "ib_a": -2.0037404990676542e-13,
+          "power_w": 1.343597420810593e-05,
+          "vds_v_range": [
+            0.048811555229964554,
+            0.048812472987697225
+          ],
+          "vgs_v_range": [
+            0.9993966464522008,
+            0.9994157988427177
+          ],
+          "vbs_v_range": [
+            -0.000603353547799127,
+            -0.000584201157282355
+          ]
+        }
+      ],
+      "fingers": [
+        {
+          "device_id": "NMOS_NG1_W5_L013:1#0",
+          "position_um": [
+            0.405,
+            0.6775
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.881692783008961e-05,
+          "vds_v": 0.048812472987697225,
+          "vgs_v": 0.9994157988427177,
+          "vbs_v": -0.000584201157282355,
+          "ig_a": 1.202559753166188e-11,
+          "ib_a": -5.007430531859553e-14,
+          "power_w": 3.359136449403985e-06,
+          "psp_opvars": {
+            "vth": 0.4360705810070772,
+            "vgt": 0.5633452168717427,
+            "vdss": 0.4121226689089813,
+            "ids": 6.881693351249963e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG1_W5_L013:1#1",
+          "position_um": [
+            0.405,
+            1.8924999999999998
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.881495111643599e-05,
+          "vds_v": 0.048811555229964554,
+          "vgs_v": 0.9994110412753631,
+          "vbs_v": -0.0005889587246369819,
+          "ig_a": 1.202526793420144e-11,
+          "ib_a": -5.008291973692383e-14,
+          "power_w": 3.358976805282281e-06,
+          "psp_opvars": {
+            "vth": 0.4360710829921631,
+            "vgt": 0.5633399573193284,
+            "vdss": 0.4121199788408287,
+            "ids": 6.881495679868521e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG1_W5_L013:1#2",
+          "position_um": [
+            0.405,
+            3.1074999999999995
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.881320559370963e-05,
+          "vds_v": 0.04881155532495259,
+          "vgs_v": 0.9994003996865696,
+          "vbs_v": -0.0005996003134304427,
+          "ig_a": 1.20244699614025e-11,
+          "ib_a": -5.01042443269053e-14,
+          "power_w": 3.3588916092148763e-06,
+          "psp_opvars": {
+            "vth": 0.4360722029655662,
+            "vgt": 0.5633281957571958,
+            "vdss": 0.4121139621967357,
+            "ids": 6.88132112754987e-05
+          }
+        },
+        {
+          "device_id": "NMOS_NG1_W5_L013:1#3",
+          "position_um": [
+            0.405,
+            4.3225
+          ],
+          "drain_side_pin": "D",
+          "id_a": 6.88136507498438e-05,
+          "vds_v": 0.048812369212601195,
+          "vgs_v": 0.9993966464522008,
+          "vbs_v": -0.000603353547799127,
+          "ig_a": 1.202416118062377e-11,
+          "ib_a": -5.011258052434076e-14,
+          "power_w": 3.358969344204787e-06,
+          "psp_opvars": {
+            "vth": 0.4360725968440222,
+            "vgt": 0.5633240486443958,
+            "vdss": 0.4121118403257719,
+            "ids": 6.881365643185852e-05
+          }
+        }
+      ],
+      "fields": {
+        "scale_applied": 1.0,
+        "per_layer": {
+          "Metal1": {
+            "max_sheet_current_mA_per_um": 0.564058377357496,
+            "thickness_um": 0.42,
+            "max_current_density_MA_per_cm2": 0.1342996136565467
+          },
+          "Metal2": {
+            "max_sheet_current_mA_per_um": 0.1644414498041519,
+            "thickness_um": 0.49,
+            "max_current_density_MA_per_cm2": 0.03355947955186774
+          }
+        },
+        "max_via_current_mA": 0.05538620822846373,
+        "note": "Fields at the solved operating point (physical volts/amperes; no rescaling)."
+      }
+    }
+  },
+  "generation": {
+    "NMOS_NG10_W5_L013": {
+      "tree": "third_party\\ihp_sg13g2_pycell",
+      "runtime_copy": "C:\\Users\\jduro\\AppData\\Local\\Temp\\claude\\pcwd3\\NMOS_NG10_W5_L013\\tree",
+      "tcl_library": "C:\\Users\\jduro\\AppData\\Local\\Programs\\Python\\Python310\\tcl\\tcl8.6",
+      "callback_python": "C:\\Users\\jduro\\AppData\\Local\\Temp\\claude\\pcwd3\\NMOS_NG10_W5_L013\\venv\\Scripts\\python.exe",
+      "base_python": "C:\\Python313\\python.exe",
+      "klayout": "C:\\Users\\jduro\\AppData\\Roaming\\KLayout\\klayout_app.exe",
+      "klayout_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3",
+      "sources": null,
+      "command": [
+        "C:\\Users\\jduro\\AppData\\Roaming\\KLayout\\klayout_app.exe",
+        "-b",
+        "-r",
+        "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\tools\\sa003\\klayout_make_nmos.py",
+        "-rd",
+        "out=C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG10_W5_L013.gds",
+        "-rd",
+        "cdl=C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG10_W5_L013.cdl",
+        "-rd",
+        "cell=NMOS_NG10_W5_L013",
+        "-rd",
+        "w_um=50",
+        "-rd",
+        "l_um=0.13",
+        "-rd",
+        "ng=10",
+        "-rd",
+        "route_um=8.0",
+        "-rd",
+        "extra_pmos=0"
+      ],
+      "returncode": 0,
+      "stdout": "Technology SG13_dev is loaded.\nGRID : 0.01\nGRID inverse : 100.0\nEPSILON1  : 0.001\nEPSILON2  : 1e-9\nSuccess.\nPEOC_LAYOUT {'cell': 'NMOS_NG10_W5_L013', 'w_um': 50.0, 'l_um': 0.13, 'ng': 10, 'finger_w_um': 5.0, 'stripes': 11, 'vias_S': 30, 'vias_D': 25, 'gate_contacts': 13, 'bbox': '(-11.93,-8.62;17.33,12.18)'}\n",
+      "stderr": "",
+      "layout": "PEOC_LAYOUT {'cell': 'NMOS_NG10_W5_L013', 'w_um': 50.0, 'l_um': 0.13, 'ng': 10, 'finger_w_um': 5.0, 'stripes': 11, 'vias_S': 30, 'vias_D': 25, 'gate_contacts': 13, 'bbox': '(-11.93,-8.62;17.33,12.18)'}",
+      "gds_sha256": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+      "cdl_sha256": "49c5882d0d9b5ec9454575cb4a7c370be56be36796fb1981089d2f06ab3022cb"
+    },
+    "NMOS_NG1_W5_L013": {
+      "tree": "third_party\\ihp_sg13g2_pycell",
+      "runtime_copy": "C:\\Users\\jduro\\AppData\\Local\\Temp\\claude\\pcwd3\\NMOS_NG1_W5_L013\\tree",
+      "tcl_library": "C:\\Users\\jduro\\AppData\\Local\\Programs\\Python\\Python310\\tcl\\tcl8.6",
+      "callback_python": "C:\\Users\\jduro\\AppData\\Local\\Temp\\claude\\pcwd3\\NMOS_NG1_W5_L013\\venv\\Scripts\\python.exe",
+      "base_python": "C:\\Python313\\python.exe",
+      "klayout": "C:\\Users\\jduro\\AppData\\Roaming\\KLayout\\klayout_app.exe",
+      "klayout_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3",
+      "sources": null,
+      "command": [
+        "C:\\Users\\jduro\\AppData\\Roaming\\KLayout\\klayout_app.exe",
+        "-b",
+        "-r",
+        "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\tools\\sa003\\klayout_make_nmos.py",
+        "-rd",
+        "out=C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG1_W5_L013.gds",
+        "-rd",
+        "cdl=C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG1_W5_L013.cdl",
+        "-rd",
+        "cell=NMOS_NG1_W5_L013",
+        "-rd",
+        "w_um=5",
+        "-rd",
+        "l_um=0.13",
+        "-rd",
+        "ng=1",
+        "-rd",
+        "route_um=8.0",
+        "-rd",
+        "extra_pmos=0"
+      ],
+      "returncode": 0,
+      "stdout": "Technology SG13_dev is loaded.\nGRID : 0.01\nGRID inverse : 100.0\nEPSILON1  : 0.001\nEPSILON2  : 1e-9\nSuccess.\nPEOC_LAYOUT {'cell': 'NMOS_NG1_W5_L013', 'w_um': 5.0, 'l_um': 0.13, 'ng': 1, 'finger_w_um': 5.0, 'stripes': 2, 'vias_S': 5, 'vias_D': 5, 'gate_contacts': 2, 'bbox': '(-11.93,-8.62;12.74,12.18)'}\n",
+      "stderr": "",
+      "layout": "PEOC_LAYOUT {'cell': 'NMOS_NG1_W5_L013', 'w_um': 5.0, 'l_um': 0.13, 'ng': 1, 'finger_w_um': 5.0, 'stripes': 2, 'vias_S': 5, 'vias_D': 5, 'gate_contacts': 2, 'bbox': '(-11.93,-8.62;12.74,12.18)'}",
+      "gds_sha256": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+      "cdl_sha256": "61f012774b00bfb61b234cc7e68cb38c37592bea35f66ce8797856ea4d63aee0"
+    },
+    "NMOS_NG10_PLUS_PMOS": {
+      "tree": "third_party\\ihp_sg13g2_pycell",
+      "runtime_copy": "C:\\Users\\jduro\\AppData\\Local\\Temp\\claude\\pcwd3\\NMOS_NG10_PLUS_PMOS\\tree",
+      "tcl_library": "C:\\Users\\jduro\\AppData\\Local\\Programs\\Python\\Python310\\tcl\\tcl8.6",
+      "callback_python": "C:\\Users\\jduro\\AppData\\Local\\Temp\\claude\\pcwd3\\NMOS_NG10_PLUS_PMOS\\venv\\Scripts\\python.exe",
+      "base_python": "C:\\Python313\\python.exe",
+      "klayout": "C:\\Users\\jduro\\AppData\\Roaming\\KLayout\\klayout_app.exe",
+      "klayout_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3",
+      "sources": null,
+      "command": [
+        "C:\\Users\\jduro\\AppData\\Roaming\\KLayout\\klayout_app.exe",
+        "-b",
+        "-r",
+        "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\tools\\sa003\\klayout_make_nmos.py",
+        "-rd",
+        "out=C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG10_PLUS_PMOS.gds",
+        "-rd",
+        "cdl=C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa003_nmos\\NMOS_NG10_PLUS_PMOS.cdl",
+        "-rd",
+        "cell=NMOS_NG10_PLUS_PMOS",
+        "-rd",
+        "w_um=50",
+        "-rd",
+        "l_um=0.13",
+        "-rd",
+        "ng=10",
+        "-rd",
+        "route_um=8.0",
+        "-rd",
+        "extra_pmos=1"
+      ],
+      "returncode": 0,
+      "stdout": "Technology SG13_dev is loaded.\nGRID : 0.01\nGRID inverse : 100.0\nEPSILON1  : 0.001\nEPSILON2  : 1e-9\nSuccess.\nPEOC_LAYOUT {'cell': 'NMOS_NG10_PLUS_PMOS', 'w_um': 50.0, 'l_um': 0.13, 'ng': 10, 'finger_w_um': 5.0, 'stripes': 11, 'vias_S': 30, 'vias_D': 25, 'gate_contacts': 13, 'bbox': '(-11.93,-8.62;24.45,12.31)'}\n",
+      "stderr": "",
+      "layout": "PEOC_LAYOUT {'cell': 'NMOS_NG10_PLUS_PMOS', 'w_um': 50.0, 'l_um': 0.13, 'ng': 10, 'finger_w_um': 5.0, 'stripes': 11, 'vias_S': 30, 'vias_D': 25, 'gate_contacts': 13, 'bbox': '(-11.93,-8.62;24.45,12.31)'}",
+      "gds_sha256": "ea6d2f13472243e09b40894591ce61b972178fef81dc272014762127777b602e",
+      "cdl_sha256": "b785508972df86ee87467a8089e059495bafec667482daff5677fe44de12d2cf"
+    }
+  }
+}

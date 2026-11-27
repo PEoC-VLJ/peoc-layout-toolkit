@@ -142,6 +142,55 @@ class DirichletSolution:
     timings_s: dict
     peak_memory_bytes: int | None
     active: np.ndarray | None = None
+    notes: list = field(default_factory=list)
+
+
+FACTOR_RESIDUAL_TOL = 1e-10
+
+
+def factorize_spd(a, rhs_check=None):
+    """Sparse LU for a symmetric positive (semi)definite passive operator.
+
+    First choice (SA-002): SuperLU symmetric mode, MMD on A^T + A, no pivoting
+    (diag_pivot_thresh = 0) -- fast and exact for SPD matrices. It is only valid for
+    SPD input, so it is verified: the relative residual of a probe solve must be below
+    FACTOR_RESIDUAL_TOL and the factor finite. Otherwise SuperLU is re-run with its
+    default COLAMD ordering and partial pivoting, and the fallback is recorded.
+    Returns (solve, info)."""
+    a = a.tocsc()
+    n = a.shape[0]
+    probe = np.ones(n) if rhs_check is None else rhs_check
+    bnorm = float(np.linalg.norm(probe)) or 1.0
+    reason = None
+    try:
+        lu = spla.splu(a, permc_spec='MMD_AT_PLUS_A', diag_pivot_thresh=0.0, options=dict(SymmetricMode=True))
+        x = lu.solve(probe)
+        res = float(np.linalg.norm(a @ x - probe) / bnorm)
+        if not np.all(np.isfinite(x)) or not res < FACTOR_RESIDUAL_TOL:
+            reason = f'no-pivot symmetric LU rejected (relative residual {res:.3e})'
+    except RuntimeError as exc:  # exactly singular pivot
+        reason = f'no-pivot symmetric LU failed ({exc})'
+    if reason is None:
+        return lu.solve, dict(factor_nnz=lu.L.nnz + lu.U.nnz, ordering='MMD_AT_PLUS_A/no-pivot', fallback=None)
+    lu = spla.splu(a)  # COLAMD + partial pivoting
+    x = lu.solve(probe)
+    res = float(np.linalg.norm(a @ x - probe) / bnorm)
+    if not np.all(np.isfinite(x)) or not res < FACTOR_RESIDUAL_TOL:
+        raise ArithmeticError(f'{reason}; partial-pivot LU also failed (relative residual {res:.3e})')
+    return lu.solve, dict(factor_nnz=lu.L.nnz + lu.U.nnz, ordering='COLAMD/partial-pivot',
+                          fallback=reason + '; used COLAMD + partial pivoting')
+
+
+def check_pcg_applicable(a):
+    """Jacobi-PCG needs a symmetric matrix and an SPD preconditioner (positive diagonal).
+    The reduced passive operator of a connected network with Dirichlet terminals is SPD;
+    anything else is refused rather than iterated."""
+    asym = abs(a - a.T)
+    scale = float(abs(a).max()) or 1.0
+    if asym.nnz and float(asym.max()) > 1e-12 * scale:
+        raise ArithmeticError('PCG refused: operator is not symmetric')
+    if np.any(a.diagonal() <= 0):
+        raise ArithmeticError('PCG refused: non-positive diagonal (Jacobi preconditioner not SPD)')
 
 
 def solve_dirichlet(matrix, terminals, *, method='direct', rtol=1e-12, maxiter=None):
@@ -181,23 +230,21 @@ def solve_dirichlet(matrix, terminals, *, method='direct', rtol=1e-12, maxiter=N
     gff = matrix[free][:, free].tocsc() if method == 'direct' else matrix[free][:, free].tocsr()
     rhs = -(matrix[free][:, fixed_idx] @ vfix[fixed_idx])
     t['reduce'] = time.perf_counter() - t0
-    iterations = None; converged = True
+    iterations = None; converged = True; notes = []
     if len(free) == 0:
         x = np.zeros(0); t['factorise'] = t['solve'] = 0.0
     elif method == 'direct':
         t0 = time.perf_counter()
-        # SPD system: symmetric mode, minimum-degree ordering on A^T + A and no
-        # pivoting (diag_pivot_thresh = 0). With partial pivoting SuperLU's
-        # MMD_AT_PLUS_A ordering degrades badly (46.8 s vs 0.19 s at 40k nodes).
-        lu = spla.splu(gff, permc_spec='MMD_AT_PLUS_A', diag_pivot_thresh=0.0, options=dict(SymmetricMode=True))
+        solve, info = factorize_spd(gff)
         t['factorise'] = time.perf_counter() - t0
-        t['factor_nnz'] = float(lu.L.nnz + lu.U.nnz)
-        t0 = time.perf_counter(); x = lu.solve(rhs); t['solve'] = time.perf_counter() - t0
+        t['factor_nnz'] = float(info['factor_nnz'])
+        t0 = time.perf_counter(); x = solve(rhs); t['solve'] = time.perf_counter() - t0
+        if info['fallback']:
+            notes.append(info['fallback'])
     elif method == 'pcg':
         t0 = time.perf_counter()
+        check_pcg_applicable(gff)
         d = gff.diagonal()
-        if np.any(d <= 0):
-            raise ArithmeticError('Non-positive diagonal in reduced passive operator')
         precond = spla.LinearOperator(gff.shape, matvec=lambda r: r / d, dtype=float)
         t['factorise'] = time.perf_counter() - t0
         count = [0]
@@ -217,7 +264,7 @@ def solve_dirichlet(matrix, terminals, *, method='direct', rtol=1e-12, maxiter=N
     currents = {name: float(sum(injected[k] for k in set(nodes))) for name, (nodes, _) in terminals.items()}
     status = 'SOLVED' if converged else 'NOT_CONVERGED'
     return DirichletSolution(status, v, currents, method, converged, iterations, residual, len(free), int(gff.nnz),
-                             floating, floating_components, t, _peak_memory_bytes(), active)
+                             floating, floating_components, t, _peak_memory_bytes(), active, notes)
 
 
 def conservation(system, solution, terminal_names):

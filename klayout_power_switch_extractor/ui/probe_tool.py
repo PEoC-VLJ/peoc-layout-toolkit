@@ -1,8 +1,12 @@
-"""KLayout dialog for marker-probe passive resistance extraction (SA-002).
+"""KLayout dialog for marker-probe extraction (SA-002 passive, SA-003 MOSFET).
 
-Runs on the layout in the current view (read only), shows R_eff and the terminal
-current, draws an optional potential / sheet-current overlay with view markers
-(the layout is not changed) and exports the machine-readable result.
+Two explicit modes, never mixed:
+  * Passive interconnect resistance (bias-independent, 1 V normalisation).
+  * MOSFET on-resistance R_DS(on) (bias-dependent): official LVS fingers + PSP at the
+    entered operating point, coupled to the extracted metal/via network.
+Runs on the layout in the current view (read only), draws an optional potential /
+sheet-current overlay with view markers (the layout is not changed) and exports the
+machine-readable result.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -13,6 +17,7 @@ import pya
 
 from ..profiles.canonical import load_canonical, illustrative_stack
 from ..resistance.probe_extraction import extract_probe_resistance, ProbeSpec, to_json
+from ..resistance.mos_extraction import MosOnResistanceExtraction, MosSetup, NetBinding, SUPPORTED_CORNERS
 from .qtcompat import qt_get, qt_int, qt_str
 
 TECHNOLOGIES = [
@@ -50,10 +55,16 @@ class ProbeResistanceDialog(pya.QDialog):
         self.view = view or pya.LayoutView.current()
         self.extraction = None
         self.markers = []
-        self.setWindowTitle('Probe-to-probe resistance (SA-002)')
+        self.setWindowTitle('Probe resistance extraction: passive (SA-002) / MOSFET R_DS(on) (SA-003)')
+        self._mos_cache = None
         form = pya.QFormLayout()
         self.source = pya.QLabel(self._source_text())
         form.addRow('Layout', self.source)
+        self.mode = pya.QComboBox()
+        self.mode.addItem('Passive interconnect resistance (bias-independent)')
+        self.mode.addItem('MOSFET on-resistance R_DS(on) (bias-dependent, PSP)')
+        self.mode.currentIndexChanged = lambda *_: self._mode_changed()
+        form.addRow('Mode', self.mode)
         self.tech = pya.QComboBox()
         for label, _ in TECHNOLOGIES:
             self.tech.addItem(label)
@@ -61,8 +72,9 @@ class ProbeResistanceDialog(pya.QDialog):
         form.addRow('Technology', self.tech)
         self.marker_a = pya.QLineEdit('9000/0'); self.marker_b = pya.QLineEdit('9001/0')
         self.layer_a = pya.QComboBox(); self.layer_b = pya.QComboBox()
-        form.addRow('Probe A marker (V = 1 V)', self.marker_a); form.addRow('Probe A conductor', self.layer_a)
-        form.addRow('Probe B marker (V = 0 V)', self.marker_b); form.addRow('Probe B conductor', self.layer_b)
+        self.label_a = pya.QLabel('Probe A marker (V = 1 V)'); self.label_b = pya.QLabel('Probe B marker (V = 0 V)')
+        form.addRow(self.label_a, self.marker_a); form.addRow('  conductor', self.layer_a)
+        form.addRow(self.label_b, self.marker_b); form.addRow('  conductor', self.layer_b)
         self.mesh = pya.QDoubleSpinBox(); self.mesh.setDecimals(3); self.mesh.setRange(0.005, 10.0); self.mesh.setValue(0.2)
         self.mesh.setSuffix(' um'); form.addRow('Mesh size', self.mesh)
         self.solver = pya.QComboBox(); self.solver.addItem('direct (sparse LU)'); self.solver.addItem('pcg (Jacobi CG)')
@@ -76,6 +88,28 @@ class ProbeResistanceDialog(pya.QDialog):
             self.overlay.addItem(item)
         self.overlay.setCurrentIndex(1)
         form.addRow('Overlay', self.overlay)
+        # ---- MOSFET mode controls
+        self.mos_box = pya.QGroupBox('MOSFET operating point (official LVS devices + PSP; G/B are ideal bias nodes)')
+        mf = pya.QFormLayout(self.mos_box)
+        self.gate_mode = pya.QComboBox(); self.body_mode = pya.QComboBox()
+        for combo in (self.gate_mode, self.body_mode):
+            for item in ('marker -> LVS net', 'LVS net name', 'all recognised (assumption)'):
+                combo.addItem(item)
+        self.gate_ref = pya.QLineEdit('9002/0'); self.body_ref = pya.QLineEdit('9003/0')
+        mf.addRow('Gate binding', self.gate_mode); mf.addRow('  marker / net', self.gate_ref)
+        mf.addRow('Body binding', self.body_mode); mf.addRow('  marker / net', self.body_ref)
+        def spin(lo, hi, val, dec, suffix):
+            s = pya.QDoubleSpinBox(); s.setDecimals(dec); s.setRange(lo, hi); s.setValue(val); s.setSuffix(suffix); return s
+        self.vds = spin(-2.0, 2.0, 0.05, 4, ' V'); self.vgs = spin(-2.0, 2.0, 1.0, 3, ' V'); self.vbs = spin(-2.0, 2.0, 0.0, 3, ' V')
+        self.temp = spin(-60.0, 200.0, 27.0, 1, ' C')
+        mf.addRow('V_DS (external)', self.vds); mf.addRow('V_GS (external)', self.vgs); mf.addRow('V_BS (external)', self.vbs)
+        mf.addRow('Temperature', self.temp)
+        self.corner = pya.QComboBox()
+        for c in SUPPORTED_CORNERS:
+            self.corner.addItem(c)
+        mf.addRow('Process corner', self.corner)
+        self.segments = pya.QSpinBox(); self.segments.setRange(1, 16); self.segments.setValue(4)
+        mf.addRow('Width segments per finger', self.segments)
         self.output = pya.QPlainTextEdit(); self.output.setReadOnly(True); self.output.setMinimumHeight(260)
         self.output.setMinimumWidth(560)
         run = pya.QPushButton('Extract'); run.clicked = self.run
@@ -86,8 +120,9 @@ class ProbeResistanceDialog(pya.QDialog):
         for b in (run, export, clear, close):
             buttons.addWidget(b)
         box = pya.QVBoxLayout(self)
-        box.addLayout(form); box.addLayout(buttons); box.addWidget(self.output)
+        box.addLayout(form); box.addWidget(self.mos_box); box.addLayout(buttons); box.addWidget(self.output)
         self._fill_layers()
+        self._mode_changed()
 
     # -------------------------------------------------------------- helpers
     def _cellview(self):
@@ -104,6 +139,18 @@ class ProbeResistanceDialog(pya.QDialog):
             return f'{Path(cv.filename()).name or "(unsaved)"} - cell {cv.cell.name}'
         except Exception as exc:
             return str(exc)
+
+    def _mos(self):
+        return qt_int(self.mode, 'currentIndex') == 1
+
+    def _mode_changed(self):
+        mos = self._mos()
+        self.mos_box.setVisible(mos)
+        self.label_a.setText('Drain marker (external D)' if mos else 'Probe A marker (V = 1 V)')
+        self.label_b.setText('Source marker (external S, 0 V)' if mos else 'Probe B marker (V = 0 V)')
+        self.current.setEnabled(not mos); self.solver.setEnabled(not mos); self.common.setEnabled(not mos)
+        if mos and qt_get(self.mesh, 'value', 0.2) == 0.2:
+            self.mesh.setValue(0.3)
 
     def _fill_layers(self):
         stack = make_stack(TECHNOLOGIES[qt_int(self.tech, 'currentIndex')][1])
@@ -131,8 +178,90 @@ class ProbeResistanceDialog(pya.QDialog):
         if overlay is not None: self.overlay.setCurrentIndex(overlay)
         if allow_common is not None: self.common.setChecked(allow_common)
 
+    def set_mos_inputs(self, *, gate=None, body=None, vds=None, vgs=None, vbs=None, temperature=None, corner=None, segments=None):
+        """gate/body: (mode index, text). Programmatic set-up for the demonstration script."""
+        self.mode.setCurrentIndex(1); self._mode_changed()
+        if gate: self.gate_mode.setCurrentIndex(gate[0]); self.gate_ref.setText(gate[1])
+        if body: self.body_mode.setCurrentIndex(body[0]); self.body_ref.setText(body[1])
+        for w, v in ((self.vds, vds), (self.vgs, vgs), (self.vbs, vbs), (self.temp, temperature)):
+            if v is not None: w.setValue(v)
+        if corner: self.corner.setCurrentIndex(list(SUPPORTED_CORNERS).index(corner))
+        if segments: self.segments.setValue(segments)
+
+    def _binding(self, combo, edit):
+        i = qt_int(combo, 'currentIndex'); text = qt_str(edit).strip()
+        return [NetBinding('marker', marker=text), NetBinding('lvs_net', net=text), NetBinding('all_recognised')][i]
+
+    def run_mos(self):
+        import tempfile
+        cv = self._cellview()
+        path = cv.filename()
+        if not path or not Path(path).is_file():
+            raise RuntimeError('MOSFET mode runs the official LVS deck on the GDS file: save the layout first')
+        if cv.is_dirty():
+            raise RuntimeError('The view has unsaved edits; the official LVS reads the file on disk. Save first (the original GDS is never written by this tool).')
+        corner = list(SUPPORTED_CORNERS)[qt_int(self.corner, 'currentIndex')]
+        setup = MosSetup(drain=ProbeSpec(qt_str(self.marker_a).strip(), self._layer(self.layer_a)),
+                         source=ProbeSpec(qt_str(self.marker_b).strip(), self._layer(self.layer_b)),
+                         gate=self._binding(self.gate_mode, self.gate_ref), body=self._binding(self.body_mode, self.body_ref),
+                         corner=corner, temperature_c=float(qt_get(self.temp, 'value', 27.0)),
+                         mesh_size_um=float(qt_get(self.mesh, 'value', 0.3)), cell_name=cv.cell.name,
+                         width_segments=int(qt_get(self.segments, 'value', 4)))
+        key = (path, hashlib.sha256(Path(path).read_bytes()).hexdigest(), repr(setup), self._stack.profile_id, self._stack.value_set)
+        if self._mos_cache is None or self._mos_cache[0] != key:
+            x = MosOnResistanceExtraction(path, self._stack, setup, workdir=tempfile.mkdtemp(prefix='peoc_mos_'))
+            x.prepare()
+            self._mos_cache = (key, x)
+        x = self._mos_cache[1]
+        point = x.solve(float(qt_get(self.vds, 'value', 0.05)), float(qt_get(self.vgs, 'value', 1.0)), float(qt_get(self.vbs, 'value', 0.0)),
+                        keep_fields=True)
+        self.extraction = dict(schema='peoc.mos_gui_result/1', mode='MOSFET_ON_RESISTANCE', status=point['status'],
+                               prepare=x.prepared, point=point, fields=point.get('fields'),
+                               layout=dict(path=path, sha256=key[1], note='GDS read only'))
+        return self.mos_summary(x.prepared, point)
+
+    def mos_summary(self, prep, r):
+        lines = ['MODE: MOSFET on-resistance (bias-dependent; NOT a passive resistance)', f"Status: {r['status']}"]
+        b = r.get('bias', {})
+        lines.append(f"Bias: VDS = {b.get('VDS_v')} V, VGS = {b.get('VGS_v')} V, VBS = {b.get('VBS_v')} V (external, VS = 0)")
+        if r.get('R_DS_on_ohm') is not None:
+            e = r['external']['currents_into_network_a']
+            lines += [f"R_DS(on) = {r['R_DS_on_ohm']:.6g} ohm   (= (VD - VS) / ID)",
+                      f"I_D = {e['D'] * 1e3:.6g} mA, I_S = {e['S'] * 1e3:.6g} mA, I_G = {e['G']:.3e} A, I_B = {e['B']:.3e} A (into network)"]
+            eq = r['energy_equivalent_resistance_ohm']['components']
+            lines.append('Energy-equivalent R: ' + ', '.join(f'{k} {v:.4g}' for k, v in eq.items() if not k.startswith('metal_')) + ' ohm')
+            lines.append('  per metal layer: ' + ', '.join(f'{k[6:]} {v:.4g}' for k, v in eq.items() if k.startswith('metal_')) + ' ohm')
+            s = r['finger_current_statistics']
+            lines.append(f"Finger I_D: min {s['min_a'] * 1e3:.5g}, max {s['max_a'] * 1e3:.5g}, mean {s['mean_a'] * 1e3:.5g} mA, "
+                         f"std {s['std_a'] * 1e6:.4g} uA, spread {s['spread_relative'] * 100:.3g} %")
+            lines.append('Finger          ID [mA]    VDS [mV]   VGS [V]    VBS [mV]')
+            rows = r.get('finger_totals') or r['fingers']
+            for f in rows:
+                vds = f.get('vds_v_range', [f.get('vds_v')] * 2); vgs = f.get('vgs_v_range', [f.get('vgs_v')] * 2)
+                vbs = f.get('vbs_v_range', [f.get('vbs_v')] * 2)
+                lines.append(f"{f['device_id']:<14} {f['id_a'] * 1e3:9.5f}  {vds[0] * 1e3:8.4f}-{vds[1] * 1e3:.4f}  {vgs[0]:.5f}  {vbs[0] * 1e3:8.4f}")
+            lines.append(f"KCL {r['kcl']['max_relative']:.1e}, power balance {r['power']['balance_relative']:.1e}, "
+                         f"ngspice {r['simulator']['wall_s']:.2f} s, options {r['spice_options']}")
+            oc = r.get('on_state_check', {})
+            lines.append(f"On-state: {oc.get('criterion')}; min vgt {oc.get('min_vgt_v')}")
+        if prep.get('status') == 'PREPARED':
+            lines.append(f"Devices: {len(prep['fingers'])} LVS fingers, model {prep['fingers'][0]['model']}; gate -> {prep['gate']['net_name']} "
+                         f"({prep['gate']['mode']}), body -> {prep['body']['net_name']} ({prep['body']['mode']})")
+            n = prep['numerics']
+            lines.append(f"Network: {n['network_nodes']} nodes, {n['triangles']} triangles, {n['vias']} vias -> {n['reduction']['retained_ports']} ports (Schur)")
+            lines.append('Model boundary: ' + prep['model_boundary']['production'] + '. Excluded: ' + prep['model_boundary']['excluded'])
+        lines += [f"Note: {d}" for d in (r.get('diagnostics') or prep.get('diagnostics') or [])] + [f"Warning: {w}" for w in prep.get('warnings', [])]
+        return '\n'.join(lines)
+
     # -------------------------------------------------------------- actions
     def run(self):
+        if self._mos():
+            try:
+                self.output.setPlainText(self.run_mos())
+                self.draw_overlay()
+            except Exception as exc:
+                self.output.setPlainText(f'ERROR: {type(exc).__name__}: {exc}')
+            return
         try:
             cv = self._cellview()
             stack = self._stack
@@ -214,10 +343,14 @@ class ProbeResistanceDialog(pya.QDialog):
         if not self.extraction:
             return None
         if not path:
-            path = pya.QFileDialog.getSaveFileName(self, 'Export result', 'probe_resistance.json', 'JSON (*.json)')
+            name = 'mos_on_resistance.json' if self._mos() else 'probe_resistance.json'
+            path = pya.QFileDialog.getSaveFileName(self, 'Export result', name, 'JSON (*.json)')
         if path:
             to_json(self.extraction, path)
         return path
+
+    def clear_mos_cache(self):
+        self._mos_cache = None
 
 
 def show_dialog():
