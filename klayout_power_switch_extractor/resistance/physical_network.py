@@ -99,6 +99,10 @@ def electrical_config_from_profile(profile, connectivity_rules):
                   'validation':'Profile parameters require independent PDK/measurement verification'})
 
 
+def _round_ring(ring):
+    return [(round(float(x),12),round(float(y),12)) for x,y in ring]
+
+
 def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
                   drain: Electrode | ElectrodeGroup, mesh_size_um, *, extra_electrodes=None):
     """electrical={'layers': {'8/0': R_sq}, 'bridges': [...]}.
@@ -156,6 +160,10 @@ def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
         for n,xy in zip(ids,mesh.nodes): parent[n]=n;positions[n]=tuple(xy)
         for (u,v),g in mesh.edges.items(): raw_edges[(ids[u],ids[v])]=g
     def patch_nodes(layer,outer,holes=()):
+        # Mesh nodes are keyed by coordinates rounded to 12 decimals (conforming.py);
+        # round the patch the same way so a node on a patch vertex/edge is not missed
+        # (e.g. 3980000*1e-5 = 39.800000000000004 vs node 39.8). SA-003 fix.
+        outer=_round_ring(outer);holes=tuple(_round_ring(h) for h in holes)
         ids=[]
         for d,mesh,nodes in domain_nodes.values():
             if d.layer==layer:
