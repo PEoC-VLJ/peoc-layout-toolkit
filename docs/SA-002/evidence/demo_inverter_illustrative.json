@@ -1,0 +1,169 @@
+{
+  "schema": "peoc.probe_extraction/1",
+  "status": "OK",
+  "diagnostics": [
+    "A and B lie on the same conductor island."
+  ],
+  "warnings": [
+    "ILLUSTRATIVE technology values (GF180 Metal1 only; value from the unverified legacy profile, no spec table); result is a geometry/workflow test, not a physical extraction."
+  ],
+  "layout": {
+    "path": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/Examples/inverter.gds",
+    "sha256": "912ff0dce0b480f450c5162c4c6cc00f6a3bdd97be79c3c6a0e196505389ebe3",
+    "cell": "TOP",
+    "dbu_um": 0.001,
+    "hierarchy": "flattened read-only via recursive shape iterator",
+    "in_memory_edits": false,
+    "note": "Geometry read from the layout in the KLayout view; file on disk not modified."
+  },
+  "technology": {
+    "profile_id": "gf180mcu_illustrative",
+    "classification": "ILLUSTRATIVE",
+    "value_set": "illustrative",
+    "conductors": {
+      "Metal1": {
+        "gds": "34/0",
+        "sheet_resistance_ohm_sq": 0.06140350877192982,
+        "thickness_um": null,
+        "source": "ILLUSTRATIVE"
+      }
+    },
+    "cuts": {},
+    "provenance": {
+      "note": "GF180 Metal1 only; value from the unverified legacy profile, no spec table"
+    }
+  },
+  "configuration": {
+    "probe_a": {
+      "marker": "1000/0",
+      "layer": null
+    },
+    "probe_b": {
+      "marker": "1001/0",
+      "layer": null
+    },
+    "mesh_size_um": 0.1,
+    "method": "direct",
+    "allow_common_terminal": false,
+    "normalisation": {
+      "V_A": 1.0,
+      "V_B": 0.0
+    },
+    "excitation": null
+  },
+  "probes": {
+    "A": {
+      "name": "A",
+      "marker": "1000/0",
+      "layer": "Metal1",
+      "gds": "34/0",
+      "binding": "automatic (only overlapped conductor)",
+      "islands": [
+        3
+      ],
+      "marker_shapes": 1,
+      "overlapped_layers": [
+        "Metal1"
+      ],
+      "footprint_area_um2": 0.12605000000000002,
+      "marker_area_um2": 0.23520000000000005
+    },
+    "B": {
+      "name": "B",
+      "marker": "1001/0",
+      "layer": "Metal1",
+      "gds": "34/0",
+      "binding": "automatic (only overlapped conductor)",
+      "islands": [
+        3
+      ],
+      "marker_shapes": 1,
+      "overlapped_layers": [
+        "Metal1"
+      ],
+      "footprint_area_um2": 0.06860000000000001,
+      "marker_area_um2": 0.23030000000000006
+    }
+  },
+  "connectivity": {
+    "same_island": true,
+    "islands_in_probe_component": 1,
+    "islands_total": 4,
+    "cuts_total": 0,
+    "dangling_cuts": 0
+  },
+  "numerics": {
+    "method": "direct",
+    "converged": true,
+    "iterations": null,
+    "relative_residual": 4.886566236176088e-16,
+    "matrix_dim": 517,
+    "matrix_nnz": 3405,
+    "reduced_dim": 515,
+    "reduced_nnz": 3363,
+    "triangles": 1721,
+    "vias": 0,
+    "floating_nodes": 0,
+    "floating_components": 0,
+    "peak_memory_bytes": null
+  },
+  "conservation": {
+    "kcl_free_node_normalised": 3.1816011323749956e-15,
+    "terminal_imbalance_relative": 2.4021088549431215e-14,
+    "p_metal_w": 5.583216643106634,
+    "p_vias_w": 0.0,
+    "layer_power_w": {
+      "34/0": 5.583216643106634
+    },
+    "p_terminal_w": 5.583216643106482,
+    "power_balance_relative": 2.7202689681806213e-14
+  },
+  "footprint_check": {
+    "A": {
+      "boolean_area_um2": 0.12605000000000002,
+      "meshed_area_um2": 0.12605,
+      "relative_difference": 2.2019496720054668e-16
+    },
+    "B": {
+      "boolean_area_um2": 0.06860000000000001,
+      "meshed_area_um2": 0.06859999999999994,
+      "relative_difference": 1.0115005690826862e-15
+    }
+  },
+  "resistance": {
+    "R_eff_ohm": 0.17910822092756973,
+    "I_A_at_1V_A": 5.583216643106482,
+    "I_B_at_1V_A": -5.583216643106616,
+    "definition": "R_eff = (V_A - V_B) / I_A with V_A = 1 V, V_B = 0 V (normalisation)"
+  },
+  "fields": {
+    "scale_applied": 1.0,
+    "per_layer": {
+      "Metal1": {
+        "max_sheet_current_mA_per_um": 20821.76584655224,
+        "thickness_um": null,
+        "max_current_density_MA_per_cm2": null
+      }
+    },
+    "max_via_current_mA": null,
+    "note": "Peak values of a P1 field are mesh dependent near corners; EM limits apply with width conditions (see profile)."
+  },
+  "timings": {
+    "read_and_bind_s": 0.0003894000001309905,
+    "connectivity_s": 0.0001894999986689072,
+    "mesh_s": 0.27138380000178586,
+    "assembly_s": 0.001266100000066217,
+    "reduce_s": 0.00045369999861577526,
+    "factorise_s": 0.0011168000019097235,
+    "solve_s": 5.749999763793312e-05,
+    "total_s": 0.2765018999998574
+  },
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "1.26.1",
+    "scipy": "1.11.3",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+  },
+  "peak_memory_bytes": null
+}

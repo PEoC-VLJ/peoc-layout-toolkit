@@ -1,0 +1,864 @@
+{
+ "schema": "peoc.technology.canonical/1",
+ "profile_id": "ihp_sg13g2_spec_rev1p2",
+ "technology": "IHP SG13G2",
+ "canonical": true,
+ "source": {
+  "document": "SG13G2 Process Specification",
+  "revision": "1.2",
+  "date": "2023-12-20",
+  "publisher": "IHP",
+  "license": "Apache-2.0",
+  "pdk_repository": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+  "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+  "pdf_path": "ihp-sg13g2/libs.doc/doc/SG13G2_os_process_spec.pdf",
+  "pdf_sha256": "974d505886ee62932a50c52c22fbc290db4a70d8a7ce129c0ca8d7934aee160e",
+  "layer_map_path": "ihp-sg13g2/libs.tech/klayout/tech/sg13g2.lyp (drawing purposes)",
+  "layer_map_sha256": "c9fd698498f3f798c2d3dc40f1aa0e0fcf646bd0a6e9e7522a008200487d5222"
+ },
+ "reference_conditions": {
+  "temperature_K": 300,
+  "temperature_C": 27,
+  "note": "Spec section 2: measurements at T0 = 27 C (300 K); TCs fitted over -40..125 C. Sheet resistance: single- and multi-stripe structures (A.i). Via/contact: contact chains at 1 V."
+ },
+ "usage_rules": {
+  "nominal": "target",
+  "bounds": "min/max are specification limits, used only as bounds. They are not statistical distributions and not correlated process corners.",
+  "sheet_conductance": "The FEM uses sheet resistance directly (G_e = A_e/R_sheet * B^T B). Thickness is NOT used to correct sheet conductance; it is recorded for current density (J = K/t) and geometry only.",
+  "line_width_delta": "Recorded, not applied by the SA-002 solver (drawn geometry is meshed).",
+  "temperature": "Values are at 27 C. TC1 recorded; the SA-002 solver does not apply temperature scaling."
+ },
+ "conductors": {
+  "Metal1": {
+   "gds": "8/0",
+   "sheet_resistance": {
+    "spec_name": "RSMET1",
+    "unit": "ohm/sq",
+    "min": 0.085,
+    "target": 0.11,
+    "max": 0.135,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "line_width_delta": {
+    "spec_name": "DWMET1",
+    "unit": "nm",
+    "min": -64,
+    "target": -24,
+    "max": 16,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "tc1": {
+    "spec_name": "TC1RSMET1",
+    "unit": "ppm/K",
+    "target": 3400,
+    "reference_temperature_K": 300,
+    "valid_range_C": [
+     -40,
+     125
+    ],
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.af"
+   },
+   "thickness": {
+    "spec_name": "TMET1",
+    "unit": "nm",
+    "min": null,
+    "target": 420,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.ag"
+   },
+   "dielectric_below": {
+    "spec_name": "TILD0",
+    "unit": "nm",
+    "min": null,
+    "target": 640,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.w, A.ag"
+   },
+   "elevation_um": {
+    "bottom": 0.64,
+    "top": 1.06,
+    "basis": "DERIVED: cumulative sum of target TILD/TMET/TTM thicknesses (2.16) above the Activ surface, planar stack assumed. Not a published elevation."
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "IMAXM1",
+      "kind": "current_per_line",
+      "unit": "mA",
+      "max": 0.36,
+      "applies_when": "drawn width 0.16-0.36 um"
+     },
+     {
+      "spec_name": "JMAXM1",
+      "kind": "current_per_width",
+      "unit": "mA/um",
+      "max": 1.0,
+      "applies_when": "drawn width > 0.36 um"
+     }
+    ],
+    "conditions": "< 0.01% failures after 11 years at 105 C (2.15, A.v); DC; no temperature derating given",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "Metal2": {
+   "gds": "10/0",
+   "sheet_resistance": {
+    "spec_name": "RSMET2",
+    "unit": "ohm/sq",
+    "min": 0.073,
+    "target": 0.088,
+    "max": 0.103,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "line_width_delta": {
+    "spec_name": "DWMET2",
+    "unit": "nm",
+    "min": -56,
+    "target": -16,
+    "max": 24,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "tc1": {
+    "spec_name": "TC1RSMET2",
+    "unit": "ppm/K",
+    "target": 3500,
+    "reference_temperature_K": 300,
+    "valid_range_C": [
+     -40,
+     125
+    ],
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.af"
+   },
+   "thickness": {
+    "spec_name": "TMET2",
+    "unit": "nm",
+    "min": null,
+    "target": 490,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.ag"
+   },
+   "dielectric_below": {
+    "spec_name": "TILD1",
+    "unit": "nm",
+    "min": null,
+    "target": 540,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.w, A.ag"
+   },
+   "elevation_um": {
+    "bottom": 1.6,
+    "top": 2.09,
+    "basis": "DERIVED: cumulative sum of target TILD/TMET/TTM thicknesses (2.16) above the Activ surface, planar stack assumed. Not a published elevation."
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "IMAXM2",
+      "kind": "current_per_line",
+      "unit": "mA",
+      "max": 0.6,
+      "applies_when": "drawn width 0.2-0.3 um"
+     },
+     {
+      "spec_name": "JMAXM2",
+      "kind": "current_per_width",
+      "unit": "mA/um",
+      "max": 2.0,
+      "applies_when": "drawn width > 0.3 um"
+     }
+    ],
+    "conditions": "< 0.01% failures after 11 years at 105 C (2.15, A.v); DC; no temperature derating given",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "Metal3": {
+   "gds": "30/0",
+   "sheet_resistance": {
+    "spec_name": "RSMET3",
+    "unit": "ohm/sq",
+    "min": 0.073,
+    "target": 0.088,
+    "max": 0.103,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "line_width_delta": {
+    "spec_name": "DWMET3",
+    "unit": "nm",
+    "min": -56,
+    "target": -16,
+    "max": 24,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "tc1": {
+    "spec_name": "TC1RSMET3",
+    "unit": "ppm/K",
+    "target": 3500,
+    "reference_temperature_K": 300,
+    "valid_range_C": [
+     -40,
+     125
+    ],
+    "section": "2.13",
+    "page": 15,
+    "measurement_condition": "A.af"
+   },
+   "thickness": {
+    "spec_name": "TMET3",
+    "unit": "nm",
+    "min": null,
+    "target": 490,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.ag"
+   },
+   "dielectric_below": {
+    "spec_name": "TILD2",
+    "unit": "nm",
+    "min": null,
+    "target": 540,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.w, A.ag"
+   },
+   "elevation_um": {
+    "bottom": 2.63,
+    "top": 3.12,
+    "basis": "DERIVED: cumulative sum of target TILD/TMET/TTM thicknesses (2.16) above the Activ surface, planar stack assumed. Not a published elevation."
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "IMAXM3",
+      "kind": "current_per_line",
+      "unit": "mA",
+      "max": 0.6,
+      "applies_when": "drawn width 0.2-0.3 um"
+     },
+     {
+      "spec_name": "JMAXM3",
+      "kind": "current_per_width",
+      "unit": "mA/um",
+      "max": 2.0,
+      "applies_when": "drawn width > 0.3 um"
+     }
+    ],
+    "conditions": "< 0.01% failures after 11 years at 105 C (2.15, A.v); DC; no temperature derating given",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "Metal4": {
+   "gds": "50/0",
+   "sheet_resistance": {
+    "spec_name": "RSMET4",
+    "unit": "ohm/sq",
+    "min": 0.073,
+    "target": 0.088,
+    "max": 0.103,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "line_width_delta": {
+    "spec_name": "DWMET4",
+    "unit": "nm",
+    "min": -56,
+    "target": -16,
+    "max": 24,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "tc1": {
+    "spec_name": "TC1RSMET4",
+    "unit": "ppm/K",
+    "target": 3500,
+    "reference_temperature_K": 300,
+    "valid_range_C": [
+     -40,
+     125
+    ],
+    "section": "2.13",
+    "page": 15,
+    "measurement_condition": "A.af"
+   },
+   "thickness": {
+    "spec_name": "TMET4",
+    "unit": "nm",
+    "min": null,
+    "target": 490,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.ag"
+   },
+   "dielectric_below": {
+    "spec_name": "TILD3",
+    "unit": "nm",
+    "min": null,
+    "target": 540,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.w, A.ag"
+   },
+   "elevation_um": {
+    "bottom": 3.66,
+    "top": 4.15,
+    "basis": "DERIVED: cumulative sum of target TILD/TMET/TTM thicknesses (2.16) above the Activ surface, planar stack assumed. Not a published elevation."
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "IMAXM4",
+      "kind": "current_per_line",
+      "unit": "mA",
+      "max": 0.6,
+      "applies_when": "drawn width 0.2-0.3 um"
+     },
+     {
+      "spec_name": "JMAXM4",
+      "kind": "current_per_width",
+      "unit": "mA/um",
+      "max": 2.0,
+      "applies_when": "drawn width > 0.3 um"
+     }
+    ],
+    "conditions": "< 0.01% failures after 11 years at 105 C (2.15, A.v); DC; no temperature derating given",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "Metal5": {
+   "gds": "67/0",
+   "sheet_resistance": {
+    "spec_name": "RSMET5",
+    "unit": "ohm/sq",
+    "min": 0.073,
+    "target": 0.088,
+    "max": 0.103,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "line_width_delta": {
+    "spec_name": "DWMET5",
+    "unit": "nm",
+    "min": -50,
+    "target": -20,
+    "max": 34,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "tc1": {
+    "spec_name": "TC1RSMET5",
+    "unit": "ppm/K",
+    "target": 3500,
+    "reference_temperature_K": 300,
+    "valid_range_C": [
+     -40,
+     125
+    ],
+    "section": "2.13",
+    "page": 15,
+    "measurement_condition": "A.af"
+   },
+   "thickness": {
+    "spec_name": "TMET5",
+    "unit": "nm",
+    "min": null,
+    "target": 490,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.ag"
+   },
+   "dielectric_below": {
+    "spec_name": "TILD4",
+    "unit": "nm",
+    "min": null,
+    "target": 540,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.w, A.ag"
+   },
+   "elevation_um": {
+    "bottom": 4.69,
+    "top": 5.18,
+    "basis": "DERIVED: cumulative sum of target TILD/TMET/TTM thicknesses (2.16) above the Activ surface, planar stack assumed. Not a published elevation."
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "IMAXM5",
+      "kind": "current_per_line",
+      "unit": "mA",
+      "max": 0.6,
+      "applies_when": "drawn width 0.2-0.3 um"
+     },
+     {
+      "spec_name": "JMAXM5",
+      "kind": "current_per_width",
+      "unit": "mA/um",
+      "max": 2.0,
+      "applies_when": "drawn width > 0.3 um"
+     }
+    ],
+    "conditions": "< 0.01% failures after 11 years at 105 C (2.15, A.v); DC; no temperature derating given",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "TopMetal1": {
+   "gds": "126/0",
+   "sheet_resistance": {
+    "spec_name": "RSTM1",
+    "unit": "ohm/sq",
+    "min": 0.015,
+    "target": 0.018,
+    "max": 0.021,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "line_width_delta": {
+    "spec_name": "DWTM1",
+    "unit": "nm",
+    "min": -300,
+    "target": -100,
+    "max": 100,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "tc1": {
+    "spec_name": "TC1RSTM1",
+    "unit": "ppm/K",
+    "target": 3700,
+    "reference_temperature_K": 300,
+    "valid_range_C": [
+     -40,
+     125
+    ],
+    "section": "2.13",
+    "page": 15,
+    "measurement_condition": "A.af"
+   },
+   "thickness": {
+    "spec_name": "TTM1",
+    "unit": "nm",
+    "min": null,
+    "target": 2000,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.ag"
+   },
+   "dielectric_below": {
+    "spec_name": "TILDTM1",
+    "unit": "nm",
+    "min": null,
+    "target": 850,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.w, A.ag"
+   },
+   "elevation_um": {
+    "bottom": 6.03,
+    "top": 8.03,
+    "basis": "DERIVED: cumulative sum of target TILD/TMET/TTM thicknesses (2.16) above the Activ surface, planar stack assumed. Not a published elevation."
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "JMAXM6",
+      "kind": "current_per_width",
+      "unit": "mA/um",
+      "max": 15.0,
+      "applies_when": "no width condition stated"
+     }
+    ],
+    "conditions": "< 0.01% failures after 11 years at 105 C (2.15, A.v); DC; no temperature derating given",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "TopMetal2": {
+   "gds": "134/0",
+   "sheet_resistance": {
+    "spec_name": "RSTM2",
+    "unit": "ohm/sq",
+    "min": 0.0075,
+    "target": 0.011,
+    "max": 0.0145,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "line_width_delta": {
+    "spec_name": "DWTM2",
+    "unit": "nm",
+    "min": -340,
+    "target": -140,
+    "max": 140,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "A.i"
+   },
+   "tc1": {
+    "spec_name": "TC1RSTM2",
+    "unit": "ppm/K",
+    "target": 3800,
+    "reference_temperature_K": 300,
+    "valid_range_C": [
+     -40,
+     125
+    ],
+    "section": "2.13",
+    "page": 15,
+    "measurement_condition": "A.af"
+   },
+   "thickness": {
+    "spec_name": "TTM2",
+    "unit": "nm",
+    "min": null,
+    "target": 3000,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.ag"
+   },
+   "dielectric_below": {
+    "spec_name": "TILTM2",
+    "unit": "nm",
+    "min": null,
+    "target": 2800,
+    "max": null,
+    "section": "2.16",
+    "page": 17,
+    "measurement_condition": "A.w, A.ag"
+   },
+   "elevation_um": {
+    "bottom": 10.83,
+    "top": 13.83,
+    "basis": "DERIVED: cumulative sum of target TILD/TMET/TTM thicknesses (2.16) above the Activ surface, planar stack assumed. Not a published elevation."
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "JMAXM7",
+      "kind": "current_per_width",
+      "unit": "mA/um",
+      "max": 16.0,
+      "applies_when": "no width condition stated"
+     }
+    ],
+    "conditions": "< 0.01% failures after 11 years at 105 C (2.15, A.v); DC; no temperature derating given",
+    "section": "2.15",
+    "page": 16
+   }
+  }
+ },
+ "cuts": {
+  "Via1": {
+   "gds": "19/0",
+   "lower": "Metal1",
+   "upper": "Metal2",
+   "resistance_per_cut": {
+    "spec_name": "RVIA1",
+    "unit": "ohm/cut",
+    "min": 5,
+    "target": 9,
+    "max": 20,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V",
+    "comment": "103840 contact chain; applies to the standard cut used in the chain"
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "JMAXVIA1",
+      "kind": "current_per_cut",
+      "unit": "mA",
+      "max": 0.4,
+      "applies_when": "per cut"
+     }
+    ],
+    "conditions": "11 years at 105 C (2.15, A.v)",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "Via2": {
+   "gds": "29/0",
+   "lower": "Metal2",
+   "upper": "Metal3",
+   "resistance_per_cut": {
+    "spec_name": "RVIA2",
+    "unit": "ohm/cut",
+    "min": 5,
+    "target": 9,
+    "max": 20,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V",
+    "comment": "103840 contact chain; applies to the standard cut used in the chain"
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "JMAXVIA2",
+      "kind": "current_per_cut",
+      "unit": "mA",
+      "max": 0.4,
+      "applies_when": "per cut"
+     }
+    ],
+    "conditions": "11 years at 105 C (2.15, A.v)",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "Via3": {
+   "gds": "49/0",
+   "lower": "Metal3",
+   "upper": "Metal4",
+   "resistance_per_cut": {
+    "spec_name": "RVIA3",
+    "unit": "ohm/cut",
+    "min": 5,
+    "target": 9,
+    "max": 20,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V",
+    "comment": "103840 contact chain; applies to the standard cut used in the chain"
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "JMAXVIA3",
+      "kind": "current_per_cut",
+      "unit": "mA",
+      "max": 0.4,
+      "applies_when": "per cut"
+     }
+    ],
+    "conditions": "11 years at 105 C (2.15, A.v)",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "Via4": {
+   "gds": "66/0",
+   "lower": "Metal4",
+   "upper": "Metal5",
+   "resistance_per_cut": {
+    "spec_name": "RVIA4",
+    "unit": "ohm/cut",
+    "min": 5,
+    "target": 9,
+    "max": 20,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V",
+    "comment": "103840 contact chain; applies to the standard cut used in the chain"
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "JMAXVIA4",
+      "kind": "current_per_cut",
+      "unit": "mA",
+      "max": 0.4,
+      "applies_when": "per cut"
+     }
+    ],
+    "conditions": "11 years at 105 C (2.15, A.v)",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "TopVia1": {
+   "gds": "125/0",
+   "lower": "Metal5",
+   "upper": "TopMetal1",
+   "resistance_per_cut": {
+    "spec_name": "RTV1",
+    "unit": "ohm/cut",
+    "min": 1,
+    "target": 2.2,
+    "max": 4,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V",
+    "comment": "3276 contact chain; applies to the standard cut used in the chain"
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "JMAXTVIA1",
+      "kind": "current_per_cut",
+      "unit": "mA",
+      "max": 1.4,
+      "applies_when": "per cut"
+     }
+    ],
+    "conditions": "11 years at 105 C (2.15, A.v)",
+    "section": "2.15",
+    "page": 16
+   }
+  },
+  "TopVia2": {
+   "gds": "133/0",
+   "lower": "TopMetal1",
+   "upper": "TopMetal2",
+   "resistance_per_cut": {
+    "spec_name": "RTV2",
+    "unit": "ohm/cut",
+    "min": 0.5,
+    "target": 1.1,
+    "max": 2.2,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V",
+    "comment": "1140 contact chain; applies to the standard cut used in the chain"
+   },
+   "electromigration": {
+    "limits": [
+     {
+      "spec_name": "JMAXTVIA2",
+      "kind": "current_per_cut",
+      "unit": "mA",
+      "max": 10,
+      "applies_when": "per cut"
+     }
+    ],
+    "conditions": "11 years at 105 C (2.15, A.v)",
+    "section": "2.15",
+    "page": 16
+   }
+  }
+ },
+ "semiconductor_recorded_only": {
+  "status": "RECORDED ONLY. Not used by the passive solver and not coupled to PSP in SA-002.",
+  "layers": {
+   "Activ": "1/0",
+   "GatPoly": "5/0",
+   "Cont": "6/0"
+  },
+  "contact_resistance": [
+   {
+    "spec_name": "RCM1NSD",
+    "unit": "ohm/cut",
+    "min": 8,
+    "target": 17,
+    "max": 22,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V"
+   },
+   {
+    "spec_name": "RCM1PSD",
+    "unit": "ohm/cut",
+    "min": 8,
+    "target": 17,
+    "max": 22,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V"
+   },
+   {
+    "spec_name": "RCM1NPLY",
+    "unit": "ohm/cut",
+    "min": 8,
+    "target": 15,
+    "max": 20,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V"
+   },
+   {
+    "spec_name": "RCM1PPLY",
+    "unit": "ohm/cut",
+    "min": 8,
+    "target": 15,
+    "max": 20,
+    "section": "2.14",
+    "page": 15,
+    "measurement_condition": "V = 1 V"
+   }
+  ],
+  "sheet_resistance": [
+   {
+    "spec_name": "RSNSD0",
+    "unit": "ohm/sq",
+    "min": 55,
+    "target": 67,
+    "max": 79,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "unsalicided nSD-Activ"
+   },
+   {
+    "spec_name": "RSPSD0",
+    "unit": "ohm/sq",
+    "min": 69,
+    "target": 79,
+    "max": 89,
+    "section": "2.13",
+    "page": 14,
+    "measurement_condition": "unsalicided pSD-Activ"
+   }
+  ],
+  "contact_em": {
+   "spec_name": "JMAXCNT",
+   "unit": "mA/cut",
+   "max": 0.3,
+   "section": "2.15",
+   "page": 16
+  }
+ },
+ "missing_parameters": [
+  "TC2 (second-order temperature coefficient) for all metals: not given in Rev. 1.2.",
+  "Temperature coefficients of via, TopVia and contact resistance: not given.",
+  "Min/max for metal and dielectric thicknesses: only targets given (2.16).",
+  "Absolute layer elevations: not published; derived from stacked target thicknesses (planar assumption).",
+  "Via resistance for non-standard cut sizes or merged cut shapes: only the per-cut value of the standard chain cut is given.",
+  "Current-density temperature derating (values only at 105 C / 11 years).",
+  "Metal1 EM limit for drawn width < 0.16 um and Metal2-5 for width < 0.2 um: not given.",
+  "Salicided Activ sheet resistance: not given (only unsalicided RSNSD0/RSPSD0)."
+ ]
+}

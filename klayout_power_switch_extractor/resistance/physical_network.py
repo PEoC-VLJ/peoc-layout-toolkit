@@ -222,10 +222,15 @@ def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
     return ResistiveNetwork(edges,{find(n) for n in parent},find(s),find(d),meshes,provenance,locations,ports,maps)
 
 
-def solve_network(network, voltage_v=1.0):
+def solve_network(network, voltage_v=1.0, solver='sparse-direct'):
+    """Passive two-terminal solve. solver: 'sparse-direct' (default, SA-002),
+    'sparse-pcg', or 'legacy-cg' (the original pure-Python Jacobi-CG, kept as a
+    cross-check)."""
     if not math.isfinite(voltage_v) or voltage_v<=0: raise ValueError('voltage_v must be positive and finite')
     if network.source==network.drain:
         return PassiveExtractionResult('SHORT',0.0,math.inf,math.inf,0.0,0.0,network.provenance)
+    if solver!='legacy-cg':
+        return _solve_network_sparse(network,voltage_v,'direct' if solver=='sparse-direct' else 'pcg')
     adjacency={n:[] for n in network.nodes}
     for (u,v),g in network.edges.items():
         if not math.isfinite(g): raise ValueError('Nonfinite network conductance')
@@ -248,6 +253,33 @@ def solve_network(network, voltage_v=1.0):
     if kcl>1e-6 or power_error>1e-6: raise ArithmeticError('KCL/power balance tolerance failed')
     return PassiveExtractionResult('CONNECTED_PASSIVE',voltage_v/injected,injected,p,kcl,power_error,
         {**network.provenance,'iterations':iters,'floating_nodes_excluded':len(network.nodes)-len(reached)},volts)
+
+
+def _solve_network_sparse(network, voltage_v, method):
+    import numpy as np
+    from .sparse_fem import matrix_from_edges, solve_dirichlet
+    for g in network.edges.values():
+        if not math.isfinite(g): raise ValueError('Nonfinite network conductance')
+    # network.edges is exactly the assembled FEM + via operator (cotangent form of
+    # (A_e/R_s) B^T B); the element-level COO assembly is sparse_fem.assemble_network.
+    matrix,ids,index=matrix_from_edges(network)
+    sol=solve_dirichlet(matrix,{'D':([index[network.drain]],voltage_v),'S':([index[network.source]],0.0)},method=method,rtol=1e-12)
+    if sol.status=='OPEN':
+        return PassiveExtractionResult('OPEN',math.inf,0.0,0.0,0.0,0.0,network.provenance)
+    if not sol.converged: raise ArithmeticError(f'Sparse {method} solve did not converge')
+    injected=sol.terminal_currents['D']
+    if injected<=0: raise ArithmeticError('Nonpositive conducted current')
+    v=np.where(sol.active,sol.potentials,0.0);res=matrix@v
+    free=[k for k in np.where(sol.active)[0] if ids[k] not in (network.source,network.drain)]
+    error=float(np.max(np.abs(res[free]))) if free else 0.0
+    kcl=max(error,abs(injected+sol.terminal_currents['S']))/injected
+    p=float(v@res)
+    power_error=abs(p-voltage_v*injected)/(voltage_v*injected)
+    if kcl>1e-6 or power_error>1e-6: raise ArithmeticError('KCL/power balance tolerance failed')
+    volts={int(ids[k]):float(sol.potentials[k]) for k in np.where(sol.active)[0]}
+    return PassiveExtractionResult('CONNECTED_PASSIVE',voltage_v/injected,injected,p,kcl,power_error,
+        {**network.provenance,'solver':f'sparse-{method}','iterations':sol.iterations,'relative_residual':sol.relative_residual,
+         'floating_nodes_excluded':sol.floating_nodes},volts)
 
 
 def extract_passive_resistance(layout_input, electrical, source, drain, *, cell_name=None,mesh_size_um=1.0,voltage_v=1.0):

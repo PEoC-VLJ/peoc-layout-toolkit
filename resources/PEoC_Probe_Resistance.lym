@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>Probe-to-probe resistance (SA-002)</description>
+ <version/>
+ <category>pymacros</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>false</autorun>
+ <autorun-early>false</autorun-early>
+ <priority>0</priority>
+ <shortcut/>
+ <show-in-menu>true</show-in-menu>
+ <group-name/>
+ <menu-path>tools_menu.end</menu-path>
+ <interpreter>python</interpreter>
+ <dsl-interpreter-name/>
+ <text># Opens the SA-002 marker-probe resistance dialog for the layout in the current view.
+import os, sys
+from pathlib import Path
+_here = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
+_repo = _here.parent if (_here.parent / "pyproject.toml").is_file() else Path(os.environ.get("PEOC_REPO", _here))
+if str(_repo) not in sys.path:
+    sys.path.insert(0, str(_repo))
+from klayout_power_switch_extractor.ui.probe_tool import show_dialog
+_peoc_probe_dialog = show_dialog()
+</text>
+</klayout-macro>
