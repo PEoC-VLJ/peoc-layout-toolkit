@@ -1,0 +1,60 @@
+{
+  "electrical": {
+    "layers": {
+      "8/0": 0.1,
+      "10/0": 0.1
+    },
+    "bridges": [
+      {
+        "cut": "19/0",
+        "lower": "8/0",
+        "upper": "10/0",
+        "resistance_ohm_per_cut": 3.0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "source_no_vias",
+      "file": "source_no_vias.gds",
+      "sha256": "90e8902223c1c4dcba957ea0bd0d62c5a20a4bf0b8cb452fed41d78e38d1a59b",
+      "source_vias": 0,
+      "bypass": false,
+      "status": "OPEN",
+      "passive_resistance_ohm": null,
+      "connected_cut_count": 3,
+      "kcl_relative_error": 0.0,
+      "power_relative_error": 0.0,
+      "terminal_ron_ohm": null,
+      "classification": "constructed_metal_only_regression_not_experimental"
+    },
+    {
+      "name": "source_three_vias",
+      "file": "source_three_vias.gds",
+      "sha256": "8de7f251272fda6e95a576ac4166b71c6f40a9eb45f2df000f30a4f1f96e112c",
+      "source_vias": 3,
+      "bypass": false,
+      "status": "OPEN",
+      "passive_resistance_ohm": null,
+      "connected_cut_count": 6,
+      "kcl_relative_error": 0.0,
+      "power_relative_error": 0.0,
+      "terminal_ron_ohm": null,
+      "classification": "constructed_metal_only_regression_not_experimental"
+    },
+    {
+      "name": "metal_bypass",
+      "file": "metal_bypass.gds",
+      "sha256": "686b83660cbdcb6534926a3614ea47108dce1a2ec45b0c70aa5ee9e8bad90fcf",
+      "source_vias": 3,
+      "bypass": true,
+      "status": "CONNECTED_PASSIVE",
+      "passive_resistance_ohm": 3.215055804118582,
+      "connected_cut_count": 6,
+      "kcl_relative_error": 2.1351487568580813e-12,
+      "power_relative_error": 2.8555431833497575e-15,
+      "terminal_ron_ohm": null,
+      "classification": "constructed_metal_only_regression_not_experimental"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+! TEST EXCERPT: ONLY 3 BIAS SLICES, 3 VDS SAMPLES EACH.
+! Numerical values reproduced from IHP Open PDK S542_1 source for parser regression testing.
+BEGIN_HEADER
+ ICCAP_VALUES
+  MAIN.W "5.000u"
+  MAIN.L "130.0n"
+  MAIN.NF "1.000"
+  MODULE "S542"
+END_HEADER
+BEGIN_DB
+ ICCAP_VAR vg         0.918
+ ICCAP_VAR vb         0
+ ICCAP_VAR vs         0
+ #vd id ig ib is
+ 0 6.035e-07 9.328e-11 1.74e-12 -2.4518e-07
+ 0.05 0.00023428 8.254e-11 1.16e-12 -0.00023388
+ 0.1 0.00042754 7.372e-11 1.26e-12 -0.0004271
+END_DB
+BEGIN_DB
+ ICCAP_VAR vg         1.134
+ ICCAP_VAR vb         0
+ ICCAP_VAR vs         0
+ #vd id ig ib is
+ 0 5.396e-07 2.4654e-10 2.42e-12 -4.676e-08
+ 0.05 0.00034058 2.2332e-10 3e-13 -0.00034018
+ 0.1 0.00064088 2.0312e-10 2.48e-12 -0.0006405
+END_DB
+BEGIN_DB
+ ICCAP_VAR vg         1.35
+ ICCAP_VAR vb         0
+ ICCAP_VAR vs         0
+ #vd id ig ib is
+ 0 6.504e-07 5.467e-10 1.86e-12 -1.436e-08
+ 0.05 0.00041992 5.0398e-10 8e-14 -0.00041956
+ 0.1 0.0008036 4.666e-10 4.6e-13 -0.00080326
+END_DB

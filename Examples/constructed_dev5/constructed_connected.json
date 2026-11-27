@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "gds": "constructed_five_source_vias.gds",
+  "technology_profile": "../../klayout_power_switch_extractor/profiles/data/ihp_sg13g2_reference_v0204.json",
+  "top_cell": "TOP",
+  "expected_devices": 10,
+  "mesh_target_um": 0.3,
+  "corner": "mos_tt",
+  "temperature_c": 27.0,
+  "bias_v": {
+    "S": 0.0,
+    "D": 0.05
+  },
+  "terminal_access_policy": "ideal_equipotential_contact_union",
+  "ideal_excitations": {
+    "G": {
+      "kind": "ideal_lvs_net_bias_not_physical_metal",
+      "voltage_v": 1.0
+    },
+    "B": {
+      "kind": "ideal_lvs_net_bias_not_physical_metal",
+      "voltage_v": 0.0
+    }
+  },
+  "external_contacts": {
+    "S": {
+      "layer": "10/0",
+      "polygon_um": [
+        [
+          -1.5,
+          -0.8
+        ],
+        [
+          -1.25,
+          -0.8
+        ],
+        [
+          -1.25,
+          -0.6
+        ],
+        [
+          -1.5,
+          -0.6
+        ]
+      ]
+    },
+    "D": {
+      "layer": "10/0",
+      "polygon_um": [
+        [
+          -5.6,
+          -0.8
+        ],
+        [
+          -5.4,
+          -0.8
+        ],
+        [
+          -5.4,
+          -0.6
+        ],
+        [
+          -5.6,
+          -0.6
+        ]
+      ]
+    }
+  },
+  "classification": "CONSTRUCTED five-via and landing-pad modification; NOT the missing authentic three-via experiment"
+}

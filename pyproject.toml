@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "klayout-power-switch-extractor"
+version = "0.4.0.dev6"
+description = "Research toolkit for real-layout passive resistance and empirical MOS education."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "klayout>=0.30.12,<0.31",
+    "scipy>=1.10,<2",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0",
+]
+
+[tool.setuptools]
+py-modules = ["peoc_toolkit_3d", "peoc_toolkit_3d_geometry", "peoc_toolkit_3d_math", "peoc_toolkit_app", "peoc_toolkit_connectivity", "peoc_toolkit_connectivity_ui", "peoc_toolkit_core", "peoc_toolkit_device", "peoc_toolkit_device_ui", "peoc_toolkit_geometry_audit", "peoc_toolkit_guide", "peoc_toolkit_i18n", "peoc_toolkit_navigation", "peoc_toolkit_physics", "peoc_toolkit_profile_ui", "peoc_toolkit_profiles", "peoc_toolkit_qtcompat", "peoc_toolkit_resistance", "peoc_toolkit_resistance_ui", "peoc_toolkit_technology_guard", "peoc_toolkit_tools_ui", "peoc_toolkit_xsection", "peoc_toolkit_xsection_ui"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+"klayout_power_switch_extractor" = "klayout_power_switch_extractor"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["klayout_power_switch_extractor*"]
+
+[tool.setuptools.package-data]
+klayout_power_switch_extractor = [
+    "profiles/data/*.json",
+    "klayout_power_switch_extractor.lym",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src", "klayout_power_switch_extractor", "tools/packaging", "tools/install", "tools/cli"]
+testpaths = ["Testing", "tests"]

@@ -1,0 +1,10 @@
+* OSDI must be loaded before sourcing the coupled circuit
+.control
+pre_osdi psp103.osdi
+source coupled.cir
+op
+set filetype=ascii
+write operating_point.raw all
+quit
+.endc
+.end

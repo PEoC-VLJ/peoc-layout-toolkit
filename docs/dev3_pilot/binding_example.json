@@ -1,0 +1,110 @@
+{
+  "status": "LVS_BOUND_DECK_PREPARED_PSP_EXECUTION_BLOCKED",
+  "preparation": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "availability": {
+      "available": false,
+      "missing": [
+        "hash-pinned ngspice executable",
+        "exact ngspice version",
+        "PSP103 OSDI binary with reviewed build provenance",
+        "hash-pinned OSDI compiler/source/ABI build manifest"
+      ],
+      "terminal_ron_ohm": null,
+      "status": "BLOCKED_DEPENDENCIES"
+    },
+    "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+    "corner": "mos_tt",
+    "network_sha256": "ce2d5c99db1e748cb60ed0510e10f052be43a82faf06722a7fd239a9d3b8603b",
+    "lvs_database_sha256": "d13936029027ce1e25e8b6134ac4203ecfc165c827662bffe91963e494292aa6",
+    "deck_sha256": "c8a8ebd12b985a64f2aa04259ca41f2cb979b5cd98cbfd714ec58ac39b09821e",
+    "external_ports": {
+      "D": 695,
+      "S": 196,
+      "G": 1158,
+      "B": 0
+    },
+    "temperature_c": 27.0,
+    "excluded_floating_metal_nodes": 0,
+    "warnings": [
+      "Signed FEM algebraic conductances are preserved; these are not negative material resistivities.",
+      "Ideal LVS-verified metal-to-device anchors; contact/diffusion model partition needs calibration.",
+      "No independent SPICE baseline or silicon validation is implied by preparation."
+    ],
+    "terminal_ron_ohm": null
+  },
+  "output_dir": "C:\\Users\\jduro\\.codex\\visualizations\\2026\\10\\27\\01a17e95-092b-7c72-ac17-1d9d1ac4e030\\dev3\\prepared_pilot_3099389a",
+  "anchors": {
+    "S": {
+      "node": 591,
+      "layer_id": "8/0",
+      "layer_name": "PEOC_GDS_8_0",
+      "x_um": 0.325,
+      "y_um": 0.288461538462
+    },
+    "D": {
+      "node": 1079,
+      "layer_id": "8/0",
+      "layer_name": "PEOC_GDS_8_0",
+      "x_um": 1.388461538462,
+      "y_um": 0.288461538462
+    },
+    "G": {
+      "node": 1275,
+      "layer_id": "8/0",
+      "layer_name": "PEOC_GDS_8_0",
+      "x_um": 0.888461538462,
+      "y_um": 1.188461538462
+    },
+    "B": {
+      "node": 117,
+      "layer_id": "8/0",
+      "layer_name": "PEOC_GDS_8_0",
+      "x_um": -0.761538461538,
+      "y_um": 0.288461538462
+    }
+  },
+  "device": {
+    "device_id": "CONSTRUCTED_SINGLE_LV_NMOS:1",
+    "model_key": "sg13_lv_nmos",
+    "width_um": 0.6000000000000001,
+    "length_um": 0.13,
+    "terminals": {
+      "S": [
+        591
+      ],
+      "D": [
+        1079
+      ],
+      "G": [
+        1275
+      ],
+      "B": [
+        117
+      ]
+    },
+    "geometry_sha256": "32b37431e6b1aa9ef012731f51b8b236968cf341d83c1dfe80792243914d837b",
+    "pdk_lvs_rule": {
+      "path": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\third_party\\ihp_sg13g2\\lvs\\rule_decks\\mos_extraction.lvs",
+      "sha256": "dea4df60fced945fb182e2d2e511a73b6b2863d70acfbbb9875e8535bc0caa49"
+    },
+    "recognition_record": "CONSTRUCTED_SINGLE_LV_NMOS:1",
+    "network_sha256": "ce2d5c99db1e748cb60ed0510e10f052be43a82faf06722a7fd239a9d3b8603b",
+    "lvs_database_sha256": "d13936029027ce1e25e8b6134ac4203ecfc165c827662bffe91963e494292aa6",
+    "geometry_parameters": {
+      "AS": 0.48,
+      "AD": 0.642,
+      "PS": 2.8000000000000003,
+      "PD": 3.34
+    }
+  },
+  "external_ports": {
+    "D": 695,
+    "S": 196,
+    "G": 1158,
+    "B": 0
+  },
+  "source_gds_sha256": "15c5d2ff219714704bb9438f87921c672a54a41c3c652832f54e2af7cc439fc7",
+  "terminal_ron_ohm": null,
+  "spice_baseline": "NOT_EXECUTED_MISSING_SIMULATOR_OSDI"
+}

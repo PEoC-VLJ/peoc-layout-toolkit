@@ -1,0 +1,13 @@
+* certified FEM multiport with local nodal contacts
+BFEM0 n0 0 I={(-0.18749999999999994)*(v(n0)-v(n1))+(4.7499999999999991)*(v(n0)-v(n2))}
+BFEM1 n1 0 I={(-0.18749999999999994)*(v(n1)-v(n0))+(0.25)*(v(n1)-v(n2))}
+BFEM2 n2 0 I={(4.7499999999999991)*(v(n2)-v(n0))+(0.25)*(v(n2)-v(n1))}
+VS n0 0 0
+VD n2 0 1
+.control
+op
+set filetype=ascii
+write dc.raw all
+quit
+.endc
+.end

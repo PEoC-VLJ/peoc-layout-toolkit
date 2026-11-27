@@ -1,0 +1,16 @@
+* Isolated real PSP
+.control
+pre_osdi psp103.osdi
+pre_osdi psp103_nqs.osdi
+source circuit.cir
+op
+set filetype=ascii
+write op.raw all
+dc VG 0 1.2 .02
+wrdata id_vgs.dat v(g) i(VD) i(VG) i(VS) i(VB)
+alter VG 1.2
+dc VD 0 1.2 .02
+wrdata id_vds.dat v(d) i(VD) i(VG) i(VS) i(VB)
+quit
+.endc
+.end

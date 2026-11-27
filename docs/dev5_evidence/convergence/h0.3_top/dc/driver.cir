@@ -1,0 +1,10 @@
+* Actual PSP must load before parsing
+.control
+pre_osdi psp103.osdi
+source coupled.cir
+op
+set filetype=ascii
+write operating_point.raw all
+quit
+.endc
+.end

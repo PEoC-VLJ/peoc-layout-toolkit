@@ -1,0 +1,83 @@
+# 0.4.0.dev6 — Installation ownership and explicit legacy migration
+
+Hash-catalogued migration with preview-bound approval, verified external backup and rollback; truthful uninstall status; process name/PID reporting; preserved user profiles. Native test checkpoints improve diagnosis without changing PSP–PEX.
+
+# Changelog
+
+## 0.4.0.dev5 — 2026-10-30
+
+- Bind all ten official LVS devices to actual diffusion/Contact/Metal1 regions, preserving shared nodes, individual geometry and junction partitions; require explicit ideal G/B declarations when physical contacts are absent.
+- Keep original external Source Metal2 OPEN with no fabricated currents/R_ON. Execute ten PSP instances jointly in a separately hashed, clearly constructed five-via fixture; retain signed per-finger currents, local bias/power and external reconciliation.
+- Certify actual FEM operators constructively and export an exactly equivalent positive backbone/algebraic correction to stabilize nonlinear SPICE without coefficient clipping or negative material resistors.
+- Add per-via current/drop/power, actual Metal2 potential/current fields, section fluxes, mesh/pad/bias studies and explicitly assumed interconnect sensitivity. Do not claim bus improvements below resolution or uncertainty.
+- Execute pinned official DRC preflight separately from LVS/electrical checks; retain violations and classify inactive RF/NQS declarations versus fatal active-model failures.
+- Reuse existing MOS controls, add per-finger table/current-map result tabs and stale/in-flight invalidation. Add regression/installer/native evidence and reversible, verified workspace cleanup.
+
+## 0.4.0.dev4 — 2026-10-29
+
+- Compile official pinned IHP QS/NQS PSP with isolated OpenVAF/MSVC and execute ngspice-47 x64. Reproduce all 366 official DC reference points; archive model-only bias sweeps and runtime hashes.
+- Execute a genuine four-terminal LVS-bound single NMOS + actual GDS PEX network. Replace intrinsic point anchors with verified finite Contact/Metal1 landing footprints; verify convergence, KCL, power, exported-netlist replay and separate local-bias MOS-only baseline.
+- Distinguish secant/incremental resistance and same-model numerical verification from independent compact-model or silicon validation. Explicitly exclude device Contact/diffusion resistance from PEX to avoid adding PSP intrinsic terms twice.
+- Export signed FEM operators as certified reciprocal PSD multiports rather than negative material resistors; refuse uncertifiable operators. Execute six adversarial SPICE benchmarks and retain coefficients exactly.
+- Add explicit hash-pinned backend configuration, real Gate/Drain/Body/temperature/corner GUI solving, independent reference verification, invalidation and provenance exports. Native Windows Qt/PSP checks remain separate from Python regression.
+- Prepare ten-finger identity inventory without equal-current or equivalent-width assumptions. Preserve original Source-disconnected/open tests and all historical releases/profiles/data.
+
+## 0.4.0.dev3 — 2026-10-29
+
+- Execute isolated native Windows KLayout 0.30.12 viewer/editor regressions. Fix fresh-profile Tip timeout and stale native geometry capture; select contact rulers explicitly by ID.
+- Recover internal landing union contours, validate incidence/area, clip refinement to physical geometry and preserve translated-sheet equivalence.
+- Add rectangle/trapezoid/triangle local-injection FEM and independent finite-volume convergence, field-energy tests, potential maps and clearly constructed via/open/bypass fixtures.
+- Vendor hash-pinned official IHP LVS and PSP source closure. Recognize actual MOS devices and bind a single NMOS G/D/S/B to verified Contact/Metal1 mesh nodes.
+- Add four-port configured pilot and strict ngspice/OSDI provenance adapter, KCL/power protocol validation and OPEN handling. Actual PSP execution/baseline blocked; no fabricated MOS R_ON.
+- Extend reproducible source distribution with scientific artifacts and explicit native/automated evidence. Preserve all historical releases, original GDS and custom profiles.
+
+## 0.4.0.dev1 — 2026-10-28
+
+Selectively integrate the actual v0.3.3 port preview, probe and runtime checks over
+the v0.4.0 geometry/network architecture. Check all patches, preserve hierarchy and
+holes, and distinguish metal bypass topology from ideal zero-ohm electrode shorts.
+The main captured-port solve uses real passive PEX, with additive ElectrodeGroup
+boundaries, strict context invalidation and separate passive reports. No MOS compact
+model or synthetic numerical fallback is introduced.
+
+Fix release validation after normal pytest/cache generation in Python and PowerShell.
+Hash every declared file, allow only recognized extra runtime metadata, reject
+undeclared payload even under cache names, and restrict deployment to declared files.
+Add regression tests for native DB/L2N, multi-polygon GUI adapters, cache installation,
+profile/view/file changes, and ZIP reproducibility after tests. Native desktop Qt
+and embedded ABI acceptance remain separate from headless validation.
+
+## 0.4.0.dev0 — 2026-10-28
+
+Consolidate v0.3.2 plus root-only work; requested v0.3.3 unavailable. Preserve a
+verified complete snapshot and all historical releases/data. Canonical root build
+and installation replace historical source lookups; unified version/test settings.
+
+Correct real-geometry/hole/unit handling in the inspector. Recover all contour
+segments before Delaunay face classification, verify coverage and remove synthetic
+and nonconforming fallbacks. Retain signed FEM weights. Add real-layout passive
+metal/cut network construction, explicit electrodes and PDK material adapter, OPEN /
+SHORT classification and KCL/power checks. Preserve educational MOS estimates with
+explicit metadata; no terminal MOS R_ON or silicon-validation claims.
+
+Invalidate stale results, retain provenance in reports and fix double-counted total
+width. Preserve the existing toolkit features and expose synthetic examples only by
+an explicit teaching-mode request. Make KLAYOUT_HOME isolation consistent.
+
+Build deterministic SHA-256-manifest ZIPs with complete test fixtures and the
+PowerShell installer. Deploy only manifest-owned files, preserve user profiles and
+unowned/modified modules, archive replacements and roll back partial failures.
+Tests cover Python and real Windows PowerShell against isolated destinations.
+
+Scientific models still pending: PSP/BSIM coupling, true MOS terminal R_ON,
+independent PDK/silicon validation, contact spreading and calibrated thermal/EM.
+
+## 0.4.0.dev2 — 2026-10-28
+
+- Separate local D/S voltage footprints from selected resistive metal, preserving explicit Full-Plane mode and multiple patches. Read temporary native rulers; show exact yellow contact overlays.
+- Validate containment and holes; invalidate results on footprint/mode changes.
+- Resolve physical cut landings geometrically, then locally seed their actual intersections before conforming P1 FEM assembly; distinguish absent landings from numerical resolution failures.
+- Copy native iterator coordinates before advancing transient wrappers; normalize mesh node coordinates consistently.
+- Add reproducible contact-position and sub-grid-via convergence benchmarks, fixture hashes and native GUI regression macro.
+- Add PDK LVS/compact-model/backend contracts without enabling an unvalidated MOS equation.
+- Preserve installer SHA checks, cache exclusions, rollback and deterministic ZIP rules. No new dependencies.

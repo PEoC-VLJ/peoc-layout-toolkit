@@ -1,0 +1,49 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "availability": {
+    "available": true,
+    "missing": [],
+    "terminal_ron_ohm": null,
+    "status": "READY_FOR_NATIVE_VALIDATION"
+  },
+  "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+  "corner": "mos_tt",
+  "network_sha256": "361499ea2f9635a51b91a2d12cc04baa32a16d0203a5bc43efaf2b48ab25eb18",
+  "lvs_database_sha256": "d13936029027ce1e25e8b6134ac4203ecfc165c827662bffe91963e494292aa6",
+  "deck_sha256": "91c5f794b120d995ec7c1a201e0c6131be1c2ad79e703f0848d8503d5856b815",
+  "external_ports": {
+    "S": 960,
+    "D": 2183,
+    "G": 3373,
+    "B": 0
+  },
+  "temperature_c": 27,
+  "excluded_floating_metal_nodes": 0,
+  "passivity": {
+    "representation": "positive_resistor_graph",
+    "negative_algebraic_weights": 0,
+    "material_negative_resistors": 0,
+    "smallest_eigenvalue": -5.918344537193048e-18,
+    "roundoff_tolerance": 1.4903418102294136e-12,
+    "operator_scale": 0.19713060447614714,
+    "nodes": 532,
+    "coefficient_clipping": false,
+    "energy_identity": "P = v.T K v >= 0 within reported numerical tolerance"
+  },
+  "resistance_partition": {
+    "pex": "physical metal sheets and intermetal cuts only",
+    "psp": "unchanged official intrinsic, diffusion and junction parameters; AS/AD/PS/PD from LVS",
+    "excluded_from_pex": [
+      "Activ diffusion",
+      "Gate/poly",
+      "Contact 6/0 device landing resistance"
+    ],
+    "landing": "ideal zero-resistance Metal1-to-model pin; not calibrated contact de-embedding"
+  },
+  "warnings": [
+    "Signed FEM algebraic conductances are preserved; these are not negative material resistivities.",
+    "Ideal LVS-verified metal-to-device anchors; contact/diffusion model partition needs calibration.",
+    "No independent SPICE baseline or silicon validation is implied by preparation."
+  ],
+  "terminal_ron_ohm": null
+}

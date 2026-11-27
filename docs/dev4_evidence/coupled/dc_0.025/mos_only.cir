@@ -1,0 +1,10 @@
+* independent MOS-only baseline at local biases
+.lib "cornerMOSlv.lib" mos_tt
+.temp 27
+.options reltol=1e-8 abstol=1e-15 vntol=1e-10
+VD intrinsic_D 0 0.04999936766766435
+VG intrinsic_G 0 0.99999999999978939
+VS intrinsic_S 0 2.4382665297619442e-07
+VB intrinsic_B 0 2.6466302736689031e-15
+XPEOC intrinsic_D intrinsic_G intrinsic_S intrinsic_B sg13_lv_nmos w=0.60000000000000009u l=0.13u ng=1 as=4.7999999999999997e-13 ad=6.4199999999999999e-13 ps=2.8000000000000003e-06 pd=3.3399999999999998e-06
+.end

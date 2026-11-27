@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>PEoC Layout Toolkit...</description>
+ <version>0.4.0.dev6</version>
+ <category>pymacros</category>
+ <prolog />
+ <epilog />
+ <doc>PEoC layout tools UI for KLayout 0.30.x with Precision Power Switch RON Extractor.</doc>
+ <autorun>false</autorun>
+ <autorun-early>false</autorun-early>
+ <priority>0</priority>
+ <shortcut />
+ <show-in-menu>true</show-in-menu>
+ <group-name>PEoC</group-name>
+ <menu-path>tools_menu.end</menu-path>
+ <interpreter>python</interpreter>
+ <dsl-interpreter-name />
+ <text># PEoC Toolkit entry point (Tools menu)
+# Unified entry point for PEoC Layout Toolkit and Precision Power Switch Extractor.
+import os
+import sys
+from pathlib import Path
+
+_user_dir = Path(os.environ.get("KLAYOUT_HOME") or (Path.home() / ("KLayout" if os.name == "nt" else ".klayout")))
+_lib_dir = _user_dir / "python"
+_legacy_dir = _user_dir / "pymacros"
+
+# Include local workspace and KLayout python dirs
+if str(_lib_dir) not in sys.path and _lib_dir.is_dir():
+    sys.path.insert(0, str(_lib_dir))
+if str(_legacy_dir) not in sys.path and _legacy_dir.is_dir():
+    sys.path.insert(0, str(_legacy_dir))
+
+# Support direct launch from repository workspace
+if "__file__" in locals():
+    _repo = Path(__file__).resolve().parent
+    if _repo.name == "resources" and not (_repo / "pyproject.toml").is_file() and (_repo.parent / "pyproject.toml").is_file():
+        _repo = _repo.parent
+    _installed_python = _repo.parent / "python"
+    if _installed_python.is_dir() and str(_installed_python) not in sys.path:
+        sys.path.insert(0, str(_installed_python))
+    if str(_repo) not in sys.path:
+        sys.path.insert(0, str(_repo))
+
+if "_repo" in locals() and (_repo / "src").is_dir():
+    sys.path.insert(0,str(_repo / "src"))
+
+import peoc_toolkit_app
+peoc_toolkit_app.launch()
+</text>
+</klayout-macro>

@@ -1,0 +1,187 @@
+{
+  "profile_id": "GF180MCU_educational_stack_v1",
+  "technology": "GF180MCU",
+  "description": "Semantic 2.5D visualization of GF180MCU mask layers; not a calibrated fabrication cross-section. Dualgate 55/0 and V5_XTOR 112/1 are classified as non-extruded masks.",
+  "z_unit": "um",
+  "sources": {
+    "layers": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_04_1.html",
+    "thickness": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_08.html"
+  },
+  "caution": "Numeric mask IDs identify masks, not Z coordinates. Poly2 and Metal1-5 nominal thicknesses are documented; most positions, well depths, implants and interlayer gaps here are illustrative.",
+  "physical_parameters": {
+    "metal_resistivity_ohm_m": 3.5e-8,
+    "metal_thickness_um": 0.57,
+    "alpha_metal": 0.0039,
+    "contact_resistance_ohm": 8.0,
+    "source_citations": {
+      "metal_resistivity": "GF180MCU Design Manual DRM_08, aluminum interconnect ~35 nOhm*m",
+      "metal_thickness": "GF180MCU DRM_08 Metal1 nominal height 0.57 um",
+      "contact_resistance": "GF180MCU DRM_08 Contact cut 33/0 interface resistance"
+    }
+  },
+  "empirical_calibration": {
+    "channel_sheet_rho_ohm_sq": 12000.0,
+    "vth_V": 0.70,
+    "vref_V": 5.0,
+    "alpha_device": 0.0030,
+    "calibration_notice": "EMPIRICAL PARAMETER FIT: Nominal 5V NMOS calibration fit; verify against GF180MCU characterization."
+  },
+  "layers": {
+    "21/0": {
+      "name": "Nwell (illustrative depth)",
+      "kind": "well",
+      "z_start_um": -0.7,
+      "height_um": 0.7,
+      "color": "0x4b8bc2",
+      "z_source": "illustrative",
+      "thickness_source": "illustrative"
+    },
+    "22/0": {
+      "name": "COMP / active (illustrative depth)",
+      "kind": "active",
+      "z_start_um": -0.08,
+      "height_um": 0.08,
+      "color": "0x42ad77",
+      "z_source": "illustrative",
+      "thickness_source": "illustrative"
+    },
+    "30/0": {
+      "name": "Poly2 / gate",
+      "kind": "poly",
+      "z_start_um": 0.02,
+      "height_um": 0.2,
+      "color": "0x318dd2",
+      "z_source": "illustrative",
+      "thickness_source": "GF180MCU DRM 8 antenna table (nominal)"
+    },
+    "31/0": {
+      "name": "Pplus implant on COMP",
+      "kind": "implant",
+      "z_start_um": -0.045,
+      "height_um": 0.045,
+      "color": "0xd26b8a",
+      "z_source": "illustrative",
+      "thickness_source": "illustrative; implant is not a discrete material sheet"
+    },
+    "32/0": {
+      "name": "Nplus implant on COMP",
+      "kind": "implant",
+      "z_start_um": -0.045,
+      "height_um": 0.045,
+      "color": "0x9caa54",
+      "z_source": "illustrative",
+      "thickness_source": "illustrative; implant is not a discrete material sheet"
+    },
+    "33/0": {
+      "name": "Contact plugs (schematic)",
+      "kind": "contact",
+      "z_start_um": 0.0,
+      "z_top_um": 0.62,
+      "color": "0xe7a34e",
+      "z_source": "illustrative",
+      "thickness_source": "illustrative; split between contacts to COMP and contacts to Poly2"
+    },
+    "34/0": {
+      "name": "Metal1",
+      "kind": "metal",
+      "z_start_um": 0.62,
+      "height_um": 0.54,
+      "color": "0xbb54cc",
+      "z_source": "illustrative",
+      "thickness_source": "GF180MCU DRM 8 antenna table (nominal)"
+    },
+    "35/0": {
+      "name": "Via1 (illustrative height)",
+      "kind": "via",
+      "z_start_um": 1.16,
+      "height_um": 0.4,
+      "color": "0xebaa4b",
+      "z_source": "illustrative",
+      "thickness_source": "illustrative"
+    },
+    "36/0": {
+      "name": "Metal2",
+      "kind": "metal",
+      "z_start_um": 1.56,
+      "height_um": 0.54,
+      "color": "0x8e72d8",
+      "z_source": "illustrative",
+      "thickness_source": "GF180MCU DRM 8 antenna table (nominal)"
+    },
+    "38/0": {
+      "name": "Via2 (illustrative height)",
+      "kind": "via",
+      "z_start_um": 2.1,
+      "height_um": 0.4,
+      "color": "0xebaa4b",
+      "z_source": "illustrative",
+      "thickness_source": "illustrative"
+    },
+    "42/0": {
+      "name": "Metal3",
+      "kind": "metal",
+      "z_start_um": 2.5,
+      "height_um": 0.54,
+      "color": "0x4fb3bd",
+      "z_source": "illustrative",
+      "thickness_source": "GF180MCU DRM 8 antenna table (nominal)"
+    },
+    "40/0": {
+      "name": "Via3 (illustrative height)",
+      "kind": "via",
+      "z_start_um": 3.04,
+      "height_um": 0.4,
+      "color": "0xebaa4b",
+      "z_source": "illustrative",
+      "thickness_source": "illustrative"
+    },
+    "46/0": {
+      "name": "Metal4",
+      "kind": "metal",
+      "z_start_um": 3.44,
+      "height_um": 0.54,
+      "color": "0x739be5",
+      "z_source": "illustrative",
+      "thickness_source": "GF180MCU DRM 8 antenna table (nominal)"
+    },
+    "41/0": {
+      "name": "Via4 (illustrative height)",
+      "kind": "via",
+      "z_start_um": 3.98,
+      "height_um": 0.4,
+      "color": "0xebaa4b",
+      "z_source": "illustrative",
+      "thickness_source": "illustrative"
+    },
+    "81/0": {
+      "name": "Metal5",
+      "kind": "metal",
+      "z_start_um": 4.38,
+      "height_um": 0.54,
+      "color": "0xb66ab7",
+      "z_source": "illustrative",
+      "thickness_source": "GF180MCU DRM 8 antenna table (nominal)"
+    },
+    "55/0": {
+      "name": "Dualgate (oxide option mask; illustrative slab)",
+      "kind": "marker",
+      "z_start_um": 0.0,
+      "height_um": 0.01,
+      "color": "0x88cc88",
+      "z_source": "not a physical sheet",
+      "thickness_source": "not applicable",
+      "visualize": false
+    },
+    "112/1": {
+      "name": "V5_XTOR (auxiliary device annotation)",
+      "kind": "marker",
+      "z_start_um": 0.0,
+      "height_um": 0.01,
+      "color": "0x999999",
+      "z_source": "annotation only",
+      "thickness_source": "not applicable",
+      "visualize": false
+    }
+  },
+  "omitted_masks_note": "Mask layers such as DNWELL, LVPWELL, Dualgate, SAB, ESD, text labels and MIM options are not modelled by this first version. Missing layer IDs are reported instead of being placed in a fictitious numbered stack."
+}

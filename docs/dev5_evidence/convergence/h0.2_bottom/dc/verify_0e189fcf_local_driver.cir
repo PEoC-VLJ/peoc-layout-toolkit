@@ -1,0 +1,10 @@
+* Independent same-model check
+.control
+pre_osdi psp103.osdi
+source verify_0e189fcf_local_devices.cir
+op
+set filetype=ascii
+write verify_0e189fcf_local.raw all
+quit
+.endc
+.end

@@ -1,0 +1,586 @@
+{
+  "status": "passed",
+  "checks": {
+    "gui_prepared_without_simulation": true,
+    "gui_actual_psp_pex_execution": true,
+    "gui_independent_same_model_reference_verification": true,
+    "gui_mos_export": true,
+    "gate_slider_controls_real_psp_and_invalidates": true,
+    "vbs_widget_invalidates": true,
+    "native_close_reopen": true
+  },
+  "physical_shift_gesture": "not_executed",
+  "klayout": "KLayout 0.30.12",
+  "plugin_version": "0.4.0.dev4",
+  "python": "3.11.6 (main, Oct  3 2023, 09:12:56)  [GCC 13.2.0 64 bit (AMD64)]",
+  "nominal_result": {
+    "status": "COUPLED_DC_PILOT_UNVALIDATED",
+    "terminal_current_a": 2.729166043724529e-05,
+    "terminal_secant_resistance_ohm": 1832.061486876934,
+    "intrinsic_transistor_ron_ohm": null,
+    "terminal_ron_ohm": null,
+    "local_vgs_v": 0.9999997561731364,
+    "local_vds_v": 0.04999912384101137,
+    "local_vbs_v": -2.4382665032956417e-07,
+    "four_terminal_currents_a": {
+      "D": 2.729166043291542e-05,
+      "G": 4.014893452419788e-12,
+      "S": -2.729166440047992e-05,
+      "B": -5.006183234707508e-14
+    },
+    "passive_power_w": 2.391183457043012e-11,
+    "device_power_w": 1.3645631247046532e-06,
+    "local_terminal_voltages_v": {
+      "D": 0.04999936766766435,
+      "G": 0.9999999999997894,
+      "S": 2.438266529761944e-07,
+      "B": 2.646630273668903e-15
+    },
+    "external_power_w": 1.364587000901585e-06,
+    "kcl_relative_error": 1.746376644304127e-09,
+    "power_relative_error": 2.611606122179153e-08,
+    "classification": "executed_psp_dc_pilot_requires_independent_baseline_and_physical_validation",
+    "executable_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+    "osdi_sha256": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14",
+    "simulator_exit_code": 0,
+    "output_sha256": {
+      "cornerMOSlv.lib": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+      "coupled.cir": "cce8a3db867fbf87f20e8a70b10ffeb526a696fab85c1f81ed70cc58b174847b",
+      "driver.cir": "1f26e8c05e3ece2c0483ad3d47adabe12eefaff27a52787780865b60c3d163ff",
+      "interconnect_branches.csv": "67fde01d5ecd231f6c7541982c2cdc89010bdd729ccd0cf21935e0402f034c28",
+      "operating_point.raw": "4f3e3362f1fa586182e46422592859bf5d3eba7268ea36656086ecda95d94929",
+      "preparation.json": "88fee6d3b9257628775509c6707b27c3e78604215136afac86fb8abf87392285",
+      "psp103.osdi": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14",
+      "sg13g2_moslv_mismatch.lib": "2d3251e2d42eadb0f8af152a4915fdc60a68bceb95a2d17a52f90cfb34b7e63e",
+      "sg13g2_moslv_mod.lib": "84ec57080b9dd4666417f05db6f7b34c8dd3f12118929f9b308018613bece16e",
+      "sg13g2_moslv_mod_mismatch.lib": "fac66b4344da4e31dece9a95c32d7af5aac7b40a60b4e029201e1904fb4e8acd",
+      "sg13g2_moslv_parm.lib": "cbf10b8453a18bb70b8ad0d6e40faa0937338e699b5460947a94900db6c92a6e",
+      "sg13g2_moslv_stat.lib": "8d807e0ae41be381e655bf51f0eecf72269c8eaa022a2da59a1c90b0772e229a",
+      "simulator_stderr.log": "a58ddd4dedd1860b8039672cd8700f5e5d68a2f7124cd153be16b2cd0e66aa20",
+      "simulator_stdout.log": "ec480d2ba7708358ff74354fb4620256c4ec792dc3523e000b2c98448b2a6218",
+      "spinit": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "network_sha256": "732f0053aa52cec5782490c6cf03d9b34225bb30a23bfe9fb7dd01d53fd63ee5",
+    "geometry_sha256": "32b37431e6b1aa9ef012731f51b8b236968cf341d83c1dfe80792243914d837b",
+    "profile_sha256": "e5e6123a38547240fdc3bc82af0c37c556f03e34130dfa8d67e4bb9fff12f806",
+    "passive_material_mapping": {
+      "layers": {
+        "8/0": 0.1,
+        "10/0": 0.09,
+        "30/0": 0.09,
+        "50/0": 0.09,
+        "67/0": 0.09,
+        "126/0": 0.015,
+        "134/0": 0.01
+      },
+      "bridges": [
+        {
+          "cut": "19/0",
+          "lower": "8/0",
+          "upper": "10/0",
+          "resistance_ohm_per_cut": 3.5
+        },
+        {
+          "cut": "29/0",
+          "lower": "10/0",
+          "upper": "30/0",
+          "resistance_ohm_per_cut": 3.5
+        },
+        {
+          "cut": "49/0",
+          "lower": "30/0",
+          "upper": "50/0",
+          "resistance_ohm_per_cut": 3.5
+        },
+        {
+          "cut": "66/0",
+          "lower": "50/0",
+          "upper": "67/0",
+          "resistance_ohm_per_cut": 3.5
+        },
+        {
+          "cut": "125/0",
+          "lower": "67/0",
+          "upper": "126/0",
+          "resistance_ohm_per_cut": 1.5
+        },
+        {
+          "cut": "133/0",
+          "lower": "126/0",
+          "upper": "134/0",
+          "resistance_ohm_per_cut": 1.0
+        }
+      ]
+    },
+    "external_contact_footprints": {
+      "S": {
+        "layer": "8/0",
+        "polygon": [
+          [
+            0.2,
+            0.15
+          ],
+          [
+            0.23,
+            0.15
+          ],
+          [
+            0.23,
+            0.44999999999999996
+          ],
+          [
+            0.2,
+            0.44999999999999996
+          ]
+        ],
+        "port_id": "S",
+        "holes": []
+      },
+      "D": {
+        "layer": "8/0",
+        "polygon": [
+          [
+            1.52,
+            0.15
+          ],
+          [
+            1.55,
+            0.15
+          ],
+          [
+            1.55,
+            0.44999999999999996
+          ],
+          [
+            1.52,
+            0.44999999999999996
+          ]
+        ],
+        "port_id": "D",
+        "holes": []
+      }
+    },
+    "auxiliary_contact_footprints": {
+      "G": {
+        "layer": "8/0",
+        "polygon": [
+          [
+            0.75,
+            1.05
+          ],
+          [
+            0.78,
+            1.05
+          ],
+          [
+            0.78,
+            1.08
+          ],
+          [
+            0.75,
+            1.08
+          ]
+        ],
+        "port_id": "G",
+        "holes": []
+      },
+      "B": {
+        "layer": "8/0",
+        "polygon": [
+          [
+            -0.9,
+            0.15
+          ],
+          [
+            -0.87,
+            0.15
+          ],
+          [
+            -0.87,
+            0.18
+          ],
+          [
+            -0.9,
+            0.18
+          ]
+        ],
+        "port_id": "B",
+        "holes": []
+      },
+      "intrinsic_S": {
+        "layer": "8/0",
+        "polygon": [
+          [
+            0.25,
+            0.2
+          ],
+          [
+            0.41000000000000003,
+            0.2
+          ],
+          [
+            0.41000000000000003,
+            0.36
+          ],
+          [
+            0.25,
+            0.36
+          ]
+        ],
+        "port_id": "intrinsic_S",
+        "holes": []
+      },
+      "intrinsic_D": {
+        "layer": "8/0",
+        "polygon": [
+          [
+            1.3,
+            0.2
+          ],
+          [
+            1.46,
+            0.2
+          ],
+          [
+            1.46,
+            0.36
+          ],
+          [
+            1.3,
+            0.36
+          ]
+        ],
+        "port_id": "intrinsic_D",
+        "holes": []
+      },
+      "intrinsic_G": {
+        "layer": "8/0",
+        "polygon": [
+          [
+            0.8,
+            1.1
+          ],
+          [
+            0.9600000000000001,
+            1.1
+          ],
+          [
+            0.9600000000000001,
+            1.26
+          ],
+          [
+            0.8,
+            1.26
+          ]
+        ],
+        "port_id": "intrinsic_G",
+        "holes": []
+      },
+      "intrinsic_B": {
+        "layer": "8/0",
+        "polygon": [
+          [
+            -0.85,
+            0.2
+          ],
+          [
+            -0.69,
+            0.2
+          ],
+          [
+            -0.69,
+            0.36
+          ],
+          [
+            -0.85,
+            0.36
+          ]
+        ],
+        "port_id": "intrinsic_B",
+        "holes": []
+      }
+    },
+    "runtime_artifact_sha256": {
+      "libomp140.x86_64.dll": "644c49149f8a5d9275a83e9331a0adbd14620f930190e985d30b842107123597",
+      "samplerate.dll": "2e24802f94b584173de7358a5f26d3147226f417dcebeb69bee98994022483ce",
+      "sndfile.dll": "4e3bd2de8e1485110eaebef8e1239471f73d608773831c323bf528e05645655e"
+    },
+    "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+    "corner": "mos_tt",
+    "simulator_version": "ngspice-47",
+    "pilot_scope": "constructed single-NMOS integration pilot, not experimental validation",
+    "physical_gds_sha256": "15c5d2ff219714704bb9438f87921c672a54a41c3c652832f54e2af7cc439fc7",
+    "anchors": {
+      "S": {
+        "node": 1010,
+        "layer_id": "8/0",
+        "layer_name": "PEOC_GDS_8_0",
+        "x_um": 0.33,
+        "y_um": 0.28
+      },
+      "D": {
+        "node": 2208,
+        "layer_id": "8/0",
+        "layer_name": "PEOC_GDS_8_0",
+        "x_um": 1.38,
+        "y_um": 0.28
+      },
+      "G": {
+        "node": 3444,
+        "layer_id": "8/0",
+        "layer_name": "PEOC_GDS_8_0",
+        "x_um": 0.88,
+        "y_um": 1.18
+      },
+      "B": {
+        "node": 71,
+        "layer_id": "8/0",
+        "layer_name": "PEOC_GDS_8_0",
+        "x_um": -0.77,
+        "y_um": 0.28
+      }
+    },
+    "ui_configuration": {
+      "schema": 1,
+      "gds": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\constructed_dev3\\single_nmos_lvs_benchmark.gds",
+      "technology_profile": "technology_profile.json",
+      "top_cell": "CONSTRUCTED_SINGLE_LV_NMOS",
+      "mesh_target_um": 0.025,
+      "corner": "mos_tt",
+      "temperature_c": 27.0,
+      "bias_v": {
+        "S": 0.0,
+        "D": 0.05,
+        "G": 1.0,
+        "B": 0.0
+      },
+      "external_contacts": {
+        "S": {
+          "layer": "8/0",
+          "polygon_um": [
+            [
+              0.2,
+              0.15
+            ],
+            [
+              0.23,
+              0.15
+            ],
+            [
+              0.23,
+              0.44999999999999996
+            ],
+            [
+              0.2,
+              0.44999999999999996
+            ]
+          ],
+          "holes_um": []
+        },
+        "D": {
+          "layer": "8/0",
+          "polygon_um": [
+            [
+              1.52,
+              0.15
+            ],
+            [
+              1.55,
+              0.15
+            ],
+            [
+              1.55,
+              0.44999999999999996
+            ],
+            [
+              1.52,
+              0.44999999999999996
+            ]
+          ],
+          "holes_um": []
+        },
+        "G": {
+          "layer": "8/0",
+          "polygon_um": [
+            [
+              0.75,
+              1.05
+            ],
+            [
+              0.78,
+              1.05
+            ],
+            [
+              0.78,
+              1.08
+            ],
+            [
+              0.75,
+              1.08
+            ]
+          ]
+        },
+        "B": {
+          "layer": "8/0",
+          "polygon_um": [
+            [
+              -0.9,
+              0.15
+            ],
+            [
+              -0.87,
+              0.15
+            ],
+            [
+              -0.87,
+              0.18
+            ],
+            [
+              -0.9,
+              0.18
+            ]
+          ]
+        }
+      },
+      "intrinsic_contact_landings": {
+        "S": {
+          "layer": "8/0",
+          "polygon_um": [
+            [
+              0.25,
+              0.2
+            ],
+            [
+              0.41000000000000003,
+              0.2
+            ],
+            [
+              0.41000000000000003,
+              0.36
+            ],
+            [
+              0.25,
+              0.36
+            ]
+          ]
+        },
+        "D": {
+          "layer": "8/0",
+          "polygon_um": [
+            [
+              1.3,
+              0.2
+            ],
+            [
+              1.46,
+              0.2
+            ],
+            [
+              1.46,
+              0.36
+            ],
+            [
+              1.3,
+              0.36
+            ]
+          ]
+        },
+        "G": {
+          "layer": "8/0",
+          "polygon_um": [
+            [
+              0.8,
+              1.1
+            ],
+            [
+              0.9600000000000001,
+              1.1
+            ],
+            [
+              0.9600000000000001,
+              1.26
+            ],
+            [
+              0.8,
+              1.26
+            ]
+          ]
+        },
+        "B": {
+          "layer": "8/0",
+          "polygon_um": [
+            [
+              -0.85,
+              0.2
+            ],
+            [
+              -0.69,
+              0.2
+            ],
+            [
+              -0.69,
+              0.36
+            ],
+            [
+              -0.85,
+              0.36
+            ]
+          ]
+        }
+      }
+    },
+    "technology_profile_sha256": "bc2af7c2c1661809bed33824df1bbee2fc22638727541eaa84977b0ef4aa709f",
+    "selected_resistive_conductors": [
+      [
+        "D",
+        "8/0",
+        0,
+        0,
+        [
+          "(1250,150;1250,450;1550,450;1550,150)"
+        ]
+      ],
+      [
+        "S",
+        "8/0",
+        0,
+        0,
+        [
+          "(200,150;200,450;500,450;500,150)"
+        ]
+      ]
+    ],
+    "output_directory": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\dev4\\native_viewer_7f8964cc\\home\\mos_results\\mos_980a0e91ce7a48fa937cee90dc123105",
+    "validation_scope": "PSP execution with numerical checks; not independent model or silicon validation",
+    "ui_state": "VALIDATED_AGAINST_REFERENCE",
+    "reference_verification": {
+      "status": "VALIDATED_AGAINST_REFERENCE",
+      "scope": "independent process and MOS-only circuit using the SAME official model; not independent model or silicon validation",
+      "replay_vector_count": 547,
+      "max_replay_absolute_delta": 0.0,
+      "mos_only_relative_current_delta": 1.0016615104409468e-10,
+      "independent_process_exit_codes": [
+        0,
+        0
+      ],
+      "evidence_sha256": {
+        "verify_611dd69bfdbe_replay.cir": "1d58dc2efcda04ac2f7c9baec8876b5b883eac7ad8c0903d4af0a0c6991027b2",
+        "verify_611dd69bfdbe_replay.raw": "ee62536148221b0cbb2589319ad2e9c1e11b887f6769cfeb6830443f350dd63e",
+        "verify_611dd69bfdbe_replay_stdout.log": "64ac56f42aaeea2e564acbbf43b02cba09c11788c4b80ea2d13852494e7942d8",
+        "verify_611dd69bfdbe_replay_stderr.log": "a58ddd4dedd1860b8039672cd8700f5e5d68a2f7124cd153be16b2cd0e66aa20",
+        "verify_611dd69bfdbe_mos_device.cir": "9f0b74e1a2a2988604d44cd4b146de79e38c3235c2b2733818958a5542b3b621",
+        "verify_611dd69bfdbe_mos.cir": "527b51d6d7dccd34e1aabcd681019c7ec2cb1195be47aa60390ed9f81290fd0f",
+        "verify_611dd69bfdbe_mos.raw": "cc3bf9c4c63e87ef4e3cde0f76256db42be4c1822402d7eeca6320603dd25be4",
+        "verify_611dd69bfdbe_mos_stdout.log": "f7e6ec85702a40b71066db5ca11719714f344490a4e4ed81b376e90e2b6fdf4f",
+        "verify_611dd69bfdbe_mos_stderr.log": "a58ddd4dedd1860b8039672cd8700f5e5d68a2f7124cd153be16b2cd0e66aa20"
+      }
+    }
+  },
+  "gate_08_current_a": 1.442170820442623e-05,
+  "native_process_exit_code": 0,
+  "passed": true,
+  "mode": "viewer",
+  "isolated_home": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\dev4\\native_viewer_7f8964cc\\home",
+  "macro_sha256": "04b2681e48ec24c29100093b3e2ea37af49132e97682bdf30d97ff65faa0f1b2",
+  "executable_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3"
+}

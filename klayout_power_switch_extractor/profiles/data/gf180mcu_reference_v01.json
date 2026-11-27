@@ -1,0 +1,224 @@
+{
+  "profile_id": "gf180mcu_reference_v01",
+  "technology": "GF180MCU",
+  "schema_version": "1.0.0",
+  "description": "GlobalFoundries 180nm MCU (GF180MCU) comprehensive reference profile: complete 5-metal interconnect stack (Metal1..Metal5/TopMetal), contact resistivities, layer thicknesses, elevations, thermal coefficients, and electromigration rules.",
+  "z_unit": "um",
+  "sources": {
+    "layers": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_04_1.html",
+    "thickness": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_08.html"
+  },
+  "caution": "Mask IDs identify physical drawn layers. Layer thicknesses and via cut resistivities reflect nominal GF180MCU process design manual DRM_08 values.",
+  "physical_parameters": {
+    "metal_resistivity_ohm_m": 3.5e-8,
+    "metal_thickness_um": 0.54,
+    "alpha_metal": 0.0039,
+    "contact_resistance_ohm": 7.5,
+    "j_max_ma_per_um": 1.0,
+    "sheet_resistances_ohm_per_sq": {
+      "metal1": 0.075,
+      "metal2": 0.075,
+      "metal3": 0.075,
+      "metal4": 0.075,
+      "metal5": 0.045,
+      "poly": 20.0,
+      "active": 80.0
+    },
+    "via_resistances_ohm": {
+      "contact": 7.5,
+      "via1": 4.0,
+      "via2": 4.0,
+      "via3": 4.0,
+      "via4": 3.0
+    },
+    "em_limits_ma_per_um": {
+      "metal1": 1.0,
+      "metal2": 1.0,
+      "metal3": 1.0,
+      "metal4": 1.0,
+      "metal5": 2.0
+    },
+    "source_citations": {
+      "metal_resistivity": "GF180MCU Design Manual DRM_08, aluminum interconnect ~35 nOhm*m",
+      "metal_thickness": "GF180MCU DRM_08 Metal1 nominal height 0.54 um",
+      "contact_resistance": "GF180MCU DRM_08 Contact cut 33/0 interface resistance ~7.5 Ohm/cut",
+      "via_resistances": "GF180MCU DRM_08 Via cut resistance rules for Via1-Via4",
+      "em_limits": "GF180MCU DRM_08 electromigration limits for aluminum interconnects at 125C continuous DC"
+    }
+  },
+  "empirical_calibration": {
+    "channel_sheet_rho_ohm_sq": 12000.0,
+    "vth_V": 0.70,
+    "vref_V": 5.0,
+    "alpha_device": 0.0030,
+    "calibration_notice": "EMPIRICAL PARAMETER FIT: Nominal 5V standard NMOS calibration fit; verify against GF180MCU characterization."
+  },
+  "layers": {
+    "21/0": {
+      "name": "Nwell",
+      "kind": "well",
+      "z_start_um": -0.7,
+      "height_um": 0.7,
+      "color": "0x4b8bc2",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM"
+    },
+    "22/0": {
+      "name": "COMP / active",
+      "kind": "active",
+      "z_start_um": -0.08,
+      "height_um": 0.08,
+      "color": "0x42ad77",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM"
+    },
+    "30/0": {
+      "name": "Poly2 / gate",
+      "kind": "poly",
+      "z_start_um": 0.02,
+      "height_um": 0.2,
+      "color": "0x318dd2",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM DRM_08 nominal"
+    },
+    "31/0": {
+      "name": "Pplus implant",
+      "kind": "implant",
+      "z_start_um": -0.045,
+      "height_um": 0.045,
+      "color": "0xd26b8a",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM"
+    },
+    "32/0": {
+      "name": "Nplus implant",
+      "kind": "implant",
+      "z_start_um": -0.045,
+      "height_um": 0.045,
+      "color": "0x9caa54",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM"
+    },
+    "33/0": {
+      "name": "Contact",
+      "kind": "contact",
+      "z_start_um": 0.0,
+      "height_um": 0.62,
+      "color": "0xe7a34e",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM contact plug height"
+    },
+    "34/0": {
+      "name": "Metal1",
+      "kind": "metal",
+      "z_start_um": 0.62,
+      "height_um": 0.54,
+      "color": "0xbb54cc",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM_08 nominal 0.54 um"
+    },
+    "35/0": {
+      "name": "Via1",
+      "kind": "via",
+      "z_start_um": 1.16,
+      "height_um": 0.4,
+      "color": "0xebaa4b",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM_08 nominal 0.40 um"
+    },
+    "36/0": {
+      "name": "Metal2",
+      "kind": "metal",
+      "z_start_um": 1.56,
+      "height_um": 0.54,
+      "color": "0x8e72d8",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM_08 nominal 0.54 um"
+    },
+    "38/0": {
+      "name": "Via2",
+      "kind": "via",
+      "z_start_um": 2.1,
+      "height_um": 0.4,
+      "color": "0xebaa4b",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM_08 nominal 0.40 um"
+    },
+    "42/0": {
+      "name": "Metal3",
+      "kind": "metal",
+      "z_start_um": 2.5,
+      "height_um": 0.54,
+      "color": "0x4fb3bd",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM_08 nominal 0.54 um"
+    },
+    "40/0": {
+      "name": "Via3",
+      "kind": "via",
+      "z_start_um": 3.04,
+      "height_um": 0.4,
+      "color": "0xebaa4b",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM_08 nominal 0.40 um"
+    },
+    "46/0": {
+      "name": "Metal4",
+      "kind": "metal",
+      "z_start_um": 3.44,
+      "height_um": 0.54,
+      "color": "0x739be5",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM_08 nominal 0.54 um"
+    },
+    "41/0": {
+      "name": "Via4",
+      "kind": "via",
+      "z_start_um": 3.98,
+      "height_um": 0.4,
+      "color": "0xebaa4b",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM_08 nominal 0.40 um"
+    },
+    "81/0": {
+      "name": "Metal5",
+      "kind": "metal",
+      "z_start_um": 4.38,
+      "height_um": 0.9,
+      "color": "0xb66ab7",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM_08 thick top metal 0.90 um"
+    },
+    "63/0": {
+      "name": "Passivation",
+      "kind": "passivation",
+      "z_start_um": 5.28,
+      "height_um": 0.8,
+      "color": "0x888888",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "GF180MCU DRM passivation overglass"
+    },
+    "55/0": {
+      "name": "Dualgate",
+      "kind": "marker",
+      "z_start_um": 0.0,
+      "height_um": 0.01,
+      "color": "0x88cc88",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "not physical",
+      "visualize": false
+    },
+    "112/1": {
+      "name": "V5_XTOR",
+      "kind": "marker",
+      "z_start_um": 0.0,
+      "height_um": 0.01,
+      "color": "0x999999",
+      "z_source": "GF180MCU DRM",
+      "thickness_source": "not physical",
+      "visualize": false
+    }
+  },
+  "active_mask": "22/0",
+  "poly_mask": "30/0"
+}

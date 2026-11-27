@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>Power Switch RON Extractor...</description>
+ <version>0.2.1</version>
+ <category>macro</category>
+ <prolog></prolog>
+ <epilog></epilog>
+ <doc>Precision power switch RON extraction, parasitic decomposition, and PDK benchmark validation.</doc>
+ <autorun>false</autorun>
+ <autorun-early>false</autorun-early>
+ <priority>0</priority>
+ <shortcut></shortcut>
+ <show-in-menu>false</show-in-menu>
+ <group-name>PowerSwitchExtractor</group-name>
+ <menu-path/>
+ <interpreter>python</interpreter>
+ <dsl-interpreter-name></dsl-interpreter-name>
+ <text># Power Switch Extractor KLayout Macro Entry Point
+import os
+import sys
+from pathlib import Path
+
+# Resolve plugin directory across local development, standard salt, or user macro paths
+_macro_dir = Path(__file__).resolve().parent if "__file__" in locals() else None
+_search_dirs = [
+    _macro_dir,
+    _macro_dir.parent / "python" if _macro_dir else None,
+    Path.cwd(),
+    Path.home() / ("KLayout" if os.name == "nt" else ".klayout") / "salt" / "klayout-power-switch-extractor",
+    Path.home() / ("KLayout" if os.name == "nt" else ".klayout") / "python",
+    Path(os.environ["APPDATA"]) / "KLayout" / "python" if os.name == "nt" and "APPDATA" in os.environ else None,
+]
+
+for _d in _search_dirs:
+    if _d and (_d / "klayout_power_switch_extractor").is_dir():
+        if str(_d) not in sys.path:
+            sys.path.insert(0, str(_d))
+        break
+
+try:
+    from klayout_power_switch_extractor.plugin import get_plugin
+    plugin = get_plugin()
+    plugin.open_extractor_dialog()
+except Exception as _exc:
+    try:
+        import pya
+        pya.MessageBox.warning("Power Switch Extractor Error", f"Failed to launch Power Switch Extractor:\n{_exc}", pya.MessageBox.Ok)
+    except Exception:
+        print(f"[PowerSwitchExtractor ERROR] {_exc}", file=sys.stderr)
+</text>
+</klayout-macro>
