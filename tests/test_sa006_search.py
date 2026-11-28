@@ -114,3 +114,30 @@ def test_failures_rejections_and_cancellation():
     r2 = s2.run([('uniform', [6, 6, 6, 6])])
     assert r2['termination'] == 'CANCELLED' and r2['incumbent'] is not None
     assert not better(INVALID, Score(True, False, 1.0, 1.0))
+
+
+def test_stage2_transfer_forward_and_reverse_preserves_area():
+    """Interim observation 1: header -> comb (e+) and comb -> header (e-) moves are both admissible,
+    area-preserving within the declared tolerance, and the reverse move restores the header."""
+    from pathlib import Path
+    from klayout_power_switch_extractor.optimisation import geometry as G
+    from klayout_power_switch_extractor.optimisation.search import MetalSpace
+    root = Path(__file__).resolve().parents[1]
+    s = G.recognise(root / 'Examples/sa005_benchmarks/PS_NG50.gds')
+    sp = MetalSpace(s, G.Family(4, ('near', 'mid', 'far')))
+    x0 = [8.625, 6.715, 3.65, 1.005, 0.0, 0.0, 0.0]            # NG50 stage-1 result: station 4 at its lower bound
+    for g in ('near', 'mid', 'far'):                            # widen every group by forward transfers first
+        x0 = dict(sp.moves(x0, 0))[f'e_{g}+']
+    assert sp.materialise(x0).status == 'GENERATED' and min(x0[4:]) > 0
+    for level in range(len(sp.levels)):
+        moves = dict(sp.moves(x0, level))
+        for g in ('near', 'mid', 'far'):
+            fwd, rev = moves[f'e_{g}+'], moves[f'e_{g}-']
+            for v, sign in ((fwd, +1), (rev, -1)):
+                c = sp.materialise(v)
+                assert c.status == 'GENERATED', (g, sign, c.reasons)
+                assert all(abs(e) <= c.area_tol_um2 for e in c.area_error_by_net.values())
+                k = 4 + ('near', 'mid', 'far').index(g)
+                assert (v[k] - x0[k]) * sign > 0                     # extension changed in the requested direction
+                assert (sum(v[:4]) - sum(x0[:4])) * sign < 0          # header gave (forward) / received (reverse) area
+            assert fwd[3] >= G.H_MIN_UM and rev[3] >= G.H_MIN_UM      # bound respected
