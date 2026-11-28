@@ -1,0 +1,325 @@
+{
+ "label": "sa004_before",
+ "code_root": "C:\\Users\\jduro\\AppData\\Local\\Temp\\claude\\wt_sa004",
+ "benchmark": "PS_NG10",
+ "mesh_size_um": 0.15,
+ "status": "PREPARED",
+ "wall_s": 131.82826789999672,
+ "timings_s": {
+  "probes_s": 0.0014211999950930476,
+  "lvs_s": 2.897965199997998,
+  "connectivity_s": 0.020987600000808015,
+  "mesh_s": 128.4478897000081,
+  "assembly_s": 0.2273953999974765,
+  "reduction_s": 0.4471802000043681,
+  "prepare_total_s": 131.82782120000047
+ },
+ "triangles": 247146,
+ "network_nodes": 9740,
+ "R_matrix_nnz": 64286,
+ "mesh_nodes": 124504,
+ "top_cumulative": [
+  {
+   "function": "mos_extraction.py:119(prepare)",
+   "ncalls": 1,
+   "tottime_s": 0.035312800000000005,
+   "cumtime_s": 131.8278238
+  },
+  {
+   "function": "physical_network.py:108(build_network)",
+   "ncalls": 1,
+   "tottime_s": 0.7751552,
+   "cumtime_s": 128.4167294
+  },
+  {
+   "function": "mesh.py:223(create_polygon_mesh)",
+   "ncalls": 15,
+   "tottime_s": 7.796177500000001,
+   "cumtime_s": 92.6868448
+  },
+  {
+   "function": "conforming.py:15(triangulate)",
+   "ncalls": 15,
+   "tottime_s": 41.8638823,
+   "cumtime_s": 83.94714
+  },
+  {
+   "function": "mesh.py:68(point_in_polygon_with_holes)",
+   "ncalls": 10069391,
+   "tottime_s": 3.0160065,
+   "cumtime_s": 34.4458353
+  },
+  {
+   "function": "physical_network.py:164(patch_nodes)",
+   "ncalls": 492,
+   "tottime_s": 0.0129995,
+   "cumtime_s": 34.1568082
+  },
+  {
+   "function": "~:0(<method 'extend' of 'list' objects>)",
+   "ncalls": 6247,
+   "tottime_s": 0.0385795,
+   "cumtime_s": 34.1421902
+  },
+  {
+   "function": "physical_network.py:172(<genexpr>)",
+   "ncalls": 127998,
+   "tottime_s": 4.5275506000000005,
+   "cumtime_s": 34.101853500000004
+  },
+  {
+   "function": "mesh.py:37(point_in_polygon)",
+   "ncalls": 10069391,
+   "tottime_s": 22.0014162,
+   "cumtime_s": 31.429828800000003
+  },
+  {
+   "function": "~:0(<built-in method builtins.max>)",
+   "ncalls": 64719060,
+   "tottime_s": 8.4907468,
+   "cumtime_s": 15.2795471
+  },
+  {
+   "function": "physical_network.py:174(resolve_electrode)",
+   "ncalls": 282,
+   "tottime_s": 0.006278700000000001,
+   "cumtime_s": 11.0856508
+  },
+  {
+   "function": "conforming.py:118(<genexpr>)",
+   "ncalls": 988584,
+   "tottime_s": 2.5010192,
+   "cumtime_s": 6.7540534
+  },
+  {
+   "function": "~:0(<built-in method math.hypot>)",
+   "ncalls": 40496228,
+   "tottime_s": 5.953552500000001,
+   "cumtime_s": 5.953552500000001
+  },
+  {
+   "function": "~:0(<built-in method builtins.min>)",
+   "ncalls": 44373283,
+   "tottime_s": 5.0682305,
+   "cumtime_s": 5.0682305
+  },
+  {
+   "function": "~:0(<built-in method builtins.abs>)",
+   "ncalls": 42719726,
+   "tottime_s": 4.8885027,
+   "cumtime_s": 4.888637
+  },
+  {
+   "function": "_linalg.py:2599(norm)",
+   "ncalls": 741444,
+   "tottime_s": 1.6714914,
+   "cumtime_s": 4.1478318000000005
+  },
+  {
+   "function": "~:0(<method 'mean' of 'numpy.ndarray' objects>)",
+   "ncalls": 247602,
+   "tottime_s": 0.25665550000000004,
+   "cumtime_s": 3.6844766000000004
+  },
+  {
+   "function": "_methods.py:115(_mean)",
+   "ncalls": 247602,
+   "tottime_s": 1.4964107,
+   "cumtime_s": 3.4278211
+  },
+  {
+   "function": "_linalg.py:2356(det)",
+   "ncalls": 247146,
+   "tottime_s": 1.5817554,
+   "cumtime_s": 3.1989876
+  },
+  {
+   "function": "mos_extraction.py:380(_recognise)",
+   "ncalls": 1,
+   "tottime_s": 0.00040520000000000004,
+   "cumtime_s": 2.8979533
+  },
+  {
+   "function": "ihp_lvs.py:55(recognize)",
+   "ncalls": 1,
+   "tottime_s": 0.0004305,
+   "cumtime_s": 2.7658728000000004
+  },
+  {
+   "function": "subprocess.py:514(run)",
+   "ncalls": 1,
+   "tottime_s": 3.3600000000000004e-05,
+   "cumtime_s": 2.3433646
+  },
+  {
+   "function": "subprocess.py:1177(communicate)",
+   "ncalls": 1,
+   "tottime_s": 1.3000000000000001e-05,
+   "cumtime_s": 2.3377807
+  },
+  {
+   "function": "~:0(<method 'read' of '_io.BufferedReader' objects>)",
+   "ncalls": 167,
+   "tottime_s": 2.3228688,
+   "cumtime_s": 2.3232142000000002
+  },
+  {
+   "function": "subprocess.py:1615(_communicate)",
+   "ncalls": 1,
+   "tottime_s": 2.04e-05,
+   "cumtime_s": 2.3172786000000003
+  },
+  {
+   "function": "threading.py:1056(join)",
+   "ncalls": 2,
+   "tottime_s": 1.27e-05,
+   "cumtime_s": 2.3172083000000003
+  },
+  {
+   "function": "~:0(<method 'join' of '_thread._ThreadHandle' objects>)",
+   "ncalls": 2,
+   "tottime_s": 0.00026660000000000003,
+   "cumtime_s": 2.3171587000000002
+  },
+  {
+   "function": "threading.py:998(_bootstrap)",
+   "ncalls": 2,
+   "tottime_s": 5.600000000000001e-06,
+   "cumtime_s": 2.3168900000000003
+  },
+  {
+   "function": "threading.py:1025(_bootstrap_inner)",
+   "ncalls": 2,
+   "tottime_s": 0.0006256,
+   "cumtime_s": 2.3168833
+  },
+  {
+   "function": "threading.py:981(run)",
+   "ncalls": 2,
+   "tottime_s": 2.29e-05,
+   "cumtime_s": 2.3164863
+  }
+ ],
+ "top_self": [
+  {
+   "function": "conforming.py:15(triangulate)",
+   "ncalls": 15,
+   "tottime_s": 41.8638823,
+   "cumtime_s": 83.94714
+  },
+  {
+   "function": "mesh.py:37(point_in_polygon)",
+   "ncalls": 10069391,
+   "tottime_s": 22.0014162,
+   "cumtime_s": 31.429828800000003
+  },
+  {
+   "function": "~:0(<built-in method builtins.max>)",
+   "ncalls": 64719060,
+   "tottime_s": 8.4907468,
+   "cumtime_s": 15.2795471
+  },
+  {
+   "function": "mesh.py:223(create_polygon_mesh)",
+   "ncalls": 15,
+   "tottime_s": 7.796177500000001,
+   "cumtime_s": 92.6868448
+  },
+  {
+   "function": "~:0(<built-in method math.hypot>)",
+   "ncalls": 40496228,
+   "tottime_s": 5.953552500000001,
+   "cumtime_s": 5.953552500000001
+  },
+  {
+   "function": "~:0(<built-in method builtins.min>)",
+   "ncalls": 44373283,
+   "tottime_s": 5.0682305,
+   "cumtime_s": 5.0682305
+  },
+  {
+   "function": "~:0(<built-in method builtins.abs>)",
+   "ncalls": 42719726,
+   "tottime_s": 4.8885027,
+   "cumtime_s": 4.888637
+  },
+  {
+   "function": "physical_network.py:172(<genexpr>)",
+   "ncalls": 127998,
+   "tottime_s": 4.5275506000000005,
+   "cumtime_s": 34.101853500000004
+  },
+  {
+   "function": "mesh.py:68(point_in_polygon_with_holes)",
+   "ncalls": 10069391,
+   "tottime_s": 3.0160065,
+   "cumtime_s": 34.4458353
+  },
+  {
+   "function": "conforming.py:118(<genexpr>)",
+   "ncalls": 988584,
+   "tottime_s": 2.5010192,
+   "cumtime_s": 6.7540534
+  },
+  {
+   "function": "~:0(<method 'read' of '_io.BufferedReader' objects>)",
+   "ncalls": 167,
+   "tottime_s": 2.3228688,
+   "cumtime_s": 2.3232142000000002
+  },
+  {
+   "function": "~:0(<method 'reduce' of 'numpy.ufunc' objects>)",
+   "ncalls": 495011,
+   "tottime_s": 1.8417953,
+   "cumtime_s": 1.8417953
+  },
+  {
+   "function": "_linalg.py:2599(norm)",
+   "ncalls": 741444,
+   "tottime_s": 1.6714914,
+   "cumtime_s": 4.1478318000000005
+  },
+  {
+   "function": "_linalg.py:2356(det)",
+   "ncalls": 247146,
+   "tottime_s": 1.5817554,
+   "cumtime_s": 3.1989876
+  },
+  {
+   "function": "~:0(<method 'dot' of 'numpy.ndarray' objects>)",
+   "ncalls": 741444,
+   "tottime_s": 1.5646630000000001,
+   "cumtime_s": 1.5646630000000001
+  },
+  {
+   "function": "_methods.py:115(_mean)",
+   "ncalls": 247602,
+   "tottime_s": 1.4964107,
+   "cumtime_s": 3.4278211
+  },
+  {
+   "function": "~:0(<built-in method builtins.len>)",
+   "ncalls": 10209695,
+   "tottime_s": 1.4450535,
+   "cumtime_s": 1.4452682000000001
+  },
+  {
+   "function": "conforming.py:129(<genexpr>)",
+   "ncalls": 247161,
+   "tottime_s": 1.2952172000000002,
+   "cumtime_s": 2.1394653000000003
+  },
+  {
+   "function": "~:0(<built-in method builtins.sorted>)",
+   "ncalls": 2979675,
+   "tottime_s": 0.8313200000000001,
+   "cumtime_s": 0.8313424
+  },
+  {
+   "function": "~:0(<method 'get' of 'dict' objects>)",
+   "ncalls": 2282714,
+   "tottime_s": 0.7776612,
+   "cumtime_s": 0.7776612
+  }
+ ]
+}

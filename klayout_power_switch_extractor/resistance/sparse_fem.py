@@ -79,6 +79,44 @@ class SparseSystem:
     provenance: dict = field(default_factory=dict)
 
 
+class SortedIndex:
+    """network node id -> matrix row for sorted unique ids (SA-005: same mapping as the
+    former {node: row} dictionary, without one Python entry per node)."""
+    def __init__(self, ids):
+        self.ids = np.asarray(ids, dtype=np.int64)
+
+    def rows(self, nodes):
+        nodes = np.asarray(nodes, dtype=np.int64)
+        r = np.searchsorted(self.ids, nodes)
+        if len(nodes) and (np.any(r >= len(self.ids)) or np.any(self.ids[np.minimum(r, len(self.ids) - 1)] != nodes)):
+            raise KeyError('node id not in the network')
+        return r
+
+    def __getitem__(self, node):
+        r = int(np.searchsorted(self.ids, int(node)))
+        if r >= len(self.ids) or int(self.ids[r]) != int(node):
+            raise KeyError(node)
+        return r
+
+    def get(self, node, default=None):
+        try:
+            return self[node]
+        except KeyError:
+            return default
+
+    def __contains__(self, node):
+        return self.get(node) is not None
+
+    def __len__(self):
+        return len(self.ids)
+
+    def items(self):
+        return ((int(n), i) for i, n in enumerate(self.ids))
+
+    def keys(self):
+        return (int(n) for n in self.ids)
+
+
 def assemble_network(network):
     """Assemble the FEM + lumped-via operator of a ResistiveNetwork as CSR.
 
@@ -87,10 +125,10 @@ def assemble_network(network):
     """
     t0 = time.perf_counter()
     ids = np.array(sorted(network.nodes), dtype=np.int64)
-    index = {int(n): i for i, n in enumerate(ids)}
+    index = SortedIndex(ids)
     rows, cols, vals, blocks = [], [], [], []
     for pid, mesh in network.meshes.items():
-        gmap = np.array([index[int(n)] for n in network.mesh_node_map[pid]], dtype=np.int64)
+        gmap = index.rows(network.mesh_node_map[pid])
         r, c, v, area, bx, by = element_matrices(mesh.nodes, mesh.triangles, mesh.sheet_rho)
         rows.append(gmap[r]); cols.append(gmap[c]); vals.append(v)
         blocks.append(dict(pid=pid, layer=mesh.provenance.get('layer'), sheet_rho=float(mesh.sheet_rho),

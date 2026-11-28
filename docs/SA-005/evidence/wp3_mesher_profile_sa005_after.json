@@ -1,0 +1,331 @@
+{
+ "label": "sa005_after",
+ "code_root": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project",
+ "benchmark": "PS_NG10",
+ "mesh_size_um": 0.15,
+ "status": "PREPARED",
+ "wall_s": 8.18721309999819,
+ "timings_s": {
+  "probes_s": 0.0015664000093238428,
+  "lvs_s": 2.4624319999857107,
+  "connectivity_s": 0.017348300010780804,
+  "mesh_s": 5.245995499994024,
+  "mesh_stages_s": {
+   "refinement_footprints_s": 0.08640030000242405,
+   "triangulation_s": 5.032203700000537,
+   "contraction_s": 0.1111698000022443,
+   "network_records_s": 0.004354000004241243
+  },
+  "assembly_s": 0.21364259999245405,
+  "reduction_s": 0.44672359999094624,
+  "prepare_total_s": 8.186736600007862
+ },
+ "triangles": 247146,
+ "network_nodes": 9740,
+ "R_matrix_nnz": 64286,
+ "mesh_nodes": 124504,
+ "top_cumulative": [
+  {
+   "function": "mos_extraction.py:125(prepare)",
+   "ncalls": 1,
+   "tottime_s": 0.0159329,
+   "cumtime_s": 8.1867398
+  },
+  {
+   "function": "physical_network.py:145(build_network)",
+   "ncalls": 1,
+   "tottime_s": 0.012447300000000001,
+   "cumtime_s": 5.2341603
+  },
+  {
+   "function": "mesh.py:301(create_polygon_mesh)",
+   "ncalls": 15,
+   "tottime_s": 0.0006611000000000001,
+   "cumtime_s": 5.0308035
+  },
+  {
+   "function": "conforming.py:64(triangulate)",
+   "ncalls": 15,
+   "tottime_s": 0.032755,
+   "cumtime_s": 4.9698384
+  },
+  {
+   "function": "conforming.py:87(_triangulate)",
+   "ncalls": 15,
+   "tottime_s": 3.2232289,
+   "cumtime_s": 4.937083400000001
+  },
+  {
+   "function": "mos_extraction.py:412(_recognise)",
+   "ncalls": 1,
+   "tottime_s": 0.000311,
+   "cumtime_s": 2.4624239
+  },
+  {
+   "function": "ihp_lvs.py:55(recognize)",
+   "ncalls": 1,
+   "tottime_s": 0.0004315,
+   "cumtime_s": 2.3660729000000003
+  },
+  {
+   "function": "subprocess.py:514(run)",
+   "ncalls": 1,
+   "tottime_s": 2.9100000000000003e-05,
+   "cumtime_s": 2.2821423000000003
+  },
+  {
+   "function": "subprocess.py:1177(communicate)",
+   "ncalls": 1,
+   "tottime_s": 1.25e-05,
+   "cumtime_s": 2.2760276
+  },
+  {
+   "function": "subprocess.py:1615(_communicate)",
+   "ncalls": 1,
+   "tottime_s": 2.3500000000000002e-05,
+   "cumtime_s": 2.2561766000000003
+  },
+  {
+   "function": "threading.py:1056(join)",
+   "ncalls": 2,
+   "tottime_s": 1.3500000000000001e-05,
+   "cumtime_s": 2.2561031000000002
+  },
+  {
+   "function": "~:0(<method 'join' of '_thread._ThreadHandle' objects>)",
+   "ncalls": 2,
+   "tottime_s": 0.0002932,
+   "cumtime_s": 2.256052
+  },
+  {
+   "function": "threading.py:998(_bootstrap)",
+   "ncalls": 2,
+   "tottime_s": 6.7e-06,
+   "cumtime_s": 2.2557565
+  },
+  {
+   "function": "threading.py:1025(_bootstrap_inner)",
+   "ncalls": 2,
+   "tottime_s": 0.0003043,
+   "cumtime_s": 2.2557504
+  },
+  {
+   "function": "threading.py:981(run)",
+   "ncalls": 2,
+   "tottime_s": 1.9200000000000003e-05,
+   "cumtime_s": 2.2555322
+  },
+  {
+   "function": "subprocess.py:1610(_readerthread)",
+   "ncalls": 2,
+   "tottime_s": 1.98e-05,
+   "cumtime_s": 2.2554523
+  },
+  {
+   "function": "~:0(<method 'close' of '_io.BufferedReader' objects>)",
+   "ncalls": 6,
+   "tottime_s": 4.97e-05,
+   "cumtime_s": 2.2554265
+  },
+  {
+   "function": "conforming.py:94(node)",
+   "ncalls": 149395,
+   "tottime_s": 0.27771260000000003,
+   "cumtime_s": 0.6626558
+  },
+  {
+   "function": "conforming.py:95(<genexpr>)",
+   "ncalls": 448185,
+   "tottime_s": 0.1277011,
+   "cumtime_s": 0.3400999
+  },
+  {
+   "function": "fromnumeric.py:48(_wrapfunc)",
+   "ncalls": 80547,
+   "tottime_s": 0.0495822,
+   "cumtime_s": 0.24720180000000003
+  },
+  {
+   "function": "fromnumeric.py:1421(searchsorted)",
+   "ncalls": 66303,
+   "tottime_s": 0.0398818,
+   "cumtime_s": 0.22607680000000002
+  },
+  {
+   "function": "mos_coupled.py:84(reduce_passive)",
+   "ncalls": 1,
+   "tottime_s": 0.0079644,
+   "cumtime_s": 0.2259226
+  },
+  {
+   "function": "~:0(<built-in method builtins.round>)",
+   "ncalls": 333671,
+   "tottime_s": 0.22284050000000002,
+   "cumtime_s": 0.22284050000000002
+  },
+  {
+   "function": "sparse_fem.py:120(assemble_network)",
+   "ncalls": 1,
+   "tottime_s": 0.0265313,
+   "cumtime_s": 0.2136558
+  },
+  {
+   "function": "mesh.py:111(points_in_polygon_with_holes)",
+   "ncalls": 1506,
+   "tottime_s": 0.0019522,
+   "cumtime_s": 0.1657625
+  },
+  {
+   "function": "mesh.py:84(points_in_polygon)",
+   "ncalls": 1506,
+   "tottime_s": 0.1306377,
+   "cumtime_s": 0.16381030000000002
+  },
+  {
+   "function": "~:0(<method 'searchsorted' of 'numpy.ndarray' objects>)",
+   "ncalls": 66303,
+   "tottime_s": 0.1373655,
+   "cumtime_s": 0.1373655
+  },
+  {
+   "function": "~:0(<method 'solve' of 'SuperLU' objects>)",
+   "ncalls": 13,
+   "tottime_s": 0.1349783,
+   "cumtime_s": 0.1349783
+  },
+  {
+   "function": "~:0(<method 'sort' of 'numpy.ndarray' objects>)",
+   "ncalls": 548,
+   "tottime_s": 0.1326679,
+   "cumtime_s": 0.1326679
+  },
+  {
+   "function": "contact_footprints.py:9(region)",
+   "ncalls": 3024,
+   "tottime_s": 0.039635800000000006,
+   "cumtime_s": 0.11961550000000001
+  }
+ ],
+ "top_self": [
+  {
+   "function": "conforming.py:87(_triangulate)",
+   "ncalls": 15,
+   "tottime_s": 3.2232289,
+   "cumtime_s": 4.937083400000001
+  },
+  {
+   "function": "~:0(<method 'read' of '_io.BufferedReader' objects>)",
+   "ncalls": 166,
+   "tottime_s": 2.2627200000000003,
+   "cumtime_s": 0.007528900000000001
+  },
+  {
+   "function": "conforming.py:94(node)",
+   "ncalls": 149395,
+   "tottime_s": 0.27771260000000003,
+   "cumtime_s": 0.6626558
+  },
+  {
+   "function": "~:0(<built-in method builtins.round>)",
+   "ncalls": 333671,
+   "tottime_s": 0.22284050000000002,
+   "cumtime_s": 0.22284050000000002
+  },
+  {
+   "function": "~:0(<method 'searchsorted' of 'numpy.ndarray' objects>)",
+   "ncalls": 66303,
+   "tottime_s": 0.1373655,
+   "cumtime_s": 0.1373655
+  },
+  {
+   "function": "~:0(<method 'solve' of 'SuperLU' objects>)",
+   "ncalls": 13,
+   "tottime_s": 0.1349783,
+   "cumtime_s": 0.1349783
+  },
+  {
+   "function": "~:0(<method 'sort' of 'numpy.ndarray' objects>)",
+   "ncalls": 548,
+   "tottime_s": 0.1326679,
+   "cumtime_s": 0.1326679
+  },
+  {
+   "function": "mesh.py:84(points_in_polygon)",
+   "ncalls": 1506,
+   "tottime_s": 0.1306377,
+   "cumtime_s": 0.16381030000000002
+  },
+  {
+   "function": "conforming.py:95(<genexpr>)",
+   "ncalls": 448185,
+   "tottime_s": 0.1277011,
+   "cumtime_s": 0.3400999
+  },
+  {
+   "function": "~:0(<method 'argsort' of 'numpy.ndarray' objects>)",
+   "ncalls": 10506,
+   "tottime_s": 0.0804459,
+   "cumtime_s": 0.0804459
+  },
+  {
+   "function": "~:0(<built-in method numpy.asarray>)",
+   "ncalls": 6432,
+   "tottime_s": 0.0798312,
+   "cumtime_s": 0.0798312
+  },
+  {
+   "function": "~:0(<method 'reduce' of 'numpy.ufunc' objects>)",
+   "ncalls": 1298,
+   "tottime_s": 0.07058930000000001,
+   "cumtime_s": 0.07058930000000001
+  },
+  {
+   "function": "sparse_fem.py:46(element_matrices)",
+   "ncalls": 15,
+   "tottime_s": 0.0630443,
+   "cumtime_s": 0.09567
+  },
+  {
+   "function": "~:0(<built-in method scipy.sparse._sparsetools.csr_sort_indices>)",
+   "ncalls": 1,
+   "tottime_s": 0.0539417,
+   "cumtime_s": 0.0539417
+  },
+  {
+   "function": "~:0(<built-in method builtins.min>)",
+   "ncalls": 280046,
+   "tottime_s": 0.050977800000000004,
+   "cumtime_s": 0.050977800000000004
+  },
+  {
+   "function": "fromnumeric.py:48(_wrapfunc)",
+   "ncalls": 80547,
+   "tottime_s": 0.0495822,
+   "cumtime_s": 0.24720180000000003
+  },
+  {
+   "function": "~:0(<built-in method _io.open>)",
+   "ncalls": 192,
+   "tottime_s": 0.044270300000000005,
+   "cumtime_s": 0.0474709
+  },
+  {
+   "function": "_linalg.py:2356(det)",
+   "ncalls": 15,
+   "tottime_s": 0.0431898,
+   "cumtime_s": 0.043338400000000006
+  },
+  {
+   "function": "~:0(<built-in method scipy.sparse.linalg._dsolve._superlu.gstrf>)",
+   "ncalls": 2,
+   "tottime_s": 0.0423006,
+   "cumtime_s": 0.0423006
+  },
+  {
+   "function": "~:0(<method 'tolist' of 'numpy.ndarray' objects>)",
+   "ncalls": 11012,
+   "tottime_s": 0.041736800000000004,
+   "cumtime_s": 0.041736800000000004
+  }
+ ]
+}

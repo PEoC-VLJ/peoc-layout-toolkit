@@ -81,6 +81,43 @@ def point_in_polygon_with_holes(
     return True
 
 
+def points_in_polygon(xs, ys, poly):
+    """Vectorised point_in_polygon (SA-005): identical decisions, element by element.
+
+    Same edge loop, same on-edge rules (exact horizontal-edge test, |x - x_inters| < 1e-12)
+    and the same floating-point expression for x_inters, so the result equals
+    [point_in_polygon(x, y, poly) for x, y in zip(xs, ys)] bit for bit."""
+    xs = np.asarray(xs, dtype=float); ys = np.asarray(ys, dtype=float)
+    n = len(poly)
+    inside = np.zeros(xs.shape, bool)
+    if n < 3 or xs.size == 0:
+        return inside
+    on = np.zeros(xs.shape, bool)
+    p1x, p1y = (float(v) for v in poly[0])
+    for i in range(1, n + 1):
+        p2x, p2y = (float(v) for v in poly[i % n])
+        if p1y == p2y:
+            on |= (ys == p1y) & (min(p1x, p2x) <= xs) & (xs <= max(p1x, p2x))
+        else:
+            m = np.flatnonzero((ys > min(p1y, p2y)) & (ys <= max(p1y, p2y)))
+            if m.size:
+                xi = (ys[m] - p1y) * (p2x - p1x) / (p2y - p1y) + p1x
+                on[m] |= np.abs(xs[m] - xi) < 1e-12
+                inside[m] ^= xs[m] < xi
+        p1x, p1y = p2x, p2y
+    return on | inside
+
+
+def points_in_polygon_with_holes(xs, ys, outer_boundary, holes=None):
+    """Vectorised point_in_polygon_with_holes (same decisions)."""
+    res = points_in_polygon(xs, ys, outer_boundary)
+    for hole in holes or ():
+        idx = np.flatnonzero(res)
+        if idx.size:
+            res[idx[points_in_polygon(np.asarray(xs, float)[idx], np.asarray(ys, float)[idx], hole)]] = False
+    return res
+
+
 def sample_polygon_boundary(
     boundary_points: Sequence[Tuple[float, float]],
     max_edge_length: Optional[float] = None,
@@ -141,18 +178,59 @@ def extract_polygon_coordinates(shape: Any, dbu: float = 0.001):
     raise ValueError(f"Unsupported polygon format: {type(shape)}")
 
 
+def cotangent_edges(nodes, triangles, sheet_rho):
+    """{(i, j): G_ij} of the P1 operator in cotangent form, in the SA-004 insertion order
+    (triangle by triangle, edges (b,c), (c,a), (a,b)). Each value is the sum of at most two
+    triangle terms, so the result does not depend on summation order."""
+    nodes = np.asarray(nodes, dtype=float); tri = np.asarray(triangles, dtype=np.int64)
+    if not len(tri):
+        return {}
+    a, b, c = tri[:, 0], tri[:, 1], tri[:, 2]
+    pa, pb, pc = nodes[a], nodes[b], nodes[c]
+    ab = pb - pa; ac = pc - pa
+    twice = ab[:, 0] * ac[:, 1] - ab[:, 1] * ac[:, 0]
+    us = np.stack([b, c, a], axis=1); vs = np.stack([c, a, b], axis=1); os_ = np.stack([a, b, c], axis=1)
+    du = nodes[us] - nodes[os_]; dv = nodes[vs] - nodes[os_]
+    cot = (du[..., 0] * dv[..., 0] + du[..., 1] * dv[..., 1]) / twice[:, None]
+    lo = np.minimum(us, vs).ravel(); hi = np.maximum(us, vs).ravel()
+    g = (0.5 * cot / sheet_rho).ravel()
+    n = len(nodes)
+    codes = lo * n + hi
+    uniq, first, inv = np.unique(codes, return_index=True, return_inverse=True)
+    sums = np.bincount(inv, weights=g, minlength=len(uniq))
+    order = np.argsort(first, kind='stable')
+    return {(int(uniq[k] // n), int(uniq[k] % n)): float(sums[k]) for k in order}
+
+
 @dataclass
 class PolygonMesh2D:
     """Boundary-conforming 2D triangular mesh with electrical conductance network."""
     nodes: np.ndarray  # Shape: (N, 2), coordinates in um
     triangles: np.ndarray  # Shape: (M, 3), vertex indices
-    edges: Dict[Tuple[int, int], float] = field(default_factory=dict)  # (min_i, max_i) -> Conductance in Siemens
-    adjacency: Dict[int, List[Tuple[int, float]]] = field(default_factory=dict)  # i -> [(j, G_ij), ...]
+    _edges: Optional[Dict[Tuple[int, int], float]] = None  # (min_i, max_i) -> conductance (S); built on first use (SA-005)
+    _adjacency: Optional[Dict[int, List[Tuple[int, float]]]] = None  # i -> [(j, G_ij), ...]; built on first use
     sheet_rho: float = 1.0  # Sheet resistance in Ohm/sq
     outer_boundary: List[Tuple[float, float]] = field(default_factory=list)
     holes: List[List[Tuple[float, float]]] = field(default_factory=list)
 
     provenance: Dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def edges(self) -> Dict[Tuple[int, int], float]:
+        """Cotangent edge conductances of the P1 operator (lazy, SA-005: large meshes on the
+        sparse-matrix path never need this Python dictionary)."""
+        if self._edges is None:
+            self._edges = cotangent_edges(self.nodes, self.triangles, self.sheet_rho)
+        return self._edges
+
+    @property
+    def adjacency(self) -> Dict[int, List[Tuple[int, float]]]:
+        if self._adjacency is None:
+            adjacency = {i: [] for i in range(len(self.nodes))}
+            for (u, v), g in self.edges.items():
+                adjacency[u].append((v, g)); adjacency[v].append((u, g))
+            self._adjacency = adjacency
+        return self._adjacency
 
     @property
     def node_count(self) -> int:
@@ -223,7 +301,7 @@ class MeshGenerator2D:
     @classmethod
     def create_polygon_mesh(cls, polygon_input, holes=None, max_edge_length=None,
                             sheet_rho=1.0, dbu=0.001, interior_refinement=True,
-                            provenance=None, refinement_regions=()):
+                            provenance=None, refinement_regions=(), budget=None):
         """Conforming linear triangular FEM; no synthetic or fan fallback.
 
         Negative cotangent weights are retained: clipping them changes the FEM
@@ -248,22 +326,12 @@ class MeshGenerator2D:
             from .contact_footprints import intersections
             domain=SimpleNamespace(outer=tuple(outer),holes=tuple(all_holes))
             refinement_regions=tuple(piece for hull,voids in refinement_regions for piece in intersections(hull,voids,domain))
-        nodes,triangles,area=triangulate(outer,all_holes,step,interior_refinement,refinement_regions)
-        edges={}
-        for tri in triangles:
-            a,b,c=map(int,tri); pa,pb,pc=nodes[[a,b,c]]
-            ab=pb-pa; ac=pc-pa
-            twice=float(ab[0]*ac[1]-ab[1]*ac[0])
-            for u,v,origin in ((b,c,a),(c,a,b),(a,b,c)):
-                cot=float(np.dot(nodes[u]-nodes[origin],nodes[v]-nodes[origin]))/twice
-                key=tuple(sorted((u,v)))
-                edges[key]=edges.get(key,0.0)+0.5*cot/sheet_rho
-        adjacency={i:[] for i in range(len(nodes))}
-        for (u,v),g in edges.items():
-            adjacency[u].append((v,g));adjacency[v].append((u,g))
+        tinfo={}
+        nodes,triangles,area=triangulate(outer,all_holes,step,interior_refinement,refinement_regions,budget=budget,info=tinfo)
         meta=dict(provenance or {})
+        if tinfo.get('fallback'):meta['mesh_fallback']=tinfo['fallback']
         meta.update(mesh_size_um=step,area_um2=area,contours_verified=True,units="um",
                     local_refinement_regions=len(refinement_regions),
                     algorithm="conforming Delaunay segment recovery + P1 FEM")
         meta.setdefault("source","explicit_polygon")
-        return PolygonMesh2D(nodes,triangles,edges,adjacency,sheet_rho,outer,all_holes,meta)
+        return PolygonMesh2D(nodes,triangles,None,None,sheet_rho,outer,all_holes,meta)
