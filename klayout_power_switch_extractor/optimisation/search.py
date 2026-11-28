@@ -2,8 +2,11 @@
 
 Method (declared before searching; NOT MADS, no convergence claim): opportunistic compass
 search on snapped geometric variables. Poll directions are area-preserving: transfers between
-every pair of header stations (+-; adjacent-only transfers can stall on separable problems) and, in stage 2, extension of one stripe group against a uniform
-change of all header stations (the declared repair station absorbs the rounding residual).
+every pair of header stations (+-; adjacent-only transfers can stall on separable problems) and, in stage 2, extension of one
+stripe group against the header, distributed over the stations in proportion to their slack to the
+height bound (a uniform distribution made every extension move infeasible once one station was at
+its bound: defect found on the first NG50 stage-2 run, superseded), snapping residual on the
+station with the largest slack.
 The direction of the last success is polled first, then the fixed order. A poll succeeds on
 the first candidate that is strictly better than the incumbent beyond the tolerance; after a
 full unsuccessful poll the step is halved (declared step ladder). Stops on STEP_MIN_REACHED
@@ -129,10 +132,19 @@ class MetalSpace:
                 v = list(vec)
                 j = self.n + k
                 v[j] = G.snap(v[j] + sgn * de)
-                dA = (v[j] - vec[j]) * self.a_g[g]
-                dh_all = G.snap(dA / sum(self.L))
+                dA = (v[j] - vec[j]) * self.a_g[g]            # area moved into (+) / out of (-) the extension group
+                # compensate on the header stations proportionally to their slack towards the bound that the
+                # change approaches (a station at its bound is not touched), then put the snapping residual on
+                # the station with the largest remaining slack
+                slack = [(v[i] - G.H_MIN_UM) if dA > 0 else (G.H_MAX_UM - v[i]) for i in range(self.n)]
+                ws = sum(max(0.0, sl) * L for sl, L in zip(slack, self.L))
+                if ws <= 0:
+                    continue
                 for i in range(self.n):
-                    v[i] = G.snap(v[i] - dh_all)
+                    v[i] = G.snap(v[i] - dA * max(0.0, slack[i]) / ws)
+                resid = dA - sum((vec[i] - v[i]) * self.L[i] for i in range(self.n))
+                r = max(range(self.n), key=lambda i: (v[i] - G.H_MIN_UM) if resid > 0 else (G.H_MAX_UM - v[i]))
+                v[r] = G.snap(v[r] - resid / self.L[r])
                 out.append((f'e_{g}{"+" if sgn > 0 else "-"}', v))
         return out
 

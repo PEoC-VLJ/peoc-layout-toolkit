@@ -1,0 +1,181 @@
+{
+ "steps": [
+  "01_unsupported_layout_refused.png",
+  "02_optimiser_configured.png",
+  "03_optimisation_running_progress.png",
+  "04_optimisation_finished_history.png",
+  "05_sheet_current_K_baseline_fixed_scale.png",
+  "06_sheet_current_K_optimised_fixed_scale.png",
+  "07_joule_power_baseline_fixed_scale.png",
+  "08_joule_power_optimised_fixed_scale.png",
+  "09_em_utilisation_baseline_fixed_scale.png",
+  "10_em_utilisation_optimised_fixed_scale.png",
+  "13_metal3_geometry_baseline.png",
+  "14_metal3_geometry_optimised.png"
+ ],
+ "checks": {
+  "unsupported": "UNSUPPORTED_LAYOUT: no Metal3 (30/0). Only the PS_NG comb/header family is optimised; arbitrary geometry is not.",
+  "supported": "SUPPORTED: PS_NG50, WA = 31.0 um, 10 comb stripes, 1 rows, Metal3 per net 328.295 um^2 (frozen); 50 fingers assumed (10 per unit cell) for the default currents 0.6 / 0.075 mA per finger",
+  "status": "finished: BUDGET_EXHAUSTED / OPTIMISED_LOCAL; exit 0; source SHA-256 unchanged: True; final GDS: C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa006\\gui_demo\\export\\PS_NG50_gui_optimised.gds",
+  "identical_scales": {
+   "sheet_current_K": {
+    "values": [
+     [
+      0.0,
+      17.56435163836557,
+      "mA/um",
+      false
+     ],
+     [
+      0.0,
+      17.56435163836557,
+      "mA/um",
+      true
+     ]
+    ],
+    "identical": true,
+    "note": "(vmin, vmax, unit) compared; the first draw fixes the locked range (flag fixed=False on the first draw only)"
+   },
+   "joule_power": {
+    "values": [
+     [
+      0.0,
+      27.148567465901657,
+      "uW/um2",
+      false
+     ],
+     [
+      0.0,
+      27.148567465901657,
+      "uW/um2",
+      true
+     ]
+    ],
+    "identical": true,
+    "note": "(vmin, vmax, unit) compared; the first draw fixes the locked range (flag fixed=False on the first draw only)"
+   },
+   "em_utilisation": {
+    "values": [
+     [
+      0.0,
+      1.0,
+      "-",
+      true
+     ],
+     [
+      0.0,
+      1.0,
+      "-",
+      true
+     ]
+    ],
+    "identical": true,
+    "note": "(vmin, vmax, unit) compared; the first draw fixes the locked range (flag fixed=False on the first draw only)"
+   }
+  }
+ },
+ "run_s": 354.0947117805481,
+ "result": {
+  "termination": "BUDGET_EXHAUSTED",
+  "classification": "OPTIMISED_LOCAL",
+  "distinct_evaluations": 8,
+  "incumbent": {
+   "vec": [
+    9.0,
+    6.341118429294875,
+    3.527488556205138,
+    1.1313930144999849
+   ],
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 3.2793983078184836,
+    "status": "OK"
+   },
+   "seq": 3
+  },
+  "final": {
+   "vec": [
+    9.0,
+    6.341118429294875,
+    3.527488556205138,
+    1.1313930144999849
+   ],
+   "geometry_hash": "18931df8a19fc62dda4246e02ad92f86babc59ad241d8320b65cbac429aa0e05",
+   "gds": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa006\\gui_demo\\run\\candidates\\18931df8a19fc62d.gds",
+   "design": {
+    "h": {
+     "S": [
+      9.0,
+      6.34,
+      3.525,
+      1.135
+     ],
+     "D": [
+      9.0,
+      6.34,
+      3.525,
+      1.135
+     ]
+    },
+    "e": {},
+    "label": "final"
+   },
+   "exported_gds": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa006\\gui_demo\\export\\PS_NG50_gui_optimised.gds"
+  },
+  "cache": {
+   "hits": 0,
+   "misses": 8,
+   "refused": 0
+  }
+ },
+ "archive_export": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-006/evidence/gui_demo",
+ "compare": [
+  {
+   "label": "baseline",
+   "gds": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/Examples/sa005_benchmarks/PS_NG50.gds",
+   "R": 3.341471457535298,
+   "P_metal3_w": 0.00027945599355866103,
+   "scoped_em": "EM_FAIL",
+   "scoped_max": 2.0435214988427384,
+   "scoped_by_layer": {
+    "Metal3": 2.0435214988427384,
+    "Metal1": 1.9234403588453028,
+    "Metal2": 1.6119281911790062,
+    "Via1": 0.6215495811020173,
+    "Via2": 0.8568793116634251
+   },
+   "field_id": "705d2465273afea2"
+  },
+  {
+   "label": "optimised",
+   "gds": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa006\\gui_demo\\run\\candidates\\18931df8a19fc62d.gds",
+   "R": 3.279398307825394,
+   "P_metal3_w": 0.0002309080213701312,
+   "scoped_em": "EM_FAIL",
+   "scoped_max": 1.9192828247679157,
+   "scoped_by_layer": {
+    "Metal3": 1.6656650038427765,
+    "Metal1": 1.9192828247679157,
+    "Metal2": 1.5157777074224044,
+    "Via1": 0.6202073520266053,
+    "Via2": 0.7778937239414654
+   },
+   "field_id": "170c4a50ef4ce4cd"
+  }
+ ],
+ "exported": {
+  "path": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/validation/sa006/gui_demo/export/PS_NG50_gui_optimised.gds",
+  "exists": true,
+  "sha256": "5ad2b744544d8a79916c8368f78834afc605000461ec4baa13576fb39ceef726",
+  "provenance": true
+ },
+ "gds": {
+  "sha256_before": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+  "sha256_after": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+  "unchanged": true
+ },
+ "klayout": "KLayout 0.30.12"
+}
