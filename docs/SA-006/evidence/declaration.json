@@ -1,0 +1,546 @@
+{
+ "schema": "peoc.sa006.declaration/1",
+ "written_utc": "2026-11-28T20:40:13Z",
+ "git_head": "d1b4a8c82ad32bd741d0b5fcfadb318a68ef2079",
+ "operating_points": {
+  "VGS_v": 1.2,
+  "VBS_v": 0.0,
+  "VS_v": 0.0,
+  "temperature_c": 27.0,
+  "corner": "mos_tt",
+  "beol_temperature_model": "reference",
+  "I_ref": "0.6 mA per physical finger (SA-005 matched-current baseline)",
+  "I_low": "I_low = I_ref / 8 (0.075 mA per physical finger)",
+  "per_benchmark": {
+   "PS_NG10": {
+    "I_ref_a": 0.005999999999999999,
+    "I_low_a": 0.0007499999999999999
+   },
+   "PS_NG50": {
+    "I_ref_a": 0.03,
+    "I_low_a": 0.00375
+   },
+   "PS_NG200": {
+    "I_ref_a": 0.12,
+    "I_low_a": 0.015
+   },
+   "PS_NG1000": {
+    "I_ref_a": 0.6,
+    "I_low_a": 0.075
+   }
+  },
+  "control": "fixed external drain current (ideal source), VDS solved; reachability checked at VDS = 1.2 V (domain edge)",
+  "independent_check_point": "VGS = 1.0 V at I_ref (not used in any search); fixed-voltage VDS = 0.1 V as secondary protocol"
+ },
+ "lower_load_justification": {
+  "rule": "I_low = I_ref / 8 (0.075 mA per physical finger)",
+  "criterion": "largest power-of-two divisor for which the SA-005 uniform baseline utilisation of every UNCHANGED layer (Metal1, Metal2, Via1, Via2) at I_ref, scaled linearly, is <= 0.5 on NG50 and NG200 (margin 2 for current redistribution by the Metal3 shape); the linear scaling is used only to choose the load, every candidate is solved with the nonlinear fixed-current PSP model at I_low",
+  "sa005_uniform_max_utilisation_by_layer_at_I_ref": {
+   "PS_NG50": {
+    "Metal1": 1.92344035884085,
+    "Metal2": 1.6119281911618595,
+    "Metal3": 2.0435214988340333,
+    "Via1": 0.6215495810989526,
+    "Via2": 0.8568793116621722
+   },
+   "PS_NG200": {
+    "Metal1": 2.015349305840433,
+    "Metal2": 3.3158032773408244,
+    "Metal3": 8.650807005490204,
+    "Via1": 0.6512360348457353,
+    "Via2": 1.7048922628493504
+   }
+  },
+  "max_unchanged_layer_utilisation_at_I_ref": {
+   "PS_NG50": 1.92344035884085,
+   "PS_NG200": 3.3158032773408244
+  },
+  "scaled_to_I_low": {
+   "PS_NG50": 0.24043004485510625,
+   "PS_NG200": 0.41447540966760305
+  },
+  "divisor_4_would_give": {
+   "PS_NG50": 0.4808600897102125,
+   "PS_NG200": 0.8289508193352061
+  },
+  "sa005_uniform_metal3_at_I_low_linear_estimate": {
+   "PS_NG50": 0.25544018735425417,
+   "PS_NG200": 1.0813508756862755
+  },
+  "sources": [
+   "docs\\SA-005\\evidence\\wp7_baselines_PS_NG50_TAPER.json",
+   "docs\\SA-005\\evidence\\wp7_baselines_PS_NG200_TAPER.json"
+  ]
+ },
+ "numerics": {
+  "h_um": 0.15,
+  "segmentation": "contacts (SA-004/SA-005 default)",
+  "search_backend": "partitioned",
+  "verification_backend": "sparse (coupled ngspice reference) at the same mesh and point",
+  "refinement_levels_um": [
+   0.15,
+   0.1,
+   0.075
+  ],
+  "em_pitch_um": 0.1
+ },
+ "parameterisation": {
+  "stage1": "header heights on 4 equal pad-relative stations, symmetric (same profile for S and D, 180-degree symmetric layout)",
+  "stage2": "stage 1 + per-side extension of the comb stripes of groups near/mid/far into the vacant half of the neighbouring opposite-net column over the stripe lead zone; extension area taken from the header (per-net budget frozen)",
+  "bounds": {
+   "h_um": [
+    1.0,
+    9.0
+   ],
+   "e_um": "[0, e_max] (spacing 0.24 um kept to the symmetric neighbour)"
+  },
+  "grid_um": 0.005,
+  "rounding": "half away from zero to the 5 nm grid; area repair on station 4 (farthest from the pad)",
+  "area": "per-net Metal3 union area frozen to the source value; |error| <= 0.5 * grid * L_station and never above the cap beyond that tolerance",
+  "envelope": "generated metal only in x = [0, WA], y within H_MAX of the header inner edges; pads, stripes, vias untouched",
+  "representable_baselines": "uniform (exact, XOR = 0); SA-005 manual taper (10 steps) NOT representable on 4 stations: independent baseline; 4-station sampling of the same linear law used as a start"
+ },
+ "search": {
+  "method": "opportunistic compass search, area-preserving moves (all station pairs; stage 2 + group extension vs uniform header change), last successful direction first, step halving",
+  "h_steps_um": [
+   1.0,
+   0.5,
+   0.25,
+   0.125
+  ],
+  "e_steps_um": [
+   0.4,
+   0.2,
+   0.1,
+   0.05
+  ],
+  "starts": [
+   "uniform",
+   "taper4",
+   "current_weighted",
+   "best stage-1 vector (stage-2 searches)",
+   "NG50 best vectors (NG200, same WA and header area)"
+  ],
+  "improvement_tolerance": {
+   "f_relative": 1e-06,
+   "violation_absolute": 1e-06
+  },
+  "ranking": "invalid < infeasible (max violation, EM_UNKNOWN = +inf) < feasible (objective)",
+  "budgets_distinct_evaluations": {
+   "PS_NG10": 30,
+   "PS_NG50": 60,
+   "PS_NG200": 30
+  },
+  "problems": {
+   "R1": "Problem R, stage 1, I_ref",
+   "R2": "Problem R, stage 2, I_ref",
+   "Eref2": "Problem E, stage 2, I_ref (cut-set bound proves infeasibility -> minimise the maximum violation)",
+   "Elow2": "Problem E, stage 2, I_low"
+  },
+  "objective": "f = V_DS,ext / I_target at fixed current (= P_DS / I_target^2)"
+ },
+ "em_scope": {
+  "label": "all required resolved BEOL cross-section checks (topology-aware Metal3 sections; Metal1/Metal2 identified straight sections) and every Via1/Via2 cut within the published SG13G2 Rev. 1.2 s.2.15 reference limits; junction/bend regions, ideal terminal/landing patches and contact level (NOT_MODELLED) remain limitations",
+  "required": "topology-aware Metal3 sections; identified Metal1/Metal2 straight sections (resolved); every Via1/Via2 cut",
+  "excluded": "junction/bend regions (indicators), ideal patches (UNRESOLVED, fixed between candidates), contact level NOT_MODELLED"
+ },
+ "acceptance_thresholds": {
+  "R_variation": 0.005,
+  "layer_power": 0.02,
+  "sections_and_regions": 0.05,
+  "current_setpoint": 0.001,
+  "imbalance": 1e-06,
+  "improvement_vs_uncertainty": "claimed improvement must exceed the empirical uncertainty budget (target 3x), else NUMERICALLY_INCONCLUSIVE"
+ },
+ "benchmarks": {
+  "PS_NG10": {
+   "I_ref_a": 0.005999999999999999,
+   "I_low_a": 0.0007499999999999999,
+   "wa_um": 5.4,
+   "header_area_um2": {
+    "D": 27.0,
+    "S": 27.0
+   },
+   "metal3_area_by_net_um2": {
+    "D": 140.375,
+    "S": 140.375
+   },
+   "station_edges_um": [
+    0.0,
+    1.35,
+    2.7,
+    4.05,
+    5.4
+   ],
+   "e_max_um": 1.53,
+   "groups": {
+    "near": [
+     0,
+     1
+    ],
+    "mid": [],
+    "far": []
+   },
+   "area_tol_um2": 0.0033750000000000013,
+   "cutset": {
+    "stage1_I_ref": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "net_current_lower_bound_a": 0.005999999999999999,
+     "capacity_upper_bound_a": 0.023,
+     "ratio": 0.2608695652173913,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 2.5,
+      "stage": 1
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage1_I_low": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "net_current_lower_bound_a": 0.0007499999999999999,
+     "capacity_upper_bound_a": 0.023,
+     "ratio": 0.03260869565217391,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 2.5,
+      "stage": 1
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage2_I_ref": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "net_current_lower_bound_a": 0.005999999999999999,
+     "capacity_upper_bound_a": 0.026060000000000003,
+     "ratio": 0.2302379125095932,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 4.03,
+      "stage": 2
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage2_I_low": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "net_current_lower_bound_a": 0.0007499999999999999,
+     "capacity_upper_bound_a": 0.026060000000000003,
+     "ratio": 0.02877973906369915,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 4.03,
+      "stage": 2
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    }
+   }
+  },
+  "PS_NG50": {
+   "I_ref_a": 0.03,
+   "I_low_a": 0.00375,
+   "wa_um": 31.0,
+   "header_area_um2": {
+    "D": 155.0,
+    "S": 155.0
+   },
+   "metal3_area_by_net_um2": {
+    "D": 328.29499999999996,
+    "S": 328.29499999999996
+   },
+   "station_edges_um": [
+    0.0,
+    7.75,
+    15.5,
+    23.25,
+    31.0
+   ],
+   "e_max_um": 1.6500000000000001,
+   "groups": {
+    "near": [
+     0,
+     9
+    ],
+    "mid": [
+     2,
+     4,
+     5,
+     7
+    ],
+    "far": [
+     1,
+     3,
+     6,
+     8
+    ]
+   },
+   "area_tol_um2": 0.019375,
+   "cutset": {
+    "stage1_I_ref": {
+     "status": "INFEASIBLE_PROVEN",
+     "net_current_lower_bound_a": 0.03,
+     "capacity_upper_bound_a": 0.02348,
+     "ratio": 1.2776831345826234,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 2.74,
+      "stage": 1
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage1_I_low": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "net_current_lower_bound_a": 0.00375,
+     "capacity_upper_bound_a": 0.02348,
+     "ratio": 0.15971039182282792,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 2.74,
+      "stage": 1
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage2_I_ref": {
+     "status": "INFEASIBLE_PROVEN",
+     "net_current_lower_bound_a": 0.03,
+     "capacity_upper_bound_a": 0.02678,
+     "ratio": 1.120238984316654,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 4.390000000000001,
+      "stage": 2
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage2_I_low": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "net_current_lower_bound_a": 0.00375,
+     "capacity_upper_bound_a": 0.02678,
+     "ratio": 0.14002987303958175,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 4.390000000000001,
+      "stage": 2
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    }
+   }
+  },
+  "PS_NG200": {
+   "I_ref_a": 0.12,
+   "I_low_a": 0.015,
+   "wa_um": 31.0,
+   "header_area_um2": {
+    "D": 155.0,
+    "S": 155.0
+   },
+   "metal3_area_by_net_um2": {
+    "D": 657.0949999999999,
+    "S": 657.0949999999999
+   },
+   "station_edges_um": [
+    0.0,
+    7.75,
+    15.5,
+    23.25,
+    31.0
+   ],
+   "e_max_um": 1.6500000000000001,
+   "groups": {
+    "near": [
+     0,
+     9
+    ],
+    "mid": [
+     2,
+     4,
+     5,
+     7
+    ],
+    "far": [
+     1,
+     3,
+     6,
+     8
+    ]
+   },
+   "area_tol_um2": 0.019375,
+   "cutset": {
+    "stage1_I_ref": {
+     "status": "INFEASIBLE_PROVEN",
+     "net_current_lower_bound_a": 0.12,
+     "capacity_upper_bound_a": 0.02348,
+     "ratio": 5.110732538330494,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 2.74,
+      "stage": 1
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage1_I_low": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "net_current_lower_bound_a": 0.015,
+     "capacity_upper_bound_a": 0.02348,
+     "ratio": 0.6388415672913117,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 2.74,
+      "stage": 1
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage2_I_ref": {
+     "status": "INFEASIBLE_PROVEN",
+     "net_current_lower_bound_a": 0.12,
+     "capacity_upper_bound_a": 0.02678,
+     "ratio": 4.480955937266616,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 4.390000000000001,
+      "stage": 2
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage2_I_low": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "net_current_lower_bound_a": 0.015,
+     "capacity_upper_bound_a": 0.02678,
+     "ratio": 0.560119492158327,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 4.390000000000001,
+      "stage": 2
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    }
+   }
+  },
+  "PS_NG1000": {
+   "I_ref_a": 0.6,
+   "I_low_a": 0.075,
+   "wa_um": 63.0,
+   "header_area_um2": {
+    "D": 315.0,
+    "S": 315.0
+   },
+   "metal3_area_by_net_um2": {
+    "D": 2557.595,
+    "S": 2557.595
+   },
+   "station_edges_um": [
+    0.0,
+    15.75,
+    31.5,
+    47.25,
+    63.0
+   ],
+   "e_max_um": 1.665,
+   "groups": {
+    "near": [
+     0,
+     19
+    ],
+    "mid": [
+     2,
+     4,
+     6,
+     8,
+     9,
+     10,
+     11,
+     13,
+     15,
+     17
+    ],
+    "far": [
+     1,
+     3,
+     5,
+     7,
+     12,
+     14,
+     16,
+     18
+    ]
+   },
+   "area_tol_um2": 0.039375,
+   "cutset": {
+    "stage1_I_ref": {
+     "status": "INFEASIBLE_PROVEN",
+     "net_current_lower_bound_a": 0.6,
+     "capacity_upper_bound_a": 0.02354,
+     "ratio": 25.48853016142736,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 2.77,
+      "stage": 1
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage1_I_low": {
+     "status": "INFEASIBLE_PROVEN",
+     "net_current_lower_bound_a": 0.075,
+     "capacity_upper_bound_a": 0.02354,
+     "ratio": 3.18606627017842,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 2.77,
+      "stage": 1
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage2_I_ref": {
+     "status": "INFEASIBLE_PROVEN",
+     "net_current_lower_bound_a": 0.6,
+     "capacity_upper_bound_a": 0.02687,
+     "ratio": 22.329735764793448,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 4.4350000000000005,
+      "stage": 2
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    },
+    "stage2_I_low": {
+     "status": "INFEASIBLE_PROVEN",
+     "net_current_lower_bound_a": 0.075,
+     "capacity_upper_bound_a": 0.02687,
+     "ratio": 2.791216970599181,
+     "cut_set": "lead of the pad-adjacent stripe + header at the first opposite-net column centre (each net)",
+     "domain": {
+      "h_max_um": 9.0,
+      "lead_width_max_um": 4.4350000000000005,
+      "stage": 2
+     },
+     "assumption": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)"
+    }
+   }
+  }
+ },
+ "source_hashes": {
+  "PS_NG10": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097",
+  "PS_NG50": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+  "PS_NG200": "4a202506113d9b62236938776d57750e76bb9534e88a7bab46300b3dfca70a07",
+  "PS_NG1000": "4dce224bc718da1bd3a37d0c6769d50e1620f20eebc88696791d53c16f473e99",
+  "PS_NG50_TAPER": "7f78c4eab68927d2a04155d3224c1465939c5af7196891eb2a6ac6aa5fe18b7d",
+  "PS_NG200_TAPER": "761235d1b4de731c7033940c74d7d651a207c2429ba91d1104fcdb58eb371607"
+ },
+ "sa005_test_c_region_archive": {
+  "test_c_g_backends_PS_NG10.json": "45c2e2761c8ab02348440174f66e02f2110d8f1787a0908329511d6fcad944ed",
+  "test_c_g_backends_PS_NG50.json": "5a7577eb5eb46a641e5d39de00fe041c1091ce18bb3bd1248960af57b823fec8",
+  "test_c_g_backends_PS_NG200.json": "9ad338fe2cfdf76b206928217eaa1e2c8be98e335b0dc5417285b542f647e822"
+ }
+}
