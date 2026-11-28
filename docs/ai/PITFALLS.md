@@ -35,3 +35,10 @@
 
 ## Test counts
 - `tests/` and `Testing/` must both run. 308 at SA-002 included both; 393 at SA-004.
+
+## Optimisation (SA-006)
+- The candidate cache key includes the SHA-256 of the solver/geometry/EM source files (optimisation/evaluate.py CODE_FILES). Editing any of them while a search campaign runs makes the next search miss every cached evaluation. Edit search.py, workflow.py, tools or UI instead, or wait.
+- The SA-004/SA-005 straight-piece detector (identify_sections) loses Metal3 header coverage on staircases with attached stripes (SA-005 PS_NG50_TAPER showed Metal3 utilisation 8e-12). Use optimisation/em_scope.py described sections for Metal3; a chord that differs from the described width is UNKNOWN, never PASS.
+- tools/sa003/drc_lvs.py runs the decks with cwd = output folder: pass ABSOLUTE gds/workdir paths, else the log path fails (Errno ENOENT).
+- Header station boundaries often lie under a stripe junction: no clean header cut exists there. Coverage comes from the column-centre cut of every free header segment plus cuts on both sides of steps inside free segments.
+- The NG50/NG200 Metal3 cut-set (pad-adjacent stripe lead + first header segment) caps the net current at 2 mA/um x (w_lead + h_max): at 0.6 mA/finger EM feasibility is impossible for every Metal3 shape in the family (INFEASIBLE_PROVEN); Metal1/Metal2 also fail there.

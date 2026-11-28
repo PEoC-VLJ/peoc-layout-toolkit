@@ -134,8 +134,9 @@ class OptimiserPanel(pya.QWidget):
                         label=f'gui_{s.name}', output_gds=out or None)
         (wd / 'config.json').write_text(json.dumps(self.cfg, indent=1), encoding='utf8')
         self.log = open(wd / 'workflow.log', 'w', encoding='utf8')
+        env = {k: v for k, v in os.environ.items() if k not in ('PYTHONHOME', 'PYTHONPATH', 'PYTHONSTARTUP')}   # KLayout's embedded
         self.proc = subprocess.Popen([qt_str(self.python), '-m', 'klayout_power_switch_extractor.optimisation.workflow', str(wd / 'config.json')],
-                                     cwd=str(ROOT), stdout=self.log, stderr=subprocess.STDOUT)
+                                     cwd=str(ROOT), stdout=self.log, stderr=subprocess.STDOUT, env=env)       # Python must not leak in
         self.t0 = time.time(); self.result = None
         self.status.setText(f'running (pid {self.proc.pid}) ...'); self.timer.start()
 
@@ -260,13 +261,14 @@ class OptimiserPanel(pya.QWidget):
         i_t = self.cfg['currents_a'][point]
         self.compare_data = []
         for label, gds in (('baseline', self.cfg['gds']), ('optimised', final)):
-            struct = G.recognise(gds)
+            from ..optimisation import provenance
+            struct, _cand, desc = provenance.load(gds)
             ev = E.Evaluator(struct, E.EvalSettings(currents_a=(i_t,), h_um=self.cfg['h_um']), Path(self.cfg['workdir']) / 'compare', keep=True)
             x = ev._extraction(Path(gds), f'cmp_{label}', ev.settings)
             x.prepare()
             c = x.solve_fixed_current(i_t, 1.2, 0.0, keep_fields=True)
             fs = c['_field']
-            scoped = em_scope.evaluate(fs, struct, em_scope.describe(struct), ev.stack, net_current_a=i_t)
+            scoped = em_scope.evaluate(fs, struct, desc, ev.stack, net_current_a=i_t)
             self.compare_data.append(dict(label=label, gds=gds, fs=fs, em=em_screening.screen(fs), scoped=scoped, point=c))
         return self.compare_data
 

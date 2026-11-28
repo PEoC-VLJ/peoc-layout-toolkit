@@ -36,11 +36,13 @@ def pump(seconds=0.6):
 def composite(name, *widgets):
     pump(0.5)
     pms = [w.grab() for w in widgets]
+    dpr = max(1.0, float(pms[0].devicePixelRatio()))          # HiDPI: pixmaps are in device pixels
     W = sum(p.width() for p in pms); H = max(p.height() for p in pms)
     img = pya.QImage(W, H, pya.QImage.Format_RGB32); img.fill(0xffffffff)
+    img.setDevicePixelRatio(dpr)
     painter = pya.QPainter(img); x = 0
     for p in pms:
-        painter.drawPixmap(x, 0, p); x += p.width()
+        painter.drawPixmap(int(x), 0, p); x += p.width() / dpr
     painter.end()
     img.save(str(SHOTS / name)); log['steps'].append(name)
 
@@ -106,14 +108,17 @@ try:
         for k, view in ((0, view1), (1, view2)):
             idx = [mw.view(i) for i in range(mw.views())].index(view)
             mw.select_view(idx); pump(0.3)
-            view.zoom_box(PADS if mode != 2 else FULL)
+            view.zoom_box(FULL)
+            dlg.tabs.setCurrentIndex(1)                      # field-analysis tab: legend with the numerical range visible
             rec = panel.show_compare(k, mode, view)
             sc = rec['scale'] if rec else None
             scales.setdefault(name, []).append(None if sc is None else (sc.vmin, sc.vmax, sc.unit, sc.fixed))
             composite(f'{5 + (mode == 5) * 2 + (mode == 6) * 4 + k:02d}_{name}_{"baseline" if k == 0 else "optimised"}_fixed_scale.png', mw, dlg)
             dlg.fields.clear()
-    log['checks']['identical_scales'] = {n: dict(values=v, identical=len(set(map(str, v))) == 1) for n, v in scales.items()}
+    log['checks']['identical_scales'] = {n: dict(values=v, identical=len({str(x[:3]) for x in v}) == 1,
+                                               note='(vmin, vmax, unit) compared; the first draw fixes the locked range') for n, v in scales.items()}
     # ---- geometry before / after (Metal3 only)
+    dlg.tabs.setCurrentIndex(2)
     for k, view in ((0, view1), (1, view2)):
         idx = [mw.view(i) for i in range(mw.views())].index(view); mw.select_view(idx)
         only_metal3(view, True); view.zoom_box(FULL); pump(0.5)

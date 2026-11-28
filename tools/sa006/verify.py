@@ -19,7 +19,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT, BENCH, EVID, RAW, FINGERS, currents, save, load, sha256, CpuSampler  # noqa: E402
-from klayout_power_switch_extractor.optimisation import geometry as G, em_scope  # noqa: E402
+from klayout_power_switch_extractor.optimisation import geometry as G, em_scope, provenance  # noqa: E402
 from klayout_power_switch_extractor.optimisation.evaluate import point_metrics, fixed_regions  # noqa: E402
 from klayout_power_switch_extractor.optimisation.search import MetalSpace  # noqa: E402
 from klayout_power_switch_extractor.optimisation.workflow import GROUPS  # noqa: E402
@@ -56,15 +56,15 @@ def materialise(bench, tag, vec, stage, struct=None):
 def layouts(bench):
     """[(tag, gds, struct-for-EM, candidate or None)] baselines first."""
     s = G.recognise(BENCH / f'{bench}.gds')
-    out = [('uniform', BENCH / f'{bench}.gds', s, None)]
+    out = [('uniform', BENCH / f'{bench}.gds', provenance.load(BENCH / f'{bench}.gds'), None)]
     tp = BENCH / f'{bench}_TAPER.gds'
     if tp.is_file():
-        out.append(('taper_SA005', tp, G.recognise(tp), None))
+        out.append(('taper_SA005', tp, provenance.load(tp), None))
     for prob, f in finalists(bench).items():
         p = RESULTS / f'{bench}_{prob}.gds'
         if not p.is_file():
             materialise(bench, prob, f['vec'], f['stage'], s)
-        out.append((prob, p, G.recognise(p), None))
+        out.append((prob, p, provenance.load(p), None))
     return out
 
 
@@ -85,7 +85,7 @@ def run_point(gds, struct, *, backend='partitioned', h=0.15, currents_a=(), vgs=
     if prep['status'] != 'PREPARED':
         out.update(diagnostics=prep['diagnostics'], cost=cpu.stop()); return out
     out['mesh'] = dict(triangles=prep['numerics']['triangles'], segments=len(x.problem.fingers))
-    desc = em_scope.describe(struct)
+    struct, _cand, desc = struct                       # (source structure, candidate, EM description)
     for i_t in currents_a:
         t = time.time()
         c = x.solve_fixed_current(i_t, vgs, vbs, keep_fields=True)
@@ -295,7 +295,8 @@ def step_transfer(bench='PS_NG1000', src='PS_NG200'):
         path, cand, inv, rec = materialise(bench, f'transfer_{src}_{prob}', vec, 2, s)
         out['results'][f'transfer_{prob}'] = dict(vec=vec, source_vec=v, invariants_ok=inv['ok'], failed=[k for k, c in inv['checks'].items() if not c['ok']],
                                                   area_error_by_net_um2=cand.area_error_by_net, gds=str(path.relative_to(ROOT)), gds_sha256=rec['gds_sha256'])
-        rows.append((f'transfer_{prob}', path, G.recognise(path), None))
+        rows.append((f'transfer_{prob}', path, provenance.load(path), None))
+    rows[0] = ('uniform', BENCH / f'{bench}.gds', provenance.load(BENCH / f'{bench}.gds'), None)
     for tag, gds, st, _ in rows:
         r = run_point(gds, st, currents_a=(i_ref, i_low), tag=f'{bench}_{tag}')
         out['results'].setdefault(tag, {}).update(run=r)
