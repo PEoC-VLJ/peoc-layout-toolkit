@@ -242,6 +242,14 @@ class FieldSolution:
         ideal = self._ideal_rows()
         regions = self.constrained_regions()
         spts = self.singular_points()
+        # SA-005: per-layer indices (same decisions as the SA-004 loops, without O(blocks x regions) scans)
+        from scipy.spatial import cKDTree
+        eq_by_layer = {}
+        for reg in regions:
+            if reg['kind'] == 'EQUIPOTENTIAL_CONSTRAINED' and len(reg['hull']) >= 3:
+                h = ccw(reg['hull']); hx = [q[0] for q in h]; hy = [q[1] for q in h]
+                eq_by_layer.setdefault(reg['layer'], []).append((h, (min(hx), min(hy), max(hx), max(hy))))
+        trees = {lay: cKDTree(np.array([q for _, q in pts], dtype=float)) for lay, pts in spts.items() if pts}
         out = []
         for blk in self.system.element_blocks:
             rows = blk['map'][blk['tri']]                      # (M,3) system rows
@@ -261,17 +269,23 @@ class FieldSolution:
             same = (rows[:, 0] == rows[:, 1]) & (rows[:, 1] == rows[:, 2])
             flags[same] |= IDEAL
             flags[floating] |= FLOATING
-            for reg in regions:
-                if reg['kind'] == 'EQUIPOTENTIAL_CONSTRAINED' and reg['layer'] == blk['layer'] and len(reg['hull']) >= 3:
-                    flags[_points_in_convex(cx, cy, ccw(reg['hull']))] |= EQUIPOTENTIAL
+            if len(cx):
+                bx0, by0, bx1, by1 = float(cx.min()), float(cy.min()), float(cx.max()), float(cy.max())
+                for hull, (hx0, hy0, hx1, hy1) in eq_by_layer.get(blk['layer'], ()):
+                    if hx1 < bx0 - 1e-9 or hx0 > bx1 + 1e-9 or hy1 < by0 - 1e-9 or hy0 > by1 + 1e-9:
+                        continue          # no centroid can lie in this hull
+                    flags[_points_in_convex(cx, cy, hull)] |= EQUIPOTENTIAL
             rad = np.sqrt(((xy - np.stack([cx, cy], axis=1)[:, None, :]) ** 2).sum(axis=2)).max(axis=1)
-            for _, (px, py) in spts.get(blk['layer'], []):
-                d = np.hypot(cx - px, cy - py)
-                flags[d <= self.r_singular_um + rad] |= SINGULAR
+            tree = trees.get(blk['layer'])
+            if tree is not None and len(cx):
+                dmin, _ = tree.query(np.stack([cx, cy], axis=1), k=1)
+                flags[dmin <= self.r_singular_um + rad] |= SINGULAR      # some singular point within r + element radius
             kmag = np.hypot(kx, ky)
             q = rs * kmag * kmag
             p = blk['area'] * q
-            ideal_kind = [ideal.get(int(r[0]), (None,))[0] if s else None for r, s in zip(rows, same)]
+            ideal_kind = [None] * len(rows)
+            for t_ in np.flatnonzero(same).tolist():
+                ideal_kind[t_] = ideal.get(int(rows[t_, 0]), (None,))[0]
             out.append(dict(pid=blk['pid'], layer=blk['layer'], layer_name=cond.name if cond else blk['layer'],
                             sheet_rho=rs, thickness_um=t, rows=rows, xy=xy, centroid=np.stack([cx, cy], axis=1),
                             area=blk['area'], phi=np.where(np.isnan(v[rows]), np.nan, v[rows]),
@@ -280,6 +294,7 @@ class FieldSolution:
                             net=self.net_of_row(int(rows[0, 0])) if len(rows) else None, ideal_kind=ideal_kind,
                             bx=blk['bx'], by=blk['by']))
         self._elements = out
+        self._by_pid = {(e['layer'], e['pid']): e for e in out}
         return out
 
     def vias(self):
@@ -347,7 +362,11 @@ class FieldSolution:
             raise ValueError('Degenerate cross-section')
         n = np.array([d[1], -d[0]]) / length
         mid = 0.5 * (p0 + p1)
-        el = [e for e in self.elements() if e['layer'] == layer and (pid is None or e['pid'] == pid)]
+        self.elements()
+        if pid is not None and (layer, pid) in getattr(self, '_by_pid', {}):
+            el = [self._by_pid[(layer, pid)]]
+        else:
+            el = [e for e in self.elements() if e['layer'] == layer and (pid is None or e['pid'] == pid)]
         if pid is None:
             hits = [e for e in el if _point_in_domain(self.network.domains[e['pid']], mid)]
             if len(hits) != 1:
@@ -356,8 +375,9 @@ class FieldSolution:
         e = el[0]
         xy = e['xy']
         lo, hi = np.minimum(p0, p1), np.maximum(p0, p1)
-        cand = np.where((xy[:, :, 0].max(axis=1) >= lo[0] - 1e-12) & (xy[:, :, 0].min(axis=1) <= hi[0] + 1e-12) &
-                        (xy[:, :, 1].max(axis=1) >= lo[1] - 1e-12) & (xy[:, :, 1].min(axis=1) <= hi[1] + 1e-12))[0]
+        cand = _bbox_candidates(e, lo, hi)
+        cand = cand[(xy[cand, :, 0].max(axis=1) >= lo[0] - 1e-12) & (xy[cand, :, 0].min(axis=1) <= hi[0] + 1e-12) &
+                    (xy[cand, :, 1].max(axis=1) >= lo[1] - 1e-12) & (xy[cand, :, 1].min(axis=1) <= hi[1] + 1e-12)]
         c = e['centroid'][cand]
         bx, by = e['bx'][cand], e['by'][cand]
         lam0 = 1.0 / 3 + bx * (p0[0] - c[:, [0]]) + by * (p0[1] - c[:, [1]])
@@ -491,6 +511,23 @@ class FieldSolution:
         return dict(layers=out, energy=en)
 
     # ---- raw export
+    def export_raw_npz(self, path):
+        """Columnar raw export (SA-005, for meshes with millions of triangles): the same raw P1
+        element values as export_raw, one array per quantity, compressed .npz, plus a JSON header
+        (units, excitation, energy, vias)."""
+        el = self.elements()
+        cat = lambda key: np.concatenate([e[key] for e in el]) if el else np.zeros(0)
+        lay = np.concatenate([np.full(len(e['area']), e['layer'], dtype=object) for e in el]).astype(str)
+        pid = np.concatenate([np.full(len(e['area']), e['pid'], dtype=object) for e in el]).astype(str)
+        np.savez_compressed(path, layer=lay, pid=pid, xy_um=cat('xy'), phi_v=cat('phi'), E_v_per_um=cat('E'), K_a_per_um=cat('K'),
+                            q_w_per_um2=cat('q'), P_w=cat('P'), area_um2=cat('area'), flags=cat('flags'))
+        head = dict(schema='peoc.field_raw_npz/1', field_id=self.field_id, units=UNITS, flag_bits=FLAG_NAMES,
+                    excitation=self.excitation, physical_excitation=self.physical, energy=self.energy_check(),
+                    meta={k: v for k, v in self.meta.items() if k != 'port_rows'},
+                    vias=[{k: v for k, v in x.items() if k != 'rows'} for x in self.vias()],
+                    note='raw piecewise-constant P1 element values (no display processing); arrays in the .npz')
+        return head
+
     def export_raw(self, path=None, *, include_elements=True):
         el = []
         if include_elements:
@@ -511,6 +548,20 @@ class FieldSolution:
         if path:
             Path(path).write_text(text, encoding='utf8')
         return doc
+
+
+def _bbox_candidates(e, lo, hi):
+    """Triangles of element block e whose bounding box may meet the box [lo, hi] (superset; the
+    caller applies the exact SA-004 test). Index: triangles sorted by x_min, with the largest
+    triangle width, built once per block (SA-005: avoids an O(block) scan per cross-section)."""
+    idx = e.get('_xindex')
+    if idx is None:
+        xmin = e['xy'][:, :, 0].min(axis=1); xmax = e['xy'][:, :, 0].max(axis=1)
+        order = np.argsort(xmin, kind='stable')
+        idx = e['_xindex'] = (order, xmin[order], float((xmax - xmin).max()) if len(xmin) else 0.0)
+    order, sx, wmax = idx
+    a = np.searchsorted(sx, lo[0] - wmax - 1e-9, 'left'); b = np.searchsorted(sx, hi[0] + 1e-9, 'right')
+    return np.sort(order[a:b])
 
 
 def nodal_injection(k, v):
@@ -576,7 +627,7 @@ def identify_sections(fs, *, pitch_um=0.1, min_aspect=2.0, layers=None):
     the width-based EM rules (reported UNKNOWN, not PASS)."""
     from ..geometry.mesh import pya as db
     q = 1e-5
-    out, seen, pieces = [], set(), []
+    out, seen, pieces, piece_keys = [], set(), [], set()
     for pid, dom in fs.network.domains.items():
         if layers and dom['layer'] not in layers:
             continue
@@ -600,7 +651,8 @@ def identify_sections(fs, *, pitch_um=0.1, min_aspect=2.0, layers=None):
                 if not grid:
                     grid = [round(0.5 * (a0 + a1), 9)]
                 key_piece = (pid, round(x0, 6), round(y0, 6), round(x1, 6), round(y1, 6))
-                if key_piece not in {p['key'] for p in pieces}:
+                if key_piece not in piece_keys:
+                    piece_keys.add(key_piece)
                     pieces.append(dict(key=key_piece, pid=pid, layer=dom['layer'], box_um=[x0, y0, x1, y1], width_um=width,
                                        axis='x' if horizontal else 'y'))
                 for c in grid:

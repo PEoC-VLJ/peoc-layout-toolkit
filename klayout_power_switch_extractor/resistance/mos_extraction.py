@@ -44,6 +44,7 @@ from .physical_network import ElectrodeGroup, build_network
 from .probe_extraction import (ProbeSpec, ProbeConfigurationError, _Layout, _bind, _connectivity, _um, _pieces,
                                _field_summary, _area_um2)
 from .sparse_fem import assemble_network, environment, _peak_memory_bytes
+from ..geometry.conforming import MeshResourceError
 from .mos_coupled import (PspRuntime, BackendUnavailable, CoupledProblem, FingerDevice, reduce_passive,
                           solve_operating_point, SPICE_OPTIONS)
 
@@ -90,6 +91,15 @@ class MosSetup:
                                     # Metal1 region is forced equipotential; k: each finger -> k PSP instances (full W, m = 1/k)
                                     # on its own contact subset (k = 1 is the SA-003 lumped-terminal idealisation)
     beol_temperature_model: str = 'reference'   # 'reference' (published 27 C values) | 'tc1' (SA-004 s.6)
+    mesh_size_by_layer: tuple = ()               # SA-005: ((gds, h_um), ...) per-layer mesh size; others use mesh_size_um
+    mesh_budget: object = None                   # SA-005: geometry.conforming.MeshBudget (None -> DEFAULT_BUDGET)
+    backend: str = 'auto'                        # SA-005: 'dense' (SA-003 global Schur) | 'sparse' (exact sparse condensation,
+                                                 # coupled ngspice) | 'partitioned' (Newton on the original FEM, isolated PSP
+                                                 # evaluations) | 'auto' (by port count)
+    max_dense_ports: int = 1500                  # SA-005: 'auto' uses the dense Schur only up to this many ports
+    max_ports: int = 100000                      # SA-005: controlled refusal (EXCESSIVE_PORTS) above this many ports
+    max_coupled_ports: int = 6000                # SA-005: 'auto' uses the coupled ngspice netlist (sparse) up to this many ports,
+                                                 #         the partitioned Newton backend above (ngspice Sparse 1.3 ordering cost)
 
 
 class MosConfigurationError(ProbeConfigurationError):
@@ -129,7 +139,8 @@ class MosOnResistanceExtraction:
             rec['configuration'] = dict(drain=asdict(s.drain), source=asdict(s.source),
                                         gate=asdict(s.gate) if s.gate else None, body=asdict(s.body) if s.body else None,
                                         device_model=s.device_model, corner=s.corner, temperature_c=s.temperature_c,
-                                        mesh_size_um=s.mesh_size_um, spice_options=SPICE_OPTIONS)
+                                        mesh_size_um=s.mesh_size_um, mesh_size_by_layer_um=dict(s.mesh_size_by_layer),
+                                        backend=s.backend, spice_options=SPICE_OPTIONS)
             st = self.stack
             rec['technology'] = dict(profile_id=st.profile_id, classification=st.classification, value_set=st.value_set)
             if st.classification == 'CANONICAL':
@@ -296,8 +307,11 @@ class MosOnResistanceExtraction:
                     for t in ('D', 'S'):
                         extra[f'acc|{f["device_id"]}|{t}|{j}'] = ElectrodeGroup('8/0', tuple(_round_patches(segs[f['device_id']][t][j])),
                                                                               f'{f["device_id"]}:{t}:{j}')
-            network = build_network(snap, electrical, eS, eD, s.mesh_size_um, extra_electrodes=extra)
+            mesh_t = {}
+            network = build_network(snap, electrical, eS, eD, s.mesh_size_um, extra_electrodes=extra, lean=True,
+                                    budget=s.mesh_budget, mesh_size_by_layer=dict(s.mesh_size_by_layer), timings=mesh_t)
             timings['mesh_s'] = time.perf_counter() - t0
+            timings['mesh_stages_s'] = mesh_t
             if network.source == network.drain:
                 raise MosConfigurationError('SHORT', 'External Drain and Source footprints share one ideal node')
             # --- assemble and reduce
@@ -317,7 +331,26 @@ class MosOnResistanceExtraction:
                     raise MosConfigurationError('SHORT', f'Finger landing {key} coincides with an external probe footprint')
                 port_name[key] = nm
                 port_rows[nm] = system.index[int(node)]
-            red = reduce_passive(system.matrix, port_rows)
+            n_ports = len(port_rows)
+            use = (s.backend if s.backend in ('dense', 'sparse', 'partitioned') else
+                   ('dense' if n_ports <= s.max_dense_ports else ('sparse' if n_ports <= s.max_coupled_ports else 'partitioned')))
+            if s.backend not in ('dense', 'sparse', 'partitioned', 'auto'):
+                raise MosConfigurationError('INVALID_BACKEND', f'backend {s.backend!r} not in dense/sparse/auto')
+            if use == 'dense' and n_ports > s.max_dense_ports and s.backend == 'dense':
+                raise MosConfigurationError('EXCESSIVE_PORTS', f'{n_ports} retained ports exceed the dense-Schur limit '
+                                            f'{s.max_dense_ports} (n^2 = {n_ports ** 2} couplings); use backend="sparse" or "auto"')
+            if n_ports > s.max_ports:
+                raise MosConfigurationError('EXCESSIVE_PORTS', f'{n_ports} retained ports exceed the configured limit {s.max_ports}')
+            if use == 'dense':
+                red = reduce_passive(system.matrix, port_rows)
+            elif use == 'partitioned':
+                from .partitioned_newton import FullOperator
+                red = FullOperator(system.matrix, port_rows)
+            else:
+                from .sparse_reduction import reduce_sparse
+                red = reduce_sparse(system.matrix, port_rows)
+            rec['electrical_backend'] = dict(requested=s.backend, used=use, ports=n_ports, max_dense_ports=s.max_dense_ports,
+                                             retained_nodes=len(red.ports))
             timings['reduction_s'] = time.perf_counter() - t0
             devs = []
             for f in fingers:
@@ -366,6 +399,10 @@ class MosOnResistanceExtraction:
                 rec['diagnostic_details'] = exc.details
         except BackendUnavailable as exc:
             rec['status'] = 'BACKEND_UNAVAILABLE'; rec['diagnostics'].append(str(exc))
+        except MeshResourceError as exc:
+            rec['status'] = exc.code; rec['diagnostics'].append(str(exc)); rec['diagnostic_details'] = exc.details
+        except MemoryError as exc:
+            rec['status'] = 'RESOURCE_LIMIT'; rec['diagnostics'].append(f'MemoryError: {exc}')
         except (ValueError, ArithmeticError, RuntimeError) as exc:
             rec['status'] = 'GEOMETRY_OR_SOLVER_ERROR'; rec['diagnostics'].append(f'{type(exc).__name__}: {exc}')
         timings['prepare_total_s'] = time.perf_counter() - t_start
@@ -445,15 +482,22 @@ class MosOnResistanceExtraction:
         return out
 
     # ------------------------------------------------------------------ solve
-    def solve(self, vds_v, vgs_v, vbs_v=0.0, *, keep_fields=False, options=None, label=None):
+    def solve(self, vds_v, vgs_v, vbs_v=0.0, *, keep_fields=False, options=None, label=None, id_target_a=None, timeout_s=None):
+        """One DC operating point. Fixed-voltage mode (default): external VDS, VGS, VBS.
+        Fixed-current mode (SA-005, use solve_fixed_current): id_target_a drives the external
+        drain with an ideal current source; ngspice solves the external VDS (vds_v ignored)."""
         if self.prepared is None:
             self.prepare()
+        fixed_i = id_target_a is not None
         base = dict(schema='peoc.mos_extraction_point/1', mode='MOSFET_ON_RESISTANCE',
-                    bias=dict(VDS_v=vds_v, VGS_v=vgs_v, VBS_v=vbs_v, VS_v=0.0, reference='external source = 0 V'),
+                    control='fixed_current' if fixed_i else 'fixed_voltage',
+                    bias=dict(VDS_v=None if fixed_i else vds_v, VGS_v=vgs_v, VBS_v=vbs_v, VS_v=0.0, reference='external source = 0 V',
+                              ID_target_a=id_target_a),
                     prepare_status=self.prepared['status'])
         if self.prepared['status'] != 'PREPARED':
             return dict(base, status=self.prepared['status'], diagnostics=self.prepared['diagnostics'], R_DS_on_ohm=None)
-        for key, val in (('vds_v', vds_v), ('vgs_v', vgs_v), ('vbs_v', vbs_v)):
+        checks = (('vgs_v', vgs_v), ('vbs_v', vbs_v)) if fixed_i else (('vds_v', vds_v), ('vgs_v', vgs_v), ('vbs_v', vbs_v))
+        for key, val in checks:
             lo, hi = DOMAIN[key]
             bad = not (lo < val <= hi) if key != 'vbs_v' else not (lo <= val <= hi)
             if bad or not math.isfinite(val):
@@ -466,15 +510,35 @@ class MosOnResistanceExtraction:
             if self.runtime is None:
                 self.runtime = PspRuntime()
             self._count += 1
-            res = solve_operating_point(self.problem, {'D': vds_v, 'S': 0.0, 'G': vgs_v, 'B': vbs_v}, self.runtime,
+            kw = dict(timeout_s=timeout_s) if timeout_s else {}
+            if getattr(self.problem.reduction, 'kind', None) == 'full_operator':
+                from .partitioned_newton import solve_partitioned
+                return_res = solve_partitioned(self.problem, self.problem.reduction, {'D': 0.0 if fixed_i else vds_v, 'S': 0.0, 'G': vgs_v, 'B': vbs_v},
+                                               self.runtime, self.workdir / (f'op_{self._count:03d}' if label is None else label),
+                                               corner=self.setup.corner, temperature_c=self.setup.temperature_c,
+                                               current_drive={'D': id_target_a} if fixed_i else None, **kw)
+            res = return_res if getattr(self.problem.reduction, 'kind', None) == 'full_operator' else solve_operating_point(self.problem, {'D': 0.0 if fixed_i else vds_v, 'S': 0.0, 'G': vgs_v, 'B': vbs_v}, self.runtime,
                                         self.workdir / f'op_{self._count:03d}' if label is None else self.workdir / label,
-                                        corner=self.setup.corner, temperature_c=self.setup.temperature_c, options=options)
+                                        corner=self.setup.corner, temperature_c=self.setup.temperature_c, options=options,
+                                        current_drive={'D': id_target_a} if fixed_i else None, **kw)
         except BackendUnavailable as exc:
             return dict(base, status='BACKEND_UNAVAILABLE', R_DS_on_ohm=None, diagnostics=[str(exc)])
         v_full = res.pop('_v_full', None)
         if self.k > 1 and res.get('fingers'):
             res = _aggregate_segments(res)
         out = dict(base, **res)
+        if fixed_i and out.get('external'):
+            v = out['external']['voltages_v']; i_d = out['external']['currents_into_network_a']['D']
+            vds_ext = v['D'] - v['S']
+            out['bias']['VDS_v'] = vds_ext
+            out['current_setpoint'] = dict(target_a=id_target_a, achieved_a=i_d, relative_error=abs(i_d - id_target_a) / abs(id_target_a),
+                                           external_vds_v=vds_ext,
+                                           method='ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)')
+            lo, hi = DOMAIN['vds_v']
+            if not lo < vds_ext <= hi + 1e-12:
+                out['status'] = 'TARGET_UNREACHABLE'; out['R_DS_on_ohm'] = None
+                out.setdefault('diagnostics', []).append(f'Target current needs VDS = {vds_ext:.6g} V outside the supported domain {DOMAIN["vds_v"]}')
+                v_full = None
         out['width_segments'] = self.k
         out['backend'] = self.runtime.verify()
         out['model_boundary'] = self.prepared['model_boundary']
@@ -503,7 +567,7 @@ class MosOnResistanceExtraction:
             rec['independent_recovery_method'] = 'separate SuperLU COLAMD/partial-pivot factorisation of K_II'
         res = red.matrix @ np.nan_to_num(v_full)
         rec['interior_kcl_max_abs_a'] = float(np.max(np.abs(res[red.interior]))) if len(red.interior) else 0.0
-        rec['port_currents_original_vs_reduced_max_abs_a'] = float(np.max(np.abs(res[r] - red.k_red @ v_full[r])))
+        rec['port_currents_original_vs_reduced_max_abs_a'] = float(np.max(np.abs(res[r] - (red.port_flow(v_full[r]) if hasattr(red, 'port_flow') else red.k_red @ v_full[r]))))
         b = point.get('bias', {})
         fs = FieldSolution(self.network, self.system, v_full, self.stack_used, 'mos_nonlinear',
                            dict(kind='operating_point', VDS_v=b.get('VDS_v'), VGS_v=b.get('VGS_v'), VBS_v=b.get('VBS_v'),
@@ -516,6 +580,41 @@ class MosOnResistanceExtraction:
                                 beol_temperature=self.prepared.get('beol_temperature')))
         rec['energy'] = fs.energy_check()
         return fs
+
+    def solve_fixed_current(self, id_target_a, vgs_v, vbs_v=0.0, *, keep_fields=False, options=None, label=None, check_reachable=True,
+                            timeout_s=None):
+        """Fixed total drain current (SA-005 WP5). VGS, VBS and temperature fixed. The target is first
+        checked against the current available at the domain edge VDS = DOMAIN max (fixed-voltage
+        solve, cached): a larger target returns TARGET_UNREACHABLE; nothing is extrapolated or rescaled."""
+        base = dict(schema='peoc.mos_extraction_point/1', mode='MOSFET_ON_RESISTANCE', control='fixed_current',
+                    bias=dict(VDS_v=None, VGS_v=vgs_v, VBS_v=vbs_v, VS_v=0.0, ID_target_a=id_target_a), R_DS_on_ohm=None)
+        if isinstance(id_target_a, bool) or not isinstance(id_target_a, (int, float)) or not math.isfinite(id_target_a) or id_target_a <= 0:
+            return dict(base, status='INVALID_TARGET_CURRENT',
+                        diagnostics=[f'Target drain current {id_target_a!r} must be finite and > 0 A (forward conduction only).'])
+        if self.prepared is None:
+            self.prepare()
+        if self.prepared['status'] != 'PREPARED':
+            return dict(base, status=self.prepared['status'], diagnostics=self.prepared['diagnostics'])
+        if check_reachable:
+            key = (vgs_v, vbs_v)
+            cache = self.__dict__.setdefault('_imax', {})
+            if key not in cache:
+                cache[key] = self.solve(DOMAIN['vds_v'][1], vgs_v, vbs_v, options=options, timeout_s=timeout_s)
+            edge = cache[key]
+            i_max = (edge.get('external') or {}).get('currents_into_network_a', {}).get('D')
+            base['reachability'] = dict(vds_edge_v=DOMAIN['vds_v'][1], i_d_at_edge_a=i_max, edge_status=edge.get('status'),
+                                        rule='I_D(VDS) increases at fixed VGS, VBS; a target above I_D(VDS_max) cannot be delivered in the domain')
+            if i_max is None:
+                return dict(base, status=edge.get('status') or 'NOT_CONVERGED', diagnostics=['Domain-edge solve failed: reachability unknown.'])
+            if id_target_a > i_max:
+                return dict(base, status='TARGET_UNREACHABLE',
+                            diagnostics=[f'Target {id_target_a:.6g} A exceeds I_D = {i_max:.6g} A at VDS = {DOMAIN["vds_v"][1]} V '
+                                         f'(supported domain {DOMAIN["vds_v"]}); not extrapolated.'])
+        out = self.solve(None, vgs_v, vbs_v, keep_fields=keep_fields, options=options, label=label, id_target_a=float(id_target_a),
+                         timeout_s=timeout_s)
+        if 'reachability' in base:
+            out['reachability'] = base['reachability']
+        return out
 
     def sweep(self, points, **kw):
         return [self.solve(*p, **kw) for p in points]

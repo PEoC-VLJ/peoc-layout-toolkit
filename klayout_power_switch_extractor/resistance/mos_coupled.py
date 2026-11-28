@@ -358,8 +358,12 @@ class PspRuntime:
                               model_lib_sha256={p.name: sha256(p) for p in sorted((self.pdk_root / 'ngspice/models').glob('*.lib'))})
         return self._verified
 
-    def run(self, circuit_lines, workdir, *, prints=(), timeout=300):
-        """Run one DC operating point. Returns dict(raw, printed, diagnostics, ...)."""
+    def run(self, circuit_lines, workdir, *, prints=(), timeout=300, show_opvars=None):
+        """Run one DC operating point. Returns dict(raw, printed, diagnostics, ...).
+        show_opvars (SA-005): list of PSP operating-point variables read for ALL PSP instances with one
+        ngspice `show` table instead of one `print` per value (per-value prints cost O(circuit) each:
+        11200 prints took ~200 s on NG200). `show` prints 6 significant digits; these opvars are only used
+        for the on-state / saturation classification, never for currents (raw file, full precision)."""
         from .ngspice_backend import read_ascii_operating_point
         from .ngspice_diagnostics import classify_ngspice_output
         self.verify()
@@ -370,6 +374,8 @@ class PspRuntime:
         (out / 'circuit.cir').write_text('\n'.join(circuit_lines) + '\n.end\n', encoding='ascii')
         ctl = ['* driver', '.control', 'pre_osdi psp103.osdi', 'source circuit.cir', 'op', 'set numdgt=15']
         ctl += [f'print {p}' for p in prints]
+        if show_opvars:
+            ctl += ['set width=10000000', 'show n : ' + ' '.join(show_opvars) + ' > opvars_show.txt']
         ctl += ['set filetype=ascii', 'write operating_point.raw all', 'quit', '.endc', '.end']
         (out / 'driver.cir').write_text('\n'.join(ctl) + '\n', encoding='ascii')
         (out / 'spinit').write_text('')
@@ -406,8 +412,37 @@ class PspRuntime:
         printed = {}
         for m in re.finditer(r'^(@\S+)\s*=\s*([-+0-9.eE]+)\s*$', stdout, re.M):
             printed[m.group(1).lower()] = float(m.group(2))
+        if show_opvars and (out / 'opvars_show.txt').is_file():
+            printed.update(parse_show_opvars((out / 'opvars_show.txt').read_text(errors='replace'), show_opvars))
         result.update(status='SOLVED', raw=raw, printed=printed)
         return result
+
+
+def parse_show_opvars(text, names, model='sg13_lv_nmos'):
+    """Parse an ngspice `show n : <vars>` table into {'@n.xm<k>.n<model>[var]': value}.
+    Device names are truncated by ngspice; the instance index k is read from 'n.xm<k>'."""
+    out = {}
+    cols = None
+    for line in text.splitlines():
+        f = line.split()
+        if not f:
+            continue
+        if f[0] == 'device':
+            cols = []
+            for d in f[1:]:
+                m = re.match(r'n\.xm(\d+)\.', d)
+                cols.append(int(m.group(1)) if m else None)
+        elif cols is not None and f[0] in names:
+            for k, v in zip(cols, f[1:]):
+                if k is not None:
+                    try:
+                        out[f'@n.xm{k}.n{model}[{f[0]}]'] = float(v)
+                    except ValueError:
+                        pass
+    return out
+
+
+SHOW_OPVARS_THRESHOLD = 200   # PSP instances above which opvars come from one `show` table (6 digits)
 
 
 # --------------------------------------------------------------------------- problem
@@ -425,21 +460,41 @@ class CoupledProblem:
     meta: dict = field(default_factory=dict)
 
 
-def build_circuit(problem: CoupledProblem, bias: dict, *, corner, temperature_c, options=None, title='PEoC SA-003'):
-    """bias: external terminal -> voltage (V)."""
+def build_circuit(problem: CoupledProblem, bias: dict, *, corner, temperature_c, options=None, title='PEoC SA-003',
+                  current_drive=None):
+    """bias: external terminal -> voltage (V). current_drive (SA-005): terminal -> current (A) INTO the
+    network; that terminal is driven by an ideal current source (with a 0 V sense source), its
+    voltage is solved by ngspice's Newton iteration (exact fixed-current operating point)."""
     opts = dict(SPICE_OPTIONS, **(options or {}))
     lines = [f'* {title}: official PSP + reduced BEOL multiport (no substitute model)',
              f'.lib "cornerMOSlv.lib" {corner}', f'.temp {temperature_c:.12g}',
              '.options ' + ' '.join(f'{k}={v}' for k, v in opts.items())]
     record = {}
-    if problem.reduction is not None:
+    if problem.reduction is not None and sp.issparse(problem.reduction.k_red):
+        from .sparse_reduction import sparse_multiport_netlist, parse_sparse_multiport
+        t0 = time.perf_counter()
+        ml, record = sparse_multiport_netlist(problem.reduction.k_red, problem.reduction.ports)
+        lines += ml
+        k_back = parse_sparse_multiport(ml, problem.reduction.ports)
+        scale = float(abs(problem.reduction.k_red).max()) or 1.0
+        record['netlist_vs_matrix_max_relative'] = float(abs(k_back - problem.reduction.k_red).max()) / scale
+        record['netlist_s'] = time.perf_counter() - t0
+    elif problem.reduction is not None:
+        t0 = time.perf_counter()
         ml, record = multiport_netlist(problem.reduction.k_red, problem.reduction.ports)
         lines += ml
         k_back = parse_multiport(ml, problem.reduction.ports)
         scale = float(np.max(np.abs(problem.reduction.k_red))) or 1.0
         record['netlist_vs_matrix_max_relative'] = float(np.max(np.abs(k_back - problem.reduction.k_red))) / scale
+        record['netlist_s'] = time.perf_counter() - t0
+    current_drive = dict(current_drive or {})
     for t, node in problem.external.items():
-        lines.append(f'VEXT_{t} {node} 0 {float(bias[t]):.17g}')
+        if t in current_drive:
+            # into the network at `node`: I flows 0 -> x_t (source) -> node (sense, + at node, so i(vext) = -I)
+            lines.append(f'VEXT_{t} {node} xdrv_{t} 0')
+            lines.append(f'IEXT_{t} 0 xdrv_{t} dc {float(current_drive[t]):.17g}')
+        else:
+            lines.append(f'VEXT_{t} {node} 0 {float(bias[t]):.17g}')
     for k, f in enumerate(problem.fingers):
         lines += f.spice(k)
     return lines, record, opts
@@ -447,26 +502,48 @@ def build_circuit(problem: CoupledProblem, bias: dict, *, corner, temperature_c,
 
 def solve_operating_point(problem: CoupledProblem, bias: dict, runtime: PspRuntime, workdir, *, corner='mos_tt',
                           temperature_c=27.0, options=None, current_floor_a=1e-9, vgt_min_v=0.2,
-                          rel_tol=1e-6, abs_current_floor_a=1e-12, abs_power_floor_w=1e-15, timeout_s=300):
+                          rel_tol=1e-6, abs_current_floor_a=1e-12, abs_power_floor_w=1e-15, timeout_s=300, current_drive=None):
     """Solve and verify one DC point. Returns a result dict (status codes, no exceptions
-    for physical conditions)."""
+    for physical conditions). current_drive: {terminal: A into the network} (fixed-current mode)."""
     t_start = time.perf_counter()
-    lines, netrec, opts = build_circuit(problem, bias, corner=corner, temperature_c=temperature_c, options=options)
+    lines, netrec, opts = build_circuit(problem, bias, corner=corner, temperature_c=temperature_c, options=options,
+                                        current_drive=current_drive)
     prints = []
-    for k, f in enumerate(problem.fingers):
-        if f.kind == 'psp':
-            prints += [f'@n.xm{k}.n{f.model}[{v}]' for v in ('vth', 'vgt', 'vdss', 'ids')]
-    run = runtime.run(lines, workdir, prints=prints, timeout=timeout_s)
-    res = dict(schema='peoc.mos_operating_point/1', bias_external_v=dict(bias), corner=corner, temperature_c=temperature_c,
+    n_psp = sum(1 for f in problem.fingers if f.kind == 'psp')
+    use_show = n_psp > SHOW_OPVARS_THRESHOLD
+    if not use_show:
+        for k, f in enumerate(problem.fingers):
+            if f.kind == 'psp':
+                prints += [f'@n.xm{k}.n{f.model}[{v}]' for v in ('vth', 'vgt', 'vdss', 'ids')]
+    t_net = time.perf_counter() - t_start
+    run = runtime.run(lines, workdir, prints=prints, timeout=timeout_s,
+                      show_opvars=('vth', 'vgt', 'vdss', 'ids') if use_show else None)
+    res = dict(schema='peoc.mos_operating_point/1', bias_external_v=dict(bias), current_drive_a=dict(current_drive or {}),
+               corner=corner, temperature_c=temperature_c,
                spice_options=opts, netlist=netrec, simulator=dict(status=run['status'], returncode=run['returncode'],
                wall_s=run['wall_s'], diagnostics=run['diagnostics'], workdir=run['workdir'], circuit_sha256=run['circuit_sha256'],
-               newton='ngspice DC operating point: Newton-Raphson with its default gmin and source stepping fallbacks'))
+               newton='ngspice DC operating point: Newton-Raphson with its default gmin and source stepping fallbacks',
+               opvar_source='ngspice show table (6 significant digits)' if use_show else 'ngspice print (15 digits)'))
     if run['status'] != 'SOLVED':
         res.update(status='NOT_CONVERGED', R_DS_on_ohm=None,
                    diagnostics=['ngspice did not reach a DC operating point; no resistance reported.'],
                    log_tail=run.get('log_tail'))
         return res
-    raw = run['raw']
+    out = _postprocess(problem, res, run['raw'], run['printed'], t_start=t_start, timings=dict(netlist_generation=t_net, ngspice_wall=run['wall_s']),
+                       current_floor_a=current_floor_a, vgt_min_v=vgt_min_v, rel_tol=rel_tol, abs_current_floor_a=abs_current_floor_a,
+                       abs_power_floor_w=abs_power_floor_w)
+    out['circuit_size'] = dict(lines=len(lines), passive_elements=netrec.get('resistors', 0) + netrec.get('signed_vccs', 0),
+                               device_instances=len(problem.fingers),
+                               retained_nodes=len(problem.reduction.ports) if problem.reduction is not None else 0)
+    return out
+
+
+def _postprocess(problem, res, raw, printed, *, t_start, timings=None, current_floor_a=1e-9, vgt_min_v=0.2, rel_tol=1e-6,
+                abs_current_floor_a=1e-12, abs_power_floor_w=1e-15):
+    """Shared verification and reporting of one solved DC point (SA-005 split of solve_operating_point).
+    raw: {'v(<node>)': V, 'i(vext_<t>)': A, 'i(vsense_<k>_<t>)': A} with the ngspice sign conventions;
+    printed: PSP opvars {'@n.xm<k>.n<model>[<var>]': value}."""
+    run = dict(printed=printed)
     V = lambda node: 0.0 if node == '0' else raw[f'v({node.lower()})']
     # external terminal currents INTO the network (source branch current is + -> - inside the source)
     ext_i = {t: -raw[f'i(vext_{t.lower()})'] for t in problem.external}
@@ -500,7 +577,7 @@ def solve_operating_point(problem: CoupledProblem, bias: dict, runtime: PspRunti
         red = problem.reduction
         nodes |= set(red.ports)
         v_ports = np.array([V(p) for p in red.ports])
-        flow = red.k_red @ v_ports                             # current leaving each port into the multiport
+        flow = red.port_flow(v_ports) if hasattr(red, 'port_flow') else red.k_red @ v_ports   # current leaving each port
         into_network = {p: float(flow[i]) for i, p in enumerate(red.ports)}
         v_full = red.recover(v_ports)
         full_res = red.matrix @ np.nan_to_num(v_full)
@@ -589,7 +666,7 @@ def solve_operating_point(problem: CoupledProblem, bias: dict, runtime: PspRunti
             identity_residual_ohm=r_on - (eq['metals'] + eq['vias'] + eq['devices'] - gb / i2))
     res['status'] = status
     res['diagnostics'] = diags
-    res['timings_s'] = dict(ngspice_wall=run['wall_s'], total=time.perf_counter() - t_start)
+    res['timings_s'] = dict(timings or {}, total=time.perf_counter() - t_start)
     if v_full is not None:
         res['_v_full'] = v_full
     return res
