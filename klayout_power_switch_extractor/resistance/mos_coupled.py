@@ -61,6 +61,7 @@ class PassiveReduction:
     matrix: object              # full CSR operator
     checks: dict = field(default_factory=dict)
     timings_s: dict = field(default_factory=dict)
+    k_red_raw: np.ndarray | None = None   # symmetrised Schur complement BEFORE the diagonal policy (SA-004 record)
 
     def recover(self, v_ports):
         """Full potential vector (NaN on excluded floating nodes)."""
@@ -72,12 +73,29 @@ class PassiveReduction:
         return v
 
 
-def reduce_passive(matrix, port_rows: dict, *, residual_tol=1e-10):
+REDUCTION_BUDGET = dict(
+    diagonal_correction_vs_cancellation_scale=1e-10,   # per row: |dK_ii| / (|K_RR,ii| + sum_j |K_RI,ij X_ji|)
+    diagonal_correction_vs_operator_scale=1e-6,        # global:  max |dK_ii| / max |K_red,ii|
+    asymmetry_vs_operator_scale=1e-9,
+    port_current_vs_unreduced=1e-9,                    # max |I_red - I_full| / max |I_full|, independent factorisation
+    energy_vs_unreduced=1e-9)                          # |v^T K_red v - v_full^T K v_full| / v_full^T K v_full
+
+
+def reduce_passive(matrix, port_rows: dict, *, residual_tol=1e-10, verify=True, n_random=6, seed=0):
     """Schur complement of a passive operator onto the port rows.
 
-    matrix: CSR Laplacian (symmetric, zero row sums). port_rows: name -> row index;
-    several names may not share one row (that is an ideal short, refused upstream).
-    Components without any port carry no current and are excluded (reported)."""
+    matrix: assembled FEM + via operator (symmetric, constants in its null space). Its
+    off-diagonals are NOT assumed non-positive: obtuse P1 triangles give positive couplings,
+    which are kept (counted, never clipped). port_rows: name -> row index; two names may not
+    share one row (that is an ideal short, refused upstream). Components without any port
+    carry no current and are excluded (reported).
+
+    Diagonal policy (SA-003, audited in SA-004): the computed diagonal of K_RR - K_RI X suffers
+    cancellation; it is replaced by -(sum of off-diagonals) (exact gauge invariance) and the
+    change is recorded and bounded per row by REDUCTION_BUDGET relative to the magnitude of the
+    cancelling terms. The reduction is then verified against an UNREDUCED solve with an
+    independent factorisation (COLAMD + partial pivoting) for representative port vectors:
+    port currents and energy must agree within REDUCTION_BUDGET or the reduction is refused."""
     t = {}
     t0 = time.perf_counter()
     n = matrix.shape[0]
@@ -94,10 +112,16 @@ def reduce_passive(matrix, port_rows: dict, *, residual_tol=1e-10):
     r = np.array(rows)
     k_rr = matrix[r][:, r].toarray()
     t['partition_s'] = time.perf_counter() - t0
+    offm = (matrix - sp.diags(matrix.diagonal())).tocsr(); offm.eliminate_zeros()
     checks = dict(full_nodes=int(n), retained_ports=len(rows), interior_nodes=int(len(interior)),
                   excluded_floating_nodes=int(len(excluded)), excluded_floating_components=int(ncomp - len(port_comps)),
-                  port_components=len(port_comps))
+                  port_components=len(port_comps),
+                  original_positive_off_diagonals=int((offm.data > 0).sum() // 2),
+                  original_off_diagonals=int(offm.nnz // 2),
+                  original_operator_note='positive off-diagonal couplings (obtuse triangles) are kept: the FEM operator is not '
+                                         'assumed to be an M-matrix')
     x = None
+    canc = np.abs(np.diag(k_rr)).astype(float)
     if len(interior):
         t0 = time.perf_counter()
         k_ii = matrix[interior][:, interior].tocsc()
@@ -108,7 +132,9 @@ def reduce_passive(matrix, port_rows: dict, *, residual_tol=1e-10):
         res = float(np.linalg.norm(k_ii @ x - k_ir) / (np.linalg.norm(k_ir) or 1.0))
         if not res < residual_tol:
             raise ArithmeticError(f'Schur complement solve residual {res:.3e} above {residual_tol}')
-        k_red = k_rr - matrix[r][:, interior] @ x
+        k_ri = matrix[r][:, interior]
+        k_red = k_rr - k_ri @ x
+        canc = canc + np.asarray(abs(k_ri).multiply(np.abs(x.T)).sum(axis=1)).ravel()
         checks.update(interior_factorisation=info['ordering'], interior_factor_nnz=int(info['factor_nnz']),
                       interior_fallback=info['fallback'], schur_solve_relative_residual=res)
         t['schur_s'] = time.perf_counter() - t0
@@ -118,28 +144,93 @@ def reduce_passive(matrix, port_rows: dict, *, residual_tol=1e-10):
     scale = float(np.max(np.abs(np.diag(k_red)))) or 1.0
     asym = float(np.max(np.abs(k_red - k_red.T))) / scale
     k_red = 0.5 * (k_red + k_red.T)
+    k_raw = k_red.copy()
     rowsum = float(np.max(np.abs(k_red.sum(axis=1)))) / scale
-    # Exact Laplacian property. The diagonal of K_RR - K_RI X suffers cancellation (large
-    # terms, small result); the off-diagonal couplings -- the only quantities the netlist
-    # uses -- do not. Restore zero row sums from the off-diagonals and RECORD the change;
-    # refuse it if it is more than roundoff. Results are verified afterwards against the
-    # original full matrix (recovered-field KCL), not against this reduced form.
     offd = k_red - np.diag(np.diag(k_red))
     new_diag = -offd.sum(axis=1)
-    correction = float(np.max(np.abs(new_diag - np.diag(k_red)))) / scale
+    delta = np.abs(new_diag - np.diag(k_red))
+    correction = float(np.max(delta)) / scale
+    per_row = float(np.max(delta / np.where(canc > 0, canc, 1.0)))
     k_red = offd + np.diag(new_diag)
     eig = np.linalg.eigvalsh(k_red)
     tol = 1e3 * np.finfo(float).eps * len(rows) * scale
     nzero = int(np.sum(np.abs(eig) <= tol))
+    b = REDUCTION_BUDGET
     checks.update(asymmetry_relative=asym, max_row_sum_relative=rowsum,
                   diagonal_roundoff_correction_relative=correction,
-                  diagonal_policy='diagonal = -(sum of off-diagonals), recorded; refused above 1e-6',
+                  diagonal_correction_vs_cancellation_scale_max=per_row,
+                  diagonal_correction_frobenius_relative=float(np.linalg.norm(k_red - k_raw) / (np.linalg.norm(k_raw) or 1.0)),
+                  diagonal_policy='diagonal = -(sum of off-diagonals), recorded; bounded per row by the cancellation scale',
+                  error_budget=dict(b), gauge_invariance_max_abs_row_sum_after=float(np.max(np.abs(k_red.sum(axis=1)))) / scale,
                   smallest_eigenvalue=float(eig[0]), eigenvalue_tolerance=tol, zero_modes=nzero, symmetrised=True,
-                  negative_off_diagonals=int(np.sum(offd > 0)), operator_scale_s=scale)
-    if asym > 1e-9 or correction > 1e-6 or eig[0] < -tol:
-        raise ArithmeticError(f'Reduced passive operator failed checks: asym {asym:.2e}, diagonal correction {correction:.2e}, '
-                              f'min eig {eig[0]:.2e}')
-    return PassiveReduction(list(port_rows), dict(port_rows), k_red, x, interior, excluded, matrix, checks, t)
+                  negative_off_diagonals=int(np.sum(offd > 0)), operator_scale_s=scale, passive=bool(eig[0] >= -tol),
+                  expected_zero_modes=len(port_comps))
+    if (asym > b['asymmetry_vs_operator_scale'] or correction > b['diagonal_correction_vs_operator_scale']
+            or per_row > b['diagonal_correction_vs_cancellation_scale'] or eig[0] < -tol):
+        raise ArithmeticError(f'Reduced passive operator failed checks: asym {asym:.2e}, diagonal correction {correction:.2e} '
+                              f'(per-row vs cancellation scale {per_row:.2e}), min eig {eig[0]:.2e}')
+    red = PassiveReduction(list(port_rows), dict(port_rows), k_red, x, interior, excluded, matrix, checks, t, k_raw)
+    if verify:
+        t0 = time.perf_counter()
+        red.checks['unreduced_verification'] = verify_reduction(red, n_random=n_random, seed=seed)
+        t['verification_s'] = time.perf_counter() - t0
+        v = red.checks['unreduced_verification']
+        if v['max_port_current_relative'] > b['port_current_vs_unreduced'] or v['max_energy_relative'] > b['energy_vs_unreduced']:
+            raise ArithmeticError(f"Reduction exceeds the error budget against the unreduced system: port current "
+                                  f"{v['max_port_current_relative']:.2e}, energy {v['max_energy_relative']:.2e}")
+    return red
+
+
+def _pairwise_energy(up, v):
+    """v^T K v = sum_{i<j} -K_ij (v_i - v_j)^2 for symmetric K with zero row sums."""
+    return float(np.sum(-up.data * (v[up.row] - v[up.col]) ** 2))
+
+
+def verify_reduction(red, *, n_random=6, seed=0, vectors=None):
+    """Port response and energy of K_red vs the UNREDUCED operator, interior solved with an
+    independent factorisation (SuperLU COLAMD + partial pivoting, not the SPD path)."""
+    import scipy.sparse.linalg as spla
+    m = red.matrix
+    r = np.array([red.port_index[p] for p in red.ports])
+    nr = len(r)
+    rng = np.random.default_rng(seed)
+    vecs = list(vectors or [])
+    if not vecs:
+        if nr >= 2:
+            e = np.zeros(nr); e[0], e[1] = 1.0, -1.0; vecs.append(e)
+        for k in range(min(nr, 3)):
+            e = np.zeros(nr); e[k] = 1.0; vecs.append(e)
+        vecs += [rng.standard_normal(nr) for _ in range(n_random)]
+        vecs.append(np.ones(nr))          # gauge mode: zero current expected
+    active = np.zeros(m.shape[0], bool); active[r] = True
+    if len(red.interior):
+        active[red.interior] = True
+        lu = spla.splu(m[red.interior][:, red.interior].tocsc(), permc_spec='COLAMD')
+        k_ir = m[red.interior][:, r]
+    up_full = sp.triu(m, k=1).tocoo(); up_red = sp.triu(sp.csr_matrix(red.k_red), k=1).tocoo()
+    out = []
+    for vp in vecs:
+        v = np.zeros(m.shape[0]); v[r] = vp
+        if len(red.interior):
+            v[red.interior] = lu.solve(-(k_ir @ vp))
+        i_full = (m @ v)[r]
+        i_red = red.k_red @ vp
+        e_full = _pairwise_energy(up_full, v); e_red = _pairwise_energy(up_red, vp)   # gauge-invariant, no level cancellation
+        iscale = max(float(np.max(np.abs(i_full))), red.checks['operator_scale_s'] * float(np.max(np.abs(vp))))
+        gauge = bool(np.allclose(vp, vp[0]))
+        out.append(dict(port_current_relative=float(np.max(np.abs(i_red - i_full))) / iscale,
+                        energy_relative=(abs(e_red - e_full) / abs(e_full)) if not gauge else
+                        abs(e_red - e_full) / (red.checks['operator_scale_s'] * float(vp @ vp)),
+                        gauge_vector=gauge, max_abs_full_current_a_per_v=float(np.max(np.abs(i_full)))))
+    nongauge = [o for o in out if not o['gauge_vector']]
+    gauge = [o for o in out if o['gauge_vector']]
+    return dict(method='independent SuperLU COLAMD/partial-pivot solve of the interior; currents from the ORIGINAL matrix',
+                normalisation='current error / max(max|I_full|, operator scale x max|v|); gauge-vector error / (operator scale x |v|); '
+                              'energies in the pairwise form sum_{i<j} -K_ij (v_i - v_j)^2 of each operator',
+                vectors=len(out), max_port_current_relative=max(o['port_current_relative'] for o in nongauge) if nongauge else 0.0,
+                max_energy_relative=max(o['energy_relative'] for o in nongauge) if nongauge else 0.0,
+                gauge_mode_max_current_relative=max((o['port_current_relative'] for o in gauge), default=None),
+                rows=out)
 
 
 # --------------------------------------------------------------------------- netlist

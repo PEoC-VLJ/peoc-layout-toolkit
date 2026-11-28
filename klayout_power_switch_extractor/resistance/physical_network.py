@@ -61,6 +61,8 @@ class ResistiveNetwork:
     node_locations: dict = field(default_factory=dict)
     external_ports: dict = field(default_factory=dict)
     mesh_node_map: dict = field(default_factory=dict)
+    domains: dict = field(default_factory=dict)        # polygon_id -> dict(layer, outer, holes) (SA-004 field analysis)
+    electrodes: dict = field(default_factory=dict)     # port name -> (layer, patches, contracted node) (SA-004)
 
 
 @dataclass
@@ -196,7 +198,7 @@ def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
                 raise ValueError(f'Insufficient mesh resolution for physical cut landing {cut.polygon_id}; adaptive seeding failed')
             via_edges.append((union(lower),union(upper),1/r));connected_cuts.append(cut.polygon_id)
             via_records.append(dict(cut_id=cut.polygon_id,cut_layer=cut.layer,lower_layer=rule['lower'],upper_layer=rule['upper'],
-                center_um=[sum(p[i] for p in cut.outer)/len(cut.outer) for i in (0,1)],
+                center_um=[sum(p[i] for p in cut.outer)/len(cut.outer) for i in (0,1)],outer=[tuple(p) for p in cut.outer],
                 lower_node=find(lower[0]),upper_node=find(upper[0]),conductance_s=1/r,resistance_ohm=r))
     edges={}
     for u,v,g in [(a,b,g) for (a,b),g in raw_edges.items()]+via_edges:
@@ -227,7 +229,9 @@ def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
     provenance['external_ports']=ports
     provenance['via_branches']=[{**v,'lower_node':find(v['lower_node']),'upper_node':find(v['upper_node'])} for v in via_records]
     maps={pid:tuple(find(n) for n in ids) for pid,(_,_,ids) in domain_nodes.items()}
-    return ResistiveNetwork(edges,{find(n) for n in parent},find(s),find(d),meshes,provenance,locations,ports,maps)
+    doms={pid:dict(layer=dm.layer,outer=tuple(dm.outer),holes=tuple(tuple(h) for h in dm.holes)) for pid,(dm,_,_) in domain_nodes.items()}
+    elec={name:(e.layer,tuple(electrode_patches(e)),ports[name]) for name,e in (('S',source),('D',drain),*extra_electrodes.items())}
+    return ResistiveNetwork(edges,{find(n) for n in parent},find(s),find(d),meshes,provenance,locations,ports,maps,doms,elec)
 
 
 def solve_network(network, voltage_v=1.0, solver='sparse-direct'):

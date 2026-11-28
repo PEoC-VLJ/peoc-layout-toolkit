@@ -24,6 +24,9 @@ class ConductorLayer:
     sheet_resistance_ohm_sq: float
     thickness_um: float | None
     source: str
+    tc1_ppm_per_k: float | None = None     # recorded (SA-004: optional BEOL temperature model)
+    em_limits: tuple = ()                  # published EM limits (SA-004 screening), dicts as in the profile
+    elevation_um: dict | None = None       # DERIVED planar elevations (2.5D view only)
 
 
 @dataclass(frozen=True)
@@ -34,6 +37,7 @@ class CutLayer:
     upper: str
     resistance_ohm: float
     source: str
+    em_limits: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -92,18 +96,29 @@ def load_canonical(path=SG13G2_PROFILE, value_set='target'):
         rs, ref = pick(c['sheet_resistance'], f'{name} sheet resistance')
         rs *= scale[c['sheet_resistance']['unit']]
         t = c.get('thickness', {}).get('target')
-        conductors[name] = ConductorLayer(name, c['gds'], rs, None if t is None else float(t) / 1000.0, ref)
+        em = c.get('electromigration', {})
+        conductors[name] = ConductorLayer(name, c['gds'], rs, None if t is None else float(t) / 1000.0, ref,
+                                          c.get('tc1', {}).get('target'),
+                                          tuple(dict(l, conditions=em.get('conditions'), section=em.get('section'), page=em.get('page'))
+                                                for l in em.get('limits', [])),
+                                          c.get('elevation_um'))
     cuts = {}
     for name, k in profile['cuts'].items():
         r, ref = pick(k['resistance_per_cut'], f'{name} resistance')
         if k['lower'] not in conductors or k['upper'] not in conductors:
             raise ValueError(f'{name}: landing layer not defined')
-        cuts[name] = CutLayer(name, k['gds'], k['lower'], k['upper'], r, ref)
+        em = k.get('electromigration', {})
+        cuts[name] = CutLayer(name, k['gds'], k['lower'], k['upper'], r, ref,
+                              tuple(dict(l, conditions=em.get('conditions'), section=em.get('section'), page=em.get('page'))
+                                    for l in em.get('limits', [])))
     semi = profile.get('semiconductor_recorded_only', {}).get('layers', {})
     return TechnologyStack(profile['profile_id'], 'CANONICAL', value_set, conductors, cuts,
                            {k: v for k, v in semi.items() if k != 'Cont'}, {'Cont': semi['Cont']} if 'Cont' in semi else {},
                            dict(profile_sha256=hashlib.sha256(raw).hexdigest(), source=src,
-                                profile_path=str(Path(path))))
+                                profile_path=str(Path(path)),
+                                contact_em=profile.get('semiconductor_recorded_only', {}).get('contact_em'),
+                                missing_parameters=profile.get('missing_parameters', []),
+                                reference_temperature_c=profile.get('reference_conditions', {}).get('temperature_C')))
 
 
 def illustrative_stack(profile_id, conductors, cuts, *, semiconductor=None, semiconductor_cuts=None, note):
@@ -117,3 +132,30 @@ def illustrative_stack(profile_id, conductors, cuts, *, semiconductor=None, semi
                            {n: ConductorLayer(n, g, float(r), None, 'ILLUSTRATIVE') for n, (g, r) in conductors.items()},
                            {n: CutLayer(n, g, lo, up, float(r), 'ILLUSTRATIVE') for n, (g, lo, up, r) in cuts.items()},
                            dict(semiconductor or {}), dict(semiconductor_cuts or {}), dict(note=note))
+
+
+def stack_at_temperature(stack, temperature_c, model='reference'):
+    """BEOL temperature model (SA-004 s.6). 'reference': the published 27 C values are used
+    unchanged (default; recorded). 'tc1': R_s(T) = R_s(27 C) * (1 + TC1 (T - 27 C)) for every
+    metal with a published TC1, inside its published validity range (-40..125 C). Via/contact
+    resistances have no published temperature coefficient (profile missing_parameters) and stay
+    at their reference value; this is recorded, not hidden."""
+    from dataclasses import replace
+    t_ref = float(stack.provenance.get('reference_temperature_c') or 27.0)
+    if model == 'reference':
+        return stack, dict(model='reference', reference_temperature_c=t_ref, simulation_temperature_c=temperature_c,
+                           applied=False, note='Metal and via resistances at the published reference temperature; TC1 recorded, not applied.')
+    if model != 'tc1':
+        raise ValueError(f'Unknown BEOL temperature model {model!r}')
+    if not -40.0 <= temperature_c <= 125.0:
+        raise ValueError(f'TC1 validity range is -40..125 C; {temperature_c} C requested')
+    cond, factors = {}, {}
+    for n, c in stack.conductors.items():
+        if c.tc1_ppm_per_k is None:
+            raise ValueError(f'{n}: no published TC1; tc1 temperature model not applicable')
+        f = 1.0 + c.tc1_ppm_per_k * 1e-6 * (temperature_c - t_ref)
+        factors[n] = f
+        cond[n] = replace(c, sheet_resistance_ohm_sq=c.sheet_resistance_ohm_sq * f, source=c.source + f'; TC1-scaled to {temperature_c} C')
+    new = replace(stack, conductors=cond, provenance=dict(stack.provenance, beol_temperature_c=temperature_c, beol_temperature_model='tc1'))
+    return new, dict(model='tc1', reference_temperature_c=t_ref, simulation_temperature_c=temperature_c, applied=True,
+                     sheet_resistance_factors=factors, vias='unchanged: no published via/contact temperature coefficient')

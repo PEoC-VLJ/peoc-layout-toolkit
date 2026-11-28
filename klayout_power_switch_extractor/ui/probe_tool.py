@@ -1,12 +1,14 @@
-"""KLayout dialog for marker-probe extraction (SA-002 passive, SA-003 MOSFET).
+"""KLayout dialog for marker-probe extraction (SA-002 passive, SA-003 MOSFET, SA-004 fields).
 
 Two explicit modes, never mixed:
   * Passive interconnect resistance (bias-independent, 1 V normalisation).
   * MOSFET on-resistance R_DS(on) (bias-dependent): official LVS fingers + PSP at the
     entered operating point, coupled to the extracted metal/via network.
-Runs on the layout in the current view (read only), draws an optional potential /
-sheet-current overlay with view markers (the layout is not changed) and exports the
-machine-readable result.
+Runs on the layout in the current view (read only). The 'Field analysis' tab (SA-004)
+draws quantitative maps (potential, voltage relative to a terminal, |K|, |J|, Joule power
+density, EM utilisation) with view markers only (the layout is not changed), a colour bar,
+fixed/locked ranges, region / cross-section / via inspection, raw exports and the native
+2.5D view of a separate analysis layout.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -19,6 +21,7 @@ from ..profiles.canonical import load_canonical, illustrative_stack
 from ..resistance.probe_extraction import extract_probe_resistance, ProbeSpec, to_json
 from ..resistance.mos_extraction import MosOnResistanceExtraction, MosSetup, NetBinding, SUPPORTED_CORNERS
 from .qtcompat import qt_get, qt_int, qt_str
+from .field_panel import FieldPanel
 
 TECHNOLOGIES = [
     ('IHP SG13G2 - spec Rev. 1.2, target (nominal)', 'sg13g2:target'),
@@ -83,11 +86,6 @@ class ProbeResistanceDialog(pya.QDialog):
         form.addRow('', self.common)
         self.current = pya.QDoubleSpinBox(); self.current.setDecimals(3); self.current.setRange(0.0, 1e4); self.current.setValue(0.0)
         self.current.setSuffix(' mA'); form.addRow('Physical excitation I_A (0 = none)', self.current)
-        self.overlay = pya.QComboBox()
-        for item in ('none', 'potential', 'sheet current |K|'):
-            self.overlay.addItem(item)
-        self.overlay.setCurrentIndex(1)
-        form.addRow('Overlay', self.overlay)
         # ---- MOSFET mode controls
         self.mos_box = pya.QGroupBox('MOSFET operating point (official LVS devices + PSP; G/B are ideal bias nodes)')
         mf = pya.QFormLayout(self.mos_box)
@@ -108,7 +106,8 @@ class ProbeResistanceDialog(pya.QDialog):
         for c in SUPPORTED_CORNERS:
             self.corner.addItem(c)
         mf.addRow('Process corner', self.corner)
-        self.segments = pya.QSpinBox(); self.segments.setRange(1, 16); self.segments.setValue(4)
+        self.segments = pya.QSpinBox(); self.segments.setRange(0, 64); self.segments.setValue(0)
+        self.segments.setSpecialValueText('contacts (one per Contact row; SA-004 default)')
         mf.addRow('Width segments per finger', self.segments)
         self.output = pya.QPlainTextEdit(); self.output.setReadOnly(True); self.output.setMinimumHeight(260)
         self.output.setMinimumWidth(560)
@@ -119,8 +118,15 @@ class ProbeResistanceDialog(pya.QDialog):
         buttons = pya.QHBoxLayout()
         for b in (run, export, clear, close):
             buttons.addWidget(b)
+        self.tabs = pya.QTabWidget()
+        page = self._page = pya.QWidget(self); pl = pya.QVBoxLayout(page); pl.addLayout(form); pl.addWidget(self.mos_box)
+        self.tabs.addTab(page, 'Extraction')
+        self.fields = FieldPanel(self)
+        self.overlay = self.fields.mode            # SA-002/SA-003 compatibility: indices 0..2 unchanged
+        self.tabs.addTab(self.fields, 'Field analysis (SA-004)')
+        self.run_context = None
         box = pya.QVBoxLayout(self)
-        box.addLayout(form); box.addWidget(self.mos_box); box.addLayout(buttons); box.addWidget(self.output)
+        box.addWidget(self.tabs); box.addLayout(buttons); box.addWidget(self.output)
         self._fill_layers()
         self._mode_changed()
 
@@ -186,7 +192,7 @@ class ProbeResistanceDialog(pya.QDialog):
         for w, v in ((self.vds, vds), (self.vgs, vgs), (self.vbs, vbs), (self.temp, temperature)):
             if v is not None: w.setValue(v)
         if corner: self.corner.setCurrentIndex(list(SUPPORTED_CORNERS).index(corner))
-        if segments: self.segments.setValue(segments)
+        if segments is not None: self.segments.setValue(0 if segments == 'contacts' else segments)
 
     def _binding(self, combo, edit):
         i = qt_int(combo, 'currentIndex'); text = qt_str(edit).strip()
@@ -206,7 +212,7 @@ class ProbeResistanceDialog(pya.QDialog):
                          gate=self._binding(self.gate_mode, self.gate_ref), body=self._binding(self.body_mode, self.body_ref),
                          corner=corner, temperature_c=float(qt_get(self.temp, 'value', 27.0)),
                          mesh_size_um=float(qt_get(self.mesh, 'value', 0.3)), cell_name=cv.cell.name,
-                         width_segments=int(qt_get(self.segments, 'value', 4)))
+                         width_segments=int(qt_get(self.segments, 'value', 0)) or 'contacts')
         key = (path, hashlib.sha256(Path(path).read_bytes()).hexdigest(), repr(setup), self._stack.profile_id, self._stack.value_set)
         if self._mos_cache is None or self._mos_cache[0] != key:
             x = MosOnResistanceExtraction(path, self._stack, setup, workdir=tempfile.mkdtemp(prefix='peoc_mos_'))
@@ -218,7 +224,20 @@ class ProbeResistanceDialog(pya.QDialog):
         self.extraction = dict(schema='peoc.mos_gui_result/1', mode='MOSFET_ON_RESISTANCE', status=point['status'],
                                prepare=x.prepared, point=point, fields=point.get('fields'),
                                layout=dict(path=path, sha256=key[1], note='GDS read only'))
-        return self.mos_summary(x.prepared, point)
+        text = self.mos_summary(x.prepared, point)
+        fs = point.get('_field')
+        if fs is not None:
+            from ..resistance.em_screening import screen
+            from ..resistance.bottlenecks import bottleneck_report
+            from ..resistance.mos_extraction import contact_groups
+            em = screen(fs, contact_groups=contact_groups(x, point))
+            bn = bottleneck_report(fs, em, reference_current_a=point['external']['currents_into_network_a']['D'])
+            self.extraction.update(em_screening=em, bottlenecks=bn, field_id=fs.field_id)
+            self.fields.set_field(fs, em, bn, self._snapshot_context())
+            text += '\n' + self.field_summary(fs, em)
+        else:
+            self.fields.set_field(None)
+        return text
 
     def mos_summary(self, prep, r):
         lines = ['MODE: MOSFET on-resistance (bias-dependent; NOT a passive resistance)', f"Status: {r['status']}"]
@@ -279,7 +298,19 @@ class ProbeResistanceDialog(pya.QDialog):
                                          sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest() if path and Path(path).is_file() else None,
                                          in_memory_edits=bool(cv.is_dirty()),
                                          note='Geometry read from the layout in the KLayout view; file on disk not modified.')
-            self.output.setPlainText(self.summary(self.extraction))
+            text = self.summary(self.extraction)
+            fs = self.extraction.get('_field')
+            if fs is not None:
+                from ..resistance.em_screening import screen
+                from ..resistance.bottlenecks import bottleneck_report
+                em = screen(fs)
+                bn = bottleneck_report(fs, em, reference_current_a=self.extraction['physical_excitation']['I_A_a']) if fs.physical else None
+                self.extraction.update(em_screening=em, bottlenecks=bn, field_id=fs.field_id)
+                self.fields.set_field(fs, em, bn, self._snapshot_context())
+                text += '\n' + self.field_summary(fs, em)
+            else:
+                self.fields.set_field(None)
+            self.output.setPlainText(text)
             self.draw_overlay()
         except Exception as exc:  # show, do not crash the GUI
             self.output.setPlainText(f'ERROR: {type(exc).__name__}: {exc}')
@@ -313,31 +344,72 @@ class ProbeResistanceDialog(pya.QDialog):
         return '\n'.join(lines)
 
     def clear_overlay(self):
-        for m in self.markers:
-            m._destroy()
-        self.markers = []
+        self.fields.clear()
 
     def draw_overlay(self):
-        self.clear_overlay()
-        mode = qt_int(self.overlay, 'currentIndex')
-        if mode == 0 or not self.extraction or 'fields' not in self.extraction:
-            return
-        blocks = self.extraction['fields'].get('blocks', [])
-        if mode == 2:
-            kmax = max((float((b['sheet_current_a_per_um'] ** 2).sum(axis=1).max()) ** 0.5 for b in blocks), default=0.0) or 1.0
-        vmax = max((float(b['potential_v'].max()) for b in blocks), default=1.0) or 1.0
-        for b in blocks:
-            xy, tri = b['nodes_um'], b['triangles']
-            if mode == 1:
-                value = b['potential_v'][tri].mean(axis=1) / vmax
-            else:
-                k = b['sheet_current_a_per_um']; value = (k[:, 0] ** 2 + k[:, 1] ** 2) ** 0.5 / kmax
-            for t, v in zip(tri, value):
-                m = pya.Marker(self.view)
-                m.set(pya.DPolygon([pya.DPoint(*xy[i]) for i in t]))
-                c = _colour(float(v))
-                m.color = c; m.frame_color = c; m.dither_pattern = 0; m.line_width = 0
-                self.markers.append(m)
+        return self.fields.draw()
+
+    # -------------------------------------------------------------- SA-004 context / reporting
+    def inputs_key(self):
+        """Every extraction input visible in the dialog; an overlay drawn for other inputs is stale."""
+        vals = [qt_int(self.mode, 'currentIndex'), qt_int(self.tech, 'currentIndex'), qt_str(self.marker_a), qt_str(self.marker_b),
+                qt_int(self.layer_a, 'currentIndex'), qt_int(self.layer_b, 'currentIndex'), qt_get(self.mesh, 'value', 0),
+                qt_get(self.current, 'value', 0), qt_int(self.solver, 'currentIndex'), bool(qt_get(self.common, 'isChecked', False))]
+        if self._mos():
+            vals += [qt_int(self.gate_mode, 'currentIndex'), qt_str(self.gate_ref), qt_int(self.body_mode, 'currentIndex'),
+                     qt_str(self.body_ref), qt_get(self.vds, 'value', 0), qt_get(self.vgs, 'value', 0), qt_get(self.vbs, 'value', 0),
+                     qt_get(self.temp, 'value', 0), qt_int(self.corner, 'currentIndex'), qt_get(self.segments, 'value', 0)]
+        return repr(vals)
+
+    def _gds_sha(self):
+        try:
+            p = self._cellview().filename()
+            return hashlib.sha256(Path(p).read_bytes()).hexdigest() if p and Path(p).is_file() else None
+        except Exception:
+            return None
+
+    def _snapshot_context(self):
+        self.run_context = dict(gds_sha256=self._gds_sha(), inputs_key=self.inputs_key())
+        return dict(self.run_context)
+
+    def current_context(self):
+        try:
+            dirty = bool(self._cellview().is_dirty())
+        except Exception:
+            dirty = False
+        fs = self.fields.fs
+        return dict(field_id=fs.field_id if fs else None, gds_sha256=self._gds_sha(), inputs_key=self.inputs_key(), layout_dirty=dirty)
+
+    def report(self, text):
+        if text:
+            self.output.appendPlainText('\n' + str(text))
+
+    def field_summary(self, fs, em):
+        en = fs.energy_check()
+        lines = ['FIELD ANALYSIS (SA-004): fields on the original FEM mesh' + ('' if fs.physical else ' (1 V NORMALISATION, not physical)'),
+                 f"  energy: field-integrated {en['P_field_integrated_w'] * 1e6:.6g} uW = original-matrix quadratic form to "
+                 f"{en['field_vs_quadratic_relative']:.1e}; terminal power to {en['terminals_vs_quadratic_relative']:.1e}"]
+        rec = fs.meta.get('recovery')
+        if rec:
+            lines.append(f"  field recovery: independent re-solve max |dV| {rec.get('independent_recovery_max_abs_v', 0):.1e} V, "
+                         f"interior KCL {rec['interior_kcl_max_abs_a']:.1e} A")
+        for gds, r in fs.raw_maxima().items():
+            j = r['J_a_per_um2']
+            lines.append(f"  {r['layer_name']}: raw max |K| {r['K_a_per_um'] * 1e3:.4g} mA/um" + (f" (|J| {j * 100:.4g} MA/cm2)" if j else '')
+                         + f" at ({r['centroid_um'][0]:.3f}, {r['centroid_um'][1]:.3f}) {r['flags'] or ''}")
+        lines.append(f"  EM screening: {em['status']} {em.get('counts', '')} - {em['classification'][:120]}...")
+        if em.get('arrays'):
+            worst = max(em['arrays'], key=lambda a: a['max_utilisation'] or 0)
+            lines.append(f"  worst via array: {worst['cut_name']} x{worst['n_cuts']} max utilisation {worst['max_utilisation']:.3g}, "
+                         f"{worst['n_exceeding']} cut(s) over the limit, max/mean |I| {worst['nonuniformity']['max_over_mean']:.3g}")
+        secs = [x for x in em.get('sections', []) if x['utilisation'] is not None]
+        if secs:
+            w = max(secs, key=lambda x: x['utilisation'])
+            lines.append(f"  worst cross-section: {w['layer_name']} width {w['conductor_width_um']:.3g} um, I {abs(w['I_consistent_a']) * 1e3:.4g} mA, "
+                         f"{w['limit']['rule']} {w['limit']['limit_mA']:.3g} mA -> utilisation {w['utilisation']:.3g} ({w['status']})")
+        if em.get('contacts'):
+            lines.append(f"  contacts: {em['contacts']['status']} ({em['contacts']['reason'][:90]}...)")
+        return '\n'.join(lines)
 
     def export(self, path=None):
         if not self.extraction:
@@ -346,7 +418,11 @@ class ProbeResistanceDialog(pya.QDialog):
             name = 'mos_on_resistance.json' if self._mos() else 'probe_resistance.json'
             path = pya.QFileDialog.getSaveFileName(self, 'Export result', name, 'JSON (*.json)')
         if path:
-            to_json(self.extraction, path)
+            to_json({k: v for k, v in self.extraction.items() if k not in ('em_screening', 'bottlenecks')}, path)
+            if self.fields.fs is not None:
+                base = Path(path)
+                self.fields.export_raw(str(base.with_name(base.stem + '_fields_raw.json')))
+                self.fields.export_em(str(base.with_name(base.stem + '_em_bottlenecks.json')))
         return path
 
     def clear_mos_cache(self):

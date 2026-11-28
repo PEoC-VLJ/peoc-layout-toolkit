@@ -331,6 +331,20 @@ def extract_probe_resistance(layout_input, stack, probe_a=ProbeSpec(DEFAULT_PROB
             result['physical_excitation'] = dict(excitation, scale=scale, V_AB_v=scale, I_A_a=scale * ia,
                                                  power_w=scale * scale * p_term)
         result['fields'] = _field_summary(system, sol, stack, scale, keep_fields)
+        if keep_fields:
+            from .field_analysis import FieldSolution
+            if not excitation:
+                exc = dict(kind='normalised', V_AB_v=1.0, note='1 V numerical normalisation: not a physical excitation')
+            elif 'current_a' in excitation:
+                exc = dict(kind='current', I_A_a=float(excitation['current_a']), V_AB_v=scale, scale_from_1V=scale)
+            else:
+                exc = dict(kind='voltage', V_AB_v=float(excitation['voltage_v']), scale_from_1V=scale)
+            result['_field'] = FieldSolution(network, system, sol.potentials * scale, stack, 'passive_linear', exc,
+                                             {'A': ia_idx, 'B': ib_idx},
+                                             dict(mode='PASSIVE', scaling='linear scaling of the 1 V solution (linear operator, fixed '
+                                                  'material values at the reference temperature)' if excitation else None,
+                                                  gds_sha256=result['layout']['sha256'], mesh_size_um=mesh_size_um,
+                                                  net_names={'A': 'A-B net'}))
         result['status'] = 'OK'
         if result['connectivity']['same_island']:
             result['diagnostics'].append('A and B lie on the same conductor island.')
@@ -401,7 +415,7 @@ def _finish(result, timings, t_start):
 def to_json(result, path=None):
     def clean(o):
         if isinstance(o, dict):
-            return {k: clean(v) for k, v in o.items() if k != 'blocks'}
+            return {k: clean(v) for k, v in o.items() if k != 'blocks' and not str(k).startswith('_')}
         if isinstance(o, (list, tuple)):
             return [clean(x) for x in o]
         if isinstance(o, np.generic):

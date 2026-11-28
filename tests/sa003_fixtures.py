@@ -24,11 +24,15 @@ def runtime_or_skip():
     try:
         rt = PspRuntime(BACKEND); rt.verify(); return rt
     except (BackendUnavailable, FileNotFoundError) as exc:
+        if os.environ.get('PEOC_REQUIRE_PSP'):   # dedicated acceptance run (SA-004 s.12): never a silent skip
+            pytest.fail(f'RUNTIME_UNAVAILABLE: pinned ngspice/PSP backend required for scientific verification: {exc}')
         pytest.skip(f'pinned ngspice/PSP backend unavailable: {exc}')
 
 
 def klayout_or_skip():
     if not KLAYOUT.is_file():
+        if os.environ.get('PEOC_REQUIRE_PSP'):
+            pytest.fail('KLAYOUT_UNAVAILABLE: official LVS requires the KLayout executable in the acceptance run')
         pytest.skip('KLayout executable unavailable for official LVS')
 
 

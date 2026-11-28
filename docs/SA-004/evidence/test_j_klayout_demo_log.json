@@ -1,0 +1,740 @@
+{
+ "steps": [
+  "01_mosfet_result_and_field_summary.png",
+  "02_potential.png",
+  "03_voltage_vs_source.png",
+  "04_sheet_current_K.png",
+  "05_volume_current_J.png",
+  "06_joule_power_density.png",
+  "07_em_utilisation.png",
+  "08_sheet_current_arrows_detail.png",
+  "09_inspection_metal1_em_utilisation_via.png",
+  "09b_metal1_only_sheet_current.png",
+  "10_fixed_scale_vgs1p2_vds100m.png",
+  "11_fixed_scale_vgs0p8_vds100m.png",
+  "12_stale_overlay_refused.png",
+  "13_native_2p5d_default_camera.png"
+ ],
+ "checks": {
+  "02_potential.png": {
+   "counts": {
+    "ok": 44784,
+    "unresolved": 0,
+    "unknown": 0,
+    "floating": 0,
+    "clipped_high": 0,
+    "clipped_low": 0
+   },
+   "legend": {
+    "unit": "V",
+    "cmap": "viridis",
+    "nbins": 12,
+    "fixed": false,
+    "bins": [
+     {
+      "index": 0,
+      "lo": 0.0,
+      "hi": 0.008333333333333335,
+      "rgb": "#461062"
+     },
+     {
+      "index": 1,
+      "lo": 0.008333333333333335,
+      "hi": 0.01666666666666667,
+      "rgb": "#462c79"
+     },
+     {
+      "index": 2,
+      "lo": 0.01666666666666667,
+      "hi": 0.025000000000000005,
+      "rgb": "#404688"
+     },
+     {
+      "index": 3,
+      "lo": 0.025000000000000005,
+      "hi": 0.03333333333333334,
+      "rgb": "#365d8d"
+     },
+     {
+      "index": 4,
+      "lo": 0.03333333333333334,
+      "hi": 0.04166666666666667,
+      "rgb": "#2c728e"
+     },
+     {
+      "index": 5,
+      "lo": 0.04166666666666667,
+      "hi": 0.05000000000000001,
+      "rgb": "#24868d"
+     },
+     {
+      "index": 6,
+      "lo": 0.05000000000000001,
+      "hi": 0.05833333333333335,
+      "rgb": "#219a89"
+     },
+     {
+      "index": 7,
+      "lo": 0.05833333333333335,
+      "hi": 0.06666666666666668,
+      "rgb": "#2bae7f"
+     },
+     {
+      "index": 8,
+      "lo": 0.06666666666666668,
+      "hi": 0.07500000000000001,
+      "rgb": "#49c06e"
+     },
+     {
+      "index": 9,
+      "lo": 0.07500000000000001,
+      "hi": 0.08333333333333334,
+      "rgb": "#75d054"
+     },
+     {
+      "index": 10,
+      "lo": 0.08333333333333334,
+      "hi": 0.09166666666666669,
+      "rgb": "#acdb31"
+     },
+     {
+      "index": 11,
+      "lo": 0.09166666666666669,
+      "hi": 0.10000000000000002,
+      "rgb": "#e3e425"
+     }
+    ],
+    "clipped": "values outside [vmin, vmax] use the end bin colour with a magenta frame and are counted",
+    "unresolved": "#9a9a9a hatched: model-constrained (ideal patch / equipotential) or UNKNOWN"
+   },
+   "text": "Potential: 0 .. 0.1 V (viridis, 12 bins, automatic)\nOperating point: VDS 0.1 V, VGS 1.2 V, VBS 0.0 V, mos_tt, 27.0 C   field 9236ddcf24176260\nClipped above max: 0 elements (magenta frame); below min: 0; model-constrained/unknown (grey hatched): 0; floating: 0\nRepresentation: P1 nodal potential at the element centroid (display evaluation)"
+  },
+  "03_voltage_vs_source.png": {
+   "counts": {
+    "ok": 44784,
+    "unresolved": 0,
+    "unknown": 0,
+    "floating": 0,
+    "clipped_high": 0,
+    "clipped_low": 0
+   },
+   "legend": {
+    "unit": "mV",
+    "cmap": "viridis",
+    "nbins": 12,
+    "fixed": false,
+    "bins": [
+     {
+      "index": 0,
+      "lo": 0.0,
+      "hi": 8.333333333333334,
+      "rgb": "#461062"
+     },
+     {
+      "index": 1,
+      "lo": 8.333333333333334,
+      "hi": 16.666666666666668,
+      "rgb": "#462c79"
+     },
+     {
+      "index": 2,
+      "lo": 16.666666666666668,
+      "hi": 25.0,
+      "rgb": "#404688"
+     },
+     {
+      "index": 3,
+      "lo": 25.0,
+      "hi": 33.333333333333336,
+      "rgb": "#365d8d"
+     },
+     {
+      "index": 4,
+      "lo": 33.333333333333336,
+      "hi": 41.66666666666667,
+      "rgb": "#2c728e"
+     },
+     {
+      "index": 5,
+      "lo": 41.66666666666667,
+      "hi": 50.0,
+      "rgb": "#24868d"
+     },
+     {
+      "index": 6,
+      "lo": 50.0,
+      "hi": 58.333333333333336,
+      "rgb": "#219a89"
+     },
+     {
+      "index": 7,
+      "lo": 58.333333333333336,
+      "hi": 66.66666666666667,
+      "rgb": "#2bae7f"
+     },
+     {
+      "index": 8,
+      "lo": 66.66666666666667,
+      "hi": 75.0,
+      "rgb": "#49c06e"
+     },
+     {
+      "index": 9,
+      "lo": 75.0,
+      "hi": 83.33333333333334,
+      "rgb": "#75d054"
+     },
+     {
+      "index": 10,
+      "lo": 83.33333333333334,
+      "hi": 91.66666666666667,
+      "rgb": "#acdb31"
+     },
+     {
+      "index": 11,
+      "lo": 91.66666666666667,
+      "hi": 100.00000000000001,
+      "rgb": "#e3e425"
+     }
+    ],
+    "clipped": "values outside [vmin, vmax] use the end bin colour with a magenta frame and are counted",
+    "unresolved": "#9a9a9a hatched: model-constrained (ideal patch / equipotential) or UNKNOWN"
+   },
+   "text": "Voltage relative to reference terminal: 0 .. 100 mV (viridis, 12 bins, automatic)\nOperating point: VDS 0.1 V, VGS 1.2 V, VBS 0.0 V, mos_tt, 27.0 C   field 9236ddcf24176260\nClipped above max: 0 elements (magenta frame); below min: 0; model-constrained/unknown (grey hatched): 0; floating: 0\nRepresentation: phi - V(reference terminal), P1 nodal at the element centroid"
+  },
+  "04_sheet_current_K.png": {
+   "counts": {
+    "ok": 14842,
+    "unresolved": 29942,
+    "unknown": 0,
+    "floating": 0,
+    "clipped_high": 0,
+    "clipped_low": 0
+   },
+   "legend": {
+    "unit": "mA/um",
+    "cmap": "viridis",
+    "nbins": 12,
+    "fixed": false,
+    "bins": [
+     {
+      "index": 0,
+      "lo": 0.0,
+      "hi": 0.4851282478289362,
+      "rgb": "#461062"
+     },
+     {
+      "index": 1,
+      "lo": 0.4851282478289362,
+      "hi": 0.9702564956578724,
+      "rgb": "#462c79"
+     },
+     {
+      "index": 2,
+      "lo": 0.9702564956578724,
+      "hi": 1.4553847434868086,
+      "rgb": "#404688"
+     },
+     {
+      "index": 3,
+      "lo": 1.4553847434868086,
+      "hi": 1.9405129913157448,
+      "rgb": "#365d8d"
+     },
+     {
+      "index": 4,
+      "lo": 1.9405129913157448,
+      "hi": 2.425641239144681,
+      "rgb": "#2c728e"
+     },
+     {
+      "index": 5,
+      "lo": 2.425641239144681,
+      "hi": 2.910769486973617,
+      "rgb": "#24868d"
+     },
+     {
+      "index": 6,
+      "lo": 2.910769486973617,
+      "hi": 3.3958977348025536,
+      "rgb": "#219a89"
+     },
+     {
+      "index": 7,
+      "lo": 3.3958977348025536,
+      "hi": 3.8810259826314897,
+      "rgb": "#2bae7f"
+     },
+     {
+      "index": 8,
+      "lo": 3.8810259826314897,
+      "hi": 4.366154230460426,
+      "rgb": "#49c06e"
+     },
+     {
+      "index": 9,
+      "lo": 4.366154230460426,
+      "hi": 4.851282478289362,
+      "rgb": "#75d054"
+     },
+     {
+      "index": 10,
+      "lo": 4.851282478289362,
+      "hi": 5.336410726118299,
+      "rgb": "#acdb31"
+     },
+     {
+      "index": 11,
+      "lo": 5.336410726118299,
+      "hi": 5.821538973947234,
+      "rgb": "#e3e425"
+     }
+    ],
+    "clipped": "values outside [vmin, vmax] use the end bin colour with a magenta frame and are counted",
+    "unresolved": "#9a9a9a hatched: model-constrained (ideal patch / equipotential) or UNKNOWN"
+   },
+   "text": "Sheet current |K|: 0 .. 5.822 mA/um (viridis, 12 bins, automatic)\nOperating point: VDS 0.1 V, VGS 1.2 V, VBS 0.0 V, mos_tt, 27.0 C   field 9236ddcf24176260\nClipped above max: 0 elements (magenta frame); below min: 0; model-constrained/unknown (grey hatched): 29942; floating: 0\nRepresentation: raw piecewise-constant element value"
+  },
+  "05_volume_current_J.png": {
+   "counts": {
+    "ok": 14842,
+    "unresolved": 29942,
+    "unknown": 0,
+    "floating": 0,
+    "clipped_high": 0,
+    "clipped_low": 0
+   },
+   "legend": {
+    "unit": "MA/cm2",
+    "cmap": "viridis",
+    "nbins": 12,
+    "fixed": false,
+    "bins": [
+     {
+      "index": 0,
+      "lo": 0.0,
+      "hi": 0.0990057648630482,
+      "rgb": "#461062"
+     },
+     {
+      "index": 1,
+      "lo": 0.0990057648630482,
+      "hi": 0.1980115297260964,
+      "rgb": "#462c79"
+     },
+     {
+      "index": 2,
+      "lo": 0.1980115297260964,
+      "hi": 0.2970172945891446,
+      "rgb": "#404688"
+     },
+     {
+      "index": 3,
+      "lo": 0.2970172945891446,
+      "hi": 0.3960230594521928,
+      "rgb": "#365d8d"
+     },
+     {
+      "index": 4,
+      "lo": 0.3960230594521928,
+      "hi": 0.495028824315241,
+      "rgb": "#2c728e"
+     },
+     {
+      "index": 5,
+      "lo": 0.495028824315241,
+      "hi": 0.5940345891782892,
+      "rgb": "#24868d"
+     },
+     {
+      "index": 6,
+      "lo": 0.5940345891782892,
+      "hi": 0.6930403540413373,
+      "rgb": "#219a89"
+     },
+     {
+      "index": 7,
+      "lo": 0.6930403540413373,
+      "hi": 0.7920461189043856,
+      "rgb": "#2bae7f"
+     },
+     {
+      "index": 8,
+      "lo": 0.7920461189043856,
+      "hi": 0.8910518837674338,
+      "rgb": "#49c06e"
+     },
+     {
+      "index": 9,
+      "lo": 0.8910518837674338,
+      "hi": 0.990057648630482,
+      "rgb": "#75d054"
+     },
+     {
+      "index": 10,
+      "lo": 0.990057648630482,
+      "hi": 1.0890634134935302,
+      "rgb": "#acdb31"
+     },
+     {
+      "index": 11,
+      "lo": 1.0890634134935302,
+      "hi": 1.1880691783565784,
+      "rgb": "#e3e425"
+     }
+    ],
+    "clipped": "values outside [vmin, vmax] use the end bin colour with a magenta frame and are counted",
+    "unresolved": "#9a9a9a hatched: model-constrained (ideal patch / equipotential) or UNKNOWN"
+   },
+   "text": "Thickness-averaged current density |J|: 0 .. 1.188 MA/cm2 (viridis, 12 bins, automatic)\nOperating point: VDS 0.1 V, VGS 1.2 V, VBS 0.0 V, mos_tt, 27.0 C   field 9236ddcf24176260\nClipped above max: 0 elements (magenta frame); below min: 0; model-constrained/unknown (grey hatched): 29942; floating: 0\nRepresentation: raw element |K| / published thickness (1 A/um^2 = 100 MA/cm^2)"
+  },
+  "06_joule_power_density.png": {
+   "counts": {
+    "ok": 14842,
+    "unresolved": 29942,
+    "unknown": 0,
+    "floating": 0,
+    "clipped_high": 0,
+    "clipped_low": 0
+   },
+   "legend": {
+    "unit": "uW/um2",
+    "cmap": "viridis",
+    "nbins": 12,
+    "fixed": false,
+    "bins": [
+     {
+      "index": 0,
+      "lo": 0.0,
+      "hi": 0.24852898418470182,
+      "rgb": "#461062"
+     },
+     {
+      "index": 1,
+      "lo": 0.24852898418470182,
+      "hi": 0.49705796836940364,
+      "rgb": "#462c79"
+     },
+     {
+      "index": 2,
+      "lo": 0.49705796836940364,
+      "hi": 0.7455869525541055,
+      "rgb": "#404688"
+     },
+     {
+      "index": 3,
+      "lo": 0.7455869525541055,
+      "hi": 0.9941159367388073,
+      "rgb": "#365d8d"
+     },
+     {
+      "index": 4,
+      "lo": 0.9941159367388073,
+      "hi": 1.242644920923509,
+      "rgb": "#2c728e"
+     },
+     {
+      "index": 5,
+      "lo": 1.242644920923509,
+      "hi": 1.491173905108211,
+      "rgb": "#24868d"
+     },
+     {
+      "index": 6,
+      "lo": 1.491173905108211,
+      "hi": 1.7397028892929127,
+      "rgb": "#219a89"
+     },
+     {
+      "index": 7,
+      "lo": 1.7397028892929127,
+      "hi": 1.9882318734776145,
+      "rgb": "#2bae7f"
+     },
+     {
+      "index": 8,
+      "lo": 1.9882318734776145,
+      "hi": 2.2367608576623166,
+      "rgb": "#49c06e"
+     },
+     {
+      "index": 9,
+      "lo": 2.2367608576623166,
+      "hi": 2.485289841847018,
+      "rgb": "#75d054"
+     },
+     {
+      "index": 10,
+      "lo": 2.485289841847018,
+      "hi": 2.7338188260317198,
+      "rgb": "#acdb31"
+     },
+     {
+      "index": 11,
+      "lo": 2.7338188260317198,
+      "hi": 2.982347810216422,
+      "rgb": "#e3e425"
+     }
+    ],
+    "clipped": "values outside [vmin, vmax] use the end bin colour with a magenta frame and are counted",
+    "unresolved": "#9a9a9a hatched: model-constrained (ideal patch / equipotential) or UNKNOWN"
+   },
+   "text": "Joule power density q = R_s |K|^2: 0 .. 2.982 uW/um2 (viridis, 12 bins, automatic)\nOperating point: VDS 0.1 V, VGS 1.2 V, VBS 0.0 V, mos_tt, 27.0 C   field 9236ddcf24176260\nClipped above max: 0 elements (magenta frame); below min: 0; model-constrained/unknown (grey hatched): 29942; floating: 0\nRepresentation: raw piecewise-constant element value"
+  },
+  "07_em_utilisation.png": {
+   "counts": {
+    "ok": 12270,
+    "unresolved": 29942,
+    "unknown": 2572,
+    "floating": 0,
+    "clipped_high": 12270,
+    "clipped_low": 0
+   },
+   "legend": {
+    "unit": "-",
+    "cmap": "viridis",
+    "nbins": 12,
+    "fixed": true,
+    "bins": [
+     {
+      "index": 0,
+      "lo": 0.0,
+      "hi": 0.08333333333333333,
+      "rgb": "#461062"
+     },
+     {
+      "index": 1,
+      "lo": 0.08333333333333333,
+      "hi": 0.16666666666666666,
+      "rgb": "#462c79"
+     },
+     {
+      "index": 2,
+      "lo": 0.16666666666666666,
+      "hi": 0.25,
+      "rgb": "#404688"
+     },
+     {
+      "index": 3,
+      "lo": 0.25,
+      "hi": 0.3333333333333333,
+      "rgb": "#365d8d"
+     },
+     {
+      "index": 4,
+      "lo": 0.3333333333333333,
+      "hi": 0.41666666666666663,
+      "rgb": "#2c728e"
+     },
+     {
+      "index": 5,
+      "lo": 0.41666666666666663,
+      "hi": 0.5,
+      "rgb": "#24868d"
+     },
+     {
+      "index": 6,
+      "lo": 0.5,
+      "hi": 0.5833333333333333,
+      "rgb": "#219a89"
+     },
+     {
+      "index": 7,
+      "lo": 0.5833333333333333,
+      "hi": 0.6666666666666666,
+      "rgb": "#2bae7f"
+     },
+     {
+      "index": 8,
+      "lo": 0.6666666666666666,
+      "hi": 0.75,
+      "rgb": "#49c06e"
+     },
+     {
+      "index": 9,
+      "lo": 0.75,
+      "hi": 0.8333333333333333,
+      "rgb": "#75d054"
+     },
+     {
+      "index": 10,
+      "lo": 0.8333333333333333,
+      "hi": 0.9166666666666666,
+      "rgb": "#acdb31"
+     },
+     {
+      "index": 11,
+      "lo": 0.9166666666666666,
+      "hi": 1.0,
+      "rgb": "#e3e425"
+     }
+    ],
+    "clipped": "values outside [vmin, vmax] use the end bin colour with a magenta frame and are counted",
+    "unresolved": "#9a9a9a hatched: model-constrained (ideal patch / equipotential) or UNKNOWN"
+   },
+   "text": "EM utilisation (screening, published limits): 0 .. 1 - (viridis, 12 bins, FIXED)\nOperating point: VDS 0.1 V, VGS 1.2 V, VBS 0.0 V, mos_tt, 27.0 C   field 9236ddcf24176260\nOVER THE PUBLISHED LIMIT (utilisation > 1, magenta fill): 12270 elements; Clipped above max: 12270 elements (magenta frame); below min: 0; model-constrained/unknown (grey hatched): 32514; floating: 0\nRepresentation: utilisation of the identified straight conductor piece (max over its cross-sections); UNKNOWN outside identified pieces"
+  },
+  "metal1_stripe_gui_vs_raw_export_relative": 2.827178487832467e-10,
+  "metal2_bus_gui_vs_raw_export_relative": 8.200407317199673e-14,
+  "top_via_current_gui_vs_raw": {
+   "gui_list_first": -0.0002721867507487269,
+   "raw_max": -0.0002721867507487269
+  },
+  "fixed_scale": {
+   "first": [
+    0.0,
+    5.821538973947234
+   ],
+   "second": [
+    0.0,
+    5.821538973947234
+   ],
+   "same": true,
+   "second_point": {
+    "R_DS_on_ohm": 37.3567211692956,
+    "field_id": "22f2d3c8da9501ea"
+   }
+  },
+  "stale_overlay": {
+   "draw_returned": null,
+   "legend": "STALE overlay refused: extraction inputs changed since the overlay was drawn. Run the extraction again.",
+   "inspect": "Refused: overlay STALE (extraction inputs changed since the overlay was drawn). Run the extraction again."
+  }
+ },
+ "run_s": 32.990368604660034,
+ "operating_point": {
+  "status": "OK",
+  "R_DS_on_ohm": 15.153136566884944,
+  "I_D_a": 0.006599293787039179,
+  "width_segments": 14,
+  "field_id": "9236ddcf24176260",
+  "em_status": "FAIL",
+  "em_counts": {
+   "UNRESOLVED": 301,
+   "PASS": 211,
+   "FAIL": 278
+  }
+ },
+ "inspections": {
+  "metal1_stripe_text": "Region [2.575, 2.76] - [2.825, 2.94] um on 8/0: metal area 0.0393 um2 (23 elements)\n  mean |K| = 2.75389 mA/um, |mean K| = 2.62339 mA/um, raw max |K| = 2.95659 mA/um\n  mean |J| = 0.655688 MA/cm2\n  power in region = 0.0333904 uW\n  flagged area: {'SINGULARITY_NEIGHBOURHOOD': 0.04500000000000117, 'IDEAL_PATCH': 0.0057000000000009265}\n  averages over the metal part of the region, exact triangle clipping; ideal patches excluded; region fixed in physical coordinates",
+  "metal1_stripe": {
+   "name": null,
+   "layer": "8/0",
+   "polygon_um": [
+    [
+     2.575,
+     2.76
+    ],
+    [
+     2.825,
+     2.76
+    ],
+    [
+     2.825,
+     2.94
+    ],
+    [
+     2.575,
+     2.94
+    ]
+   ],
+   "region_area_um2": 0.04500000000000082,
+   "metal_area_um2": 0.039300000000000244,
+   "flagged_area_um2": {
+    "SINGULARITY_NEIGHBOURHOOD": 0.04500000000000117,
+    "IDEAL_PATCH": 0.0057000000000009265
+   },
+   "triangles": 23,
+   "power_w": 3.3390437188963416e-08,
+   "mean_K_vector_a_per_um": [
+    1.1459838504321755e-15,
+    -0.002623389317964096
+   ],
+   "magnitude_of_mean_K_a_per_um": 0.002623389317964096,
+   "mean_of_magnitude_K_a_per_um": 0.002753888335837899,
+   "raw_max_K_in_region_a_per_um": 0.002956586852246202,
+   "mean_of_magnitude_J_a_per_um2": 0.006556876990090236,
+   "definition": "averages over the metal part of the region, exact triangle clipping; ideal patches excluded; region fixed in physical coordinates"
+  },
+  "metal2_bus_text": "Region [6, 2.65] - [8, 5] um on 10/0: metal area 4.7 um2 (510 elements)\n  mean |K| = 2.80821 mA/um, |mean K| = 2.80821 mA/um, raw max |K| = 2.81605 mA/um\n  mean |J| = 0.573104 MA/cm2\n  power in region = 3.26167 uW\n  flagged area: {}\n  averages over the metal part of the region, exact triangle clipping; ideal patches excluded; region fixed in physical coordinates",
+  "metal2_bus": {
+   "name": null,
+   "layer": "10/0",
+   "polygon_um": [
+    [
+     6.0,
+     2.65
+    ],
+    [
+     8.0,
+     2.65
+    ],
+    [
+     8.0,
+     5.0
+    ],
+    [
+     6.0,
+     5.0
+    ]
+   ],
+   "region_area_um2": 4.699999999999999,
+   "metal_area_um2": 4.699999999999981,
+   "flagged_area_um2": {},
+   "triangles": 510,
+   "power_w": 3.261665391203077e-06,
+   "mean_K_vector_a_per_um": [
+    -0.002808208070219133,
+    -2.1765771703560385e-07
+   ],
+   "magnitude_of_mean_K_a_per_um": 0.0028082080786542064,
+   "mean_of_magnitude_K_a_per_um": 0.002808208574626526,
+   "raw_max_K_in_region_a_per_um": 0.0028160468977020694,
+   "mean_of_magnitude_J_a_per_um2": 0.005731037907401074,
+   "definition": "averages over the metal part of the region, exact triangle clipping; ideal patches excluded; region fixed in physical coordinates"
+  },
+  "metal2_bus_section_text": "Cross-section on Metal2 (D): drawn width 2.35 um\n  I (consistent flux) = -6.59929 mA; I (line integral of raw K) = -6.59897 mA (discretisation difference 0.00498 %)\n  EM: JMAXM2 limit 4.6999999999992 mA -> FAIL (utilisation 1.404)\n  positive from the left to the right of p0->p1; I_line from raw element K, I_consistent from element nodal currents",
+  "via_array": {
+   "cut_layer": "19/0",
+   "lower_pid": "8/0:2",
+   "upper_pid": "10/0:2",
+   "cut_name": "Via1",
+   "n_cuts": 5,
+   "net": "D",
+   "total_current_a": -0.0013268479403324444,
+   "total_abs_current_a": 0.0013268479403324444,
+   "mean_abs_current_a": 0.0002653695880664889,
+   "max_abs_current_a": 0.0002721867507487269,
+   "min_abs_current_a": 0.00026215139612200154,
+   "max_utilisation": 0.6804668768718172,
+   "mean_utilisation": 0.6634239701662221,
+   "n_exceeding": 0,
+   "average_based_utilisation": 0.6634239701662222,
+   "nonuniformity": {
+    "max_over_mean": 1.0256893140314556,
+    "spread_over_mean": 0.03781652110117077,
+    "cv": 0.014379076576530335
+   },
+   "bbox_um": [
+    0.565,
+    2.91,
+    0.755,
+    4.74
+   ],
+   "status": "PASS",
+   "note": "status from the individual cuts (an acceptable average does not hide an overloaded cut)"
+  },
+  "top_via_text": "Via: {\n \"cut_id\": \"19/0:5\",\n \"cut_name\": \"Via1\",\n \"net\": \"D\",\n \"center_um\": [\n  0.6599999999999999,\n  3.005\n ],\n \"resistance_ohm\": 9.0,\n \"v_lower_v\": 0.09482166373941757,\n \"v_upper_v\": 0.09727134449615611,\n \"delta_v_v\": -0.0024496807567385426,\n \"current_a\": -0.0002721867507487269,\n \"power_w\": 6.667706455483463e-07,\n \"utilisation\": 0.6804668768718172,\n \"status\": \"PASS\",\n \"model\": \"lumped cut resistor between ideal landing patches (no resolved 3-D field)\"\n}"
+ },
+ "d25": {
+  "message": "Native 2.5D view opened from C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-004/evidence/d25/field_analysis.lyd25 (21 binned layers; elevations DERIVED planar stack; unresolved elevations: none). Display only: not a volumetric solution.",
+  "mapping": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-004/evidence/d25/field_analysis_mapping.json",
+  "camera_views": "tools/sa004/klayout_d25_views.py (camera presets fit_*)"
+ },
+ "gds": {
+  "sha256_before": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+  "sha256_after": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+  "unchanged": true
+ },
+ "klayout": "KLayout 0.30.12"
+}

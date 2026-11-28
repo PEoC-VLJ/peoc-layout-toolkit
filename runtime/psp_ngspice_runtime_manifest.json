@@ -1,0 +1,62 @@
+{
+ "schema": "peoc.runtime_manifest/1",
+ "purpose": "Pinned PSP/ngspice reference backend for the MOSFET mode (SA-003/SA-004). Binaries are NOT stored in git; this manifest pins them by SHA-256 and tools/runtime/verify_psp_runtime.py checks an installed copy.",
+ "install_location": "validation/dev4 (gitignored); backend.json there is the configuration read by PspRuntime",
+ "backend_json": {
+  "pdk_root": "../../third_party/ihp_sg13g2",
+  "ngspice_version": "ngspice-47",
+  "ngspice": {
+   "path": "tools/ngspice47/Spice64/bin/ngspice_con.exe",
+   "sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab"
+  },
+  "osdi": {
+   "path": "compile/psp103.osdi",
+   "sha256": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14"
+  },
+  "osdi_build_manifest": {
+   "path": "osdi_build.json",
+   "sha256": "a47e0f95549571bd613c9624f6595d272a762fc4967213d5769177b2fa5897c5"
+  },
+  "runtime_artifacts": [
+   {
+    "path": "tools/ngspice47/Spice64/bin/libomp140.x86_64.dll",
+    "sha256": "644c49149f8a5d9275a83e9331a0adbd14620f930190e985d30b842107123597"
+   },
+   {
+    "path": "tools/ngspice47/Spice64/bin/samplerate.dll",
+    "sha256": "2e24802f94b584173de7358a5f26d3147226f417dcebeb69bee98994022483ce"
+   },
+   {
+    "path": "tools/ngspice47/Spice64/bin/sndfile.dll",
+    "sha256": "4e3bd2de8e1485110eaebef8e1239471f73d608773831c323bf528e05645655e"
+   }
+  ]
+ },
+ "backend_json_sha256": "da45fb2d819a929d8ba38e4980b2d1cefb4ec6156f9530a93e768bb8b1c69df9",
+ "osdi_build": {
+  "compiler_version": "openvaf 23.5.0 / osdi_0.3-31-gf47d557",
+  "compiler_sha256": "b3506151a1774b6dd567f5aed95c5ef0bbabda9424b89054250851842b38be7a",
+  "target_abi": "OSDI 0.3 x86_64-pc-windows-msvc",
+  "source_entry": "verilog-a/psp103/psp103.va",
+  "source_sha256": "9bab5086f8e203a820043538ede898d0812d07371b1aa6f081d806aaad95cd50",
+  "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+  "pdk_manifest_sha256": "a6604cc6bbd1f767178c557d44d7dea65ba4026dd3101b626740e525efe05dc7",
+  "osdi_sha256": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14",
+  "command": "openvaf -D__NGSPICE__ --target_cpu generic -o psp103.osdi psp103/psp103.va  (MSVC x64 environment, vcvars64)",
+  "osdi_build_json_sha256": "a47e0f95549571bd613c9624f6595d272a762fc4967213d5769177b2fa5897c5"
+ },
+ "ngspice": {
+  "version": "ngspice-47",
+  "executable": "tools/ngspice47/Spice64/bin/ngspice_con.exe",
+  "sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+  "build_banner": "ngspice-47, compiled with KLU, creation date Aug 11 2026 (official Windows 64-bit distribution layout Spice64/)"
+ },
+ "model_cards": "third_party/ihp_sg13g2/ngspice/models (tracked in git, hashes in osdi_build.json source_closure)",
+ "licences": {
+  "ngspice": "Mixed licences (BSD-style Spice3/Berkeley, XSPICE, CIDER and others), see Spice64/docs/COPYING of the distribution.",
+  "psp103": "Verilog-A source: copyright NXP Semiconductors / CEA-Leti / TU Delft / Arizona State University (header of psp103.va), distributed inside the IHP Open PDK (Apache-2.0 repository licence).",
+  "openvaf": "Compiler only; not redistributed.",
+  "policy": "No binary of the runtime is committed or redistributed by this project. A user obtains ngspice-47 and an OpenVAF build with the recorded version, compiles psp103.va from the pinned PDK commit, and verifies all hashes."
+ },
+ "acceptance": "tools/sa004/acceptance.py sets PEOC_REQUIRE_PSP=1: a missing or mismatching runtime FAILS the PSP-dependent tests (no silent skip) and is reported as RUNTIME_UNAVAILABLE."
+}

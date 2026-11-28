@@ -86,7 +86,10 @@ class MosSetup:
     mesh_size_um: float = 0.3
     cell_name: str | None = None
     allow_unconnected_fingers: bool = False
-    width_segments: int = 1     # k > 1: each finger -> k PSP instances (full W, m = 1/k) on its own contact subset
+    width_segments: int | str = 'contacts'   # SA-004 default (Test H): one segment per Contact row = the only level at which no
+                                    # Metal1 region is forced equipotential; k: each finger -> k PSP instances (full W, m = 1/k)
+                                    # on its own contact subset (k = 1 is the SA-003 lumped-terminal idealisation)
+    beol_temperature_model: str = 'reference'   # 'reference' (published 27 C values) | 'tc1' (SA-004 s.6)
 
 
 class MosConfigurationError(ProbeConfigurationError):
@@ -129,6 +132,15 @@ class MosOnResistanceExtraction:
                                         mesh_size_um=s.mesh_size_um, spice_options=SPICE_OPTIONS)
             st = self.stack
             rec['technology'] = dict(profile_id=st.profile_id, classification=st.classification, value_set=st.value_set)
+            if st.classification == 'CANONICAL':
+                from ..profiles.canonical import stack_at_temperature
+                try:
+                    st, rec['beol_temperature'] = stack_at_temperature(st, s.temperature_c, s.beol_temperature_model)
+                except ValueError as exc:
+                    raise MosConfigurationError('UNSUPPORTED_TEMPERATURE', str(exc))
+                self.stack_used = st
+            else:
+                self.stack_used = st
             if st.classification != 'CANONICAL':
                 rec['warnings'].append('ILLUSTRATIVE technology values: not a physical SG13G2 extraction.')
             if s.device_model not in SUPPORTED_MODELS:
@@ -261,7 +273,19 @@ class MosOnResistanceExtraction:
             electrical['bridges'] = [br for br in electrical['bridges'] if any(c.layer == br['cut'] for c in cuts)]
             eD = ElectrodeGroup(d['gds'], tuple(_pieces(d['footprint'])), 'D')
             eS = ElectrodeGroup(so['gds'], tuple(_pieces(so['footprint'])), 'S')
-            k = int(s.width_segments)
+            if s.width_segments == 'contacts':
+                counts = {len(access[(f['device_id'], t)]) for f in fingers for t in ('D', 'S')}
+                if len(counts) != 1:
+                    raise MosConfigurationError('INVALID_SEGMENTATION', f'Contact rows differ between fingers/terminals {sorted(counts)}; '
+                                                'give an explicit segment count')
+                k = counts.pop()
+                rec['segmentation_basis'] = f'one width segment per Contact row ({k} rows per finger terminal)'
+            else:
+                try:
+                    k = int(s.width_segments)
+                except (TypeError, ValueError):
+                    raise MosConfigurationError('INVALID_SEGMENTATION', f'width_segments {s.width_segments!r} is not an integer or "contacts"')
+                rec['segmentation_basis'] = f'{k} equal width bins along each finger; Contact cuts assigned by their centre (never split)'
             if k < 1:
                 raise MosConfigurationError('INVALID_SEGMENTATION', 'width_segments must be >= 1')
             segs = {f['device_id']: _segment_patches(access[(f['device_id'], 'D')], access[(f['device_id'], 'S')], k, f['device_id'])
@@ -306,6 +330,8 @@ class MosOnResistanceExtraction:
             self.problem = CoupledProblem(red, devs, {'D': 'pD', 'S': 'pS', 'G': 'nG', 'B': 'nB'}, system=system,
                                           meta=dict(network_nodes=len(network.nodes)))
             self.network, self.system, self.lay = network, system, lay
+            self.k = k
+            self.contacts_per_terminal = {f['device_id']: {t: len(access[(f['device_id'], t)]) for t in ('D', 'S')} for f in fingers}
             from ..geometry.multifinger_ports import audit_shared_junction_geometry
             audit = audit_shared_junction_geometry(fingers)
             rec['fingers'] = [dict(device_id=f['device_id'], model=f['model_key'], w_um=f['width_um'], l_um=f['length_um'],
@@ -325,6 +351,7 @@ class MosOnResistanceExtraction:
                                             + (' (whole finger: the Metal1 stripe along the contacted width carries no current).' if k == 1 else
                                                f' per width segment (1/{k} of the finger); Metal1 between segments is resolved.'))
             rec['width_segments'] = k
+            rec['contacts_per_finger_terminal'] = sorted({n for v in self.contacts_per_terminal.values() for n in v.values()})
             rec['shared_junction_audit'] = audit
             rec['numerics'] = dict(mesh_size_um=s.mesh_size_um, network_nodes=len(network.nodes), matrix_nnz=int(system.matrix.nnz),
                                    triangles=int(sum(len(b['tri']) for b in system.element_blocks)), vias=len(system.lumped),
@@ -332,6 +359,7 @@ class MosOnResistanceExtraction:
             rec['status'] = 'PREPARED'
             if _sha(self.layout_path) != before:
                 raise IOError('GDS changed during extraction')
+            self.probe_nets = {t: (probe_net[t] or {}).get('name') for t in ('D', 'S')}
         except ProbeConfigurationError as exc:
             rec['status'] = exc.code; rec['diagnostics'].append(str(exc))
             if exc.details:
@@ -444,16 +472,50 @@ class MosOnResistanceExtraction:
         except BackendUnavailable as exc:
             return dict(base, status='BACKEND_UNAVAILABLE', R_DS_on_ohm=None, diagnostics=[str(exc)])
         v_full = res.pop('_v_full', None)
-        if self.setup.width_segments > 1 and res.get('fingers'):
+        if self.k > 1 and res.get('fingers'):
             res = _aggregate_segments(res)
         out = dict(base, **res)
+        out['width_segments'] = self.k
         out['backend'] = self.runtime.verify()
         out['model_boundary'] = self.prepared['model_boundary']
         if v_full is not None:
             sol = _Sol(v_full)
-            out['fields'] = _field_summary(self.system, sol, self.stack, 1.0, keep_fields)
+            out['fields'] = _field_summary(self.system, sol, self.stack_used, 1.0, keep_fields)
             out['fields']['note'] = 'Fields at the solved operating point (physical volts/amperes; no rescaling).'
+            if keep_fields and out.get('status') in ('OK', 'NOT_ON_STATE', 'LOW_CURRENT'):
+                out['_field'] = self.field_solution(v_full, out)
+                out['field_recovery'] = out['_field'].meta['recovery']
         return out
+
+    def field_solution(self, v_full, point):
+        """FieldSolution on the ORIGINAL assembled FEM from the solved port voltages
+        (v_I = -K_II^-1 K_IR v_R), with an independent recovery check."""
+        import scipy.sparse.linalg as spla
+        from .field_analysis import FieldSolution
+        red = self.problem.reduction
+        r = np.array([red.port_index[p] for p in red.ports])
+        rec = dict(method='v_I = -K_II^-1 K_IR v_R on the original assembled matrix (Schur branches are not geometry)')
+        if len(red.interior):
+            m = red.matrix
+            lu = spla.splu(m[red.interior][:, red.interior].tocsc(), permc_spec='COLAMD')
+            v_ind = lu.solve(-(m[red.interior][:, r] @ v_full[r]))
+            rec['independent_recovery_max_abs_v'] = float(np.max(np.abs(v_ind - v_full[red.interior])))
+            rec['independent_recovery_method'] = 'separate SuperLU COLAMD/partial-pivot factorisation of K_II'
+        res = red.matrix @ np.nan_to_num(v_full)
+        rec['interior_kcl_max_abs_a'] = float(np.max(np.abs(res[red.interior]))) if len(red.interior) else 0.0
+        rec['port_currents_original_vs_reduced_max_abs_a'] = float(np.max(np.abs(res[r] - red.k_red @ v_full[r])))
+        b = point.get('bias', {})
+        fs = FieldSolution(self.network, self.system, v_full, self.stack_used, 'mos_nonlinear',
+                           dict(kind='operating_point', VDS_v=b.get('VDS_v'), VGS_v=b.get('VGS_v'), VBS_v=b.get('VBS_v'),
+                                corner=self.setup.corner, temperature_c=self.setup.temperature_c, nonlinear=True),
+                           {'D': red.port_index['pD'], 'S': red.port_index['pS']},
+                           dict(mode='MOSFET_ON_RESISTANCE', temperature_c=self.setup.temperature_c, width_segments=self.k,
+                                port_rows=[int(x) for x in r], recovery=rec, net_names=self.probe_nets,
+                                gds_sha256=self.prepared['layout']['sha256'], mesh_size_um=self.setup.mesh_size_um,
+                                circuit_sha256=point.get('simulator', {}).get('circuit_sha256'),
+                                beol_temperature=self.prepared.get('beol_temperature')))
+        rec['energy'] = fs.energy_check()
+        return fs
 
     def sweep(self, points, **kw):
         return [self.solve(*p, **kw) for p in points]
@@ -531,6 +593,22 @@ def _round_patches(patches):
 
 def _poly_area(ring):
     return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))) / 2
+
+
+def contact_groups(extraction, point):
+    """Current through each ideal Contact group (one finger terminal, or one width segment of it)
+    for the SEPARATELY LABELLED uniform-sharing approximation of the EM report. Contact
+    resistance and the current split between the cuts of a group are not modelled."""
+    out = []
+    k = getattr(extraction, 'k', 1)
+    for f in point.get('fingers', []):
+        fid = f['device_id'].split('#')[0]
+        n = extraction.contacts_per_terminal.get(fid, {})
+        for pin in ('D', 'S'):
+            cuts = n.get(pin)
+            out.append(dict(name=f"{f['device_id']}:{pin}", current_a=f['currents_into_pins_a'][pin],
+                            n_cuts=(cuts // k if cuts and cuts % k == 0 else None), segments=k))
+    return out
 
 
 def to_json(result, path=None):
