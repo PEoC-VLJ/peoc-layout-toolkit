@@ -143,3 +143,30 @@ def test_k_near_duplicate_seed_fallback():
     from scipy.spatial import cKDTree
     d, _ = cKDTree(n).query(n, k=2)
     assert d[:, 1].min() > C.MERGE_TOL_UM
+
+
+def test_k_fallback_moves_only_seed_points():
+    outer = [(63.0, 80.0), (73.0, 80.0), (73.0, 90.0), (63.0, 90.0)]
+    reg = _ref_regions(outer, [], [(box(64.0, 81.0, 72.0, 89.0), ())])
+    info = {}
+    C.triangulate(outer, [], 0.15, True, reg, info=info)
+    fb = info['fallback']
+    assert fb['domain_boundary_points_moved'] == 0
+    assert all(k.split(' -> ')[0] in ('feature_seed', 'interior_grid', 'recovery_midpoint') for k in fb['merges_by_kind'])
+    assert fb['max_merge_distance_um'] <= C.MERGE_TOL_UM
+
+
+def test_k_fallback_network_connectivity(tmp_path):
+    """Probe extraction through the fallback domain: the footprint resolves, the fallback is recorded
+    in the mesh provenance, and the resistance agrees with a mesh that needs no fallback."""
+    from sa004_fixtures import write_polys, canonical, PA, PB
+    from klayout_power_switch_extractor.resistance.probe_extraction import extract_probe_resistance, ProbeSpec
+    gds = write_polys(tmp_path / 'pad.gds', {'8/0': [(63.0, 80.0, 73.0, 90.0)], PA: [(64.0, 81.0, 72.0, 89.0)], PB: [(62.5, 79.5, 63.4, 90.5)]})
+    out = {}
+    for h in (0.15, 0.16):
+        r = extract_probe_resistance(str(gds), canonical(), ProbeSpec(PA), ProbeSpec(PB), mesh_size_um=h, keep_fields=True)
+        assert r['status'] == 'OK', r['diagnostics']
+        meshes = r['_field'].network.provenance['meshes']
+        out[h] = (r['resistance']['R_eff_ohm'], any(m.get('mesh_fallback') for m in meshes.values()))
+    assert out[0.15][1] and not out[0.16][1]
+    assert abs(out[0.15][0] / out[0.16][0] - 1) < 5e-3

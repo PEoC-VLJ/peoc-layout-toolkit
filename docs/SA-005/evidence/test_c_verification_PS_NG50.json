@@ -1,0 +1,367 @@
+{
+ "run": {
+  "status": "COMPLETED",
+  "returncode": 0,
+  "peak_tree_rss_bytes": 925945856,
+  "wall_s": 179.22700548171997,
+  "last_stage": "done",
+  "stages": [
+   {
+    "stage": "prepare",
+    "t": 1795883834.0095298
+   },
+   {
+    "stage": "coupled_reference",
+    "t": 1795883874.2140453
+   },
+   {
+    "stage": "fd_sweep",
+    "t": 1795883878.6537044
+   },
+   {
+    "stage": "fixed_current_independent_residual",
+    "t": 1795883917.0997002
+   },
+   {
+    "stage": "done",
+    "t": 1795884011.1788096
+   }
+  ],
+  "budget": {
+   "wall_s": 10800,
+   "mem_gb": 24
+  },
+  "log": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa005\\jobs\\verification_PS_NG50.log"
+ },
+ "result": {
+  "case": "verification",
+  "benchmark": "PS_NG50",
+  "mesh_size_um": 0.15,
+  "tolerances": {
+   "coupled_reference": {
+    "reltol": 1e-09,
+    "abstol": 1e-15,
+    "vntol": 1e-12
+   },
+   "partitioned_device_evaluation": {
+    "reltol": 1e-07,
+    "abstol": 1e-15,
+    "vntol": 1e-12
+   },
+   "partitioned_newton": {
+    "tol_residual_relative": 1e-08,
+    "tol_step_v": 1e-07,
+    "step_limit_v": 0.2
+   }
+  },
+  "fd_jacobian_sweep": [
+   {
+    "delta_v": 0.0001,
+    "status": "OK",
+    "iterations": 3,
+    "history": [
+     {
+      "iteration": 0,
+      "residual_relative": 36002.25592776059,
+      "max_step_v": 0.09999999999999397,
+      "linearised_start": true
+     },
+     {
+      "iteration": 1,
+      "residual_relative": 0.12548184585393482,
+      "max_step_v": 0.0005615170419050511,
+      "linearised_start": false
+     },
+     {
+      "iteration": 2,
+      "residual_relative": 1.7497486058156823e-05,
+      "max_step_v": 7.149644695024313e-08,
+      "linearised_start": false
+     },
+     {
+      "iteration": 3,
+      "residual_relative": 6.622013374942495e-10,
+      "max_step_v": 1.0856088166814814e-12,
+      "linearised_start": false
+     }
+    ],
+    "R_ohm": 3.3407163571168943,
+    "kcl": {
+     "recovered_interior_kcl_max_abs_a": 2.882936944725856e-14,
+     "reduced_vs_original_port_current_max_abs_a": 0.0,
+     "node_kcl_max_abs_a": 2.0392108140976362e-14,
+     "nodes_checked": 774,
+     "terminal_current_sum_a": 7.965737435367169e-10,
+     "current_scale_a": 0.029933705577511956,
+     "normalisation": "relative = max |residual| / max(|external currents|, |finger drain currents|, 1e-12 A)",
+     "max_relative": 2.661126406398385e-08
+    },
+    "power_balance_relative": 2.646374445785915e-08,
+    "max_terminal_voltage_error_v": 1.5012435738981367e-12,
+    "max_local_vds_error_v": 4.564543187868253e-13,
+    "max_segment_current_relative": 1.6399624536214585e-10,
+    "R_relative": -2.6464051505747932e-08
+   },
+   {
+    "delta_v": 1e-05,
+    "status": "OK",
+    "iterations": 3,
+    "history": [
+     {
+      "iteration": 0,
+      "residual_relative": 36002.25592776059,
+      "max_step_v": 0.09999999999999397,
+      "linearised_start": true
+     },
+     {
+      "iteration": 1,
+      "residual_relative": 0.12533315676894435,
+      "max_step_v": 0.0005608475494648046,
+      "linearised_start": false
+     },
+     {
+      "iteration": 2,
+      "residual_relative": 1.5699817506782782e-05,
+      "max_step_v": 6.388767085126414e-08,
+      "linearised_start": false
+     },
+     {
+      "iteration": 3,
+      "residual_relative": 4.794673984116503e-10,
+      "max_step_v": 8.566958166010916e-14,
+      "linearised_start": false
+     }
+    ],
+    "R_ohm": 3.340716356839489,
+    "kcl": {
+     "recovered_interior_kcl_max_abs_a": 2.087392758642892e-14,
+     "reduced_vs_original_port_current_max_abs_a": 0.0,
+     "node_kcl_max_abs_a": 1.0129944843020877e-14,
+     "nodes_checked": 774,
+     "terminal_current_sum_a": 7.967262291997501e-10,
+     "current_scale_a": 0.029933705579845094,
+     "normalisation": "relative = max |residual| / max(|external currents|, |finger drain currents|, 1e-12 A)",
+     "max_relative": 2.6616358174385207e-08
+    },
+    "power_balance_relative": 2.6546212081668352e-08,
+    "max_terminal_voltage_error_v": 2.330025061780816e-12,
+    "max_local_vds_error_v": 1.915509417749206e-12,
+    "max_segment_current_relative": 1.662410060499315e-10,
+    "R_relative": -2.654708919358484e-08
+   },
+   {
+    "delta_v": 1e-06,
+    "status": "OK",
+    "iterations": 3,
+    "history": [
+     {
+      "iteration": 0,
+      "residual_relative": 36002.25592776059,
+      "max_step_v": 0.09999999999999397,
+      "linearised_start": true
+     },
+     {
+      "iteration": 1,
+      "residual_relative": 0.1253182900945835,
+      "max_step_v": 0.0005607806126545012,
+      "linearised_start": false
+     },
+     {
+      "iteration": 2,
+      "residual_relative": 1.5520299941566647e-05,
+      "max_step_v": 6.312783620012692e-08,
+      "linearised_start": false
+     },
+     {
+      "iteration": 3,
+      "residual_relative": 5.7892311406422e-10,
+      "max_step_v": 8.67656555283656e-14,
+      "linearised_start": false
+     }
+    ],
+    "R_ohm": 3.3407163568166967,
+    "kcl": {
+     "recovered_interior_kcl_max_abs_a": 2.520379738246703e-14,
+     "reduced_vs_original_port_current_max_abs_a": 0.0,
+     "node_kcl_max_abs_a": 9.281150067236288e-15,
+     "nodes_checked": 774,
+     "terminal_current_sum_a": 7.967207093096485e-10,
+     "current_scale_a": 0.02993370558005484,
+     "normalisation": "relative = max |residual| / max(|external currents|, |finger drain currents|, 1e-12 A)",
+     "max_relative": 2.6616173770363813e-08
+    },
+    "power_balance_relative": 2.655299131027519e-08,
+    "max_terminal_voltage_error_v": 2.4344692928224276e-12,
+    "max_local_vds_error_v": 2.0668050604299992e-12,
+    "max_segment_current_relative": 1.6743614978194987e-10,
+    "R_relative": -2.6553911847138068e-08
+   },
+   {
+    "delta_v": 1e-07,
+    "status": "OK",
+    "iterations": 3,
+    "history": [
+     {
+      "iteration": 0,
+      "residual_relative": 36002.25592776059,
+      "max_step_v": 0.09999999999999397,
+      "linearised_start": true
+     },
+     {
+      "iteration": 1,
+      "residual_relative": 0.12531680442184592,
+      "max_step_v": 0.000560773923420545,
+      "linearised_start": false
+     },
+     {
+      "iteration": 2,
+      "residual_relative": 1.5502332967726184e-05,
+      "max_step_v": 6.305189404652257e-08,
+      "linearised_start": false
+     },
+     {
+      "iteration": 3,
+      "residual_relative": 6.528375181240807e-10,
+      "max_step_v": 4.479956833420486e-14,
+      "linearised_start": false
+     }
+    ],
+    "R_ohm": 3.3407163568341796,
+    "kcl": {
+     "recovered_interior_kcl_max_abs_a": 2.842170943040401e-14,
+     "reduced_vs_original_port_current_max_abs_a": 0.0,
+     "node_kcl_max_abs_a": 1.1346988886690168e-14,
+     "nodes_checked": 774,
+     "terminal_current_sum_a": 7.965403501098328e-10,
+     "current_scale_a": 0.029933705580078546,
+     "normalisation": "relative = max |residual| / max(|external currents|, |finger drain currents|, 1e-12 A)",
+     "max_relative": 2.6610148482249575e-08
+    },
+    "power_balance_relative": 2.654777794555035e-08,
+    "max_terminal_voltage_error_v": 2.3904073165326167e-12,
+    "max_local_vds_error_v": 2.030625667615027e-12,
+    "max_segment_current_relative": 1.6736437548219894e-10,
+    "R_relative": -2.654867847784459e-08
+   }
+  ],
+  "reference": {
+   "R_ohm": 3.3407164455257865,
+   "kcl": {
+    "recovered_interior_kcl_max_abs_a": 5.034861416675085e-14,
+    "reduced_vs_original_port_current_max_abs_a": 7.884490282883405e-10,
+    "node_kcl_max_abs_a": 1.0688783300301374e-14,
+    "nodes_checked": 774,
+    "terminal_current_sum_a": 6.757001783714086e-14,
+    "current_scale_a": 0.02993370558185117,
+    "normalisation": "relative = max |residual| / max(|external currents|, |finger drain currents|, 1e-12 A)",
+    "max_relative": 2.6339840422776718e-08
+   },
+   "power_balance_relative": 2.0658451413548844e-12
+  },
+  "residual_definition": "final residual = node KCL at every port/external node and K v at every interior node of the ORIGINAL FEM operator, with the PSP terminal currents of a fresh isolated evaluation AT the converged voltages (no linearised currents); kcl.node_kcl_max_abs_a / recovered_interior_kcl_max_abs_a",
+  "fixed_current": [
+   {
+    "backend": "coupled",
+    "status": "OK",
+    "target_A": 0.03,
+    "reachability": {
+     "vds_edge_v": 1.2,
+     "i_d_at_edge_a": 0.1044276352500956,
+     "edge_status": "OK",
+     "rule": "I_D(VDS) increases at fixed VGS, VBS; a target above I_D(VDS_max) cannot be delivered in the domain"
+    },
+    "VDS_V": 0.1002441487084018,
+    "reported_setpoint_error": 0.0,
+    "independent_sum_of_segment_drain_currents_A": 0.0299999999999226,
+    "independent_setpoint_residual_relative": 2.5799964017044394e-12,
+    "gate_plus_body_current_A": 6.7347547270591995e-09,
+    "local_vds_range_V": [
+     0.08107698272863502,
+     0.08295338970775294
+    ],
+    "local_vgs_range_V": [
+     1.189009061933149,
+     1.1935591310635436
+    ],
+    "local_vbs_range_V": [
+     -0.01099093806685084,
+     -0.006440868936456334
+    ],
+    "R_ohm": 3.3414716236133937,
+    "kcl": 2.6354483045264217e-08
+   },
+   {
+    "backend": "partitioned",
+    "status": "OK",
+    "target_A": 0.03,
+    "reachability": {
+     "vds_edge_v": 1.2,
+     "i_d_at_edge_a": 0.1044276448009116,
+     "edge_status": "OK",
+     "rule": "I_D(VDS) increases at fixed VGS, VBS; a target above I_D(VDS_max) cannot be delivered in the domain"
+    },
+    "VDS_V": 0.10024414372581633,
+    "reported_setpoint_error": 1.2990534573968187e-11,
+    "independent_sum_of_segment_drain_currents_A": 0.02999999852486068,
+    "independent_setpoint_residual_relative": 4.917131065744022e-08,
+    "gate_plus_body_current_A": 6.734754779985204e-09,
+    "local_vds_range_V": [
+     0.08107697825414695,
+     0.0829533851818117
+    ],
+    "local_vgs_range_V": [
+     1.1890090622250118,
+     1.1935591312350649
+    ],
+    "local_vbs_range_V": [
+     -0.010990937774988255,
+     -0.006440868764934999
+    ],
+    "R_ohm": 3.3414714575706186,
+    "kcl": 2.661402371519347e-08
+   }
+  ],
+  "bias_domain": {
+   "vds_v": [
+    0.0,
+    1.2
+   ],
+   "vgs_v": [
+    0.0,
+    1.2
+   ],
+   "vbs_v": [
+    -1.2,
+    0.0
+   ],
+   "temperature_c": [
+    -40.0,
+    125.0
+   ],
+   "source": "SG13G2 process spec Rev. 1.2 s.1, s.2.1, A.b1; libs.doc/meas/MOS (233-398 K)",
+   "upper_vds_endpoint": "1.2 V = nominal thin-oxide supply (SG13G2 spec Rev 1.2 s.1, A.b1); used as the reachability edge; local segment biases always lie inside [0, external] for VDS and below VGS,ext for VGS"
+  },
+  "stages": [
+   {
+    "stage": "prepare",
+    "t": 1795883834.0095298
+   },
+   {
+    "stage": "coupled_reference",
+    "t": 1795883874.2140453
+   },
+   {
+    "stage": "fd_sweep",
+    "t": 1795883878.6537044
+   },
+   {
+    "stage": "fixed_current_independent_residual",
+    "t": 1795883917.0997002
+   },
+   {
+    "stage": "done",
+    "t": 1795884011.1788096
+   }
+  ]
+ }
+}

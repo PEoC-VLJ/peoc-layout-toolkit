@@ -78,19 +78,27 @@ def triangulate(outer, holes, step, interior=True, refinement_regions=(), budget
         msg = str(exc)
         if 'coordinate precision' not in msg and 'Cannot recover' not in msg:
             raise
-        out = _triangulate(outer, holes, step, interior, refinement_regions, budget, MERGE_TOL_UM)
+        merges = []
+        out = _triangulate(outer, holes, step, interior, refinement_regions, budget, MERGE_TOL_UM, merges)
         if info is not None:
-            info['fallback'] = dict(reason=msg, action=f'near-duplicate seeds merged (tolerance {MERGE_TOL_UM} um)')
+            kinds = {}
+            for new_kind, kept_kind, dist in merges:
+                kinds[f'{new_kind} -> {kept_kind}'] = kinds.get(f'{new_kind} -> {kept_kind}', 0) + 1
+            info['fallback'] = dict(reason=msg, action=f'near-duplicate seeds merged (tolerance {MERGE_TOL_UM} um)',
+                                    merges=len(merges), merges_by_kind=kinds, max_merge_distance_um=max((m[2] for m in merges), default=0.0),
+                                    domain_boundary_points_moved=sum(1 for m in merges if m[0] == 'domain_boundary'),
+                                    note='a point is merged INTO an earlier node; domain-boundary samples (incl. every polygon and '
+                                         'hole vertex) are inserted first and are never moved')
         return out
 
 
-def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge_tol):
+def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge_tol, merges=None):
     import numpy as np
     from scipy.spatial import Delaunay
     from .mesh import sample_polygon_boundary, points_in_polygon_with_holes
     budget = budget or DEFAULT_BUDGET
     rings = [sample_polygon_boundary(r, step) for r in [outer]+list(holes)]
-    points = []; lookup = {}; near = {}
+    points = []; lookup = {}; near = {}; kind = []; phase = ['domain_boundary']
     def node(p):
         key = tuple(round(float(v), 12) for v in p)
         if key not in lookup:
@@ -101,9 +109,11 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
                         j = near.get((cx + dx, cy + dy))
                         if j is not None and abs(points[j][0] - key[0]) <= merge_tol and abs(points[j][1] - key[1]) <= merge_tol:
                             lookup[key] = j
+                            if merges is not None:
+                                merges.append((phase[0], kind[j], max(abs(points[j][0] - key[0]), abs(points[j][1] - key[1]))))
                             return j
                 near[(cx, cy)] = len(points)
-            lookup[key] = len(points); points.append(key)
+            lookup[key] = len(points); points.append(key); kind.append(phase[0])
         return lookup[key]
     constraints = []
     for ring in rings:
@@ -112,6 +122,7 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
     domain_constraints=list(constraints)
     # Recover ideal landing union contours as true internal mesh edges. Merely
     # clamping sampled points can bias resistance and break translation symmetry.
+    phase[0] = 'feature_contour'
     if refinement_regions:
         from .contact_footprints import region, QUANTUM_UM
         from .mesh import pya as db, extract_polygon_coordinates
@@ -129,6 +140,7 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
                 ids=[node(p) for p in sample_polygon_boundary(ring,local_step)]
                 constraints.extend((a,b) for a,b in zip(ids,ids[1:]+ids[:1]) if a!=b)
     # Seed each feature interior locally; the rest keeps its global spacing.
+    phase[0] = 'feature_seed'
     for hull, voids in refinement_regions:
         xs, ys = zip(*hull)
         width, height = max(xs)-min(xs), max(ys)-min(ys)
@@ -172,6 +184,7 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
             key=tuple(sorted((u,v)));split[key]=split.get(key,False) or (a,b) in domains
     constraints=list(split)
     boundary={edge for edge,is_domain in split.items() if is_domain}
+    phase[0] = 'interior_grid'
     if interior:
         xs,ys = zip(*outer)
         x0,x1,y0,y1=min(xs),max(xs),min(ys),max(ys)
@@ -203,6 +216,7 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
     if len(points) > budget.max_domain_points:
         raise MeshResourceError(f'Domain mesh has {len(points)} points > budget {budget.max_domain_points}',
                                 stage='seeding', requested=len(points), budget=budget.max_domain_points)
+    phase[0] = 'recovery_midpoint'
     for iteration in range(32):
         if len(points) > budget.max_domain_points:
             raise MeshResourceError('Boundary recovery exceeds the mesh budget', stage='recovery', requested=len(points),

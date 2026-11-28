@@ -1,0 +1,698 @@
+{
+ "run": {
+  "status": "COMPLETED",
+  "returncode": 0,
+  "peak_tree_rss_bytes": 534491136,
+  "wall_s": 779.8542728424072,
+  "last_stage": "done",
+  "stages": [
+   {
+    "stage": "baseline",
+    "t": 1795884738.381015
+   },
+   {
+    "stage": "Metal1_Rs_min",
+    "t": 1795884782.699216
+   },
+   {
+    "stage": "Metal1_Rs_max",
+    "t": 1795884822.8861713
+   },
+   {
+    "stage": "Metal2_Rs_min",
+    "t": 1795884863.7166219
+   },
+   {
+    "stage": "Metal2_Rs_max",
+    "t": 1795884903.7710376
+   },
+   {
+    "stage": "Metal3_Rs_min",
+    "t": 1795884945.291844
+   },
+   {
+    "stage": "Metal3_Rs_max",
+    "t": 1795884987.6024725
+   },
+   {
+    "stage": "Via1_R_min",
+    "t": 1795885027.2330158
+   },
+   {
+    "stage": "Via1_R_max",
+    "t": 1795885066.8785746
+   },
+   {
+    "stage": "Via2_R_min",
+    "t": 1795885108.0715666
+   },
+   {
+    "stage": "Via2_R_max",
+    "t": 1795885151.2074578
+   },
+   {
+    "stage": "corner_mos_ss",
+    "t": 1795885192.841017
+   },
+   {
+    "stage": "corner_mos_ff",
+    "t": 1795885235.980709
+   },
+   {
+    "stage": "corner_mos_sf",
+    "t": 1795885278.9209955
+   },
+   {
+    "stage": "corner_mos_fs",
+    "t": 1795885320.0999634
+   },
+   {
+    "stage": "T-40C_BEOL_reference",
+    "t": 1795885353.170203
+   },
+   {
+    "stage": "T-40C_BEOL_tc1",
+    "t": 1795885386.6348739
+   },
+   {
+    "stage": "T125C_BEOL_reference",
+    "t": 1795885418.6323817
+   },
+   {
+    "stage": "T125C_BEOL_tc1",
+    "t": 1795885451.4552517
+   },
+   {
+    "stage": "T27C_BEOL_tc1",
+    "t": 1795885484.6159368
+   },
+   {
+    "stage": "done",
+    "t": 1795885516.768968
+   }
+  ],
+  "budget": {
+   "wall_s": 21600,
+   "mem_gb": 24
+  },
+  "log": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa005\\jobs\\sensitivity_PS_NG50.log"
+ },
+ "result": {
+  "case": "sensitivity",
+  "benchmark": "PS_NG50",
+  "mesh_size_um": 0.15,
+  "rows": [
+   {
+    "case": "baseline",
+    "note": null,
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.340716356839489,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.35041052687990165,
+     "vias": 0.2692328546517002,
+     "devices": 2.721082005355442,
+     "metal_8/0": 0.007974890304250032,
+     "metal_10/0": 0.031928991576367284,
+     "metal_30/0": 0.3105066449992843
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10024414372581633,
+     "P_W": 0.003007332477485729,
+     "P_BEOL_W": 0.0005576790957405578
+    }
+   },
+   {
+    "case": "Metal1_Rs_min",
+    "note": "RSMET1 min = 0.085",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.338962332737234,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.34860762619423463,
+     "vias": 0.26922387708363044,
+     "devices": 2.7211398508498963,
+     "metal_8/0": 0.006172345790963173,
+     "metal_10/0": 0.031928819788374925,
+     "metal_30/0": 0.3105064606148965
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10018614458799467,
+     "P_W": 0.003005592504591066,
+     "P_BEOL_W": 0.0005560483920572087
+    },
+    "R_relative_to_baseline": -0.0005250443063398169
+   },
+   {
+    "case": "Metal1_Rs_max",
+    "note": "RSMET1 max = 0.135",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.342467666648453,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.3522077785841893,
+     "vias": 0.26924452596681037,
+     "devices": 2.721024401458673,
+     "metal_8/0": 0.009771770520801665,
+     "metal_10/0": 0.031929179687099046,
+     "metal_30/0": 0.31050682837628857
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10030205071279769,
+     "P_W": 0.003009069685887213,
+     "P_BEOL_W": 0.0005593071402876485
+    },
+    "R_relative_to_baseline": 0.0005242318179388139
+   },
+   {
+    "case": "Metal2_Rs_min",
+    "note": "RSMET2 min = 0.073",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.335109806329117,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.34258621497349945,
+     "vias": 0.2712847011825528,
+     "devices": 2.7212478902493604,
+     "metal_8/0": 0.007974750080157543,
+     "metal_10/0": 0.029840712963009827,
+     "metal_30/0": 0.3047707519303321
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10005874669844134,
+     "P_W": 0.0030017705708411573,
+     "P_BEOL_W": 0.000552483836298405
+    },
+    "R_relative_to_baseline": -0.0016782479898043157
+   },
+   {
+    "case": "Metal2_Rs_max",
+    "note": "RSMET2 max = 0.103",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.3457155863295456,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.35721110934629463,
+     "vias": 0.2675781154134737,
+     "devices": 2.7209354180533345,
+     "metal_8/0": 0.007975024292832263,
+     "metal_10/0": 0.03346417890115066,
+     "metal_30/0": 0.3157719061523117
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10040943989876729,
+     "P_W": 0.00301229135899938,
+     "P_BEOL_W": 0.0005623103958907658
+    },
+    "R_relative_to_baseline": 0.0014964543397470997
+   },
+   {
+    "case": "Metal3_Rs_min",
+    "note": "RSMET3 min = 0.073",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.28860888300316,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.2999322447257771,
+     "vias": 0.2659914112456333,
+     "devices": 2.722694240558387,
+     "metal_8/0": 0.00797475662934731,
+     "metal_10/0": 0.026372858083264495,
+     "metal_30/0": 0.26558463001316535
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.09852020391006609,
+     "P_W": 0.002955614321857693,
+     "P_BEOL_W": 0.000509330995389704
+    },
+    "R_relative_to_baseline": -0.015597694706899867
+   },
+   {
+    "case": "Metal3_Rs_max",
+    "note": "RSMET3 max = 0.103",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.3914355781448227,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.3993483406803283,
+     "vias": 0.2725138192884044,
+     "devices": 2.719582903736828,
+     "metal_8/0": 0.007975021109062178,
+     "metal_10/0": 0.03733496426279852,
+     "metal_30/0": 0.35403835530846767
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10192036617176262,
+     "P_W": 0.0030576191133686046,
+     "P_BEOL_W": 0.0006046763858970053
+    },
+    "R_relative_to_baseline": 0.015182139364060543
+   },
+   {
+    "case": "Via1_R_min",
+    "note": "RVIA1 min = 5",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.281989008037002,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.3503687030854864,
+     "vias": 0.20855848811516275,
+     "devices": 2.723070535229577,
+     "metal_8/0": 0.00793612925163587,
+     "metal_10/0": 0.031927928480520874,
+     "metal_30/0": 0.3105046453533296
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.09830090906242012,
+     "P_W": 0.0029490354792533102,
+     "P_BEOL_W": 0.0005030342635145627
+    },
+    "R_relative_to_baseline": -0.017579268195653253
+   },
+   {
+    "case": "Via1_R_max",
+    "note": "RVIA1 max = 20",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.502504181809863,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.3504409208484083,
+     "vias": 0.43584998911977624,
+     "devices": 2.716223189555704,
+     "metal_8/0": 0.00799547747817796,
+     "metal_10/0": 0.03193288193163427,
+     "metal_30/0": 0.31051256143859607
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10558433939145306,
+     "P_W": 0.0031675382342227524,
+     "P_BEOL_W": 0.0007076655606321508
+    },
+    "R_relative_to_baseline": 0.04842908157681314
+   },
+   {
+    "case": "Via2_R_min",
+    "note": "RVIA2 min = 5",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.28257881991962,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.34648574794941217,
+     "vias": 0.21320879852564328,
+     "devices": 2.722892997363836,
+     "metal_8/0": 0.007975356029095798,
+     "metal_10/0": 0.03764667525264488,
+     "metal_30/0": 0.3008637166676715
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.09832057956321517,
+     "P_W": 0.0029496255960850225,
+     "P_BEOL_W": 0.000503724671414147
+    },
+    "R_relative_to_baseline": -0.017402715678283553
+   },
+   {
+    "case": "Via2_R_max",
+    "note": "RVIA2 max = 20",
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.4940627455384554,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.3594696355665747,
+     "vias": 0.41787096713415495,
+     "devices": 2.716732006284175,
+     "metal_8/0": 0.007974480370354331,
+     "metal_10/0": 0.02293219735258411,
+     "metal_30/0": 0.3285629578436362
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10530723717621651,
+     "P_W": 0.003159225167777026,
+     "P_BEOL_W": 0.0006996074634696677
+    },
+    "R_relative_to_baseline": 0.04590224739823201
+   },
+   {
+    "case": "corner_mos_ss",
+    "note": null,
+    "corner": "mos_ss",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.51059259870954,
+    "R_ideal_ohm": 2.9302576784219116,
+    "R_eq": {
+     "metals": 0.3504148856757171,
+     "vias": 0.26924187538949307,
+     "devices": 2.8909381755843637,
+     "metal_8/0": 0.007975557518712966,
+     "metal_10/0": 0.03193067303388647,
+     "metal_30/0": 0.3105086551231177
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10611513831030402,
+     "P_W": 0.003183456096185807,
+     "P_BEOL_W": 0.0005576929552047721
+    },
+    "R_relative_to_baseline": 0.05085024399699822
+   },
+   {
+    "case": "corner_mos_ff",
+    "note": null,
+    "corner": "mos_ff",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.285141647706115,
+    "R_ideal_ohm": 2.6816141371689897,
+    "R_eq": {
+     "metals": 0.3504086802236335,
+     "vias": 0.26923049203467125,
+     "devices": 2.6655383368964007,
+     "metal_8/0": 0.007974666445058282,
+     "metal_10/0": 0.03192824435655993,
+     "metal_30/0": 0.31050576942201524
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.09844791571769393,
+     "P_W": 0.0029534709046523046,
+     "P_BEOL_W": 0.0005576750321360938
+    },
+    "R_relative_to_baseline": -0.01663556650644571
+   },
+   {
+    "case": "corner_mos_sf",
+    "note": null,
+    "corner": "mos_sf",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.4199902773395503,
+    "R_ideal_ohm": 2.8317226013148726,
+    "R_eq": {
+     "metals": 0.3504126035176713,
+     "vias": 0.2692371321603445,
+     "devices": 2.800345156180123,
+     "metal_8/0": 0.00797520802131481,
+     "metal_10/0": 0.031929795002517455,
+     "metal_30/0": 0.310507600493839
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10291997909426599,
+     "P_W": 0.0030876033688237276,
+     "P_BEOL_W": 0.0005576855167969963
+    },
+    "R_relative_to_baseline": 0.02372961725342604
+   },
+   {
+    "case": "corner_mos_fs",
+    "note": null,
+    "corner": "mos_fs",
+    "temperature_c": 27.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.3063787752348395,
+    "R_ideal_ohm": 2.706656855390309,
+    "R_eq": {
+     "metals": 0.3504093990420767,
+     "vias": 0.26923128166862653,
+     "devices": 2.6867561195264718,
+     "metal_8/0": 0.007974751454053207,
+     "metal_10/0": 0.03192855056348354,
+     "metal_30/0": 0.31050609702453996
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.09912159144376122,
+     "P_W": 0.0029736643461934346,
+     "P_BEOL_W": 0.0005576764570786009
+    },
+    "R_relative_to_baseline": -0.010278508540346398
+   },
+   {
+    "case": "T-40C_BEOL_reference",
+    "note": null,
+    "corner": "mos_tt",
+    "temperature_c": -40.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.10468331553294,
+    "R_ideal_ohm": 2.509860642468389,
+    "R_eq": {
+     "metals": 0.35040589842267567,
+     "vias": 0.26921903380482415,
+     "devices": 2.4850633508352655,
+     "metal_8/0": 0.007973973750919442,
+     "metal_10/0": 0.03192717940257969,
+     "metal_30/0": 0.3105047452691765
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.0924498514151484,
+     "P_W": 0.0027735008716044396,
+     "P_BEOL_W": 0.0005576606228882597
+    },
+    "R_relative_to_baseline": -0.07065342163015897
+   },
+   {
+    "case": "T-40C_BEOL_tc1",
+    "note": null,
+    "corner": "mos_tt",
+    "temperature_c": -40.0,
+    "beol_model": "tc1",
+    "status": "OK",
+    "R_ohm": 3.02476649300535,
+    "R_ideal_ohm": 2.509860642468389,
+    "R_eq": {
+     "metals": 0.27022689420086654,
+     "vias": 0.2670181522031366,
+     "devices": 2.48752624162646,
+     "metal_8/0": 0.006167204426138497,
+     "metal_10/0": 0.022177985012292033,
+     "metal_30/0": 0.24188170476243598
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.08980273831138147,
+     "P_W": 0.0026940875165919116,
+     "P_BEOL_W": 0.000483518536359912
+    },
+    "R_relative_to_baseline": -0.0945754832454695
+   },
+   {
+    "case": "T125C_BEOL_reference",
+    "note": null,
+    "corner": "mos_tt",
+    "temperature_c": 125.0,
+    "beol_model": "reference",
+    "status": "OK",
+    "R_ohm": 3.907803599439025,
+    "R_ideal_ohm": 3.309705477420203,
+    "R_eq": {
+     "metals": 0.35041920479843763,
+     "vias": 0.26925614838322076,
+     "devices": 3.2881482616987605,
+     "metal_8/0": 0.0079764733954287,
+     "metal_10/0": 0.031932368683344196,
+     "metal_30/0": 0.31051036271966476
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.11921870209720938,
+     "P_W": 0.0035765736399205766,
+     "P_BEOL_W": 0.0005577109533812174
+    },
+    "R_relative_to_baseline": 0.16975019188280727
+   },
+   {
+    "case": "T125C_BEOL_tc1",
+    "note": null,
+    "corner": "mos_tt",
+    "temperature_c": 125.0,
+    "beol_model": "tc1",
+    "status": "OK",
+    "R_ohm": 4.024408086104703,
+    "R_ideal_ohm": 3.309705477420203,
+    "R_eq": {
+     "metals": 0.4675219801054694,
+     "vias": 0.27183099532685884,
+     "devices": 3.2850764105326076,
+     "metal_8/0": 0.010610345589598853,
+     "metal_10/0": 0.046954318321679116,
+     "metal_30/0": 0.4099573161941914
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.12309461558051822,
+     "P_W": 0.0036928509082697924,
+     "P_BEOL_W": 0.0006654229570184555
+    },
+    "R_relative_to_baseline": 0.20465422868525907
+   },
+   {
+    "case": "T27C_BEOL_tc1",
+    "note": null,
+    "corner": "mos_tt",
+    "temperature_c": 27.0,
+    "beol_model": "tc1",
+    "status": "OK",
+    "R_ohm": 3.340716356839489,
+    "R_ideal_ohm": 2.745714897368668,
+    "R_eq": {
+     "metals": 0.35041052687990165,
+     "vias": 0.2692328546517002,
+     "devices": 2.721082005355442,
+     "metal_8/0": 0.007974890304250032,
+     "metal_10/0": 0.031928991576367284,
+     "metal_30/0": 0.3105066449992843
+    },
+    "fixed_current": {
+     "status": "OK",
+     "VDS": 0.10024414372581633,
+     "P_W": 0.003007332477485729,
+     "P_BEOL_W": 0.0005576790957405578
+    },
+    "R_relative_to_baseline": 0.0
+   }
+  ],
+  "notes": [
+   "Specification min/max are bounds of the process specification, applied one at a time; they are NOT independent random variables and NOT confidence intervals.",
+   "PSP corners are the PDK's correlated process corners (cornerMOSlv.lib), not one-at-a-time perturbations.",
+   "Temperature: BEOL either at the published 27 C values (\"reference\") or with the published TC1 (vias unchanged: no via TC published); PSP evaluated at the simulation temperature.",
+   "The contact/diffusion reference plane between the Metal1 landing and the PSP terminals remains unresolved (no contact resistance added, none fitted)."
+  ],
+  "stages": [
+   {
+    "stage": "baseline",
+    "t": 1795884738.381015
+   },
+   {
+    "stage": "Metal1_Rs_min",
+    "t": 1795884782.699216
+   },
+   {
+    "stage": "Metal1_Rs_max",
+    "t": 1795884822.8861713
+   },
+   {
+    "stage": "Metal2_Rs_min",
+    "t": 1795884863.7166219
+   },
+   {
+    "stage": "Metal2_Rs_max",
+    "t": 1795884903.7710376
+   },
+   {
+    "stage": "Metal3_Rs_min",
+    "t": 1795884945.291844
+   },
+   {
+    "stage": "Metal3_Rs_max",
+    "t": 1795884987.6024725
+   },
+   {
+    "stage": "Via1_R_min",
+    "t": 1795885027.2330158
+   },
+   {
+    "stage": "Via1_R_max",
+    "t": 1795885066.8785746
+   },
+   {
+    "stage": "Via2_R_min",
+    "t": 1795885108.0715666
+   },
+   {
+    "stage": "Via2_R_max",
+    "t": 1795885151.2074578
+   },
+   {
+    "stage": "corner_mos_ss",
+    "t": 1795885192.841017
+   },
+   {
+    "stage": "corner_mos_ff",
+    "t": 1795885235.980709
+   },
+   {
+    "stage": "corner_mos_sf",
+    "t": 1795885278.9209955
+   },
+   {
+    "stage": "corner_mos_fs",
+    "t": 1795885320.0999634
+   },
+   {
+    "stage": "T-40C_BEOL_reference",
+    "t": 1795885353.170203
+   },
+   {
+    "stage": "T-40C_BEOL_tc1",
+    "t": 1795885386.6348739
+   },
+   {
+    "stage": "T125C_BEOL_reference",
+    "t": 1795885418.6323817
+   },
+   {
+    "stage": "T125C_BEOL_tc1",
+    "t": 1795885451.4552517
+   },
+   {
+    "stage": "T27C_BEOL_tc1",
+    "t": 1795885484.6159368
+   },
+   {
+    "stage": "done",
+    "t": 1795885516.768968
+   }
+  ]
+ }
+}

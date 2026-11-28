@@ -1,0 +1,76 @@
+{
+ "run": {
+  "status": "COMPLETED",
+  "returncode": 0,
+  "peak_tree_rss_bytes": 565669888,
+  "wall_s": 46.164912700653076,
+  "last_stage": "done",
+  "stages": [
+   {
+    "stage": "prepare",
+    "t": 1795879417.8692527
+   },
+   {
+    "stage": "done",
+    "t": 1795879462.2747393
+   }
+  ],
+  "budget": {
+   "wall_s": 2400,
+   "mem_gb": 24
+  },
+  "log": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa005\\jobs\\profile_PS_NG200_h0.15_dense.log"
+ },
+ "result": {
+  "case": "profile",
+  "benchmark": "PS_NG200",
+  "mesh_size_um": 0.15,
+  "backend_requested": "dense",
+  "environment": {
+   "platform": "Windows-11-10.0.26200-SP0",
+   "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+   "logical_cpus": 20,
+   "ram_bytes": 34037059584,
+   "python": "3.13.2",
+   "numpy": "2.4.6",
+   "scipy": "1.18.1",
+   "runtime": {
+    "ngspice": "ngspice-47",
+    "ngspice_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+    "osdi_sha256": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14",
+    "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6"
+   }
+  },
+  "prepare_status": "EXCESSIVE_PORTS",
+  "prepare_diagnostics": [
+   "EXCESSIVE_PORTS: 3082 retained ports exceed the dense-Schur limit 1500 (n^2 = 9498724 couplings); use backend=\"sparse\" or \"auto\""
+  ],
+  "timings_s": {
+   "prepare": {
+    "probes_s": 0.003180399988195859,
+    "lvs_s": 5.368624599999748,
+    "connectivity_s": 1.68151310000394,
+    "mesh_s": 36.20757870000671,
+    "mesh_stages_s": {
+     "refinement_footprints_s": 1.462557500010007,
+     "triangulation_s": 33.10416420000547,
+     "contraction_s": 1.495815499991295,
+     "network_records_s": 0.04348469999968074
+    },
+    "assembly_s": 0.9245053999911761,
+    "prepare_total_s": 44.376265699989744
+   }
+  },
+  "diagnostic_details": null,
+  "stages": [
+   {
+    "stage": "prepare",
+    "t": 1795879417.8692527
+   },
+   {
+    "stage": "done",
+    "t": 1795879462.2747393
+   }
+  ]
+ }
+}

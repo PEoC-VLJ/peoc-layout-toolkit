@@ -1,0 +1,708 @@
+{
+ "run": {
+  "status": "COMPLETED",
+  "returncode": 0,
+  "peak_tree_rss_bytes": 1248030720,
+  "wall_s": 140.4421706199646,
+  "last_stage": "done",
+  "stages": [
+   {
+    "stage": "mesh_h0.3",
+    "t": 1795883332.6001692
+   },
+   {
+    "stage": "mesh_h0.15",
+    "t": 1795883351.9244876
+   },
+   {
+    "stage": "mesh_h0.075",
+    "t": 1795883381.7407022
+   },
+   {
+    "stage": "mesh_h0.05",
+    "t": 1795883456.1384745
+   },
+   {
+    "stage": "done",
+    "t": 1795883471.3510716
+   }
+  ],
+  "budget": {
+   "wall_s": 21600,
+   "mem_gb": 24
+  },
+  "log": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa005\\jobs\\mesh_PS_NG50.log"
+ },
+ "result": {
+  "case": "mesh",
+  "benchmark": "PS_NG50",
+  "segmentation": "contacts (reference semiconductor representation)",
+  "bias": {
+   "VDS": 0.1,
+   "VGS": 1.2
+  },
+  "rows": [
+   {
+    "h": 0.3,
+    "status": "OK",
+    "counts": {
+     "physical_fingers": 50,
+     "semiconductor_segments": 700,
+     "width_segments": 14,
+     "fem_triangles": 210322,
+     "original_mesh_nodes": 106965,
+     "independent_dofs_after_contraction": 12002,
+     "active_dofs": 12002,
+     "retained_ports": 772,
+     "sparse_matrix_nnz": 77122,
+     "vias": 575,
+     "backend": {
+      "requested": "partitioned",
+      "used": "partitioned",
+      "ports": 772,
+      "max_dense_ports": 1500,
+      "retained_nodes": 772
+     },
+     "reduced_operator": {
+      "kind": "none (partitioned Newton on the original operator)"
+     }
+    },
+    "solve_s": 8.349822400006815,
+    "prepare_s": {
+     "probes_s": 0.001965799994650297,
+     "lvs_s": 3.6295779000065522,
+     "connectivity_s": 0.1524035000038566,
+     "mesh_s": 6.929125399998156,
+     "mesh_stages_s": {
+      "refinement_footprints_s": 0.33764709999377374,
+      "triangulation_s": 6.200370999998995,
+      "contraction_s": 0.35847540000395384,
+      "network_records_s": 0.005166999995708466
+     },
+     "assembly_s": 0.17979259999992792,
+     "reduction_s": 0.20159339999372605,
+     "prepare_total_s": 10.971122299990384
+    },
+    "kcl": 6.226700583879749e-09,
+    "power_balance": 6.203242296135008e-09,
+    "sections": {
+     "M3_drain_header_x15.5": {
+      "I_consistent_mA": -8.967096446939802,
+      "I_line_mA": -8.970107295364906,
+      "width_um": 5.00000000000055,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ],
+      "unresolved": false
+     },
+     "M3_source_header_x15.5": {
+      "I_consistent_mA": 8.938374335645772,
+      "I_line_mA": 8.945119176684251,
+      "width_um": 5.00000000000055,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ],
+      "unresolved": false
+     },
+     "M3_drain_stripe5_above_last_row": {
+      "I_consistent_mA": 4.9730118984509,
+      "I_line_mA": 4.975309842111825,
+      "width_um": 2.7400000000010394,
+      "flags": [],
+      "unresolved": false
+     },
+     "M2_drain_bus_row0_x6.2": {
+      "I_consistent_mA": -1.4980003219476652,
+      "I_line_mA": -1.4979083681586465,
+      "width_um": 2.3499999999974994,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ],
+      "unresolved": false
+     },
+     "M2_source_bus_row0_x6.2": {
+      "I_consistent_mA": -3.620859066699733,
+      "I_line_mA": -3.6288124440539526,
+      "width_um": 2.3499999999975,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ],
+      "unresolved": false
+     }
+    },
+    "regions": {
+     "M3_drain_header_x14-17_mid": {
+      "mean_K_mA_per_um": 1.8843744922219419,
+      "metal_area_um2": 6.000000000000033,
+      "flagged_area_um2": {}
+     },
+     "M3_source_stripe4_below_array": {
+      "mean_K_mA_per_um": 1.844534859089546,
+      "metal_area_um2": 4.400000000000003,
+      "flagged_area_um2": {}
+     },
+     "M2_drain_bus_row0_gap_x6.0-6.4": {
+      "mean_K_mA_per_um": 0.6370065587123713,
+      "metal_area_um2": 0.8599999999999994,
+      "flagged_area_um2": {
+       "SINGULARITY_NEIGHBOURHOOD": 0.27214029684943597
+      }
+     },
+     "M1_drain_stripe_unit2_y2.76-2.94": {
+      "mean_K_mA_per_um": 1.8796038307274365,
+      "metal_area_um2": 0.03929999999999285,
+      "flagged_area_um2": {
+       "SINGULARITY_NEIGHBOURHOOD": 0.04499999999999733,
+       "IDEAL_PATCH": 0.005700000000004479
+      }
+     }
+    },
+    "vias": {
+     "max_abs_mA": 0.342988037758487,
+     "by_cut_layer": {
+      "19/0": {
+       "n": 275,
+       "max_mA": 0.24573230976272786,
+       "power_w": null
+      },
+      "29/0": {
+       "n": 300,
+       "max_mA": 0.342988037758487,
+       "power_w": null
+      }
+     }
+    },
+    "power_uW": {
+     "metals": {
+      "8/0": 4.9290384908194085,
+      "10/0": 28.311153592539576,
+      "30/0": 276.6436670259768
+     },
+     "vias": 242.30432225023077,
+     "devices": 2445.765920787921,
+     "external": 2997.9541207445236
+    },
+    "raw_max_K_mA_per_um": {
+     "8/0": {
+      "value": 3.1581513104022587,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 9.372675022536397,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 12.522861988103378,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    },
+    "R_DS_on_ohm": 3.3356171750312824,
+    "finger_ids_A": [
+     0.0006097710534444567,
+     0.000601087470955347,
+     0.0006014468700159606,
+     0.0006008612800515319,
+     0.0006013761174859639,
+     0.000600245021215648,
+     0.0006008051817772827,
+     0.0005995320127962018,
+     0.0005998631063506723,
+     0.0006072367818536142,
+     0.0006070267619590571,
+     0.0005980392320705447,
+     0.0005987114380968488,
+     0.0005979177422125014,
+     0.0005987392297402854,
+     0.0005974453474935349,
+     0.0005981651362495412,
+     0.0005967920872821759,
+     0.0005972912639238331,
+     0.0006045128438959427,
+     0.0006048833038889681,
+     0.0005958874824082118,
+     0.0005968722588543525,
+     0.000596085102020607,
+     0.0005972214746307408,
+     0.0005960331011190087,
+     0.0005967690382450302,
+     0.0005956297829364514,
+     0.0005961836161861462,
+     0.0006036252453539011,
+     0.0006046385404772147,
+     0.0005957357329086285,
+     0.0005969263982444371,
+     0.0005961885989120942,
+     0.0005975256938640751,
+     0.0005964878677660987,
+     0.0005972570127375559,
+     0.0005964829692559686,
+     0.0005969821990346224,
+     0.0006047914801533496,
+     0.0006060146639941052,
+     0.000597252245615592,
+     0.0005983413838863228,
+     0.0005978491617624875,
+     0.0005990938646832478,
+     0.0005983723010549152,
+     0.0005989972014451635,
+     0.0005985673121306787,
+     0.000598859847389521,
+     0.0006070384520823351
+    ]
+   },
+   {
+    "h": 0.15,
+    "status": "OK",
+    "counts": {
+     "physical_fingers": 50,
+     "semiconductor_segments": 700,
+     "width_segments": 14,
+     "fem_triangles": 439756,
+     "original_mesh_nodes": 223422,
+     "independent_dofs_after_contraction": 37816,
+     "active_dofs": 37816,
+     "retained_ports": 772,
+     "sparse_matrix_nnz": 249826,
+     "vias": 575,
+     "backend": {
+      "requested": "partitioned",
+      "used": "partitioned",
+      "ports": 772,
+      "max_dense_ports": 1500,
+      "retained_nodes": 772
+     },
+     "reduced_operator": {
+      "kind": "none (partitioned Newton on the original operator)"
+     }
+    },
+    "solve_s": 11.00620770000387,
+    "prepare_s": {
+     "probes_s": 0.0029664000030606985,
+     "lvs_s": 3.28742069999862,
+     "connectivity_s": 0.16811980000056792,
+     "mesh_s": 14.829085999997915,
+     "mesh_stages_s": {
+      "refinement_footprints_s": 0.3528245000052266,
+      "triangulation_s": 13.976488200001768,
+      "contraction_s": 0.4555286000104388,
+      "network_records_s": 0.015838700011954643
+     },
+     "assembly_s": 0.4435219999868423,
+     "reduction_s": 0.46608650000416674,
+     "prepare_total_s": 18.804283000004943
+    },
+    "kcl": 2.6616358174385207e-08,
+    "power_balance": 2.6546212081668352e-08,
+    "sections": {
+     "M3_drain_header_x15.5": {
+      "I_consistent_mA": -9.02258235657657,
+      "I_line_mA": -9.021790696282114,
+      "width_um": 5.00000000000055,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ],
+      "unresolved": false
+     },
+     "M3_source_header_x15.5": {
+      "I_consistent_mA": 8.990982226483155,
+      "I_line_mA": 8.991310155295356,
+      "width_um": 5.00000000000055,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ],
+      "unresolved": false
+     },
+     "M3_drain_stripe5_above_last_row": {
+      "I_consistent_mA": 4.968517805051948,
+      "I_line_mA": 4.968559874370677,
+      "width_um": 2.7400000000010394,
+      "flags": [],
+      "unresolved": false
+     },
+     "M2_drain_bus_row0_x6.2": {
+      "I_consistent_mA": -1.4540930579935336,
+      "I_line_mA": -1.4538533059132699,
+      "width_um": 2.3499999999974994,
+      "flags": [],
+      "unresolved": false
+     },
+     "M2_source_bus_row0_x6.2": {
+      "I_consistent_mA": -3.560237984355373,
+      "I_line_mA": -3.571901930311935,
+      "width_um": 2.3499999999975,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ],
+      "unresolved": false
+     }
+    },
+    "regions": {
+     "M3_drain_header_x14-17_mid": {
+      "mean_K_mA_per_um": 1.897336997410473,
+      "metal_area_um2": 6.00000000000001,
+      "flagged_area_um2": {}
+     },
+     "M3_source_stripe4_below_array": {
+      "mean_K_mA_per_um": 1.8437379876970006,
+      "metal_area_um2": 4.3999999999999995,
+      "flagged_area_um2": {}
+     },
+     "M2_drain_bus_row0_gap_x6.0-6.4": {
+      "mean_K_mA_per_um": 0.6188416844890156,
+      "metal_area_um2": 0.8600000000000001,
+      "flagged_area_um2": {
+       "SINGULARITY_NEIGHBOURHOOD": 0.012204106279298799
+      }
+     },
+     "M1_drain_stripe_unit2_y2.76-2.94": {
+      "mean_K_mA_per_um": 2.494379331276791,
+      "metal_area_um2": 0.03929999999999499,
+      "flagged_area_um2": {
+       "SINGULARITY_NEIGHBOURHOOD": 0.04499999999999947,
+       "IDEAL_PATCH": 0.005700000000004479
+      }
+     }
+    },
+    "vias": {
+     "max_abs_mA": 0.34199463794490037,
+     "by_cut_layer": {
+      "19/0": {
+       "n": 275,
+       "max_mA": 0.24806952132079405,
+       "power_w": null
+      },
+      "29/0": {
+       "n": 300,
+       "max_mA": 0.34199463794490037,
+       "power_w": null
+      }
+     }
+    },
+    "power_uW": {
+     "metals": {
+      "8/0": 7.145712042310265,
+      "10/0": 28.60921854743013,
+      "30/0": 278.22214321948627
+     },
+     "vias": 241.2397385133871,
+     "devices": 2438.161242596639,
+     "external": 2993.378134382104
+    },
+    "raw_max_K_mA_per_um": {
+     "8/0": {
+      "value": 2.717783388964097,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 6.966814705574631,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 17.525528702937905,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    },
+    "R_DS_on_ohm": 3.340716356839489,
+    "finger_ids_A": [
+     0.0006090522383598955,
+     0.000600220340966805,
+     0.0006005883998537145,
+     0.0005999670639285403,
+     0.0006004908284597689,
+     0.0005993180958797337,
+     0.0005999085084308815,
+     0.0005986280490638361,
+     0.000598975658192459,
+     0.0006064775375085664,
+     0.0006062808447380367,
+     0.0005971150332674287,
+     0.0005977912200030822,
+     0.0005969411438536954,
+     0.0005977695877926904,
+     0.000596449000220168,
+     0.0005972036392825791,
+     0.0005958214122583623,
+     0.0005963474089726063,
+     0.000603701739686747,
+     0.0006040837618090334,
+     0.0005948991761330399,
+     0.0005958906860328978,
+     0.0005950565180692659,
+     0.000596197029473452,
+     0.0005949927390563925,
+     0.0005957831270139975,
+     0.0005946402330905873,
+     0.0005952396684341703,
+     0.0006028113995895241,
+     0.0006038292246563189,
+     0.0005947600388162466,
+     0.0005959551096501923,
+     0.000595186165541083,
+     0.0005965317893505104,
+     0.0005954871803452937,
+     0.0005963189472194938,
+     0.0005955380661835231,
+     0.0005960678794139516,
+     0.0006040099817188036,
+     0.0006052334431427737,
+     0.0005963182919130701,
+     0.000597419189528002,
+     0.0005968991912445854,
+     0.000598153696578421,
+     0.0005974179552041995,
+     0.0005980806132885524,
+     0.0005976432090254581,
+     0.0005979500034898465,
+     0.0006062567767136255
+    ]
+   },
+   {
+    "h": 0.075,
+    "status": "OK",
+    "counts": {
+     "physical_fingers": 50,
+     "semiconductor_segments": 700,
+     "width_segments": 14,
+     "fem_triangles": 1548026,
+     "original_mesh_nodes": 780965,
+     "independent_dofs_after_contraction": 133968,
+     "active_dofs": 133968,
+     "retained_ports": 772,
+     "sparse_matrix_nnz": 906652,
+     "vias": 575,
+     "backend": {
+      "requested": "partitioned",
+      "used": "partitioned",
+      "ports": 772,
+      "max_dense_ports": 1500,
+      "retained_nodes": 772
+     },
+     "reduced_operator": {
+      "kind": "none (partitioned Newton on the original operator)"
+     }
+    },
+    "solve_s": 13.021261599991703,
+    "prepare_s": {
+     "probes_s": 0.0033722000080160797,
+     "lvs_s": 4.099846199998865,
+     "connectivity_s": 0.1916538999939803,
+     "mesh_s": 55.32728209999914,
+     "mesh_stages_s": {
+      "refinement_footprints_s": 0.40579299999808427,
+      "triangulation_s": 54.14680980000412,
+      "contraction_s": 0.671777600000496,
+      "network_records_s": 0.062176899999030866
+     },
+     "assembly_s": 1.6334983999986434,
+     "reduction_s": 1.6850084000034258,
+     "prepare_total_s": 61.36984489999304
+    },
+    "kcl": 2.6703785894870625e-08,
+    "power_balance": 2.6816359558009495e-08,
+    "sections": {
+     "M3_drain_header_x15.5": {
+      "I_consistent_mA": -9.065241316906167,
+      "I_line_mA": -9.066934435764423,
+      "width_um": 5.00000000000055,
+      "flags": [],
+      "unresolved": false
+     },
+     "M3_source_header_x15.5": {
+      "I_consistent_mA": 9.034466608286273,
+      "I_line_mA": 9.03578173426984,
+      "width_um": 5.00000000000055,
+      "flags": [],
+      "unresolved": false
+     },
+     "M3_drain_stripe5_above_last_row": {
+      "I_consistent_mA": 4.968829053157226,
+      "I_line_mA": 4.968733233862455,
+      "width_um": 2.7400000000010394,
+      "flags": [],
+      "unresolved": false
+     },
+     "M2_drain_bus_row0_x6.2": {
+      "I_consistent_mA": -1.4234750749909761,
+      "I_line_mA": -1.4235006442572358,
+      "width_um": 2.3499999999974994,
+      "flags": [],
+      "unresolved": false
+     },
+     "M2_source_bus_row0_x6.2": {
+      "I_consistent_mA": -3.518114968712609,
+      "I_line_mA": -3.515901569185803,
+      "width_um": 2.3499999999975,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ],
+      "unresolved": false
+     }
+    },
+    "regions": {
+     "M3_drain_header_x14-17_mid": {
+      "mean_K_mA_per_um": 1.906429346177365,
+      "metal_area_um2": 6.000000000000043,
+      "flagged_area_um2": {}
+     },
+     "M3_source_stripe4_below_array": {
+      "mean_K_mA_per_um": 1.8441912256756008,
+      "metal_area_um2": 4.399999999999987,
+      "flagged_area_um2": {}
+     },
+     "M2_drain_bus_row0_gap_x6.0-6.4": {
+      "mean_K_mA_per_um": 0.6058561960154509,
+      "metal_area_um2": 0.8599999999999981,
+      "flagged_area_um2": {}
+     },
+     "M1_drain_stripe_unit2_y2.76-2.94": {
+      "mean_K_mA_per_um": 2.626774549450986,
+      "metal_area_um2": 0.03930000000000265,
+      "flagged_area_um2": {
+       "SINGULARITY_NEIGHBOURHOOD": 0.04500000000000166,
+       "IDEAL_PATCH": 0.00569999999999901
+      }
+     }
+    },
+    "vias": {
+     "max_abs_mA": 0.34145760709433337,
+     "by_cut_layer": {
+      "19/0": {
+       "n": 275,
+       "max_mA": 0.24844191512688216,
+       "power_w": null
+      },
+      "29/0": {
+       "n": 300,
+       "max_mA": 0.34145760709433337,
+       "power_w": null
+      }
+     }
+    },
+    "power_uW": {
+     "metals": {
+      "8/0": 7.637072477915577,
+      "10/0": 28.845527813406633,
+      "30/0": 279.28427627256053
+     },
+     "vias": 240.69597610535757,
+     "devices": 2435.0238864282446,
+     "external": 2991.4866588767013
+    },
+    "raw_max_K_mA_per_um": {
+     "8/0": {
+      "value": 2.840480026634837,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 8.186007271602627,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 19.5660682822576,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    },
+    "R_DS_on_ohm": 3.3428286510378795,
+    "finger_ids_A": [
+     0.0006087693557798124,
+     0.0005998994381115294,
+     0.0006002722077756764,
+     0.0005996299546112146,
+     0.0006001614439476483,
+     0.0005989544858880528,
+     0.0005995660028797219,
+     0.000598277418762692,
+     0.0005986378582859336,
+     0.0006061638153537759,
+     0.0006059730772730948,
+     0.0005967530718049817,
+     0.0005974323590567882,
+     0.0005965441414253898,
+     0.0005973781788129496,
+     0.0005960275256549085,
+     0.0005968080634682392,
+     0.0005954193581851981,
+     0.0005959638179582928,
+     0.0006033433433117077,
+     0.000603731075850445,
+     0.000594485371822965,
+     0.0005954800507673647,
+     0.0005946084928351318,
+     0.000595755341423563,
+     0.0005945374858987886,
+     0.0005953611527014316,
+     0.0005942140383416521,
+     0.0005948416188082822,
+     0.0006024401918727034,
+     0.0006034615736128734,
+     0.0005943429273936393,
+     0.0005955440294849858,
+     0.0005947507716452833,
+     0.0005961051285870994,
+     0.0005950539339633995,
+     0.0005959282594117505,
+     0.0005951426773265551,
+     0.0005956957100985659,
+     0.0006036649106531187,
+     0.000604893484847331,
+     0.0005959382111882564,
+     0.000597045893271177,
+     0.0005965044655365717,
+     0.0005977707257544813,
+     0.0005970235797337755,
+     0.0005977132260679408,
+     0.0005972693960115712,
+     0.0005975876071727437,
+     0.0006059194341354042
+    ]
+   },
+   {
+    "h": 0.05,
+    "status": "MESH_RESOURCE_LIMIT",
+    "diagnostics": [
+     "Local refinement needs 410240 candidate points > budget 200000"
+    ]
+   }
+  ],
+  "stages": [
+   {
+    "stage": "mesh_h0.3",
+    "t": 1795883332.6001692
+   },
+   {
+    "stage": "mesh_h0.15",
+    "t": 1795883351.9244876
+   },
+   {
+    "stage": "mesh_h0.075",
+    "t": 1795883381.7407022
+   },
+   {
+    "stage": "mesh_h0.05",
+    "t": 1795883456.1384745
+   },
+   {
+    "stage": "done",
+    "t": 1795883471.3510716
+   }
+  ]
+ }
+}

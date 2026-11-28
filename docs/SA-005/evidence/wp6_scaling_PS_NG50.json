@@ -1,0 +1,941 @@
+{
+ "run": {
+  "status": "COMPLETED",
+  "returncode": 0,
+  "peak_tree_rss_bytes": 546627584,
+  "wall_s": 48.5440468788147,
+  "last_stage": "done",
+  "stages": [
+   {
+    "stage": "prepare",
+    "t": 1795883499.5580554
+   },
+   {
+    "stage": "fixed_voltage",
+    "t": 1795883512.5121143
+   },
+   {
+    "stage": "em_screening",
+    "t": 1795883521.1850784
+   },
+   {
+    "stage": "repeated_cells",
+    "t": 1795883523.0626826
+   },
+   {
+    "stage": "ideal_fixed_voltage",
+    "t": 1795883523.067947
+   },
+   {
+    "stage": "fixed_current",
+    "t": 1795883523.3720329
+   },
+   {
+    "stage": "em_fixed_current",
+    "t": 1795883542.8372135
+   },
+   {
+    "stage": "done",
+    "t": 1795883546.4636047
+   }
+  ],
+  "budget": {
+   "wall_s": 21600,
+   "mem_gb": 24
+  },
+  "log": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa005\\jobs\\scaling_PS_NG50.log"
+ },
+ "result": {
+  "case": "scaling",
+  "benchmark": "PS_NG50",
+  "fingers": 50,
+  "counts": {
+   "physical_fingers": 50,
+   "semiconductor_segments": 700,
+   "width_segments": 14,
+   "fem_triangles": 439756,
+   "original_mesh_nodes": 223422,
+   "independent_dofs_after_contraction": 37816,
+   "active_dofs": 37816,
+   "retained_ports": 772,
+   "sparse_matrix_nnz": 249826,
+   "vias": 575,
+   "backend": {
+    "requested": "partitioned",
+    "used": "partitioned",
+    "ports": 772,
+    "max_dense_ports": 1500,
+    "retained_nodes": 772
+   },
+   "reduced_operator": {
+    "kind": "none (partitioned Newton on the original operator)"
+   }
+  },
+  "mesh_size_um": 0.15,
+  "backend": "partitioned",
+  "fixed_voltage": {
+   "status": "OK",
+   "control": "fixed_voltage",
+   "bias": {
+    "VDS_v": 0.1,
+    "VGS_v": 1.2,
+    "VBS_v": 0.0,
+    "VS_v": 0.0,
+    "reference": "external source = 0 V",
+    "ID_target_a": null
+   },
+   "R_DS_on_ohm": 3.340716356839489,
+   "energy_equivalent_resistance_ohm": {
+    "components": {
+     "metals": 0.35041052687990165,
+     "vias": 0.2692328546517002,
+     "devices": 2.721082005355442,
+     "metal_8/0": 0.007974890304250032,
+     "metal_10/0": 0.031928991576367284,
+     "metal_30/0": 0.3105066449992843
+    },
+    "sum_metals_vias_devices": 3.3407253868870437,
+    "gate_body_supplied_power_w": 8.170623618311557e-09,
+    "gate_body_term_ohm": 9.118731161783907e-06,
+    "identity": "R_DS(on) = R_eq,metals + R_eq,vias + R_eq,devices - (V_G I_G + V_B I_B) / I_D^2 (V_S = 0)",
+    "identity_residual_ohm": 8.868360712455114e-08
+   },
+   "on_state_check": {
+    "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+    "min_vgt_v": 0.751929,
+    "saturated_fingers": [],
+    "on_state": true
+   },
+   "width_segments": 14,
+   "diagnostics": [],
+   "timings_s": {
+    "device_evaluation": 7.5845440000266535,
+    "linear_solves": 0.395917499990901,
+    "total": 8.025464399994235
+   },
+   "circuit_size": {
+    "passive_unknowns": 37814,
+    "passive_nnz": 249826,
+    "device_instances": 700,
+    "evaluation_instances_per_call": 2100
+   },
+   "external": {
+    "voltages_v": {
+     "D": 0.1,
+     "S": 0.0,
+     "G": 1.2,
+     "B": 0.0
+    },
+    "currents_into_network_a": {
+     "D": 0.029933699637584854,
+     "S": -0.029933705579845094,
+     "G": 6.8088530152596305e-09,
+     "B": -6.986654663775461e-11
+    }
+   },
+   "kcl_max_relative": 2.6616358174385207e-08,
+   "power": {
+    "P_external_w": 0.0029933781343821036,
+    "P_devices_w": 0.0024381612425966393,
+    "P_metals_w": 0.00031397707380922664,
+    "P_vias_w": 0.0002412397385133871,
+    "P_metal_by_layer_w": {
+     "8/0": 7.145712042310265e-06,
+     "10/0": 2.8609218547430133e-05,
+     "30/0": 0.00027822214321948625
+    },
+    "balance_relative": 2.6546212081668352e-08
+   },
+   "segments": {
+    "segments": 700,
+    "segment_id_a": {
+     "min": 4.245301279292419e-05,
+     "max": 4.353565572044891e-05,
+     "mean": 4.276242691777986e-05,
+     "std": 2.621725042421053e-07,
+     "spread_relative": 0.025317621228709373
+    },
+    "segment_vds_v": {
+     "min": 0.08087520815922586,
+     "max": 0.08274740317859894,
+     "mean": 0.08144895247117963,
+     "std": 0.0004789373923355264,
+     "spread_relative": 0.022986115383565528
+    },
+    "segment_vgs_v": {
+     "min": 1.189033321680507,
+     "max": 1.19357337153842,
+     "mean": 1.1908417809135525,
+     "std": 0.0011297964556662649,
+     "spread_relative": 0.003812471086150695
+    },
+    "drain_side_drop_v": {
+     "max": 0.011028452381773787,
+     "mean": 0.009392828442372811
+    },
+    "source_side_rise_v": {
+     "max": 0.010966678319493045,
+     "mean": 0.009158219086447553
+    },
+    "finger_current_statistics": {
+     "n": 50,
+     "min_a": 0.0005946402330905873,
+     "max_a": 0.0006090522383598955,
+     "mean_a": 0.0005986739768489182,
+     "std_a": 3.664707304818543e-06,
+     "spread_relative": 0.024073211508482236,
+     "cv": 0.006121373980722351,
+     "definitions": "per finger: id = sum over its width segments of the drain-side pin current"
+    },
+    "definitions": "drain-side drop = V_D,ext - V(drain-side pin); source-side rise = V(source-side pin) - V_S,ext (the metal + via voltage drops seen by each segment); local VGS = V_G - V(source-side pin)"
+   },
+   "simulator": {
+    "status": "SOLVED",
+    "backend": "partitioned_newton",
+    "iterations": 3,
+    "evaluations": 5,
+    "evaluation_wall_s": 7.5845440000266535,
+    "linear_solve_s": 0.395917499990901,
+    "opvar_source": "ngspice show table (6 significant digits)",
+    "chunks": 2
+   }
+  },
+  "em_fixed_voltage": {
+   "status": "FAIL",
+   "counts": {
+    "UNRESOLVED": 1618,
+    "PASS": 1652,
+    "FAIL": 799
+   },
+   "identified_sections": 3494,
+   "via_arrays": 65,
+   "contact_level": "NOT_MODELLED",
+   "max_resolved_utilisation": 2.0390040802037537,
+   "max_resolved_utilisation_by_layer": {
+    "Metal1": 1.9191820176862242,
+    "Metal2": 1.6083598812185267,
+    "Metal3": 2.0390040802037537,
+    "Via1": 0.6201738033019851,
+    "Via2": 0.8549865948622509
+   },
+   "worst_via_arrays": [
+    {
+     "cut_name": "Via2",
+     "n_cuts": 30,
+     "net": "D",
+     "total_abs_current_a": 0.009543658048330142,
+     "max_utilisation": 0.8549865948622509,
+     "mean_utilisation": 0.7953048373608448,
+     "n_exceeding": 0,
+     "bbox_um": [
+      28.335,
+      2.77,
+      30.925,
+      4.88
+     ],
+     "status": "PASS"
+    },
+    {
+     "cut_name": "Via2",
+     "n_cuts": 30,
+     "net": "S",
+     "total_abs_current_a": 0.009573866063817485,
+     "max_utilisation": 0.8533754076201047,
+     "mean_utilisation": 0.7978221719847904,
+     "n_exceeding": 0,
+     "bbox_um": [
+      0.075,
+      0.12,
+      2.665,
+      2.23
+     ],
+     "status": "PASS"
+    },
+    {
+     "cut_name": "Via1",
+     "n_cuts": 5,
+     "net": "D",
+     "total_abs_current_a": 0.0012092725795172447,
+     "max_utilisation": 0.6201738033019851,
+     "mean_utilisation": 0.6046362897586224,
+     "n_exceeding": 0,
+     "bbox_um": [
+      0.565,
+      2.91,
+      0.755,
+      4.74
+     ],
+     "status": "PASS"
+    },
+    {
+     "cut_name": "Via1",
+     "n_cuts": 5,
+     "net": "D",
+     "total_abs_current_a": 0.0012054531958474986,
+     "max_utilisation": 0.6178861181968878,
+     "mean_utilisation": 0.6027265979237492,
+     "n_exceeding": 0,
+     "bbox_um": [
+      4.645,
+      2.91,
+      4.835,
+      4.74
+     ],
+     "status": "PASS"
+    },
+    {
+     "cut_name": "Via1",
+     "n_cuts": 5,
+     "net": "D",
+     "total_abs_current_a": 0.0012033958781131567,
+     "max_utilisation": 0.6171316817812331,
+     "mean_utilisation": 0.6016979390565783,
+     "n_exceeding": 0,
+     "bbox_um": [
+      6.965,
+      2.91,
+      7.155,
+      4.74
+     ],
+     "status": "PASS"
+    }
+   ],
+   "worst_sections": [
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.020390040802037025,
+     "utilisation": 2.0390040802037537,
+     "axis": "x",
+     "position_um": 25.400000000000002,
+     "p0_um": [
+      25.400000000000002,
+      7.999
+     ],
+     "p1_um": [
+      25.400000000000002,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    },
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.02039004080203697,
+     "utilisation": 2.0390040802037483,
+     "axis": "x",
+     "position_um": 25.3,
+     "p0_um": [
+      25.3,
+      7.999
+     ],
+     "p1_um": [
+      25.3,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    },
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.020390040802036925,
+     "utilisation": 2.039004080203744,
+     "axis": "x",
+     "position_um": 25.200000000000003,
+     "p0_um": [
+      25.200000000000003,
+      7.999
+     ],
+     "p1_um": [
+      25.200000000000003,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    },
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.02039004080203645,
+     "utilisation": 2.0390040802036964,
+     "axis": "x",
+     "position_um": 25.5,
+     "p0_um": [
+      25.5,
+      7.999
+     ],
+     "p1_um": [
+      25.5,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    },
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.020390040802031897,
+     "utilisation": 2.039004080203241,
+     "axis": "x",
+     "position_um": 24.8,
+     "p0_um": [
+      24.8,
+      7.999
+     ],
+     "p1_um": [
+      24.8,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    }
+   ]
+  },
+  "repeated_cells": {
+   "units": 5,
+   "unit_current_A": {
+    "min": 0.005969594338702361,
+    "max": 0.006013626720644201,
+    "mean": 0.005986739768489182,
+    "spread_relative": 0.007354985124558302
+   },
+   "identical_currents": false,
+   "unit_segment_vds_range_V": {
+    "0,0": [
+     0.08126953653869352,
+     0.08272002479723255
+    ],
+    "1,0": [
+     0.08096139757190605,
+     0.08240279476859776
+    ],
+    "2,0": [
+     0.08087520815922586,
+     0.08219103952690222
+    ],
+    "3,0": [
+     0.08095596649052109,
+     0.0823547645877829
+    ],
+    "4,0": [
+     0.08126585376732913,
+     0.08274740317859894
+    ]
+   },
+   "unit_current_by_cell_A": {
+    "0,0": 0.006013626720644201,
+    "1,0": 0.0059854210300753965,
+    "2,0": 0.005969594338702361,
+    "3,0": 0.005973684382895417,
+    "4,0": 0.005991372370128534
+   },
+   "lumped_vias": 575,
+   "drawn_inter_metal_cuts": 575,
+   "duplicated_conductances": false,
+   "interface_kcl": [
+    {
+     "x_um": [
+      5.9,
+      12.3
+     ],
+     "I_left_A": -0.001454093057995901,
+     "I_right_A": -0.002976465397683285,
+     "via_injection_A": -0.0015223723396499249,
+     "residual_relative": 2.5761052920895846e-11
+    },
+    {
+     "x_um": [
+      12.3,
+      18.700000000000003
+     ],
+     "I_left_A": -0.002976465397683285,
+     "I_right_A": -0.003977541932819489,
+     "via_injection_A": -0.0010010765349654422,
+     "residual_relative": 5.737082513381402e-11
+    },
+    {
+     "x_um": [
+      18.700000000000003,
+      25.1
+     ],
+     "I_left_A": -0.003977541932819489,
+     "I_right_A": -0.003552285676627756,
+     "via_injection_A": 0.0004252562563243243,
+     "residual_relative": 3.3334892461329073e-11
+    }
+   ],
+   "interface_kcl_max_relative": 5.737082513381402e-11,
+   "method": "explicit assembly of every unit cell (no hierarchical matrix reuse); cuts in the Metal2 bus between unit cells"
+  },
+  "ideal_fixed_voltage": {
+   "status": "OK",
+   "R_ideal_ohm": 2.745714897368668,
+   "classes": 3,
+   "class_counts": [
+    70,
+    560,
+    70
+   ],
+   "external": {
+    "voltages_v": {
+     "D": 0.1,
+     "S": 0.0,
+     "G": 1.2,
+     "B": 0.0
+    },
+    "currents_into_network_a": {
+     "D": 0.03642038730817761,
+     "S": -0.03642039416901039,
+     "G": 6.861162749061123e-09,
+     "B": -3.297987123815952e-13
+    }
+   },
+   "definition": "all PSP segment instances at the external terminal bias (equipotential interconnect); identical instances grouped (m = count x m_segment)",
+   "VDS_v": 0.1,
+   "I_D_a": 0.03642038730817761
+  },
+  "decomposition_fixed_voltage": {
+   "R_distributed_ohm": 3.340716356839489,
+   "R_ideal_ohm": 2.745714897368668,
+   "R_excess_ohm": 0.5950014594708213,
+   "R_eq_metals_ohm": 0.35041052687990165,
+   "R_eq_vias_ohm": 0.2692328546517002,
+   "R_eq_devices_ohm": 2.721082005355442,
+   "R_eq_by_layer_ohm": {
+    "metal_8/0": 0.007974890304250032,
+    "metal_10/0": 0.031928991576367284,
+    "metal_30/0": 0.3105066449992843
+   },
+   "gate_body_term_ohm": 9.118731161783907e-06,
+   "identity_residual_ohm": 8.868360712455114e-08,
+   "R_eq_BEOL_ohm": 0.6196433815316018,
+   "device_operating_point_shift_ohm": -0.024632892013225938,
+   "relation": "R_excess = R_eq,BEOL + (R_eq,devices - R_ideal) - gate/body term; R_excess is NOT the BEOL resistance"
+  },
+  "fixed_current": {
+   "status": "OK",
+   "control": "fixed_current",
+   "bias": {
+    "VDS_v": 0.10024414372581633,
+    "VGS_v": 1.2,
+    "VBS_v": 0.0,
+    "VS_v": 0.0,
+    "reference": "external source = 0 V",
+    "ID_target_a": 0.03
+   },
+   "R_DS_on_ohm": 3.3414714575706186,
+   "current_setpoint": {
+    "target_a": 0.03,
+    "achieved_a": 0.029999999999610283,
+    "relative_error": 1.2990534573968187e-11,
+    "external_vds_v": 0.10024414372581633,
+    "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+   },
+   "reachability": {
+    "vds_edge_v": 1.2,
+    "i_d_at_edge_a": 0.1044276448009116,
+    "edge_status": "OK",
+    "rule": "I_D(VDS) increases at fixed VGS, VBS; a target above I_D(VDS_max) cannot be delivered in the domain"
+   },
+   "energy_equivalent_resistance_ohm": {
+    "components": {
+     "metals": 0.3504105545293458,
+     "vias": 0.2692328851984841,
+     "devices": 2.721836940697525,
+     "metal_8/0": 0.007974893185990884,
+     "metal_10/0": 0.031929001829367525,
+     "metal_30/0": 0.31050665951398737
+    },
+    "sum_metals_vias_devices": 3.341480380425355,
+    "gate_body_supplied_power_w": 8.165750306141083e-09,
+    "gate_body_term_ohm": 9.073055895948043e-06,
+    "identity": "R_DS(on) = R_eq,metals + R_eq,vias + R_eq,devices - (V_G I_G + V_B I_B) / I_D^2 (V_S = 0)",
+    "identity_residual_ohm": 1.5020115951003277e-07
+   },
+   "on_state_check": {
+    "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+    "min_vgt_v": 0.751903,
+    "saturated_fingers": [],
+    "on_state": true
+   },
+   "width_segments": 14,
+   "diagnostics": [],
+   "timings_s": {
+    "device_evaluation": 8.251009100000374,
+    "linear_solves": 0.5934222000068985,
+    "total": 8.908068399992771
+   },
+   "circuit_size": {
+    "passive_unknowns": 37815,
+    "passive_nnz": 249826,
+    "device_instances": 700,
+    "evaluation_instances_per_call": 2100
+   },
+   "external": {
+    "voltages_v": {
+     "D": 0.10024414372581633,
+     "S": 0.0,
+     "G": 1.2,
+     "B": 0.0
+    },
+    "currents_into_network_a": {
+     "D": 0.029999999999610283,
+     "S": -0.030000005935944193,
+     "G": 6.804791921784237e-09,
+     "B": -7.003714179903302e-11
+    }
+   },
+   "kcl_max_relative": 2.661402371519347e-08,
+   "power": {
+    "P_external_w": 0.003007332477485729,
+    "P_devices_w": 0.0024496532465641276,
+    "P_metals_w": 0.00031536949906821755,
+    "P_vias_w": 0.00024230959667234019,
+    "P_metal_by_layer_w": {
+     "8/0": 7.177403867205319e-06,
+     "10/0": 2.8736101645684176e-05,
+     "30/0": 0.00027945599355532803
+    },
+    "balance_relative": 4.4950481826723274e-08
+   },
+   "segments": {
+    "segments": 700,
+    "segment_id_a": {
+     "min": 4.254708601212753e-05,
+     "max": 4.36321180661208e-05,
+     "mean": 4.2857140749800974e-05,
+     "std": 2.6272187103460815e-07,
+     "spread_relative": 0.02531741583806681
+    },
+    "segment_vds_v": {
+     "min": 0.08107697825414695,
+     "max": 0.0829533851818117,
+     "mean": 0.08165200649110421,
+     "std": 0.0004800042113323893,
+     "spread_relative": 0.02298053664938629
+    },
+    "segment_vgs_v": {
+     "min": 1.1890090622250118,
+     "max": 1.1935591312350649,
+     "mean": 1.1908214997018451,
+     "std": 0.001132286666738491,
+     "spread_relative": 0.003820949664741772
+    },
+    "drain_side_drop_v": {
+     "max": 0.011052901145304453,
+     "mean": 0.009413636936557404
+    },
+    "source_side_rise_v": {
+     "max": 0.010990937774988255,
+     "mean": 0.00917850029815471
+    },
+    "finger_current_statistics": {
+     "n": 50,
+     "min_a": 0.0005959582378611923,
+     "max_a": 0.0006104022125760074,
+     "mean_a": 0.0005999999704972136,
+     "std_a": 3.672387113787081e-06,
+     "spread_relative": 0.024073292375073836,
+     "cv": 0.006120645490605297,
+     "definitions": "per finger: id = sum over its width segments of the drain-side pin current"
+    },
+    "definitions": "drain-side drop = V_D,ext - V(drain-side pin); source-side rise = V(source-side pin) - V_S,ext (the metal + via voltage drops seen by each segment); local VGS = V_G - V(source-side pin)"
+   },
+   "simulator": {
+    "status": "SOLVED",
+    "backend": "partitioned_newton",
+    "iterations": 3,
+    "evaluations": 5,
+    "evaluation_wall_s": 8.251009100000374,
+    "linear_solve_s": 0.5934222000068985,
+    "opvar_source": "ngspice show table (6 significant digits)",
+    "chunks": 2
+   }
+  },
+  "fixed_current_target_A": 0.03,
+  "em_fixed_current": {
+   "status": "FAIL",
+   "counts": {
+    "UNRESOLVED": 1618,
+    "PASS": 1652,
+    "FAIL": 799
+   },
+   "identified_sections": 3494,
+   "via_arrays": 65,
+   "contact_level": "NOT_MODELLED",
+   "max_resolved_utilisation": 2.0435214988340333,
+   "max_resolved_utilisation_by_layer": {
+    "Metal1": 1.92344035884085,
+    "Metal2": 1.6119281911618595,
+    "Metal3": 2.0435214988340333,
+    "Via1": 0.6215495810989526,
+    "Via2": 0.8568793116621722
+   },
+   "worst_via_arrays": [
+    {
+     "cut_name": "Via2",
+     "n_cuts": 30,
+     "net": "D",
+     "total_abs_current_a": 0.009564784222299146,
+     "max_utilisation": 0.8568793116621722,
+     "mean_utilisation": 0.7970653518582617,
+     "n_exceeding": 0,
+     "bbox_um": [
+      28.335,
+      2.77,
+      30.925,
+      4.88
+     ],
+     "status": "PASS"
+    },
+    {
+     "cut_name": "Via2",
+     "n_cuts": 30,
+     "net": "S",
+     "total_abs_current_a": 0.009595080749327908,
+     "max_utilisation": 0.8552663613291178,
+     "mean_utilisation": 0.7995900624439922,
+     "n_exceeding": 0,
+     "bbox_um": [
+      0.075,
+      0.12,
+      2.665,
+      2.23
+     ],
+     "status": "PASS"
+    },
+    {
+     "cut_name": "Via1",
+     "n_cuts": 5,
+     "net": "D",
+     "total_abs_current_a": 0.0012119551809283654,
+     "max_utilisation": 0.6215495810989526,
+     "mean_utilisation": 0.6059775904641826,
+     "n_exceeding": 0,
+     "bbox_um": [
+      0.565,
+      2.91,
+      0.755,
+      4.74
+     ],
+     "status": "PASS"
+    },
+    {
+     "cut_name": "Via1",
+     "n_cuts": 5,
+     "net": "D",
+     "total_abs_current_a": 0.0012081269084636506,
+     "max_utilisation": 0.6192566077187249,
+     "mean_utilisation": 0.6040634542318253,
+     "n_exceeding": 0,
+     "bbox_um": [
+      4.645,
+      2.91,
+      4.835,
+      4.74
+     ],
+     "status": "PASS"
+    },
+    {
+     "cut_name": "Via1",
+     "n_cuts": 5,
+     "net": "D",
+     "total_abs_current_a": 0.0012060649310768935,
+     "max_utilisation": 0.6185004484727391,
+     "mean_utilisation": 0.6030324655384468,
+     "n_exceeding": 0,
+     "bbox_um": [
+      6.965,
+      2.91,
+      7.155,
+      4.74
+     ],
+     "status": "PASS"
+    }
+   ],
+   "worst_sections": [
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.02043521498833982,
+     "utilisation": 2.0435214988340333,
+     "axis": "x",
+     "position_um": 25.400000000000002,
+     "p0_um": [
+      25.400000000000002,
+      7.999
+     ],
+     "p1_um": [
+      25.400000000000002,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    },
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.020435214988339327,
+     "utilisation": 2.0435214988339845,
+     "axis": "x",
+     "position_um": 24.8,
+     "p0_um": [
+      24.8,
+      7.999
+     ],
+     "p1_um": [
+      24.8,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    },
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.020435214988338054,
+     "utilisation": 2.043521498833857,
+     "axis": "x",
+     "position_um": 25.200000000000003,
+     "p0_um": [
+      25.200000000000003,
+      7.999
+     ],
+     "p1_um": [
+      25.200000000000003,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    },
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.020435214988338044,
+     "utilisation": 2.0435214988338557,
+     "axis": "x",
+     "position_um": 25.3,
+     "p0_um": [
+      25.3,
+      7.999
+     ],
+     "p1_um": [
+      25.3,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    },
+    {
+     "layer_name": "Metal3",
+     "conductor_width_um": 4.999999999999874,
+     "I_consistent_a": -0.020435214988337815,
+     "utilisation": 2.043521498833833,
+     "axis": "x",
+     "position_um": 24.900000000000002,
+     "p0_um": [
+      24.900000000000002,
+      7.999
+     ],
+     "p1_um": [
+      24.900000000000002,
+      13.001000000000001
+     ],
+     "status": "FAIL"
+    }
+   ]
+  },
+  "conduction_loss_fixed_current": {
+   "I_D_A": 0.029999999999610283,
+   "VDS_V": 0.10024414372581633,
+   "P_total_W": 0.003007332477485729,
+   "P_devices_W": 0.0024496532465641276,
+   "P_metals_W": 0.00031536949906821755,
+   "P_vias_W": 0.00024230959667234019,
+   "P_by_layer_W": {
+    "8/0": 7.177403867205319e-06,
+    "10/0": 2.8736101645684176e-05,
+    "30/0": 0.00027945599355532803
+   },
+   "ideal": {
+    "status": "OK",
+    "R_ideal_ohm": 2.679972230094848,
+    "classes": 3,
+    "class_counts": [
+     70,
+     560,
+     70
+    ],
+    "external": {
+     "voltages_v": {
+      "D": 0.08039916690284543,
+      "S": 0.0,
+      "G": 1.2,
+      "B": 0.0
+     },
+     "currents_into_network_a": {
+      "D": 0.03,
+      "S": -0.03000000718113118,
+      "G": 7.18139714361854e-09,
+      "B": -2.660262466041736e-13
+     }
+    },
+    "definition": "all PSP segment instances at the external terminal bias (equipotential interconnect); identical instances grouped (m = count x m_segment)",
+    "VDS_v": 0.08039916690284543,
+    "I_D_a": 0.03
+   },
+   "P_ideal_W": 0.002411975007085363,
+   "BEOL_fraction": 0.18543978755777735
+  },
+  "areas_um2": {
+   "active_device": 135.0,
+   "cell_footprint_bbox_incl_pads": 1674.0,
+   "device_array_footprint": 155.0,
+   "metal_by_layer": {
+    "Metal1": 96.3416,
+    "Metal2": 349.11899999999997,
+    "Metal3": 656.5899999999999
+   },
+   "metal_sum_all_layers": 1102.0505999999998,
+   "definitions": {
+    "active_device": "sum of the NMOS Activ area of the official PCells (no tap)",
+    "cell_footprint_bbox_incl_pads": "bounding box of the test cell, including the four 10 um pads",
+    "device_array_footprint": "array width x (rows - 1) x 8 um + 5 um: the active rows only",
+    "metal_sum_all_layers": "sum of the merged drawn areas of Metal1 + Metal2 + Metal3"
+   }
+  },
+  "figures_of_merit_ohm_um2": {
+   "R_x_active": 450.996708173331,
+   "R_x_cell_footprint": 5592.359181349305,
+   "R_x_array_footprint": 517.8110353101208,
+   "R_ideal_x_active": 370.67151114477014
+  },
+  "stages": [
+   {
+    "stage": "prepare",
+    "t": 1795883499.5580554
+   },
+   {
+    "stage": "fixed_voltage",
+    "t": 1795883512.5121143
+   },
+   {
+    "stage": "em_screening",
+    "t": 1795883521.1850784
+   },
+   {
+    "stage": "repeated_cells",
+    "t": 1795883523.0626826
+   },
+   {
+    "stage": "ideal_fixed_voltage",
+    "t": 1795883523.067947
+   },
+   {
+    "stage": "fixed_current",
+    "t": 1795883523.3720329
+   },
+   {
+    "stage": "em_fixed_current",
+    "t": 1795883542.8372135
+   },
+   {
+    "stage": "done",
+    "t": 1795883546.4636047
+   }
+  ]
+ }
+}
