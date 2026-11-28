@@ -232,6 +232,7 @@ class PatternSearch:
                      summary=summarise_record(rec, self.problem), distinct_index=self.distinct)
         self._log(entry)
         self._track(vec, sc, h)
+        self._progress('running', getattr(self, '_inc', None), level)
         return sc, entry, rec
 
     def _track(self, vec, sc, h):
@@ -251,7 +252,7 @@ class PatternSearch:
             if sc is None:
                 reason = 'BUDGET_EXHAUSTED'; break
             if inc is None or better(sc, inc[1], **self.tol):
-                inc = (list(v), sc, e)
+                inc = (list(v), sc, e); self._inc = inc
         if inc is not None and inc[2] is not None:
             inc[2]['accepted'] = True
         level, last_dir = 0, None
@@ -277,7 +278,7 @@ class PatternSearch:
                 if better(sc, inc[1], **self.tol):
                     e['accepted'] = True
                     self._log_update()
-                    inc = (list(v), sc, e); last_dir = name; improved = True
+                    inc = (list(v), sc, e); self._inc = inc; last_dir = name; improved = True
                     break
             if reason:
                 break

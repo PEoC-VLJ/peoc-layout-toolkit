@@ -1,0 +1,125 @@
+{
+ "case": "Test B",
+ "inputs": {
+  "Rs_ohm_sq": 0.088,
+  "L_um": 31.0,
+  "A_um2": 155.0,
+  "I_total_a": 0.03,
+  "note": "Rs is an illustrative value for the closed forms; the reductions are independent of Rs"
+ },
+ "unconstrained": {
+  "closed_form": {
+   "R_uniform_ohm": 0.18186666666666665,
+   "R_ideal_taper_ohm": 0.1364,
+   "reduction": 0.25,
+   "P_uniform_w": 0.00016367999999999998,
+   "P_ideal_w": 0.00012276,
+   "ideal_width": "w(x) = 2 A x / L^2 (zero at x = 0: not manufacturable)"
+  },
+  "quad_uniform_w": 0.00016368,
+  "quad_ideal_w": 0.00012275999999999997,
+  "reduction_quad": 0.2500000000000002,
+  "rel_err_uniform": 2.220446049250313e-16,
+  "rel_err_ideal": 2.220446049250313e-16,
+  "derivation": "Cauchy-Schwarz: (int|I|)^2 <= int I^2/w * int w = (P/Rs) A, equality iff w ~ |I|; Lagrange: d/dw (I^2/w + mu w) = 0 -> w = |I|/sqrt(mu)"
+ },
+ "constrained_min_max_width": [
+  {
+   "wmin_um": 1.0,
+   "wmax_um": 9.0,
+   "P_clipped_w": 0.00012366933336175142,
+   "reduction_vs_uniform": 0.24444444427082457,
+   "active_lower": 0.10002249943751407,
+   "active_upper": 0.10002249943751407,
+   "P_slsqp_200cells_w": 0.00012367045717407894,
+   "rel_diff_slsqp": 9.087235266491689e-06,
+   "slsqp_success": true
+  },
+  {
+   "wmin_um": 2.0,
+   "wmax_um": 9.0,
+   "P_clipped_w": 0.00012626988252687537,
+   "reduction_vs_uniform": 0.22855643617500376,
+   "active_lower": 0.20779480512987175,
+   "active_upper": 0.06494837629059273,
+   "P_slsqp_200cells_w": 0.00012627068056934306,
+   "rel_diff_slsqp": 6.32013312862334e-06,
+   "slsqp_success": true
+  },
+  {
+   "wmin_um": 1.0,
+   "wmax_um": 7.0,
+   "P_clipped_w": 0.0001282809524174889,
+   "reduction_vs_uniform": 0.21626984104662195,
+   "active_lower": 0.08334791630209244,
+   "active_upper": 0.41666458338541534,
+   "P_slsqp_200cells_w": 0.0001282817777838079,
+   "rel_diff_slsqp": 6.4340520040673255e-06,
+   "slsqp_success": true
+  },
+  {
+   "wmin_um": 0.5,
+   "wmax_um": 20.0,
+   "P_clipped_w": 0.0001229653711344119,
+   "reduction_vs_uniform": 0.24874528876825552,
+   "active_lower": 0.050148746281342964,
+   "active_upper": 0.0,
+   "P_slsqp_200cells_w": 0.00012296690702239747,
+   "rel_diff_slsqp": 1.2490410685517261e-05,
+   "slsqp_success": true
+  }
+ ],
+ "stations_4": {
+  "continuous_widths_um": [
+   1.4197071034527566,
+   3.756191930287771,
+   6.188359793378002,
+   8.63574117288147
+  ],
+  "loss_over_rs": 0.0014419010550330352,
+  "reduction_vs_uniform": 0.22478437901462323,
+  "enumeration": [
+   {
+    "grid_um": 0.5,
+    "widths_um": [
+     1.5,
+     4.0,
+     6.0,
+     8.5
+    ],
+    "loss_over_rs": 0.0014438648897060807,
+    "feasible_combinations": 3281,
+    "gap_vs_continuous": 0.0013619760289311778,
+    "max_width_diff_um": 0.2438080697122289
+   },
+   {
+    "grid_um": 0.25,
+    "widths_um": [
+     1.5,
+     3.75,
+     6.25,
+     8.5
+    ],
+    "loss_over_rs": 0.0014424117647060765,
+    "feasible_combinations": 23969,
+    "gap_vs_continuous": 0.0003541918991309956,
+    "max_width_diff_um": 0.13574117288147036
+   }
+  ],
+  "taper4_widths_um": [
+   8,
+   6,
+   4,
+   2
+  ],
+  "taper4_reduction": 0.21549479166668362,
+  "note": "x = 0 is the far (zero-current) end here; taper4 is tall where the current is large"
+ },
+ "em_floor": {
+  "I_total_a": 0.015,
+  "J_max_a_per_um": 0.002,
+  "status": "OK",
+  "min_margin_um": 0.0,
+  "infeasible_if_area_below_um2": 116.436
+ }
+}

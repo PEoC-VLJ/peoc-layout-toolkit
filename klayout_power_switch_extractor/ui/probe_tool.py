@@ -124,6 +124,13 @@ class ProbeResistanceDialog(pya.QDialog):
         self.fields = FieldPanel(self)
         self.overlay = self.fields.mode            # SA-002/SA-003 compatibility: indices 0..2 unchanged
         self.tabs.addTab(self.fields, 'Field analysis (SA-004)')
+        try:                                        # SA-006: Metal3 shape optimisation (separate process; no other UI change)
+            from .optimiser_panel import OptimiserPanel
+            self.optimiser = OptimiserPanel(self)
+            self.tabs.addTab(self.optimiser, 'Metal3 optimisation (SA-006)')
+        except Exception as exc:                    # never break the extraction workflows
+            self.optimiser = None
+            self._optimiser_error = f'{type(exc).__name__}: {exc}'
         self.run_context = None
         box = pya.QVBoxLayout(self)
         box.addWidget(self.tabs); box.addLayout(buttons); box.addWidget(self.output)
