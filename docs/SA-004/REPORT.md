@@ -6,6 +6,10 @@ currents, EM screening against the published SG13G2 limits, KLayout 2D and nativ
 visualisation, convergence evidence, bottleneck ranking. No layout optimisation, no model
 fitting, no lifetime prediction.
 
+## Amendment (SA-005 §2, assessor correction)
+
+The SA-004 verdict for Test H is corrected to **PARTIAL PASS**: mesh convergence **PASS**; semiconductor segmentation convergence **NOT DEMONSTRATED**. The contact-row representation (`width_segments='contacts'`) is accepted as a geometrically motivated approximation (one ideal patch per Contact row, uniform PSP channel per segment), not as proof of physical contact-current accuracy. It remains the default quantitative field-analysis representation. Contact segmentation, mesh size and unresolved field regions are reported separately (§3, §4). Contact-level EM remains NOT_MODELLED, and no EM report with unresolved applicable checks is a complete compliance statement (INCOMPLETE_NO_FAILURE_FOUND is not PASS).
+
 ## Verdicts
 
 | Test | Verdict | Evidence (achieved) |
@@ -17,7 +21,7 @@ fitting, no lifetime prediction.
 | E Cross-section conservation | PASS | rectangle and distributed via strip (known injections between cuts): consistent flux ≤ 1e-9, line integral exact on uniform strips; tapered conductor: consistent flux ≤ 9e-11 (algebraic), line-integral discretisation error 0.80 % (h 0.4) → 0.29 % → 0.047 % → 0.019 % (h 0.05), reported separately |
 | F Sharp corner | PASS | L-shape h = 0.2…0.025: R 0.60740 → 0.61119 Ω (last step 0.065 %), raw peak \|K\| 1.95 → 2.45 → 3.09 → 3.89 mA/µm (×2^(1/3) per halving = r^(-1/3) singularity, flagged), far region 1.00001 mA/µm fixed, corner window 1.0870 → 1.0901 → 1.0914; rounded r = 0.25 µm (separate geometric case): peak 2.09 / 2.13 / 2.11 mA/µm |
 | G Schur recovery and power | PASS | 4-port M1/M2/Via1 plate with hole: recovered vs unreduced direct solve ≤ 1e-10 V/V, port currents ≤ 1e-9, field-integrated power = v_pᵀK_red v_p ≤ 1e-9, field vs original matrix energy ≤ 1e-12; NG10: independent recovery ≤ 7e-14 V, unreduced-system port currents ≤ 9e-11, energy ≤ 9e-12 |
-| H Mesh and segmentation convergence (NG10) | PASS at the final levels, with identified exclusions | see §4 and §6 |
+| H Mesh and segmentation convergence (NG10) | **PARTIAL PASS** (amended by SA-005 §2) | mesh convergence: **PASS** (§4, all targets met between h = 0.075 and 0.05 µm); semiconductor (contact) segmentation convergence: **NOT DEMONSTRATED** (§3: Metal1 loss doubles from k = 7 to 14 and k = 14 is the finest level without splitting cuts); unresolved field regions: reported separately (§4 exclusions) |
 | I Excitation scaling | PASS | passive: K ∝ V (1e-12 vs an independent direct solve at 0.4 V), P ∝ V² (1e-12), current excitation; normalised 1 V solution → EM NOT_APPLICABLE; MOSFET: new coupled solution per point (different circuit hash), current-normalised map changes shape (nonlinear), `scaled()` raises `NonlinearScalingError` |
 | J GUI and native 2.5D | PASS | six modes on NG10, inspections of an M1 segment, an M2 bus and a via array; inspected values vs raw export 2.8e-10 (M1, export rounded to 1e-9 µm) and 8e-14 (M2); fixed-scale comparison of two operating points; stale overlay refused; native 2.5D rendered with OpenGL via the official z() script; GDS SHA-256 unchanged |
 | K Robustness | PASS | missing thickness (J UNKNOWN), missing limits / unsupported width (UNKNOWN), unresolved contacts (NOT_MODELLED), ambiguous layer (no field), floating structure (FLOATING, sections UNRESOLVED), zero excitation (ZERO_EXCITATION), failed operating point (no field), mesh-dependent hotspot (flagged, not ranked as resolved), stale overlay (refused); no case yields PASS |
@@ -99,7 +103,7 @@ contacts is forced equipotential and its loss and local currents are artificiall
 suppressed (zero at k = 1). Where a cut is unconstrained at both levels (k = 7, 14) it agrees
 to 0.13 %. Metal1 loss doubles from k = 7 to 14; k = 14 is the physical limit of this
 representation (no finer level exists without splitting cuts), so Metal1 loss is NOT
-segmentation-converged. It is the value of the contact-resolved model, with each contact an ideal
+segmentation-converged (segmentation convergence NOT DEMONSTRATED; SA-005 amendment). It is the value of the contact-resolved model, with each contact an ideal
 patch and a uniform PSP channel per segment (m = 1/14).
 
 Default: `'contacts'` in the API and the GUI (special value 0), because it is the only
