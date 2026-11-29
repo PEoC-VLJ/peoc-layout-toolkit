@@ -56,7 +56,7 @@ A marker must lie on one conductor; if it overlaps two metals the tool reports A
 4. **Field analysis (SA-004)** tab: potential, \|K\|, \|J\|, Joule power, EM utilisation; arrows; region/section/via inspection;
    *Lock range* keeps one colour scale for comparing layouts or operating points; raw export (JSON).
 5. **Metal3 optimisation (SA-006)** tab (PS_NG family only): *Validate layout* (other geometry is refused), choose stage,
-   objective, currents, budget, output file; *Start*; progress and history update live; *Cancel* keeps the best result;
+   objective, currents, budget, output file; *Start optimisation*; progress and history update live; *Cancel* keeps the best result;
    *Compare baseline / optimised* draws both at the same current with the same locked range.
 
 ## 4. Native 2.5D

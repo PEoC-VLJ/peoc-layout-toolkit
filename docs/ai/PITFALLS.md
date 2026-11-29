@@ -51,3 +51,11 @@
 - Per-candidate solver scratch (validation/sa006/*/*/runs) reached ~37 GB and filled C:. verify.py now refuses to start below 10 GB free and deletes its scratch after successful runs; never delete the cache folders.
 - KLayout's pya QPixmap.devicePixelRatio is a property, not a method; composite screenshots on HiDPI need margins trimmed.
 
+
+## Validation (SA-007)
+- FieldSolution.cross_section: I_consistent equals the cut current only for a complete cut (edge to edge of the conductor). On a partial chord (an end inside the metal) it errs by 2-9 % and does not converge; use I_line there (F-C1).
+- Non-Manhattan terminal footprints (polygonal rings/disks) are not meshed exactly: footprint_check showed a 5.9/3.4/1.5 % area deficit at h 0.4/0.2/0.1 while status stays OK (F-C2). Check footprint_check; prefer Manhattan footprints.
+- Large terminal footprints hit the local refinement budget (bbox seeded at h/4, MeshBudget.max_local_points 200000): a 20 x 20 um ring at h 0.1 was refused.
+- solve_partitioned / _postprocess need problem.system (element blocks + lumped) for passive power; a synthetic network needs an adapter (tools/sa007/coupled_reference.py).
+- tools/sa004/run_evidence.metrics() expects dense-reduction numerics; with the partitioned backend fill those keys with None (tools/sa007/segmentation.py).
+- The source-side cut-set bound needs a leakage bound over the domain; use the drain side (prescribed current), verified by tools/sa007/drain_cutset.py. recognise() does not check that every Via2 lies in a stripe; the drain audit does.
