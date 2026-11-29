@@ -1,0 +1,276 @@
+{
+ "schema": "peoc.sa007.test_e/1",
+ "git_head": "c6beb5f471197ca2d2a4633285869503e48649a0",
+ "pdk_archive": {
+  "path": "IHP-Open-PDK-main\\IHP-Open-PDK-main.zip",
+  "sha256": "c6a452d434e8de71593eded206df48058831260598ac4fa5a7e1a385984d8da5",
+  "pinned_commit": "5e6d592 (S540_S565.gds in the archive byte-identical to the pinned tree; S542_1 MDM hash = SA-001 record c7d864e9...)"
+ },
+ "mos_measurement_inventory": {
+  "README.md": {
+   "md": 1
+  },
+  "SG13_nmosHVXm1Y3": {
+   "mdm": 264,
+   "png": 308,
+   "set": 1
+  },
+  "SG13_nmosXm1Y3": {
+   "mdm": 352,
+   "png": 414,
+   "set": 1
+  },
+  "SG13_pmosHVXm1Y3": {
+   "mdm": 259,
+   "png": 302,
+   "set": 1
+  },
+  "SG13_pmosXm1Y3": {
+   "mdm": 352,
+   "png": 414,
+   "set": 1
+  },
+  "doc": {
+   "pdf": 12
+  },
+  "test_structures": {
+   "gds": 7,
+   "pdf": 7
+  }
+ },
+ "mos_reports": [
+  "doc/report_nmos_hv.pdf",
+  "doc/report_nmos_hv_ads.pdf",
+  "doc/report_nmos_lv.pdf",
+  "doc/report_nmos_lv_RF.pdf",
+  "doc/report_nmos_lv_ads.pdf",
+  "doc/report_nmos_lv_ads_RF.pdf",
+  "doc/report_pmos_hv.pdf",
+  "doc/report_pmos_hv_ads.pdf",
+  "doc/report_pmos_lv.pdf",
+  "doc/report_pmos_lv_RF.pdf",
+  "doc/report_pmos_lv_ads.pdf",
+  "doc/report_pmos_lv_ads_RF.pdf"
+ ],
+ "duts": {
+  "SG13_nmos~W05u0_L0u13_S542_1~dc_idvd~300K.mdm": {
+   "sha256": "c7d864e98d768fb7f626bee9976d8dda97955b225495e15f9e061aa6cc79f8fd",
+   "header": {
+    "inputs": [
+     {
+      "name": "vd",
+      "forced": "V",
+      "terminal": "D",
+      "reference": "GROUND",
+      "instrument": "SMU1",
+      "compliance": "0.1",
+      "sweep": "LIN"
+     },
+     {
+      "name": "vg",
+      "forced": "V",
+      "terminal": "G",
+      "reference": "GROUND",
+      "instrument": "SMU2",
+      "compliance": "0.001",
+      "sweep": "LIN"
+     },
+     {
+      "name": "vb",
+      "forced": "V",
+      "terminal": "B",
+      "reference": "GROUND",
+      "instrument": "SMU4",
+      "compliance": "0.1",
+      "sweep": "CON"
+     },
+     {
+      "name": "vs",
+      "forced": "V",
+      "terminal": "S",
+      "reference": "GROUND",
+      "instrument": "SMU3",
+      "compliance": "0.1",
+      "sweep": "CON"
+     },
+     {
+      "name": "id",
+      "forced": "I",
+      "terminal": "D",
+      "reference": "GROUND",
+      "instrument": "SMU1",
+      "compliance": "B",
+      "sweep": "ig"
+     },
+     {
+      "name": "ib",
+      "forced": "I",
+      "terminal": "B",
+      "reference": "GROUND",
+      "instrument": "SMU4",
+      "compliance": "B",
+      "sweep": "is"
+     }
+    ],
+    "outputs": [
+     [
+      "id",
+      "D",
+      "SMU1"
+     ],
+     [
+      "ig",
+      "G",
+      "SMU2"
+     ],
+     [
+      "ib",
+      "B",
+      "SMU4"
+     ],
+     [
+      "is",
+      "S",
+      "SMU3"
+     ]
+    ],
+    "values": {
+     "TEMP": " 27.0000 ",
+     "MAIN.W": "5.000u",
+     "MAIN.L": "130.0n",
+     "MAIN.NF": "1.000",
+     "MAIN.AD": "1.700p",
+     "MAIN.AS": "1.700p",
+     "MAIN.PD": "10.68u",
+     "MAIN.PS": "10.68u",
+     "MAIN.NRD": "0.000",
+     "MAIN.NRS": "0.000",
+     "MODULE": "S542",
+     "PIN_D": "20",
+     "PIN_G": "1",
+     "PIN_S": "2",
+     "PIN_B": "19",
+     "COMMENT": ""
+    }
+   },
+   "sense_channels_declared": false
+  },
+  "SG13_nmos~W10u0_L0u13_S540_2~dc_idvd~300K.mdm": {
+   "sha256": "1e48f43213bfb818baba9e62190ca5aadb12ec527deeea5d374dc09c060a9992",
+   "header": {
+    "inputs": [
+     {
+      "name": "vd",
+      "forced": "V",
+      "terminal": "D",
+      "reference": "GROUND",
+      "instrument": "SMU1",
+      "compliance": "0.1",
+      "sweep": "LIN"
+     },
+     {
+      "name": "vg",
+      "forced": "V",
+      "terminal": "G",
+      "reference": "GROUND",
+      "instrument": "SMU2",
+      "compliance": "0.001",
+      "sweep": "LIN"
+     },
+     {
+      "name": "vb",
+      "forced": "V",
+      "terminal": "B",
+      "reference": "GROUND",
+      "instrument": "SMU4",
+      "compliance": "0.1",
+      "sweep": "CON"
+     },
+     {
+      "name": "vs",
+      "forced": "V",
+      "terminal": "S",
+      "reference": "GROUND",
+      "instrument": "SMU3",
+      "compliance": "0.1",
+      "sweep": "CON"
+     },
+     {
+      "name": "id",
+      "forced": "I",
+      "terminal": "D",
+      "reference": "GROUND",
+      "instrument": "SMU1",
+      "compliance": "B",
+      "sweep": "ig"
+     },
+     {
+      "name": "ib",
+      "forced": "I",
+      "terminal": "B",
+      "reference": "GROUND",
+      "instrument": "SMU4",
+      "compliance": "B",
+      "sweep": "is"
+     }
+    ],
+    "outputs": [
+     [
+      "id",
+      "D",
+      "SMU1"
+     ],
+     [
+      "ig",
+      "G",
+      "SMU2"
+     ],
+     [
+      "ib",
+      "B",
+      "SMU4"
+     ],
+     [
+      "is",
+      "S",
+      "SMU3"
+     ]
+    ],
+    "values": {
+     "TEMP": " 27.0000 ",
+     "MAIN.W": "10.00u",
+     "MAIN.L": "130.0n",
+     "MAIN.NF": "1.000",
+     "MAIN.AD": "3.400p",
+     "MAIN.AS": "3.400p",
+     "MAIN.PD": "20.68u",
+     "MAIN.PS": "20.68u",
+     "MAIN.NRD": "0.000",
+     "MAIN.NRS": "0.000",
+     "MODULE": "S540",
+     "PIN_D": "18",
+     "PIN_G": "3",
+     "PIN_S": "4",
+     "PIN_B": "17",
+     "COMMENT": ""
+    }
+   },
+   "sense_channels_declared": false
+  }
+ },
+ "pad_map_S540_565": "one pad per terminal: 5 DUTs per segment on 20 pads (Sub, Gate, Source, Drain); e.g. S542 W 5 / L 0.13: Sub 19, Gate 1, Source 2, Drain 20 (test_structures/S540_565.pdf); no separate force/sense pads",
+ "findings": [
+  "Each terminal is forced and measured by one SMU (ICCAP_INPUTS/OUTPUTS: V forced, I measured on the same SMU); no sense channel is declared; the layout has one pad per terminal. Whether the SMUs used remote sense at the probe tips is not documented. The reference plane therefore includes at least the on-chip pad/access metal, contacts and diffusion, and possibly probe-contact and cabling resistance; no de-embedding is documented.",
+  "MDM device parameters: W 5 um, L 0.13 um, NF 1, AD = AS = 1.7 pm2, PD = PS = 10.68 um, NRD = NRS = 0, 27 C (300 K files), body and source at 0 V; mos_tt card is the target (no wafer/corner identification in the files).",
+  "The official PSP card was extracted by IHP from these test structures (reports doc/report_nmos_lv*.pdf compare model and measurement): agreement of the card with S540/S542 is a model-fit property, not an independent validation; RSW1 (93.6 ohm um, mos_tt) is a fitted lumped series term that may contain part of the structure access (SA-001 audit s.2-6).",
+  "Exploratory SA-001 comparison (compact model only, no BEOL): PSP - measured = -5.8...-7.7 ohm (S540_2, W 10) and +0.8...-8.0 ohm (S542_1, W 5) at VGS 0.91-1.35 V, VDS 0.05-0.1 V; not used for any fit.",
+  "The S540_S565.gds pads contain about 3.4 M vias (SA-001): meshing the full access is outside the SA-007 resource policy.",
+  "No dataset with a demonstrably compatible reference plane for a distributed (multi-finger, BEOL-extracted) power device exists in the pinned PDK."
+ ],
+ "verdict": "SILICON_VALIDATION_NOT_ESTABLISHED",
+ "not_done": [
+  "no fit or refit of PSP/RSW1/contact resistance",
+  "no digitisation of report plots",
+  "no meshing of S540/S542 pads"
+ ]
+}
