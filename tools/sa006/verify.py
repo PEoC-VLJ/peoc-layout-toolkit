@@ -27,6 +27,8 @@ from klayout_power_switch_extractor.optimisation.workflow import GROUPS  # noqa:
 RESULTS = ROOT / 'Examples/sa006_results'
 ALIASES = {}            # bench -> {finalist: finalist with the identical geometry}
 STAGE = dict(R1=1, R2=2, Eref2=2, Elow2=2)
+MIN_FREE_BYTES = 10 * 2 ** 30   # stop cleanly below 10 GB free
+KEEP_SCRATCH = False
 TIMEOUT_S = 3600      # coupled (sparse) NG200 netlists need minutes under load; SA-005 used 3600 s
 
 
@@ -81,6 +83,10 @@ def run_point(gds, struct, *, backend='partitioned', h=0.15, currents_a=(), vgs=
     from klayout_power_switch_extractor.profiles.canonical import load_canonical
     from klayout_power_switch_extractor.resistance.mos_extraction import MosOnResistanceExtraction, MosSetup, NetBinding
     from klayout_power_switch_extractor.geometry.conforming import MeshBudget
+    import shutil
+    free = shutil.disk_usage(RAW).free
+    if free < MIN_FREE_BYTES:                       # disk-full protection (a full disk corrupted nothing, but stopped the runs)
+        raise SystemExit(f'DISK_SPACE_LOW: {free / 2**30:.1f} GB free < {MIN_FREE_BYTES / 2**30:.0f} GB; stopping before {tag}')
     stack = stack or load_canonical()
     kw = dict(mesh_budget=MeshBudget(max_local_points=local_points)) if local_points else {}
     setup = MosSetup(gate=NetBinding('marker', '9002/0'), body=NetBinding('marker', '9003/0'), mesh_size_um=h, width_segments='contacts',
@@ -117,6 +123,11 @@ def run_point(gds, struct, *, backend='partitioned', h=0.15, currents_a=(), vgs=
         pm['VDS_fixed_v'] = v
         out['fixed_voltage'].append(pm)
     out['cost'] = cpu.stop()
+    out['disk_free_gb_before'] = free / 2 ** 30
+    ok = out['prepare_status'] == 'PREPARED' and all(p.get('status') == 'OK' for p in out['points'] + out['fixed_voltage'])
+    if ok and not KEEP_SCRATCH:                      # regenerable solver scratch (netlists, raw files); results are in `out`
+        shutil.rmtree(RAW / 'verify' / tag, ignore_errors=True)
+        out['scratch'] = 'deleted after a successful run (regenerable)'
     return out
 
 
