@@ -20,7 +20,7 @@
 | F Segmentation | PARTIAL PASS: study complete; convergence **NOT_DEMONSTRATED** | NG10, h 0.1 µm, k = 1/2/4/7/contacts. R changes ≤ 0.27 %; P_Metal1 0 → 1.84 µW (+105 % from k = 7 to contacts, not monotone). Mesh effect at contacts: R 0.009 %, P_Metal1 1.1 % | `evidence/test_f_segmentation.json` |
 | G Prior art | PASS (search non-exhaustive, 4 sources need full-text verification) | 13 sources in an evidence matrix (5 DOI-verified). Novelty assessed: an open reproducible engineering case study; no "first / superior" claim | `evidence/prior_art.md` |
 | H Reproducibility and handover | PASS | Tables and figures regenerated from frozen records; claims matrix (17 assertions); quickstart reproduced headless (passive, MOSFET, 2.5D input, small optimisation); 12 UI labels found in the code; source GDS hashes unchanged | `evidence/tables.md`, `figures/`, `evidence/claims_matrix.md`, `USER_GUIDE.md`, `evidence/test_h_quickstart.json` |
-| I Regression and resources | PASS | No production code changed, so the frozen 459-test suite evidence (SA-006 Test A) is reused. Focused tests run: 9 new tests (`tests/test_sa007_*.py`) + the SA-006 test files: QUICK_RESULTS. New computation about 15 min in total, peak < 2 GB, no NG200 coupled or NG1000 run, no GPU dependency, disk ≥ 40 GB free | §7 |
+| I Regression and resources | PASS | No production code changed, so the frozen 459-test suite evidence (SA-006 Test A) is reused. Focused tests run: 9 new tests (`tests/test_sa007_*.py`) + the SA-006 test files: 49 passed, 0 failed, 0 skipped (139 s; `evidence/test_i_focused_junit.xml`); PSP runtime check AVAILABLE. New computation about 15 min in total, peak < 2 GB, no NG200 coupled or NG1000 run, no GPU dependency, disk ≥ 40 GB free | §7 |
 
 ## 1. WP1: SA-006 errata (Test B)
 
@@ -217,7 +217,7 @@ buses with official thick-metal rules, and an area-cost metric. That comparator 
   - passive extraction: 8.171 Ω; Metal2-widened copy 8.116 Ω; source hash unchanged;
   - NG1 MOSFET: 141.54 Ω;
   - 2.5D analysis layout and official z() script written (rendering needs the GUI, see SA-004 Test J and SA-006 Test L);
-  - the saved PS_NG50 stage-1 optimisation configuration: QUICK_OPT;
+  - the saved PS_NG50 stage-1 optimisation configuration: BUDGET_EXHAUSTED after 8 distinct evaluations, incumbent 3.2794 Ω at 30 mA (h 0.15 µm), output GDS with provenance, all invariants pass, source unchanged (530 s);
   - UI labels: the 12 quoted labels are all present in the code.
 - **Documentation fix:** `Examples/README.md` said "*Start*"; the button is "*Start optimisation*".
 
@@ -227,9 +227,9 @@ buses with official thick-metal rules, and an area-cost metric. That comparator 
   fingerprint (CODE_FILES) is unchanged. The frozen full-suite evidence is therefore reused: 459 passed, 0 failed, 0
   skipped (`docs/SA-006/evidence/test_a_suite.json`).
 - **Run in SA-007:** the 9 new tests (`tests/test_sa007_drain_cutset.py`, `tests/test_sa007_references.py`) and the SA-006
-  test files: QUICK_RESULTS.
+  test files: 49 passed, 0 failed, 0 skipped (139 s; `evidence/test_i_focused_junit.xml`); PSP runtime check AVAILABLE.
 - **Resources:**
-  - Test C 27 s, Test D 13 s, Test F 45 s, quickstart QUICK_WALL.
+  - Test C 27 s, Test D 13 s, Test F 45 s, quickstart 538 s.
   - Peak memory below 2 GB per case; one job at a time.
   - Scratch under `validation/sa007/` deleted after the evidence was written; C: ≥ 40 GB free throughout.
 - **No GPU, no new dependency** (matplotlib was already installed), no new campaign, no NG200 coupled or NG1000 run, no PSP

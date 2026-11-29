@@ -1,0 +1,86 @@
+{
+ "schema": "peoc.sa007.test_h_quickstart/1",
+ "git_head": "37afdca5ac00125049eaf8bd62760414226ff159",
+ "passive": {
+  "source": "Examples\\sa002_demo\\drain_bus_probes.gds",
+  "source_sha256_before": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+  "source_sha256_after": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+  "source_unchanged": true,
+  "copy_status": "OK",
+  "R_copy_ohm": 8.171074335595675,
+  "modified": "Metal2 sized +0.1 um per side (copy)",
+  "modified_status": "OK",
+  "R_modified_ohm": 8.116463608844374,
+  "conservation": {
+   "copy": 1.2871516030231864e-10,
+   "modified": 1.0324472911041286e-10
+  }
+ },
+ "mosfet": {
+  "gds": "Examples\\sa003_nmos\\NMOS_NG1_W5_L013.gds",
+  "source_unchanged": true,
+  "prepare_status": "PREPARED",
+  "status": "OK",
+  "R_DS_on_ohm": 141.53729377597685,
+  "I_D_a": 0.0007065275683331811,
+  "kcl": 1.8845404895905403e-09,
+  "power_balance": 4.734077010728777e-12,
+  "native_2p5d": {
+   "analysis_gds_bytes": 20348,
+   "script_uses_official_z": true,
+   "script_lines": 41,
+   "rendering": "not executed here (needs the KLayout GUI with OpenGL); rendered: SA-004 Test J, SA-006 Test L"
+  }
+ },
+ "ui_labels": {
+  "Tools menu entry": true,
+  "tab Extraction": true,
+  "tab Field analysis": true,
+  "tab Metal3 optimisation": true,
+  "button Extract": true,
+  "Lock range": true,
+  "Open native 2.5D view": true,
+  "Validate layout": true,
+  "Start optimisation": true,
+  "Cancel": true,
+  "Compare baseline / optimised": true,
+  "Export final GDS...": true
+ },
+ "optimisation": {
+  "config": "Examples/library/configs/optimiser_PS_NG50_stage1_R.json (copied; workdir/output redirected)",
+  "wall_s": 529.7304468000075,
+  "source_unchanged": true,
+  "output_exists": true,
+  "output_sha256": "5ad2b744544d8a79916c8368f78834afc605000461ec4baa13576fb39ceef726",
+  "provenance_ok": true,
+  "invariants_ok": true,
+  "failed": [],
+  "workdir_json": [
+   "opt\\archive.json",
+   "opt\\cache\\1a1e173a5b3a784e56b5221593c44779edd80b904b17423ba2dcac73c9e84e2c.json",
+   "opt\\cache\\507c2f5f0cdfe2e751da5f800ca33f2b09ba6e78a8f8b74a889170f3db3a7318.json",
+   "opt\\cache\\85c5ce70badce49e14037cb8b0a338cae90cfbbbc99f67781332606c5eb9f63f.json",
+   "opt\\cache\\9c6ac9fb8a73d7c603d0fbc001b1b572a773eff1bddfcf9718e454923507c882.json",
+   "opt\\cache\\a0cc2d5538320e6c4ec8c0a1cd30916fbea869be053d83d64dc4b685772979e4.json",
+   "opt\\cache\\af1c3268be2560b25f7a86ec6e24ac983634ca1a3c4c610c2c1a906aa1d1929b.json",
+   "opt\\cache\\ee5a4dbada7db2e1ac0d83865b73c2c9a9b5db3d5b4749fd2bf6419fda4abd42.json",
+   "opt\\cache\\ee6b7878238067ff40f020e8ed7a854b9d79ba11cf794fcdca474acd7745eeb2.json",
+   "opt\\candidates\\102679d5f409e482.json",
+   "opt\\candidates\\18931df8a19fc62d.json",
+   "opt\\candidates\\517a2e6404a88da5.json",
+   "opt\\candidates\\717e70a28ad66627.json",
+   "opt\\candidates\\8b380b49691983fc.json",
+   "opt\\candidates\\9f73e48aa146c5f5.json",
+   "opt\\candidates\\af22694e910f9ffc.json",
+   "opt\\candidates\\e73f8577bcf31892.json",
+   "opt\\progress.json",
+   "opt\\PS_NG50_optimised.json",
+   "opt\\result.json"
+  ],
+  "termination": "BUDGET_EXHAUSTED",
+  "classification": "OPTIMISED_LOCAL",
+  "distinct_evaluations": 8,
+  "incumbent_f": 3.2793983078184836
+ },
+ "wall_s": 538.1072823999857
+}
