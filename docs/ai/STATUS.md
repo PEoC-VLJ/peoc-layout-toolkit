@@ -1,6 +1,6 @@
 # Project status (update at the end of every session, keep under 40 lines)
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -11,7 +11,8 @@ Last updated: 2026-11-28
 | SA-003 MOSFET R_DS(on), PSP/ngspice coupling | accepted | 5853d0f + 32822a3, `sa003-implementation` |
 | SA-004 current density, EM screening, native 2.5D | accepted with restrictions (Test H amended to PARTIAL PASS) | 54afc65, `sa004-implementation` |
 | SA-005 scalable extraction, NG10..NG1000 benchmarks | accepted with scientific restrictions (assessor, 2026-11-28) | 03261e2, `sa005-implementation` |
-| SA-006 constrained Metal3 shape optimisation | implemented, awaiting assessor review | `sa006-implementation` |
+| SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions (assessor, 2026-11-29) | 4d60c3b, `sa006-implementation` |
+| SA-007 independent validation, research positioning | in progress (docs/directives/SA-007.md) | from 4d60c3b |
 
 Last full acceptance run: 459 passed, 0 failed, 0 skipped (tests/ + Testing/, PSP required), 40 min (SA-006).
 
@@ -25,7 +26,7 @@ Last full acceptance run: 459 passed, 0 failed, 0 skipped (tests/ + Testing/, PS
 - Recommended optimisation benchmark: PS_NG200 (taper: R -4.6 %, loss -4.9 %); PS_NG1000 validation case.
 
 ## Next
-- Await assessor review of SA-006 (docs/SA-006/REPORT.md). Do not start SA-007. GPU acceleration: future optional study only.
+- SA-007 WP1-WP5 (errata incl. drain cut-set, independent references, physical audit, prior art, handover). No GPU, no new campaigns.
 
 ## Open items
 - SA-001 PSP reference plane (RSW1 vs contact/diffusion) unresolved; S540/S542 exploratory.
