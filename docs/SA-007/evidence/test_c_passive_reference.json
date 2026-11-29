@@ -1,0 +1,804 @@
+{
+ "schema": "peoc.sa007.test_c/1",
+ "git_head": "a651d71296b982ef7cfa027d88a6213ab100d54f",
+ "python": "3.13.2",
+ "numpy": "2.4.6",
+ "stack": {
+  "profile": "ihp_sg13g2_spec_rev1p2",
+  "Rs_Metal1": 0.11,
+  "Rs_Metal2": 0.088,
+  "R_Via1": 9.0
+ },
+ "excitation_a": 0.001,
+ "declaration": "docs/SA-007/evidence/experimental_declaration.md",
+ "independence": "FV reference: own rasterisation, assembly, terminal/via treatment and post-processing (numpy/scipy only, no project import); analytic references derived in this script. Shared: the model definition (sheet conductors, ideal terminal and landing patches, lumped via).",
+ "flux_estimator": "partial chords (an end inside the conductor): primary = I_line (raw element K along the segment); I_consistent (element nodal currents) is reported too: it equals the cut current only for a complete cut (boundary to boundary) and does not converge on partial chords (finding F-C1)",
+ "P1": {
+  "reference": "analytic Rs (L - 2e) / W",
+  "R_exact_ohm": 0.495,
+  "levels": [
+   {
+    "h_um": 0.5,
+    "R_fem_ohm": 0.4949999999999942,
+    "rel_error": 1.16629489455572e-14,
+    "conservation": {
+     "kcl_free_node_normalised": 2.637889906509341e-15,
+     "power_balance_relative": 1.1870504579292035e-14,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 0.017021699983160943
+   },
+   {
+    "h_um": 0.25,
+    "R_fem_ohm": 0.49500000000001726,
+    "rel_error": 3.4876703096810474e-14,
+    "conservation": {
+     "kcl_free_node_normalised": 6.59472476627366e-15,
+     "power_balance_relative": 3.4952041261250395e-14,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 0.021187500009546056
+   },
+   {
+    "h_um": 0.1,
+    "R_fem_ohm": 0.4949999999990384,
+    "rel_error": 1.9426660056143018e-12,
+    "conservation": {
+     "kcl_free_node_normalised": 7.913669719512743e-15,
+     "power_balance_relative": 1.942805916140378e-12,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 0.1072361999831628
+   }
+  ],
+  "target": 0.005,
+  "max_rel_error": 1.9426660056143018e-12,
+  "verdict": "PASS"
+ },
+ "P2": {
+  "reference": "analytic: R = Rs ln(r2/r1)/(2 pi) for circles; concentric regular 256-gons bounded by inscribed/circumscribed circles (monotonicity of R in the electrodes); K = I/(2 pi r) r_hat",
+  "R_analytic_mid_ohm": 0.024269916016791675,
+  "R_polygon_bounds_ohm": [
+   0.024268597718962705,
+   0.024271234314620648
+  ],
+  "flux_fraction_exact": 0.35241638234956674,
+  "wedges_exact": [
+   {
+    "r_um": [
+     1.5,
+     2.5
+    ],
+    "angles_deg": [
+     10,
+     40
+    ],
+    "polygon_um": [
+     [
+      1.477211629518312,
+      0.2604722665003955
+     ],
+     [
+      2.46201938253052,
+      0.4341204441673258
+     ],
+     [
+      1.915111107797445,
+      1.6069690242163481
+     ],
+     [
+      1.149066664678467,
+      0.9641814145298089
+     ]
+    ],
+    "area_um2": 0.9999999999999999,
+    "mean_abs_K_a_per_um": 8.142938796108009e-05,
+    "mean_K_a_per_um": [
+     7.295217483879942e-05,
+     3.401815780639458e-05
+    ]
+   },
+   {
+    "r_um": [
+     2.5,
+     3.5
+    ],
+    "angles_deg": [
+     10,
+     40
+    ],
+    "polygon_um": [
+     [
+      2.46201938253052,
+      0.4341204441673258
+     ],
+     [
+      3.446827135542728,
+      0.6077686218342562
+     ],
+     [
+      2.681155550916423,
+      2.249756633902887
+     ],
+     [
+      1.915111107797445,
+      1.6069690242163481
+     ]
+    ],
+    "area_um2": 1.4999999999999998,
+    "mean_abs_K_a_per_um": 5.428625864072004e-05,
+    "mean_K_a_per_um": [
+     4.8634783225866286e-05,
+     2.2678771870929713e-05
+    ]
+   }
+  ],
+  "levels": [
+   {
+    "h_um": 0.4,
+    "R_fem_ohm": 0.024166941923740862,
+    "rel_error_vs_mid": 0.004242869772584604,
+    "inside_polygon_bounds": false,
+    "flux_fraction": 0.3399718258171312,
+    "flux_rel_error": 0.03531208296693655,
+    "flux_consistent_fraction": 0.35181433982405547,
+    "flux_consistent_rel_error": 0.001708327295960084,
+    "flux_flags": [],
+    "wedges": [
+     {
+      "mean_abs_K": 8.093022719649802e-05,
+      "rel_err_mean_abs_K": 0.0061299830083537095,
+      "mean_K": [
+       7.235726416066944e-05,
+       3.371574337346315e-05
+      ],
+      "rel_err_mean_K": 0.008290858632720102,
+      "flagged_area_um2": {
+       "SINGULARITY_NEIGHBOURHOOD": 0.013218578866231345
+      }
+     },
+     {
+      "mean_abs_K": 5.421019394973796e-05,
+      "rel_err_mean_abs_K": 0.001401177625547857,
+      "mean_K": [
+       4.85380940667185e-05,
+       2.2616778125894676e-05
+      ],
+      "rel_err_mean_K": 0.002140347763922752,
+      "flagged_area_um2": {}
+     }
+    ],
+    "raw_max_K_mA_per_um": 1.4672041792010615,
+    "conservation": {
+     "kcl_free_node_normalised": 3.0050378801538005e-16,
+     "power_balance_relative": 3.2334207590454896e-13,
+     "footprint_meshed_vs_boolean": {
+      "A": 1.4136377493107116e-16,
+      "B": 0.05890450789518368
+     }
+    },
+    "wall_s": 0.26263790001394227
+   },
+   {
+    "h_um": 0.2,
+    "R_fem_ohm": 0.02426535692902735,
+    "rel_error_vs_mid": 0.00018784934241925197,
+    "inside_polygon_bounds": false,
+    "flux_fraction": 0.35208892279504744,
+    "flux_rel_error": 0.000929183689861733,
+    "flux_consistent_fraction": 0.35632485134892394,
+    "flux_consistent_rel_error": 0.01109048612694838,
+    "flux_flags": [],
+    "wedges": [
+     {
+      "mean_abs_K": 8.141495277405501e-05,
+      "rel_err_mean_abs_K": 0.00017727244900793816,
+      "mean_K": [
+       7.28605778430367e-05,
+       3.4038014126050497e-05
+      ],
+      "rel_err_mean_K": 0.001164368985514411,
+      "flagged_area_um2": {}
+     },
+     {
+      "mean_abs_K": 5.4285155354755e-05,
+      "rel_err_mean_abs_K": 2.0323485034105373e-05,
+      "mean_K": [
+       4.8614852564258346e-05,
+       2.267527984375079e-05
+      ],
+      "rel_err_mean_K": 0.0003770649676037563,
+      "flagged_area_um2": {}
+     }
+    ],
+    "raw_max_K_mA_per_um": 1.044087427919184,
+    "conservation": {
+     "kcl_free_node_normalised": 8.917126085870089e-16,
+     "power_balance_relative": 1.8399172314248522e-11,
+     "footprint_meshed_vs_boolean": {
+      "A": 1.4136377493107116e-16,
+      "B": 0.033954454128718586
+     }
+    },
+    "wall_s": 1.8595440000062808
+   },
+   {
+    "h_um": 0.1,
+    "R_fem_ohm": 0.024286735705505637,
+    "rel_error_vs_mid": 0.0006930262429554779,
+    "inside_polygon_bounds": false,
+    "flux_fraction": 0.35206122821868396,
+    "flux_rel_error": 0.0010077685052974946,
+    "flux_consistent_fraction": 0.36066057361666126,
+    "flux_consistent_rel_error": 0.02339332584975291,
+    "flux_flags": [],
+    "wedges": [
+     {
+      "mean_abs_K": 8.145039547437104e-05,
+      "rel_err_mean_abs_K": 0.0002579844183649408,
+      "mean_K": [
+       7.294102719122086e-05,
+       3.405446812512721e-05
+      ],
+      "rel_err_mean_K": 0.00047187490611825996,
+      "flagged_area_um2": {}
+     },
+     {
+      "mean_abs_K": 5.4288929140067876e-05,
+      "rel_err_mean_abs_K": 4.919291575254646e-05,
+      "mean_K": [
+       4.8633281864937254e-05,
+       2.2678774115359026e-05
+      ],
+      "rel_err_mean_K": 2.797784900706896e-05,
+      "flagged_area_um2": {}
+     }
+    ],
+    "raw_max_K_mA_per_um": 0.5209771591378508,
+    "conservation": {
+     "kcl_free_node_normalised": 1.0300130792177012e-15,
+     "power_balance_relative": 6.864067558579468e-11,
+     "footprint_meshed_vs_boolean": {
+      "A": 1.4136377493107116e-16,
+      "B": 0.01481342676438966
+     }
+    },
+    "wall_s": 9.12848730001133
+   }
+  ],
+  "target": {
+   "R": 0.005,
+   "flux_and_averages": 0.05
+  },
+  "finest": {
+   "R_rel_error": 0.0006930262429554779,
+   "worst_field_rel_error": 0.0010077685052974946
+  },
+  "note": "raw peak |K| at the inner patch rim is mesh dependent (singular-equipotential boundary); reported, not compared",
+  "deviation": "declared: R_out 10 um, B ring 8-10 um, chord x = 3 um |y| <= 6, wedges r 3-5 / 5-7 um. The FEM refused h = 0.1 um (MeshResourceError: local refinement of the 20 x 20 um ring-terminal bounding box at h/4 needs 640000 candidate points > budget 200000). Run: geometry scaled to R_out 5, ring 4-5, r1 1 um (256-gon), chord x = 1.5 um |y| <= 3, wedges r 1.5-2.5 / 2.5-3.5 um, 10-40 deg. Targets and mesh levels unchanged.",
+  "geometry": {
+   "n_gon": 256,
+   "R_out_um": 5.0,
+   "r1_um": 1.0,
+   "r2_um": 4.0
+  },
+  "verdict": "PASS"
+ },
+ "P3": {
+  "reference": "independent vertex-centred FV (tools/sa007/fv_reference.py), Richardson extrapolation of 3 grids",
+  "fv_levels": [
+   {
+    "h_um": 0.05,
+    "R_ohm": 0.3005150426306405,
+    "kcl_rel": 7.473507318474345e-15,
+    "flux_fraction": 0.5372578185972972,
+    "unknowns": 15819,
+    "mean_abs_K_per_I": [
+     0.25327163684240217,
+     0.2415569862682333
+    ],
+    "mean_Kx_per_I": [
+     0.25086220322497643,
+     0.23927258662822168
+    ],
+    "wall_s": 0.11128189999726601
+   },
+   {
+    "h_um": 0.025,
+    "R_ohm": 0.30070793421497366,
+    "kcl_rel": 1.0683291912093781e-14,
+    "flux_fraction": 0.5372739222796712,
+    "unknowns": 62839,
+    "mean_abs_K_per_I": [
+     0.2532681833776269,
+     0.24154732093483597
+    ],
+    "mean_Kx_per_I": [
+     0.25085694358333355,
+     0.23926166491054013
+    ],
+    "wall_s": 0.6146579000051133
+   },
+   {
+    "h_um": 0.0125,
+    "R_ohm": 0.3007851929844092,
+    "kcl_rel": 1.3357545868704488e-14,
+    "flux_fraction": 0.5372810174827682,
+    "unknowns": 250479,
+    "mean_abs_K_per_I": [
+     0.25326697769448203,
+     0.2415437336444517
+    ],
+    "mean_Kx_per_I": [
+     0.2508548926673708,
+     0.23925746229180245
+    ],
+    "wall_s": 3.640872899995884
+   }
+  ],
+  "fv_extrapolated": {
+   "R_ohm": 0.30083681256540773,
+   "R_order": 1.3200195975531295,
+   "R_extrapolation_error": 5.161958099852981e-05,
+   "flux_fraction": 0.5372866057630362,
+   "flux_order": 1.1824747357130587,
+   "mean_abs_K_per_I": [
+    0.25326633098048357,
+    0.2415416164083161
+   ],
+   "orders": [
+    1.5181936935984903,
+    1.4299249643975105
+   ]
+  },
+  "levels": [
+   {
+    "h_um": 0.2,
+    "R_fem_ohm": 0.2992836293865321,
+    "R_rel_error": 0.005162876064371138,
+    "flux_fraction": 0.5373032157793259,
+    "flux_rel_error": 3.091462938319638e-05,
+    "flux_consistent_fraction": 0.5655248746978261,
+    "flux_consistent_rel_error": 0.052557180156551336,
+    "mean_abs_K_per_I": [
+     0.2533214634871887,
+     0.24164688865353037
+    ],
+    "mean_abs_K_rel_error": [
+     0.00021768589015246578,
+     0.00043583481298032115
+    ],
+    "raw_max_K_mA_per_um": 0.9170772292108017,
+    "conservation": {
+     "kcl_free_node_normalised": 4.253076175850368e-15,
+     "power_balance_relative": 2.442860628504055e-13,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 0.10270299998228438
+   },
+   {
+    "h_um": 0.1,
+    "R_fem_ohm": 0.3000695645253449,
+    "R_rel_error": 0.002550379501498094,
+    "flux_fraction": 0.5372859712763374,
+    "flux_rel_error": 1.1809092057044136e-06,
+    "flux_consistent_fraction": 0.563807270728762,
+    "flux_consistent_rel_error": 0.04936036871431413,
+    "mean_abs_K_per_I": [
+     0.2532848147640279,
+     0.24158510787783566
+    ],
+    "mean_abs_K_rel_error": [
+     7.298160585655751e-05,
+     0.0001800578722883439
+    ],
+    "raw_max_K_mA_per_um": 1.1434894243036677,
+    "conservation": {
+     "kcl_free_node_normalised": 5.063790920784286e-15,
+     "power_balance_relative": 9.925030204737202e-13,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 0.305670600006124
+   },
+   {
+    "h_um": 0.05,
+    "R_fem_ohm": 0.3005293249652127,
+    "R_rel_error": 0.0010221076256357482,
+    "flux_fraction": 0.5373215635931147,
+    "flux_rel_error": 6.506365448810439e-05,
+    "flux_consistent_fraction": 0.5505791227655705,
+    "flux_consistent_rel_error": 0.024740086315118034,
+    "mean_abs_K_per_I": [
+     0.25327227361863236,
+     0.24155710046417503
+    ],
+    "mean_abs_K_rel_error": [
+     2.3463987991560247e-05,
+     6.410512643404474e-05
+    ],
+    "raw_max_K_mA_per_um": 1.1585945884994722,
+    "conservation": {
+     "kcl_free_node_normalised": 5.33847321842296e-15,
+     "power_balance_relative": 4.88256760556964e-12,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 1.2669787000049837
+   }
+  ],
+  "target": {
+   "R": 0.005,
+   "flux_and_averages": 0.05
+  },
+  "finest": {
+   "R_rel_error": 0.0010221076256357482,
+   "worst_field_rel_error": 6.506365448810439e-05
+  },
+  "note": "patch corners inside the conductor are singular (observed FV order < 2); raw peaks reported only",
+  "verdict": "PASS"
+ },
+ "P4a": {
+  "R_exact_ohm": 10.1055,
+  "R_fem_ohm": 10.105499999998296,
+  "rel_error": 1.6857416347383507e-13,
+  "target": 1e-06,
+  "conservation": {
+   "kcl_free_node_normalised": 1.1668133126361534e-13,
+   "power_balance_relative": 1.685708655995981e-13,
+   "footprint_meshed_vs_boolean": {
+    "A": 2.2204460492503126e-16,
+    "B": 2.2204460492503126e-16
+   }
+  },
+  "verdict": "PASS"
+ },
+ "P4b": {
+  "reference": "independent two-layer FV, same via model (ideal landing patches + lumped 9 ohm), Richardson",
+  "fv_levels": [
+   {
+    "h_um": 0.05,
+    "R_ohm": 3.0125255248070744,
+    "kcl_rel": 1.2532750381919488e-13,
+    "via_fraction": [
+     0.21891801355064835,
+     0.1966999357783373,
+     0.1874640537674028,
+     0.190600799305124,
+     0.20631719759699135
+    ],
+    "unknowns": 3860
+   },
+   {
+    "h_um": 0.025,
+    "R_ohm": 3.012525524807582,
+    "kcl_rel": 3.737144714002074e-13,
+    "via_fraction": [
+     0.21891801355066623,
+     0.196699935778369,
+     0.18746405376743877,
+     0.19060079930517151,
+     0.2063171975970478
+    ],
+    "unknowns": 14920
+   },
+   {
+    "h_um": 0.0125,
+    "R_ohm": 3.012525524752803,
+    "kcl_rel": 7.629916692636329e-13,
+    "via_fraction": [
+     0.21891801354601945,
+     0.1966999357737742,
+     0.1874640537627639,
+     0.19060079930025053,
+     0.2063171975917122
+    ],
+    "unknowns": 58640
+   }
+  ],
+  "fv_extrapolated": {
+   "R_ohm": 3.012525524752803,
+   "R_order": null,
+   "R_extrapolation_error": 0.0,
+   "via_fraction": [
+    0.21891801354601945,
+    0.1966999357737742,
+    0.1874640537627639,
+    0.19060079930025053,
+    0.2063171975917122
+   ],
+   "via_orders": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "levels": [
+   {
+    "h_um": 0.25,
+    "R_fem_ohm": 3.0125255248109757,
+    "R_rel_error": 1.9310235676978267e-11,
+    "via_fraction": [
+     0.21891801355095128,
+     0.19669993577864517,
+     0.1874640537677251,
+     0.1906007993054716,
+     0.20631719759737732
+    ],
+    "via_rel_error": [
+     2.25282179392384e-11,
+     2.4763428231450582e-11,
+     2.646479695392489e-11,
+     2.739271604656632e-11,
+     2.7458375229415952e-11
+    ],
+    "conservation": {
+     "kcl_free_node_normalised": 2.4080941439396125e-14,
+     "power_balance_relative": 1.143844718371316e-13,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 0.054248400003416464
+   },
+   {
+    "h_um": 0.1,
+    "R_fem_ohm": 3.012525524795951,
+    "R_rel_error": 1.4322769143200082e-11,
+    "via_fraction": [
+     0.21891801354977572,
+     0.19669993577742362,
+     0.18746405376642475,
+     0.19060079930404947,
+     0.20631719759580666
+    ],
+    "via_rel_error": [
+     1.7158355356517544e-11,
+     1.8553204351030218e-11,
+     1.952827396996228e-11,
+     1.9931361274631085e-11,
+     1.98455330289269e-11
+    ],
+    "conservation": {
+     "kcl_free_node_normalised": 9.424385805466662e-14,
+     "power_balance_relative": 4.873046066253495e-12,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 0.13605689999531023
+   },
+   {
+    "h_um": 0.05,
+    "R_fem_ohm": 3.012525524782925,
+    "R_rel_error": 9.99881417707879e-12,
+    "via_fraction": [
+     0.21891801355092202,
+     0.19669993577837508,
+     0.1874640537669173,
+     0.19060079930386067,
+     0.2063171975948499
+    ],
+    "via_rel_error": [
+     2.2394586283144813e-11,
+     2.3390324039762807e-11,
+     2.2155713390952684e-11,
+     1.8940843784512355e-11,
+     1.5208195675500297e-11
+    ],
+    "conservation": {
+     "kcl_free_node_normalised": 1.1886829296341233e-13,
+     "power_balance_relative": 9.196578427123745e-12,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 3.330669073875469e-16
+     }
+    },
+    "wall_s": 0.4851292999810539
+   }
+  ],
+  "target": {
+   "R": 0.005,
+   "via_currents": 0.05
+  },
+  "finest": {
+   "R_rel_error": 9.99881417707879e-12,
+   "worst_via_rel_error": 2.3390324039762807e-11
+  },
+  "verdict": "PASS"
+ },
+ "P4c_supplementary": {
+  "supplementary": true,
+  "reason": "added after the run: P4b (declared) is one-dimensional; targets as declared for P4b",
+  "reference": "independent two-layer FV, same via model, Richardson",
+  "fv_levels": [
+   {
+    "h_um": 0.05,
+    "R_ohm": 2.1461242983992146,
+    "kcl_rel": 1.7734932134465841e-13,
+    "via_fraction": [
+     0.20579834964482335,
+     0.1991145751448857,
+     0.19623534483400898,
+     0.19710675725412322,
+     0.20174497311844772
+    ],
+    "unknowns": 17660,
+    "box_mean_abs_K_per_I": 0.4001659749195604
+   },
+   {
+    "h_um": 0.025,
+    "R_ohm": 2.1466676314119106,
+    "kcl_rel": 5.602681255545698e-13,
+    "via_fraction": [
+     0.20580836316665282,
+     0.19911294431552473,
+     0.19622878256058193,
+     0.19710177095586995,
+     0.2017481389723296
+    ],
+    "unknowns": 70120,
+    "box_mean_abs_K_per_I": 0.4001458471177883
+   },
+   {
+    "h_um": 0.0125,
+    "R_ohm": 2.1468836771732773,
+    "kcl_rel": 1.24084917765185e-12,
+    "via_fraction": [
+     0.20581233761464582,
+     0.19911229703615943,
+     0.19622617765047415,
+     0.19709979173055336,
+     0.2017493958884747
+    ],
+    "unknowns": 279440,
+    "box_mean_abs_K_per_I": 0.4001340744310005
+   }
+  ],
+  "fv_extrapolated": {
+   "R_ohm": 2.147026291255601,
+   "R_order": 1.330499780483893,
+   "R_extrapolation_error": 0.00014261408232352224,
+   "via_fraction": [
+    0.2058149532867301,
+    0.19911187105824413,
+    0.19622446298438914,
+    0.19709848902425514,
+    0.20175022348916874
+   ],
+   "via_orders": [
+    1.3331230649207215,
+    1.333145418163435,
+    1.3329621194325108,
+    1.3330333203032587,
+    1.3327062663939562
+   ],
+   "box_mean_abs_K_per_I": 0.4001174862506509,
+   "box_order": 0.7737460061723276
+  },
+  "levels": [
+   {
+    "h_um": 0.25,
+    "R_fem_ohm": 2.1404130670650394,
+    "R_rel_error": 0.003080178485701707,
+    "via_fraction": [
+     0.2056933797202937,
+     0.19913168956988467,
+     0.1963041048628291,
+     0.19715902892909107,
+     0.20171179691788999
+    ],
+    "via_rel_error": [
+     0.0005906935550355365,
+     9.953455580126093e-05,
+     0.00040587130283693053,
+     0.00030715560091623353,
+     0.00019046606548526367
+    ],
+    "box_mean_abs_K_rel_error": 0.001723313313736229,
+    "conservation": {
+     "kcl_free_node_normalised": 1.2476505918595965e-13,
+     "power_balance_relative": 3.80213739082265e-15,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 0.20342110001365654
+   },
+   {
+    "h_um": 0.1,
+    "R_fem_ohm": 2.1452687376216617,
+    "R_rel_error": 0.0008185990274536007,
+    "via_fraction": [
+     0.20578280371683066,
+     0.19911710861999893,
+     0.196245530326709,
+     0.19711449783377863,
+     0.20174005955236177
+    ],
+    "via_rel_error": [
+     0.0001562061909790066,
+     2.6304618237797197e-05,
+     0.00010736348567063562,
+     8.122238583735546e-05,
+     5.0378813124429935e-05
+    ],
+    "box_mean_abs_K_rel_error": 0.0008511860701419767,
+    "conservation": {
+     "kcl_free_node_normalised": 2.7675292649713085e-13,
+     "power_balance_relative": 4.4451952565290094e-11,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 0.7138540000014473
+   },
+   {
+    "h_um": 0.05,
+    "R_fem_ohm": 2.14617902474591,
+    "R_rel_error": 0.00039462325782491255,
+    "via_fraction": [
+     0.20579939144159343,
+     0.19911440593576568,
+     0.1962346621053022,
+     0.19710623861827697,
+     0.20174530226472986
+    ],
+    "via_rel_error": [
+     7.561085765717042e-05,
+     1.2730921105213264e-05,
+     5.197680634680738e-05,
+     3.931838371870719e-05,
+     2.4392659169170232e-05
+    ],
+    "box_mean_abs_K_rel_error": 0.000389509930057097,
+    "conservation": {
+     "kcl_free_node_normalised": 7.173733455751557e-13,
+     "power_balance_relative": 3.511127920980745e-10,
+     "footprint_meshed_vs_boolean": {
+      "A": 2.2204460492503126e-16,
+      "B": 2.2204460492503126e-16
+     }
+    },
+    "wall_s": 2.667459800024517
+   }
+  ],
+  "finest": {
+   "R_rel_error": 0.00039462325782491255,
+   "worst_via_rel_error": 7.561085765717042e-05,
+   "box_rel_error": 0.000389509930057097
+  },
+  "verdict": "PASS"
+ },
+ "wall_s": 27.201060800027335,
+ "verdicts": {
+  "P1": "PASS",
+  "P2": "PASS",
+  "P3": "PASS",
+  "P4a": "PASS",
+  "P4b": "PASS",
+  "P4c_supplementary": "PASS"
+ }
+}
