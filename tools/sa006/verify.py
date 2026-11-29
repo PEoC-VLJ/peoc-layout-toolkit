@@ -27,6 +27,7 @@ from klayout_power_switch_extractor.optimisation.workflow import GROUPS  # noqa:
 RESULTS = ROOT / 'Examples/sa006_results'
 ALIASES = {}            # bench -> {finalist: finalist with the identical geometry}
 STAGE = dict(R1=1, R2=2, Eref2=2, Elow2=2)
+TIMEOUT_S = 3600      # coupled (sparse) NG200 netlists need minutes under load; SA-005 used 3600 s
 
 
 def finalists(bench):
@@ -95,7 +96,7 @@ def run_point(gds, struct, *, backend='partitioned', h=0.15, currents_a=(), vgs=
     struct, _cand, desc = struct                       # (source structure, candidate, EM description)
     for i_t in currents_a:
         t = time.time()
-        c = x.solve_fixed_current(i_t, vgs, vbs, keep_fields=True)
+        c = x.solve_fixed_current(i_t, vgs, vbs, keep_fields=True, timeout_s=TIMEOUT_S)
         pm = point_metrics(c, i_t)
         pm['I_target_a'] = i_t; pm['solve_s'] = time.time() - t
         if c.get('status') == 'OK':
@@ -110,7 +111,7 @@ def run_point(gds, struct, *, backend='partitioned', h=0.15, currents_a=(), vgs=
             del c['_field']
         out['points'].append(pm)
     for v in fixed_vds:
-        p = x.solve(v, vgs, vbs)
+        p = x.solve(v, vgs, vbs, timeout_s=TIMEOUT_S)
         i_d = (p.get('external') or {}).get('currents_into_network_a', {}).get('D')
         pm = point_metrics(p, i_d or 1.0)
         pm['VDS_fixed_v'] = v
@@ -188,7 +189,7 @@ def step_coupled(bench, tags=('uniform', 'taper_SA005', 'R1', 'R2', 'Elow2')):
     i_ref, i_low = currents(bench)
     out = (load(f'verify_coupled_{bench}.json') or {}).get('results', {})      # resumable: completed layouts are kept
     for tag, gds, st, _ in layouts(bench):
-        if tag not in tags or tag in out:
+        if tag not in tags or (tag in out and all(out[tag].get('comparison') or [None])):
             continue
         a = run_point(gds, st, backend='partitioned', currents_a=(i_ref, i_low), tag=f'{bench}_{tag}_part')
         b = run_point(gds, st, backend='sparse', currents_a=(i_ref, i_low), tag=f'{bench}_{tag}_sparse')
