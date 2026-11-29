@@ -21,7 +21,7 @@ DUTS = ['SG13_nmosXm1Y3/SG13_nmos~W05u0_L0u13_S542_1~dc_idvd~300K.mdm', 'SG13_nm
 
 def header(text):
     h = text.split('END_HEADER')[0]
-    inputs = re.findall(r'^\s+(\w+)\s+([VI])\s+(\w+)\s+(\w+)\s+(SMU\d)\s+(\S+)\s+(\w+)', h, re.M)
+    inputs = re.findall(r'^\s+(\w+)\s+([VI])\s+(\w+)\s+(\w+)\s+(SMU\d)\s+(\S+)\s+(\w+)', h.split('ICCAP_INPUTS')[1].split('ICCAP_OUTPUTS')[0], re.M)
     vals = dict(re.findall(r'^\s+([\w.]+)\s+"([^"]*)"', h, re.M))
     return dict(inputs=[dict(name=a, forced=b, terminal=c, reference=d, instrument=e, compliance=f, sweep=g) for a, b, c, d, e, f, g in inputs],
                 outputs=re.findall(r'^\s+(\w+)\s+I\s+(\w+)\s+\w+\s+(SMU\d)', h.split('ICCAP_OUTPUTS')[1].split('ICCAP_VALUES')[0], re.M),
