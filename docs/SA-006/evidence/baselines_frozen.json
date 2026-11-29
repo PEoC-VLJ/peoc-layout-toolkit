@@ -1,0 +1,722 @@
+{
+ "case": "baseline freeze and reproduction",
+ "benchmarks": {
+  "PS_NG50": {
+   "uniform": {
+    "gds": "Examples/sa005_benchmarks/PS_NG50.gds",
+    "gds_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+    "sa005": {
+     "bias": {
+      "VDS_v": 0.10024414372581633,
+      "VGS_v": 1.2,
+      "VBS_v": 0.0,
+      "VS_v": 0.0,
+      "reference": "external source = 0 V",
+      "ID_target_a": 0.03
+     },
+     "R_DS_on_ohm": 3.3414714575706186,
+     "power": {
+      "P_external_w": 0.003007332477485729,
+      "P_devices_w": 0.0024496532465641276,
+      "P_metals_w": 0.00031536949906821755,
+      "P_vias_w": 0.00024230959667234019,
+      "P_metal_by_layer_w": {
+       "8/0": 7.177403867205319e-06,
+       "10/0": 2.8736101645684176e-05,
+       "30/0": 0.00027945599355532803
+      },
+      "balance_relative": 4.4950481826723274e-08
+     },
+     "current_setpoint": {
+      "target_a": 0.03,
+      "achieved_a": 0.029999999999610283,
+      "relative_error": 1.2990534573968187e-11,
+      "external_vds_v": 0.10024414372581633,
+      "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+     },
+     "em_max_by_layer": {
+      "Metal1": 1.92344035884085,
+      "Metal2": 1.6119281911618595,
+      "Metal3": 2.0435214988340333,
+      "Via1": 0.6215495810989526,
+      "Via2": 0.8568793116621722
+     },
+     "em_status": "FAIL",
+     "em_identified_sections": 3494,
+     "generation": {
+      "profile": "uniform",
+      "header_um": 5.0,
+      "hmin_um": 1.0,
+      "metal_area_um2": {
+       "Metal1": 96.3416,
+       "Metal2": 349.11899999999997,
+       "Metal3": 656.5899999999999
+      },
+      "header_D_um2": 155.0,
+      "header_S_um2": 155.0,
+      "via1_S": 150,
+      "via1_D": 125,
+      "via2_S": 150,
+      "via2_D": 150,
+      "m3_stripe_w_um": 2.74
+     }
+    },
+    "frozen": {
+     "I_ref_a": 0.03,
+     "I_low_a": 0.00375,
+     "metal3_area_by_net_um2": {
+      "D": 328.29499999999996,
+      "S": 328.29499999999996
+     },
+     "header_area_by_net_um2": {
+      "D": 155.0,
+      "S": 155.0
+     },
+     "header_steps": {
+      "S": [
+       [
+        0.0,
+        31.0,
+        5.0
+       ]
+      ],
+      "D": [
+       [
+        0.0,
+        31.0,
+        5.0
+       ]
+      ]
+     },
+     "via2": 300
+    },
+    "sa006": {
+     "R_DS_on_ohm": 3.3414714575706186,
+     "V_DS_v": 0.10024414372581633,
+     "P_all_w": 0.003007332477485729,
+     "P_metal_by_layer_w": {
+      "8/0": 7.177403867205319e-06,
+      "10/0": 2.8736101645684176e-05,
+      "30/0": 0.00027945599355532803
+     },
+     "P_vias_w": 0.00024230959667234019,
+     "P_devices_w": 0.0024496532465641276,
+     "em_status": "EM_FAIL",
+     "em_max_by_layer": {
+      "Metal3": 2.043521498831342,
+      "Metal1": 1.92344035884085,
+      "Metal2": 1.6119281911618595,
+      "Via1": 0.6215495810989526,
+      "Via2": 0.8568793116621722
+     },
+     "em_coverage": {
+      "metal3_required": 20,
+      "metal3_evaluable": 20,
+      "unknown_required": 0,
+      "other_layer_unresolved_excluded": 1614,
+      "junction_regions": 12
+     }
+    },
+    "reproduction": {
+     "R_relative": 0.0,
+     "P_all_relative": 0.0,
+     "layer_power_relative": {
+      "8/0": 0.0,
+      "10/0": 0.0,
+      "30/0": 0.0
+     },
+     "vias_relative": 0.0,
+     "devices_relative": 0.0,
+     "em_metal3_sa005_vs_sa006": [
+      2.0435214988340333,
+      2.043521498831342
+     ],
+     "note": "EM: SA-005 = generic straight-piece screening; SA-006 = topology-aware Metal3 scope (same Metal1/Metal2/via checks)"
+    }
+   },
+   "taper_SA005": {
+    "gds": "Examples/sa005_benchmarks/PS_NG50_TAPER.gds",
+    "gds_sha256": "7f78c4eab68927d2a04155d3224c1465939c5af7196891eb2a6ac6aa5fe18b7d",
+    "sa005": {
+     "bias": {
+      "VDS_v": 0.09831028713855584,
+      "VGS_v": 1.2,
+      "VBS_v": 0.0,
+      "VS_v": 0.0,
+      "reference": "external source = 0 V",
+      "ID_target_a": 0.03
+     },
+     "R_DS_on_ohm": 3.2770095713101863,
+     "power": {
+      "P_external_w": 0.0029493168234400796,
+      "P_devices_w": 0.002445867464480409,
+      "P_metals_w": 0.00026483097842763505,
+      "P_vias_w": 0.00023861824249836548,
+      "P_metal_by_layer_w": {
+       "8/0": 7.1773037487601955e-06,
+       "10/0": 2.4663473196516328e-05,
+       "30/0": 0.00023299020148235852
+      },
+      "balance_relative": 4.680191320936648e-08
+     },
+     "current_setpoint": {
+      "target_a": 0.03,
+      "achieved_a": 0.02999999999977121,
+      "relative_error": 7.626306993320972e-12,
+      "external_vds_v": 0.09831028713855584,
+      "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+     },
+     "em_max_by_layer": {
+      "Metal1": 1.9200820519591135,
+      "Metal2": 1.4830757022630934,
+      "Metal3": 8.091115242155133e-12,
+      "Via1": 0.6204651517629169,
+      "Via2": 0.7783540285467927
+     },
+     "em_status": "FAIL",
+     "em_identified_sections": 3207,
+     "generation": {
+      "profile": "taper",
+      "header_um": 5.0,
+      "hmin_um": 1.0,
+      "metal_area_um2": {
+       "Metal1": 96.3416,
+       "Metal2": 349.11899999999997,
+       "Metal3": 656.5899999999999
+      },
+      "header_D_um2": 154.9999999999999,
+      "header_S_um2": 155.00000000000006,
+      "via1_S": 150,
+      "via1_D": 125,
+      "via2_S": 150,
+      "via2_D": 150,
+      "m3_stripe_w_um": 2.74
+     }
+    },
+    "frozen": {
+     "I_ref_a": 0.03,
+     "I_low_a": 0.00375,
+     "metal3_area_by_net_um2": {
+      "D": 328.29499999999996,
+      "S": 328.29499999999996
+     },
+     "header_area_by_net_um2": {
+      "D": 155.0,
+      "S": 155.0
+     },
+     "header_steps": {
+      "S": [
+       [
+        0.0,
+        3.1,
+        8.6
+       ],
+       [
+        3.1,
+        6.2,
+        7.8
+       ],
+       [
+        6.2,
+        9.3,
+        7.0
+       ],
+       [
+        9.3,
+        12.4,
+        6.2
+       ],
+       [
+        12.4,
+        15.5,
+        5.4
+       ],
+       [
+        15.5,
+        18.6,
+        4.6000000000000005
+       ],
+       [
+        18.6,
+        21.7,
+        3.8000000000000003
+       ],
+       [
+        21.7,
+        24.8,
+        3.0
+       ],
+       [
+        24.8,
+        27.900000000000002,
+        2.2
+       ],
+       [
+        27.900000000000002,
+        31.0,
+        1.4000000000000001
+       ]
+      ],
+      "D": [
+       [
+        0.0,
+        3.1,
+        1.4000000000000001
+       ],
+       [
+        3.1,
+        6.2,
+        2.2
+       ],
+       [
+        6.2,
+        9.3,
+        3.0
+       ],
+       [
+        9.3,
+        12.4,
+        3.8000000000000003
+       ],
+       [
+        12.4,
+        15.5,
+        4.6000000000000005
+       ],
+       [
+        15.5,
+        18.6,
+        5.4
+       ],
+       [
+        18.6,
+        21.7,
+        6.2
+       ],
+       [
+        21.7,
+        24.8,
+        7.0
+       ],
+       [
+        24.8,
+        27.900000000000002,
+        7.8
+       ],
+       [
+        27.900000000000002,
+        31.0,
+        8.6
+       ]
+      ]
+     },
+     "via2": 300
+    },
+    "sa006": {
+     "R_DS_on_ohm": 3.2770095713101863,
+     "V_DS_v": 0.09831028713855584,
+     "P_all_w": 0.0029493168234400796,
+     "P_metal_by_layer_w": {
+      "8/0": 7.1773037487601955e-06,
+      "10/0": 2.4663473196516328e-05,
+      "30/0": 0.00023299020148235852
+     },
+     "P_vias_w": 0.00023861824249836548,
+     "P_devices_w": 0.002445867464480409,
+     "em_status": "EM_FAIL",
+     "em_max_by_layer": {
+      "Metal3": 1.5918750641966533,
+      "Metal1": 1.9200820519591135,
+      "Metal2": 1.4830757022630934,
+      "Via1": 0.6204651517629169,
+      "Via2": 0.7783540285467927
+     },
+     "em_coverage": {
+      "metal3_required": 48,
+      "metal3_evaluable": 48,
+      "unknown_required": 0,
+      "other_layer_unresolved_excluded": 1614,
+      "junction_regions": 12
+     }
+    },
+    "reproduction": {
+     "R_relative": 0.0,
+     "P_all_relative": 0.0,
+     "layer_power_relative": {
+      "8/0": 0.0,
+      "10/0": 0.0,
+      "30/0": 0.0
+     },
+     "vias_relative": 0.0,
+     "devices_relative": 0.0,
+     "em_metal3_sa005_vs_sa006": [
+      8.091115242155133e-12,
+      1.5918750641966533
+     ],
+     "note": "EM: SA-005 = generic straight-piece screening; SA-006 = topology-aware Metal3 scope (same Metal1/Metal2/via checks)"
+    }
+   }
+  },
+  "PS_NG200": {
+   "uniform": {
+    "gds": "Examples/sa005_benchmarks/PS_NG200.gds",
+    "gds_sha256": "4a202506113d9b62236938776d57750e76bb9534e88a7bab46300b3dfca70a07",
+    "sa005": {
+     "bias": {
+      "VDS_v": 0.13986351410884246,
+      "VGS_v": 1.2,
+      "VBS_v": 0.0,
+      "VS_v": 0.0,
+      "reference": "external source = 0 V",
+      "ID_target_a": 0.12
+     },
+     "R_DS_on_ohm": 1.1655292842427112,
+     "power": {
+      "P_external_w": 0.016783650969825786,
+      "P_devices_w": 0.01012644512056167,
+      "P_metals_w": 0.005567104781146774,
+      "P_vias_w": 0.0010901008932902355,
+      "P_metal_by_layer_w": {
+       "8/0": 2.872685482968246e-05,
+       "10/0": 0.00028298751699704354,
+       "30/0": 0.005255390409320048
+      },
+      "balance_relative": 1.0416512352772975e-08
+     },
+     "current_setpoint": {
+      "target_a": 0.12,
+      "achieved_a": 0.1199999999997573,
+      "relative_error": 2.0224562765254936e-12,
+      "external_vds_v": 0.13986351410884246,
+      "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+     },
+     "em_max_by_layer": {
+      "Metal1": 2.015349305840433,
+      "Metal2": 3.3158032773408244,
+      "Metal3": 8.650807005490204,
+      "Via1": 0.6512360348457353,
+      "Via2": 1.7048922628493504
+     },
+     "em_status": "FAIL",
+     "em_identified_sections": 13464,
+     "generation": {
+      "profile": "uniform",
+      "header_um": 5.0,
+      "hmin_um": 1.0,
+      "metal_area_um2": {
+       "Metal1": 407.3264,
+       "Metal2": 785.514,
+       "Metal3": 1314.1899999999998
+      },
+      "header_D_um2": 155.0,
+      "header_S_um2": 155.0,
+      "via1_S": 600,
+      "via1_D": 500,
+      "via2_S": 600,
+      "via2_D": 600,
+      "m3_stripe_w_um": 2.74
+     }
+    },
+    "frozen": {
+     "I_ref_a": 0.12,
+     "I_low_a": 0.015,
+     "metal3_area_by_net_um2": {
+      "D": 657.0949999999999,
+      "S": 657.0949999999999
+     },
+     "header_area_by_net_um2": {
+      "D": 155.0,
+      "S": 155.0
+     },
+     "header_steps": {
+      "S": [
+       [
+        0.0,
+        31.0,
+        5.0
+       ]
+      ],
+      "D": [
+       [
+        0.0,
+        31.0,
+        5.0
+       ]
+      ]
+     },
+     "via2": 1200
+    },
+    "sa006": {
+     "R_DS_on_ohm": 1.1655292842427112,
+     "V_DS_v": 0.13986351410884246,
+     "P_all_w": 0.016783650969825786,
+     "P_metal_by_layer_w": {
+      "8/0": 2.872685482968246e-05,
+      "10/0": 0.00028298751699704354,
+      "30/0": 0.005255390409320048
+     },
+     "P_vias_w": 0.0010901008932902355,
+     "P_devices_w": 0.01012644512056167,
+     "em_status": "EM_FAIL",
+     "em_max_by_layer": {
+      "Metal3": 8.650807005490122,
+      "Metal1": 2.015349305840433,
+      "Metal2": 3.3158032773408244,
+      "Via1": 0.6512360348457353,
+      "Via2": 1.7048922628493504
+     },
+     "em_coverage": {
+      "metal3_required": 50,
+      "metal3_evaluable": 50,
+      "unknown_required": 0,
+      "other_layer_unresolved_excluded": 6456,
+      "junction_regions": 12
+     }
+    },
+    "reproduction": {
+     "R_relative": 0.0,
+     "P_all_relative": 0.0,
+     "layer_power_relative": {
+      "8/0": 0.0,
+      "10/0": 0.0,
+      "30/0": 0.0
+     },
+     "vias_relative": 0.0,
+     "devices_relative": 0.0,
+     "em_metal3_sa005_vs_sa006": [
+      8.650807005490204,
+      8.650807005490122
+     ],
+     "note": "EM: SA-005 = generic straight-piece screening; SA-006 = topology-aware Metal3 scope (same Metal1/Metal2/via checks)"
+    }
+   },
+   "taper_SA005": {
+    "gds": "Examples/sa005_benchmarks/PS_NG200_TAPER.gds",
+    "gds_sha256": "761235d1b4de731c7033940c74d7d651a207c2429ba91d1104fcdb58eb371607",
+    "sa005": {
+     "bias": {
+      "VDS_v": 0.13301028877001342,
+      "VGS_v": 1.2,
+      "VBS_v": 0.0,
+      "VS_v": 0.0,
+      "reference": "external source = 0 V",
+      "ID_target_a": 0.12
+     },
+     "R_DS_on_ohm": 1.1084190730853958,
+     "power": {
+      "P_external_w": 0.015961264491918238,
+      "P_devices_w": 0.010067983371773996,
+      "P_metals_w": 0.004848731483857053,
+      "P_vias_w": 0.0010445494689989565,
+      "P_metal_by_layer_w": {
+       "8/0": 2.8725569706910096e-05,
+       "10/0": 0.00023634550219567933,
+       "30/0": 0.004583660411954463
+      },
+      "balance_relative": 1.0480888400970677e-08
+     },
+     "current_setpoint": {
+      "target_a": 0.12,
+      "achieved_a": 0.11999999999978883,
+      "relative_error": 1.7597034940308731e-12,
+      "external_vds_v": 0.13301028877001342,
+      "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+     },
+     "em_max_by_layer": {
+      "Metal1": 2.005846271403014,
+      "Metal2": 2.975090472503544,
+      "Metal3": 7.781875690938616,
+      "Via1": 0.6481675844313269,
+      "Via2": 1.476321218520851
+     },
+     "em_status": "FAIL",
+     "em_identified_sections": 13218,
+     "generation": {
+      "profile": "taper",
+      "header_um": 5.0,
+      "hmin_um": 1.0,
+      "metal_area_um2": {
+       "Metal1": 407.3264,
+       "Metal2": 785.514,
+       "Metal3": 1314.1899999999998
+      },
+      "header_D_um2": 155.00000000000023,
+      "header_S_um2": 155.00000000000006,
+      "via1_S": 600,
+      "via1_D": 500,
+      "via2_S": 600,
+      "via2_D": 600,
+      "m3_stripe_w_um": 2.74
+     }
+    },
+    "frozen": {
+     "I_ref_a": 0.12,
+     "I_low_a": 0.015,
+     "metal3_area_by_net_um2": {
+      "D": 657.0949999999999,
+      "S": 657.0949999999999
+     },
+     "header_area_by_net_um2": {
+      "D": 155.0,
+      "S": 155.0
+     },
+     "header_steps": {
+      "S": [
+       [
+        0.0,
+        3.1,
+        8.6
+       ],
+       [
+        3.1,
+        6.2,
+        7.8
+       ],
+       [
+        6.2,
+        9.3,
+        7.0
+       ],
+       [
+        9.3,
+        12.4,
+        6.2
+       ],
+       [
+        12.4,
+        15.5,
+        5.4
+       ],
+       [
+        15.5,
+        18.6,
+        4.6000000000000005
+       ],
+       [
+        18.6,
+        21.7,
+        3.8000000000000003
+       ],
+       [
+        21.7,
+        24.8,
+        3.0
+       ],
+       [
+        24.8,
+        27.900000000000002,
+        2.2
+       ],
+       [
+        27.900000000000002,
+        31.0,
+        1.4000000000000001
+       ]
+      ],
+      "D": [
+       [
+        0.0,
+        3.1,
+        1.4000000000000001
+       ],
+       [
+        3.1,
+        6.2,
+        2.2
+       ],
+       [
+        6.2,
+        9.3,
+        3.0
+       ],
+       [
+        9.3,
+        12.4,
+        3.8000000000000003
+       ],
+       [
+        12.4,
+        15.5,
+        4.6000000000000005
+       ],
+       [
+        15.5,
+        18.6,
+        5.4
+       ],
+       [
+        18.6,
+        21.7,
+        6.2
+       ],
+       [
+        21.7,
+        24.8,
+        7.0
+       ],
+       [
+        24.8,
+        27.900000000000002,
+        7.8
+       ],
+       [
+        27.900000000000002,
+        31.0,
+        8.6
+       ]
+      ]
+     },
+     "via2": 1200
+    },
+    "sa006": {
+     "R_DS_on_ohm": 1.1084190730853958,
+     "V_DS_v": 0.13301028877001342,
+     "P_all_w": 0.015961264491918238,
+     "P_metal_by_layer_w": {
+      "8/0": 2.8725569706910096e-05,
+      "10/0": 0.00023634550219567933,
+      "30/0": 0.004583660411954463
+     },
+     "P_vias_w": 0.0010445494689989565,
+     "P_devices_w": 0.010067983371773996,
+     "em_status": "EM_FAIL",
+     "em_max_by_layer": {
+      "Metal3": 7.781875690938582,
+      "Metal1": 2.005846271403014,
+      "Metal2": 2.975090472503544,
+      "Via1": 0.6481675844313269,
+      "Via2": 1.476321218520851
+     },
+     "em_coverage": {
+      "metal3_required": 78,
+      "metal3_evaluable": 78,
+      "unknown_required": 0,
+      "other_layer_unresolved_excluded": 6456,
+      "junction_regions": 12
+     }
+    },
+    "reproduction": {
+     "R_relative": 0.0,
+     "P_all_relative": 0.0,
+     "layer_power_relative": {
+      "8/0": 0.0,
+      "10/0": 0.0,
+      "30/0": 0.0
+     },
+     "vias_relative": 0.0,
+     "devices_relative": 0.0,
+     "em_metal3_sa005_vs_sa006": [
+      7.781875690938616,
+      7.781875690938582
+     ],
+     "note": "EM: SA-005 = generic straight-piece screening; SA-006 = topology-aware Metal3 scope (same Metal1/Metal2/via checks)"
+    }
+   }
+  }
+ },
+ "sa005_test_c_region_archive": [
+  "docs/SA-005/evidence/test_c_g_backends_PS_NG10.json",
+  "docs/SA-005/evidence/test_c_g_backends_PS_NG50.json",
+  "docs/SA-005/evidence/test_c_g_backends_PS_NG200.json"
+ ]
+}

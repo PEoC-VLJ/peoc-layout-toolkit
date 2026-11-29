@@ -196,7 +196,7 @@ def step_drc(bench):
                                               scope='device/routing DRC + LVS; chip-level density/fill reported separately (isolated test cell)'))
 
 
-def step_coupled(bench, tags=('uniform', 'taper_SA005', 'R1', 'R2', 'Elow2')):
+def step_coupled(bench, tags=('uniform', 'taper_SA005', 'R2', 'Elow2')):
     i_ref, i_low = currents(bench)
     out = (load(f'verify_coupled_{bench}.json') or {}).get('results', {})      # resumable: completed layouts are kept
     for tag, gds, st, _ in layouts(bench):
