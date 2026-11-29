@@ -25,6 +25,7 @@ from klayout_power_switch_extractor.optimisation.search import MetalSpace  # noq
 from klayout_power_switch_extractor.optimisation.workflow import GROUPS  # noqa: E402
 
 RESULTS = ROOT / 'Examples/sa006_results'
+ALIASES = {}            # bench -> {finalist: finalist with the identical geometry}
 STAGE = dict(R1=1, R2=2, Eref2=2, Elow2=2)
 
 
@@ -60,7 +61,13 @@ def layouts(bench):
     tp = BENCH / f'{bench}_TAPER.gds'
     if tp.is_file():
         out.append(('taper_SA005', tp, provenance.load(tp), None))
+    seen = {}
     for prob, f in finalists(bench).items():
+        key = tuple(round(x, 6) for x in (list(f['vec']) + [0.0] * (7 - len(f['vec']))))
+        if key in seen:                                   # identical geometry: evaluated once, alias recorded
+            ALIASES.setdefault(bench, {})[prob] = seen[key]
+            continue
+        seen[key] = prob
         p = RESULTS / f'{bench}_{prob}.gds'
         if not p.is_file():
             materialise(bench, prob, f['vec'], f['stage'], s)
@@ -150,20 +157,23 @@ def step_gds(bench):
                           header_steps=cand.header_steps, extension_boxes=cand.ext_boxes, metal3_area_source_um2=s.metal3_area_by_net,
                           via2_count=s.n_via2, active_area_um2=_active_area(bench),
                           note='active area, footprint, vias and every non-Metal3 layer identical to the source (invariants XOR)')
-    return save(f'finalists_{bench}.json', dict(benchmark=bench, source_sha256=s.gds_sha256, finalists=rows,
+    layouts(bench)
+    return save(f'finalists_{bench}.json', dict(benchmark=bench, source_sha256=s.gds_sha256, finalists=rows, aliases=ALIASES.get(bench, {}),
                                                 source_sha256_after=sha256(BENCH / f'{bench}.gds')))
 
 
 def step_drc(bench):
     sys.path.insert(0, str(ROOT / 'tools/sa003'))
     from drc_lvs import run_drc, run_lvs
-    cdl = BENCH / f'{bench}.cdl'
+    import klayout.db as kdb
     out = {}
     for tag, gds, _, _ in layouts(bench):
+        ly = kdb.Layout(); ly.read(str(gds)); cell = ly.top_cell().name
+        cdl = BENCH / f'{cell}.cdl'                       # generated files keep the source top cell (and its CDL)
         wd = (RAW / 'drc' / f'{bench}_{tag}').resolve()
-        t0 = time.time(); d = run_drc(Path(gds).resolve(), bench, wd / 'drc'); t1 = time.time()
-        l = run_lvs(Path(gds).resolve(), cdl.resolve(), bench, wd / 'lvs'); t2 = time.time()
-        out[tag] = dict(gds=str(Path(gds).relative_to(ROOT)), gds_sha256=sha256(gds), device_and_routing_violations=d['device_and_routing_violations'],
+        t0 = time.time(); d = run_drc(Path(gds).resolve(), cell, wd / 'drc'); t1 = time.time()
+        l = run_lvs(Path(gds).resolve(), cdl.resolve(), cell, wd / 'lvs'); t2 = time.time()
+        out[tag] = dict(gds=str(Path(gds).relative_to(ROOT)), gds_sha256=sha256(gds), cell=cell, cdl=cdl.name, device_and_routing_violations=d['device_and_routing_violations'],
                         clean_device_and_routing=d['clean_device_and_routing'], chip_level_density_fill_violations=d['chip_level_density_fill_violations'],
                         rules_checked={k: d[k]['rules_checked'] for k in ('main', 'density', 'antenna')}, lvs_match=l['match'],
                         wall_s=dict(drc=t1 - t0, lvs=t2 - t1))
@@ -172,7 +182,7 @@ def step_drc(bench):
                                               scope='device/routing DRC + LVS; chip-level density/fill reported separately (isolated test cell)'))
 
 
-def step_coupled(bench, tags=('uniform', 'R2', 'Elow2')):
+def step_coupled(bench, tags=('uniform', 'taper_SA005', 'R1', 'R2', 'Elow2')):
     i_ref, i_low = currents(bench)
     out = {}
     for tag, gds, st, _ in layouts(bench):

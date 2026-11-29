@@ -1,0 +1,4764 @@
+{
+ "config": {
+  "gds": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa005_benchmarks\\PS_NG200.gds",
+  "workdir": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa006\\PS_NG200\\R2",
+  "stage": 2,
+  "problem": "R",
+  "point": 0,
+  "currents_a": [
+   0.12,
+   0.015
+  ],
+  "budget": 30,
+  "cache_dir": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa006\\PS_NG200\\cache",
+  "label": "PS_NG200_R2",
+  "extra_starts": [
+   [
+    "best_R1",
+    [
+     9.0,
+     6.890000000000001,
+     3.095,
+     1.014561452090814,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    "PS_NG50_best_R1",
+    [
+     8.625,
+     6.715,
+     3.65,
+     1.0050000000000001,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  ],
+  "progress": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa006\\PS_NG200\\R2\\progress.json"
+ },
+ "result": {
+  "name": "PS_NG200_R2",
+  "termination": "BUDGET_EXHAUSTED",
+  "incumbent": {
+   "vec": [
+    8.16,
+    6.2700000000000005,
+    2.88,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1038817709258948,
+    "status": "OK"
+   },
+   "seq": 34
+  },
+  "best_valid": {
+   "vec": [
+    8.16,
+    6.2700000000000005,
+    2.88,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1038817709258948,
+    "status": "OK"
+   },
+   "geometry_hash": "3c5e78c95dfa349be22a261b39bd4c51995609ff3e7dd4742d495ac6781906fa"
+  },
+  "best_feasible": {
+   "vec": [
+    8.16,
+    6.2700000000000005,
+    2.88,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1038817709258948,
+    "status": "OK"
+   },
+   "geometry_hash": "3c5e78c95dfa349be22a261b39bd4c51995609ff3e7dd4742d495ac6781906fa"
+  },
+  "distinct_evaluations": 30,
+  "proposals": 50,
+  "budget": 30,
+  "wall_s": 4391.502671957016,
+  "rejected": 15,
+  "parameter_ranges": [
+   {
+    "name": "h1",
+    "min": 5.0,
+    "max": 9.0
+   },
+   {
+    "name": "h2",
+    "min": 5.0,
+    "max": 7.890000000000001
+   },
+   {
+    "name": "h3",
+    "min": 1.8800000000000001,
+    "max": 5.0
+   },
+   {
+    "name": "h4",
+    "min": 1.0050000000000001,
+    "max": 5.0
+   },
+   {
+    "name": "e_near",
+    "min": 0.0,
+    "max": 1.2
+   },
+   {
+    "name": "e_mid",
+    "min": 0.0,
+    "max": 0.8
+   },
+   {
+    "name": "e_far",
+    "min": 0.0,
+    "max": 0.0
+   }
+  ],
+  "variables": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "e_near",
+   "e_mid",
+   "e_far"
+  ],
+  "levels": [
+   [
+    1.0,
+    0.4
+   ],
+   [
+    0.5,
+    0.2
+   ],
+   [
+    0.25,
+    0.1
+   ],
+   [
+    0.125,
+    0.05
+   ]
+  ],
+  "classification": "OPTIMISED_LOCAL",
+  "cutset_bound": null,
+  "current_weighted": {
+   "q": [
+    0.03774068413551907,
+    0.014973099969763596,
+    0.003795061084796911,
+    0.00034938981545669736
+   ],
+   "info": {
+    "status": "OK",
+    "loss_over_rs": 0.007927167739772784
+   }
+  },
+  "family": {
+   "stations": 4,
+   "groups": [
+    "near",
+    "mid",
+    "far"
+   ],
+   "symmetric": true
+  },
+  "settings": {
+   "currents_a": [
+    0.12,
+    0.015
+   ],
+   "vgs_v": 1.2,
+   "vbs_v": 0.0,
+   "h_um": 0.15,
+   "mesh_size_by_layer": [],
+   "backend": "partitioned",
+   "segments": "contacts",
+   "corner": "mos_tt",
+   "temperature_c": 27.0,
+   "beol_temperature_model": "reference",
+   "em_pitch_um": 0.1,
+   "fixed_voltages_v": [],
+   "timeout_s": 3600.0,
+   "local_points": 0
+  },
+  "problem": {
+   "kind": "R",
+   "point": 0
+  },
+  "cache": {
+   "hits": 4,
+   "misses": 30,
+   "refused": 0
+  },
+  "structure": "PS_NG200",
+  "source_sha256_before": "4a202506113d9b62236938776d57750e76bb9534e88a7bab46300b3dfca70a07",
+  "source_sha256_after": "4a202506113d9b62236938776d57750e76bb9534e88a7bab46300b3dfca70a07",
+  "final": {
+   "vec": [
+    8.16,
+    6.2700000000000005,
+    2.88,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "geometry_hash": "3c5e78c95dfa349be22a261b39bd4c51995609ff3e7dd4742d495ac6781906fa",
+   "gds": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\validation\\sa006\\PS_NG200\\R2\\candidates\\3c5e78c95dfa349b.gds",
+   "design": {
+    "h": {
+     "S": [
+      8.16,
+      6.27,
+      2.88,
+      1.015
+     ],
+     "D": [
+      8.16,
+      6.27,
+      2.88,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "final"
+   }
+  }
+ },
+ "archive": [
+  {
+   "seq": 0,
+   "origin": "start:uniform",
+   "level": 0,
+   "requested": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 0.0011892318725585938,
+   "status": "OK",
+   "geometry_hash": "a0f185b7de32ce6bb4b15a0075e157ab04e7d2efb154e7a8a4c124025c29ddba",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1655292842427112,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "HIT",
+   "drawn": {
+    "h": {
+     "S": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+     ],
+     "D": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "start:uniform"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1655292842427112,
+      "P_DS_w": 0.01678362169302715,
+      "P_metal3_w": 0.005255390409320048,
+      "setpoint_relative_error": 2.0224562765254936e-12,
+      "kcl_max_relative": 1.0588840712960948e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 8.650807005490122,
+      "em_by_layer": {
+       "Metal3": 8.650807005490122,
+       "Metal1": 2.015349305840433,
+       "Metal2": 3.3158032773408244,
+       "Via1": 0.6512360348457353,
+       "Via2": 1.7048922628493504
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0909546326471564,
+      "P_DS_w": 0.0002454647923464818,
+      "P_metal3_w": 8.209796501399552e-05,
+      "setpoint_relative_error": 1.7754316535463963e-12,
+      "kcl_max_relative": 9.912387150030498e-09,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 1.0812586196826968,
+      "em_by_layer": {
+       "Metal3": 1.0812586196826968,
+       "Metal1": 0.25129819215538113,
+       "Metal2": 0.41416844146080795,
+       "Via1": 0.08121767676890483,
+       "Via2": 0.21300993140539945
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 135.6060767173767,
+    "mesh": {
+     "triangles": 1083416,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 0
+  },
+  {
+   "seq": 1,
+   "origin": "start:uniform",
+   "level": 0,
+   "requested": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 0.006941556930541992,
+   "status": "DUPLICATE_GEOMETRY",
+   "geometry_hash": "a0f185b7de32ce6bb4b15a0075e157ab04e7d2efb154e7a8a4c124025c29ddba",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1655292842427112,
+    "status": "OK"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 2,
+   "origin": "start:taper4",
+   "level": 0,
+   "requested": [
+    8.0,
+    6.0,
+    4.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 0.00817728042602539,
+   "status": "OK",
+   "geometry_hash": "22cfbc4bf2ca1726b5ff44339b4fab0c1bb7fec2cee61b0c04ac78b44b042e18",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.113192417181537,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "HIT",
+   "drawn": {
+    "h": {
+     "S": [
+      8.0,
+      6.0,
+      4.0,
+      2.0
+     ],
+     "D": [
+      8.0,
+      6.0,
+      4.0,
+      2.0
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "start:taper4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.113192417181537,
+      "P_DS_w": 0.016029970807400193,
+      "P_metal3_w": 0.004631527695624984,
+      "setpoint_relative_error": 4.348373513115197e-13,
+      "kcl_max_relative": 1.0136584137140993e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.858990315064415,
+      "em_by_layer": {
+       "Metal3": 7.858990315064415,
+       "Metal1": 2.0071758646277216,
+       "Metal2": 3.026753664858325,
+       "Via1": 0.6485970599219069,
+       "Via2": 1.4949037485902796
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0420123589617822,
+      "P_DS_w": 0.00023445278076700485,
+      "P_metal3_w": 7.235164417632934e-05,
+      "setpoint_relative_error": 1.2878587085651816e-12,
+      "kcl_max_relative": 9.490615848241203e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.9822764459931884,
+      "em_by_layer": {
+       "Metal3": 0.9822764459931884,
+       "Metal1": 0.2501807722763476,
+       "Metal2": 0.3781361886070677,
+       "Via1": 0.08085656100178217,
+       "Via2": 0.18673632430551176
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 133.49657154083252,
+    "mesh": {
+     "triangles": 1083502,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 0
+  },
+  {
+   "seq": 3,
+   "origin": "start:current_weighted",
+   "level": 0,
+   "requested": [
+    9.0,
+    6.641697612249159,
+    3.3437409356600245,
+    1.014561452090814,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 0.011675357818603516,
+   "status": "OK",
+   "geometry_hash": "4f41e5bede8ae447eee649638de8bea3ad2737fde80be7ad5835a54ef880d1a5",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1062817489014534,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "HIT",
+   "drawn": {
+    "h": {
+     "S": [
+      9.0,
+      6.64,
+      3.345,
+      1.015
+     ],
+     "D": [
+      9.0,
+      6.64,
+      3.345,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "start:current_weighted"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1062817489014534,
+      "P_DS_w": 0.015930457184161854,
+      "P_metal3_w": 0.004524111216161387,
+      "setpoint_relative_error": 5.985952474437303e-13,
+      "kcl_max_relative": 1.0098149503666576e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.743399179749631,
+      "em_by_layer": {
+       "Metal3": 7.743399179749631,
+       "Metal1": 2.0070448812189907,
+       "Metal2": 3.0117023374259713,
+       "Via1": 0.6485551258378699,
+       "Via2": 1.4601845244423441
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0355446978402523,
+      "P_DS_w": 0.0002329975570135993,
+      "P_metal3_w": 7.067303281528743e-05,
+      "setpoint_relative_error": 9.816221909394094e-13,
+      "kcl_max_relative": 9.450834331939915e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.967822977976907,
+      "em_by_layer": {
+       "Metal3": 0.967822977976907,
+       "Metal1": 0.25014592785614376,
+       "Metal2": 0.3762473585314,
+       "Via1": 0.08084531828826083,
+       "Via2": 0.18238489676336556
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 135.7359480857849,
+    "mesh": {
+     "triangles": 1083526,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 0
+  },
+  {
+   "seq": 4,
+   "origin": "start:best_R1",
+   "level": 0,
+   "requested": [
+    9.0,
+    6.890000000000001,
+    3.095,
+    1.014561452090814,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 0.015539884567260742,
+   "status": "OK",
+   "geometry_hash": "180060698f2e1511fdc969e87865c9c0ab1959cbe4d95d69d3eff8afab4d9803",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1061227421534252,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "HIT",
+   "drawn": {
+    "h": {
+     "S": [
+      9.0,
+      6.89,
+      3.095,
+      1.015
+     ],
+     "D": [
+      9.0,
+      6.89,
+      3.095,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "start:best_R1"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1061227421534252,
+      "P_DS_w": 0.015928167487103517,
+      "P_metal3_w": 0.004517407442736182,
+      "setpoint_relative_error": 2.956893988918334e-12,
+      "kcl_max_relative": 1.0076100856490777e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.736351391720217,
+      "em_by_layer": {
+       "Metal3": 7.736351391720217,
+       "Metal1": 2.007239721678413,
+       "Metal2": 3.017895121650223,
+       "Via1": 0.6486181022318962,
+       "Via2": 1.4573614926157574
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.035395672173644,
+      "P_DS_w": 0.00023296402623638904,
+      "P_metal3_w": 7.05682015120192e-05,
+      "setpoint_relative_error": 5.753730825119874e-12,
+      "kcl_max_relative": 9.430213482446654e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.9669414029929004,
+      "em_by_layer": {
+       "Metal3": 0.9669414029929004,
+       "Metal1": 0.2501692741371944,
+       "Metal2": 0.3770167109484904,
+       "Via1": 0.08085286547845083,
+       "Via2": 0.18202927770255875
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 133.11088109016418,
+    "mesh": {
+     "triangles": 1083528,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 0,
+   "accepted": true
+  },
+  {
+   "seq": 5,
+   "origin": "start:PS_NG50_best_R1",
+   "level": 0,
+   "requested": [
+    8.625,
+    6.715,
+    3.65,
+    1.0050000000000001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 0.019301176071166992,
+   "status": "OK",
+   "geometry_hash": "7cc920fe8d9ca20b62413997c9e88168457e51ad4632d6c934826cff4fb182fb",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1067609757958181,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.625,
+      6.715,
+      3.65,
+      1.01
+     ],
+     "D": [
+      8.625,
+      6.715,
+      3.65,
+      1.01
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "start:PS_NG50_best_R1"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1067609757958181,
+      "P_DS_w": 0.01593735805131964,
+      "P_metal3_w": 0.004538382462838974,
+      "setpoint_relative_error": 4.39648317751562e-12,
+      "kcl_max_relative": 1.0118814243785188e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.740464519427104,
+      "em_by_layer": {
+       "Metal3": 7.740464519427104,
+       "Metal1": 2.00654817710112,
+       "Metal2": 2.9845985149149143,
+       "Via1": 0.6483946011904527,
+       "Via2": 1.460924600059921
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0359935091737662,
+      "P_DS_w": 0.00023309853956400897,
+      "P_metal3_w": 7.089616838677053e-05,
+      "setpoint_relative_error": 1.8966310004013093e-13,
+      "kcl_max_relative": 9.475824593033606e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.9674567215757371,
+      "em_by_layer": {
+       "Metal3": 0.9674567215757371,
+       "Metal1": 0.2500837792887771,
+       "Metal2": 0.37286935245748515,
+       "Via1": 0.0808252299811204,
+       "Via2": 0.18248177407607344
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 120.18306183815002,
+    "mesh": {
+     "triangles": 1083534,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 1
+  },
+  {
+   "seq": 6,
+   "origin": "poll:h1+h2",
+   "level": 0,
+   "requested": [
+    10.0,
+    5.89,
+    3.095,
+    1.014561452090814,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 120.2315514087677,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 1 height 10.0000 um outside [1.0, 9.0] um",
+    "header D station 1 height 10.0000 um outside [1.0, 9.0] um"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 7,
+   "origin": "poll:h1-h2",
+   "level": 0,
+   "requested": [
+    8.0,
+    7.890000000000001,
+    3.095,
+    1.014561452090814,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 120.23415851593018,
+   "status": "OK",
+   "geometry_hash": "388bc8aa935393e9fbfd33e2cbef13f1730ecc1ec6dbfcd40a9e3fc131615b7a",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1101560466909741,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.0,
+      7.89,
+      3.095,
+      1.015
+     ],
+     "D": [
+      8.0,
+      7.89,
+      3.095,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h1-h2"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1101560466909741,
+      "P_DS_w": 0.01598624707237727,
+      "P_metal3_w": 0.004572384324283659,
+      "setpoint_relative_error": 8.520961713998076e-13,
+      "kcl_max_relative": 9.927443974340802e-09,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.767708342100456,
+      "em_by_layer": {
+       "Metal3": 7.767708342100456,
+       "Metal1": 2.007261987790406,
+       "Metal2": 2.9977468983989803,
+       "Via1": 0.6486251537773394,
+       "Via2": 1.4664693695374533
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0391699911691719,
+      "P_DS_w": 0.00023381324801222475,
+      "P_metal3_w": 7.142720842801651e-05,
+      "setpoint_relative_error": 1.7939353706234822e-12,
+      "kcl_max_relative": 9.289662470465802e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.970861007703389,
+      "em_by_layer": {
+       "Metal3": 0.970861007703389,
+       "Metal1": 0.250175540147238,
+       "Metal2": 0.374500646620857,
+       "Via1": 0.08085488886799753,
+       "Via2": 0.1831712687116567
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 131.32692790031433,
+    "mesh": {
+     "triangles": 1083318,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 2
+  },
+  {
+   "seq": 8,
+   "origin": "poll:h1+h3",
+   "level": 0,
+   "requested": [
+    10.0,
+    6.890000000000001,
+    2.095,
+    1.014561452090814,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 251.5922873020172,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 1 height 10.0000 um outside [1.0, 9.0] um",
+    "header D station 1 height 10.0000 um outside [1.0, 9.0] um"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 9,
+   "origin": "poll:h1-h3",
+   "level": 0,
+   "requested": [
+    8.0,
+    6.890000000000001,
+    4.095,
+    1.014561452090814,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 251.5955150127411,
+   "status": "OK",
+   "geometry_hash": "9dada0483a0a69ccce118c4d1da67036dc8cdaba60d25497a3fc1f66283f731b",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1089978414630093,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.0,
+      6.89,
+      4.095,
+      1.015
+     ],
+     "D": [
+      8.0,
+      6.89,
+      4.095,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h1-h3"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1089978414630093,
+      "P_DS_w": 0.01596956891715758,
+      "P_metal3_w": 0.004576511967260075,
+      "setpoint_relative_error": 2.8255175976710234e-12,
+      "kcl_max_relative": 1.0075437352002909e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.757390988705451,
+      "em_by_layer": {
+       "Metal3": 7.757390988705451,
+       "Metal1": 2.0061093961703422,
+       "Metal2": 2.9537069256340662,
+       "Via1": 0.6482527248093889,
+       "Via2": 1.4673835349659472
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0380871169221786,
+      "P_DS_w": 0.00023356960130860955,
+      "P_metal3_w": 7.149208945949522e-05,
+      "setpoint_relative_error": 2.39623136148263e-12,
+      "kcl_max_relative": 9.425757945572164e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.9695733369902482,
+      "em_by_layer": {
+       "Metal3": 0.9695733369902482,
+       "Metal1": 0.2500311508796787,
+       "Metal2": 0.36901851252648143,
+       "Via1": 0.08080821724850835,
+       "Via2": 0.18329549863245495
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 117.30792093276978,
+    "mesh": {
+     "triangles": 1083528,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 3
+  },
+  {
+   "seq": 10,
+   "origin": "poll:h1+h4",
+   "level": 0,
+   "requested": [
+    10.0,
+    6.890000000000001,
+    3.095,
+    0.015,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 368.9199674129486,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 1 height 10.0000 um outside [1.0, 9.0] um",
+    "header S station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)",
+    "header D station 1 height 10.0000 um outside [1.0, 9.0] um",
+    "header D station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 11,
+   "origin": "poll:h1-h4",
+   "level": 0,
+   "requested": [
+    8.0,
+    6.890000000000001,
+    3.095,
+    2.015,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 368.9212222099304,
+   "status": "OK",
+   "geometry_hash": "532407a1fbae6b5c5ee6cc24fcfc58a7d03c9046f56e69129d0d0a43f498513d",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1120905311180163,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.0,
+      6.89,
+      3.095,
+      2.015
+     ],
+     "D": [
+      8.0,
+      6.89,
+      3.095,
+      2.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h1-h4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1120905311180163,
+      "P_DS_w": 0.016014103648071577,
+      "P_metal3_w": 0.004605361719952236,
+      "setpoint_relative_error": 8.696747026230394e-13,
+      "kcl_max_relative": 1.0196253431393698e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.821243509201093,
+      "em_by_layer": {
+       "Metal3": 7.821243509201093,
+       "Metal1": 2.0075553414505136,
+       "Metal2": 3.0322384822272914,
+       "Via1": 0.6487197675352981,
+       "Via2": 1.482065582126113
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0409807106511941,
+      "P_DS_w": 0.00023422065989754233,
+      "P_metal3_w": 7.194257091092961e-05,
+      "setpoint_relative_error": 2.18528898680385e-12,
+      "kcl_max_relative": 9.546113727817933e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.977555945531813,
+      "em_by_layer": {
+       "Metal3": 0.977555945531813,
+       "Metal1": 0.2502229626362136,
+       "Metal2": 0.37881048235254977,
+       "Via1": 0.08087020322232984,
+       "Via2": 0.18512301042742474
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 144.19601368904114,
+    "mesh": {
+     "triangles": 1083502,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 4
+  },
+  {
+   "seq": 12,
+   "origin": "poll:h2+h3",
+   "level": 0,
+   "requested": [
+    9.0,
+    7.890000000000001,
+    2.095,
+    1.014561452090814,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 513.1595871448517,
+   "status": "OK",
+   "geometry_hash": "a91c84c965710f55c3e1037dc55735ce5fef58802b6d6329407acc8c746092b3",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1090203373810774,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      9.0,
+      7.89,
+      2.095,
+      1.015
+     ],
+     "D": [
+      9.0,
+      7.89,
+      2.095,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h2+h3"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1090203373810774,
+      "P_DS_w": 0.01596989285843101,
+      "P_metal3_w": 0.004516147617214805,
+      "setpoint_relative_error": 4.492702506316467e-12,
+      "kcl_max_relative": 9.885693193941792e-09,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.77510727465222,
+      "em_by_layer": {
+       "Metal3": 7.77510727465222,
+       "Metal1": 2.0094913966295103,
+       "Metal2": 3.124848355196081,
+       "Via1": 0.6493456355684537,
+       "Via2": 1.461223492738953
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.038105456855228,
+      "P_DS_w": 0.0002335737277931986,
+      "P_metal3_w": 7.05477904815208e-05,
+      "setpoint_relative_error": 1.653307120837629e-12,
+      "kcl_max_relative": 9.252939517542983e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.9717827869553852,
+      "em_by_layer": {
+       "Metal3": 0.9717827869553852,
+       "Metal1": 0.2504533370578742,
+       "Metal2": 0.3899874829891934,
+       "Via1": 0.08094468282493233,
+       "Via2": 0.18249698124794386
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 125.277334690094,
+    "mesh": {
+     "triangles": 1083530,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 5
+  },
+  {
+   "seq": 13,
+   "origin": "poll:h2-h3",
+   "level": 0,
+   "requested": [
+    9.0,
+    5.89,
+    4.095,
+    1.014561452090814,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 638.465904712677,
+   "status": "OK",
+   "geometry_hash": "723a031e2ea1aead053ece168a1d4926e6e7a7fdc9d14422ec540a70bcb78095",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1088618349565698,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      9.0,
+      5.89,
+      4.095,
+      1.015
+     ],
+     "D": [
+      9.0,
+      5.89,
+      4.095,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h2-h3"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1088618349565698,
+      "P_DS_w": 0.01596761042339381,
+      "P_metal3_w": 0.004561388637783689,
+      "setpoint_relative_error": 6.013708050052932e-13,
+      "kcl_max_relative": 1.0080184178877553e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.8060831280476615,
+      "em_by_layer": {
+       "Metal3": 7.8060831280476615,
+       "Metal1": 2.0073142472670065,
+       "Metal2": 3.031504911910042,
+       "Via1": 0.6486420377570514,
+       "Via2": 1.4782812159475895
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0379593603839385,
+      "P_DS_w": 0.00023354085608594496,
+      "P_metal3_w": 7.125553788480685e-05,
+      "setpoint_relative_error": 9.446147567852374e-13,
+      "kcl_max_relative": 9.429142113124683e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.9756599288682669,
+      "em_by_layer": {
+       "Metal3": 0.9756599288682669,
+       "Metal1": 0.2501869314623736,
+       "Metal2": 0.3787231529411,
+       "Via1": 0.08085856610178264,
+       "Via2": 0.18465242705889828
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 143.6225106716156,
+    "mesh": {
+     "triangles": 1083526,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 6
+  },
+  {
+   "seq": 14,
+   "origin": "poll:h2+h4",
+   "level": 0,
+   "requested": [
+    9.0,
+    7.890000000000001,
+    3.095,
+    0.015,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 782.1169540882111,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)",
+    "header D station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 15,
+   "origin": "poll:h2-h4",
+   "level": 0,
+   "requested": [
+    9.0,
+    5.89,
+    3.095,
+    2.015,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 782.1188659667969,
+   "status": "OK",
+   "geometry_hash": "2214196066eeba935f1f7a07f715689b9eb4a04e540af2124fec6bc42094eab8",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1115758046712025,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      9.0,
+      5.89,
+      3.095,
+      2.015
+     ],
+     "D": [
+      9.0,
+      5.89,
+      3.095,
+      2.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h2-h4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1115758046712025,
+      "P_DS_w": 0.016006691587196007,
+      "P_metal3_w": 0.004586571065879487,
+      "setpoint_relative_error": 2.1649348980190553e-12,
+      "kcl_max_relative": 1.0075003440033648e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.862167636981817,
+      "em_by_layer": {
+       "Metal3": 7.862167636981817,
+       "Metal1": 2.008598066427766,
+       "Metal2": 3.1018575026045054,
+       "Via1": 0.6490567077159234,
+       "Via2": 1.4911624162978383
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.040498650695258,
+      "P_DS_w": 0.00023411219640741293,
+      "P_metal3_w": 7.164875202304116e-05,
+      "setpoint_relative_error": 2.09277040141842e-12,
+      "kcl_max_relative": 9.432201276702279e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.982671588029853,
+      "em_by_layer": {
+       "Metal3": 0.982671588029853,
+       "Metal1": 0.250357578014678,
+       "Metal2": 0.387495200161403,
+       "Via1": 0.08091371155251545,
+       "Via2": 0.186255736194392
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 137.20536947250366,
+    "mesh": {
+     "triangles": 1083500,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 7
+  },
+  {
+   "seq": 16,
+   "origin": "poll:h3+h4",
+   "level": 0,
+   "requested": [
+    9.0,
+    6.890000000000001,
+    4.095,
+    0.015,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 919.3530607223511,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)",
+    "header D station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 17,
+   "origin": "poll:h3-h4",
+   "level": 0,
+   "requested": [
+    9.0,
+    6.890000000000001,
+    2.095,
+    2.015,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_s": 919.3560111522675,
+   "status": "OK",
+   "geometry_hash": "5a7ea1c69f66900dde7a44fa8b9e52055a3ea4e7b8d3bcb7fddd7b746067ad24",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.112278917767303,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      9.0,
+      6.89,
+      2.095,
+      2.015
+     ],
+     "D": [
+      9.0,
+      6.89,
+      2.095,
+      2.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.0,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h3-h4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.112278917767303,
+      "P_DS_w": 0.016016816415808797,
+      "P_metal3_w": 0.004561246389527855,
+      "setpoint_relative_error": 1.2601031329495527e-12,
+      "kcl_max_relative": 1.0131512745716283e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 7.851463466180337,
+      "em_by_layer": {
+       "Metal3": 7.851463466180337,
+       "Metal1": 2.010204865117031,
+       "Metal2": 3.1522639890358173,
+       "Via1": 0.6495759695460085,
+       "Via2": 1.4821832875083756
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0411549438666827,
+      "P_DS_w": 0.00023425986236958528,
+      "P_metal3_w": 7.125242489086616e-05,
+      "setpoint_relative_error": 8.928043489693968e-13,
+      "kcl_max_relative": 9.481484509693658e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.9813297901031752,
+      "em_by_layer": {
+       "Metal3": 0.9813297901031752,
+       "Metal1": 0.25055473127530964,
+       "Metal2": 0.3937612572180327,
+       "Via1": 0.08097744280847961,
+       "Via2": 0.18511792269841879
+      },
+      "em_coverage": {
+       "metal3_required": 56,
+       "metal3_evaluable": 56,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 153.6871383190155,
+    "mesh": {
+     "triangles": 1083710,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 8
+  },
+  {
+   "seq": 18,
+   "origin": "poll:e_near+",
+   "level": 0,
+   "requested": [
+    8.86,
+    6.785,
+    3.06,
+    1.0150000000000001,
+    0.4,
+    0.0,
+    0.0
+   ],
+   "time_s": 1073.0824887752533,
+   "status": "OK",
+   "geometry_hash": "e9f456361c3f703d9edb15a256a8ff157a10abe4a6ba2d8cbc929ace7b231dd0",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.104788419628758,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.86,
+      6.785,
+      3.06,
+      1.015
+     ],
+     "D": [
+      8.86,
+      6.785,
+      3.06,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.4,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.4,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:e_near+"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.104788419628758,
+      "P_DS_w": 0.015908953242627415,
+      "P_metal3_w": 0.004479727395186279,
+      "setpoint_relative_error": 8.391435694458476e-13,
+      "kcl_max_relative": 1.0082919121891762e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.93287340589612,
+      "em_by_layer": {
+       "Metal3": 6.93287340589612,
+       "Metal1": 2.0091341956613995,
+       "Metal2": 3.0727923443452965,
+       "Via1": 0.6492302994680612,
+       "Via2": 1.5032795364432838
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0341467764080818,
+      "P_DS_w": 0.000232683024692016,
+      "P_metal3_w": 6.997922992603827e-05,
+      "setpoint_relative_error": 4.246603069191224e-13,
+      "kcl_max_relative": 9.441318148848169e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.8665164372837444,
+      "em_by_layer": {
+       "Metal3": 0.8665164372837444,
+       "Metal1": 0.2504168984248354,
+       "Metal2": 0.3838570987740305,
+       "Via1": 0.08093290155128713,
+       "Via2": 0.18775031880927331
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 199.95178246498108,
+    "mesh": {
+     "triangles": 1083400,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 9,
+   "accepted": true
+  },
+  {
+   "seq": 19,
+   "origin": "poll:e_near+",
+   "level": 0,
+   "requested": [
+    8.72,
+    6.68,
+    3.025,
+    1.0150000000000001,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 1273.0866544246674,
+   "status": "OK",
+   "geometry_hash": "8a4e223214d51da49a3c58e6c6ebdc0986ffb447a1987e44e9d934930be965a1",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1044635168382093,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.72,
+      6.68,
+      3.025,
+      1.015
+     ],
+     "D": [
+      8.72,
+      6.68,
+      3.025,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:e_near+"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1044635168382093,
+      "P_DS_w": 0.015904274642516474,
+      "P_metal3_w": 0.0044588494318563415,
+      "setpoint_relative_error": 1.454392162258955e-12,
+      "kcl_max_relative": 1.0058532289024058e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.273635346570336,
+      "em_by_layer": {
+       "Metal3": 6.273635346570336,
+       "Metal1": 2.010676171879796,
+       "Metal2": 3.1181928899344173,
+       "Via1": 0.6497285582943504,
+       "Via2": 1.5372628254255805
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0338424750542925,
+      "P_DS_w": 0.00023261455688808265,
+      "P_metal3_w": 6.965279673939344e-05,
+      "setpoint_relative_error": 1.8633243096625547e-12,
+      "kcl_max_relative": 9.416796543106004e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7841197048360543,
+      "em_by_layer": {
+       "Metal3": 0.7841197048360543,
+       "Metal1": 0.2506187643971425,
+       "Metal2": 0.38951457419130386,
+       "Via1": 0.08099814712884376,
+       "Via2": 0.19199808572025343
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 207.10217881202698,
+    "mesh": {
+     "triangles": 1083420,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 10,
+   "accepted": true
+  },
+  {
+   "seq": 20,
+   "origin": "poll:e_near+",
+   "level": 0,
+   "requested": [
+    8.58,
+    6.575,
+    2.99,
+    1.0150000000000001,
+    1.2,
+    0.0,
+    0.0
+   ],
+   "time_s": 1480.2287378311157,
+   "status": "OK",
+   "geometry_hash": "36396507679b63d1c32915cbf4254bf72fd5b610c1cb516a5d8658770009b551",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.104847410937993,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.58,
+      6.575,
+      2.99,
+      1.015
+     ],
+     "D": [
+      8.58,
+      6.575,
+      2.99,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 1.2,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 1.2,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:e_near+"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.104847410937993,
+      "P_DS_w": 0.01590980271749029,
+      "P_metal3_w": 0.004450225259807558,
+      "setpoint_relative_error": 5.282811225508037e-13,
+      "kcl_max_relative": 1.0069572364473201e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 5.723122514238544,
+      "em_by_layer": {
+       "Metal3": 5.723122514238544,
+       "Metal1": 2.0119199606410647,
+       "Metal2": 3.156193381826505,
+       "Via1": 0.6501304403930958,
+       "Via2": 1.5634988459403154
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0342015018878998,
+      "P_DS_w": 0.00023269533792466893,
+      "P_metal3_w": 6.951784702296157e-05,
+      "setpoint_relative_error": 2.3314683517128287e-13,
+      "kcl_max_relative": 9.421113232048468e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7153123150551292,
+      "em_by_layer": {
+       "Metal3": 0.7153123150551292,
+       "Metal1": 0.2507818439797764,
+       "Metal2": 0.3942502778714629,
+       "Via1": 0.08105085605281548,
+       "Via2": 0.19527760170554034
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 191.30551290512085,
+    "mesh": {
+     "triangles": 1083647,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 11
+  },
+  {
+   "seq": 21,
+   "origin": "poll:h1+h2",
+   "level": 0,
+   "requested": [
+    9.72,
+    5.68,
+    3.025,
+    1.0150000000000001,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 1671.5762660503387,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 1 height 9.7200 um outside [1.0, 9.0] um",
+    "header D station 1 height 9.7200 um outside [1.0, 9.0] um"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 22,
+   "origin": "poll:h1-h2",
+   "level": 0,
+   "requested": [
+    7.72,
+    7.68,
+    3.025,
+    1.0150000000000001,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 1671.581438779831,
+   "status": "OK",
+   "geometry_hash": "b4a88dd6f56dcd6ca401deb2ae60a4712cf07be2621418d455fc78b2ea06ace7",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1091972049215273,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      7.72,
+      7.68,
+      3.025,
+      1.015
+     ],
+     "D": [
+      7.72,
+      7.68,
+      3.025,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h1-h2"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1091972049215273,
+      "P_DS_w": 0.01597243975084088,
+      "P_metal3_w": 0.004522979887980762,
+      "setpoint_relative_error": 9.113080660464827e-13,
+      "kcl_max_relative": 1.0101873755920632e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.298788017688249,
+      "em_by_layer": {
+       "Metal3": 6.298788017688249,
+       "Metal1": 2.0106931533045183,
+       "Metal2": 3.0971424859235235,
+       "Via1": 0.6497338781386954,
+       "Via2": 1.5463168436038273
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.03827231426075,
+      "P_DS_w": 0.0002336112707088965,
+      "P_metal3_w": 7.065482032137454e-05,
+      "setpoint_relative_error": 4.875729449812146e-13,
+      "kcl_max_relative": 9.465798529477377e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7872637294729701,
+      "em_by_layer": {
+       "Metal3": 0.7872637294729701,
+       "Metal1": 0.25062491409842774,
+       "Metal2": 0.3868859136351235,
+       "Via1": 0.08100013271512153,
+       "Via2": 0.19312986264839016
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 142.23007655143738,
+    "mesh": {
+     "triangles": 1083422,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 12
+  },
+  {
+   "seq": 23,
+   "origin": "poll:h1+h3",
+   "level": 0,
+   "requested": [
+    9.72,
+    6.68,
+    2.025,
+    1.0150000000000001,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 1813.8408069610596,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 1 height 9.7200 um outside [1.0, 9.0] um",
+    "header D station 1 height 9.7200 um outside [1.0, 9.0] um"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 24,
+   "origin": "poll:h1-h3",
+   "level": 0,
+   "requested": [
+    7.72,
+    6.68,
+    4.025,
+    1.0150000000000001,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 1813.8445541858673,
+   "status": "OK",
+   "geometry_hash": "15dcc54f1f72dde20a905457b8cea20cd03a9471cd6d7cde56d190c61500509b",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.108152483508238,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      7.72,
+      6.68,
+      4.025,
+      1.015
+     ],
+     "D": [
+      7.72,
+      6.68,
+      4.025,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h1-h3"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.108152483508238,
+      "P_DS_w": 0.015957395762554647,
+      "P_metal3_w": 0.004528529908208315,
+      "setpoint_relative_error": 1.1287267417022426e-12,
+      "kcl_max_relative": 1.0090649131021387e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.291307660559246,
+      "em_by_layer": {
+       "Metal3": 6.291307660559246,
+       "Metal1": 2.0095664007080094,
+       "Metal2": 3.0557103750820374,
+       "Via1": 0.6493697939956877,
+       "Via2": 1.5473323658795926
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0372956241610516,
+      "P_DS_w": 0.00023339151543702257,
+      "P_metal3_w": 7.074192952831632e-05,
+      "setpoint_relative_error": 1.6838382540148209e-12,
+      "kcl_max_relative": 9.450064187441399e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7863302384049174,
+      "em_by_layer": {
+       "Metal3": 0.7863302384049174,
+       "Metal1": 0.25048396412258794,
+       "Metal2": 0.38172962458800824,
+       "Via1": 0.08095457259424783,
+       "Via2": 0.19325518907834296
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 135.91177439689636,
+    "mesh": {
+     "triangles": 1083424,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 13
+  },
+  {
+   "seq": 25,
+   "origin": "poll:h1+h4",
+   "level": 0,
+   "requested": [
+    9.72,
+    6.68,
+    3.025,
+    0.015,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 1949.7830219268799,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 1 height 9.7200 um outside [1.0, 9.0] um",
+    "header S station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)",
+    "header D station 1 height 9.7200 um outside [1.0, 9.0] um",
+    "header D station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 26,
+   "origin": "poll:h1-h4",
+   "level": 0,
+   "requested": [
+    7.72,
+    6.68,
+    3.025,
+    2.015,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 1949.7860462665558,
+   "status": "OK",
+   "geometry_hash": "048edd5fdd76e108edb0c68342937cc4bc9350ece82c93ad9f534403fba4deb8",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1112103204292207,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      7.72,
+      6.68,
+      3.025,
+      2.015
+     ],
+     "D": [
+      7.72,
+      6.68,
+      3.025,
+      2.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h1-h4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1112103204292207,
+      "P_DS_w": 0.016001428614231733,
+      "P_metal3_w": 0.004555273574229461,
+      "setpoint_relative_error": 1.5922448544832455e-12,
+      "kcl_max_relative": 1.0045967457183754e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.343669157360498,
+      "em_by_layer": {
+       "Metal3": 6.343669157360498,
+       "Metal1": 2.0110670150219194,
+       "Metal2": 3.135149882068522,
+       "Via1": 0.6498545054435841,
+       "Via2": 1.5628670846347315
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0401565842685399,
+      "P_DS_w": 0.00023403523146035737,
+      "P_metal3_w": 7.115947830736895e-05,
+      "setpoint_relative_error": 1.36927506370436e-13,
+      "kcl_max_relative": 9.404587592186427e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7928762547874081,
+      "em_by_layer": {
+       "Metal3": 0.7928762547874081,
+       "Metal1": 0.2506826993562421,
+       "Metal2": 0.39163388244000547,
+       "Via1": 0.08101879666431652,
+       "Via2": 0.19519848420597813
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 115.88552975654602,
+    "mesh": {
+     "triangles": 1083392,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 14
+  },
+  {
+   "seq": 27,
+   "origin": "poll:h2+h3",
+   "level": 0,
+   "requested": [
+    8.72,
+    7.68,
+    2.025,
+    1.0150000000000001,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 2065.691414117813,
+   "status": "OK",
+   "geometry_hash": "ec2e948a4f4273c5661bf0a0e50a4e7b6ea6dd49b12d9241009709bdded6e1a8",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1071990831198102,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.72,
+      7.68,
+      2.025,
+      1.015
+     ],
+     "D": [
+      8.72,
+      7.68,
+      2.025,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h2+h3"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1071990831198102,
+      "P_DS_w": 0.015943666796987367,
+      "P_metal3_w": 0.004454625711694073,
+      "setpoint_relative_error": 1.9475162223632956e-12,
+      "kcl_max_relative": 1.0112555238210943e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.304500658417822,
+      "em_by_layer": {
+       "Metal3": 6.304500658417822,
+       "Metal1": 2.0129349336010596,
+       "Metal2": 3.2023896126272966,
+       "Via1": 0.6504583882963313,
+       "Via2": 1.541418191006301
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0364006781483726,
+      "P_DS_w": 0.00023319015258179419,
+      "P_metal3_w": 6.958605705058836e-05,
+      "setpoint_relative_error": 3.4083846855992306e-12,
+      "kcl_max_relative": 9.465568015574773e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7879754621246602,
+      "em_by_layer": {
+       "Metal3": 0.7879754621246602,
+       "Metal1": 0.25090354354991934,
+       "Metal2": 0.399994860212344,
+       "Via1": 0.08109019619246496,
+       "Via2": 0.19252063778339884
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 120.64574575424194,
+    "mesh": {
+     "triangles": 1083418,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 15
+  },
+  {
+   "seq": 28,
+   "origin": "poll:h2-h3",
+   "level": 0,
+   "requested": [
+    8.72,
+    5.68,
+    4.025,
+    1.0150000000000001,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 2186.37015914917,
+   "status": "OK",
+   "geometry_hash": "957b033d2dcee6dbc36c3f6b58c25113c5ac684dff1358f2445b4c834b2492ec",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1074621053879707,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.72,
+      5.68,
+      4.025,
+      1.015
+     ],
+     "D": [
+      8.72,
+      5.68,
+      4.025,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h2-h3"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1074621053879707,
+      "P_DS_w": 0.01594745431770638,
+      "P_metal3_w": 0.004504291589450258,
+      "setpoint_relative_error": 3.749778265671466e-12,
+      "kcl_max_relative": 1.0108102500153405e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.334315936212287,
+      "em_by_layer": {
+       "Metal3": 6.334315936212287,
+       "Metal1": 2.010879900698101,
+       "Metal2": 3.1389742349402483,
+       "Via1": 0.6497942319342987,
+       "Via2": 1.56018138140044
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0366490412980902,
+      "P_DS_w": 0.0002332460342913646,
+      "P_metal3_w": 7.036293369021827e-05,
+      "setpoint_relative_error": 1.5126788710517758e-12,
+      "kcl_max_relative": 9.459297226149112e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7917064177050644,
+      "em_by_layer": {
+       "Metal3": 0.7917064177050644,
+       "Metal1": 0.25065352993707735,
+       "Metal2": 0.3921156199463184,
+       "Via1": 0.08100937705608507,
+       "Via2": 0.19486262305712426
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 133.66250371932983,
+    "mesh": {
+     "triangles": 1083636,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 16
+  },
+  {
+   "seq": 29,
+   "origin": "poll:h2+h4",
+   "level": 0,
+   "requested": [
+    8.72,
+    7.68,
+    3.025,
+    0.015,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 2320.0620455741882,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)",
+    "header D station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 30,
+   "origin": "poll:h2-h4",
+   "level": 0,
+   "requested": [
+    8.72,
+    5.68,
+    3.025,
+    2.015,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 2320.0656192302704,
+   "status": "OK",
+   "geometry_hash": "49ac7ece01e5a16a9fcfe9e56579f18163f3eafce9d6ba8b76fecff2b056e1f2",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1101276606354595,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.72,
+      5.68,
+      3.025,
+      2.015
+     ],
+     "D": [
+      8.72,
+      5.68,
+      3.025,
+      2.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h2-h4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1101276606354595,
+      "P_DS_w": 0.015985838313208208,
+      "P_metal3_w": 0.004527409396440225,
+      "setpoint_relative_error": 1.8013368574543165e-12,
+      "kcl_max_relative": 1.023015660145989e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.379970745420172,
+      "em_by_layer": {
+       "Metal3": 6.379970745420172,
+       "Metal1": 2.0122038142738594,
+       "Metal2": 3.2095850790471023,
+       "Via1": 0.6502218617754698,
+       "Via2": 1.5737062147580143
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0391430369850254,
+      "P_DS_w": 0.00023380718332266772,
+      "P_metal3_w": 7.072386754432039e-05,
+      "setpoint_relative_error": 2.21767049168875e-12,
+      "kcl_max_relative": 9.581273396351749e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7974141391212017,
+      "em_by_layer": {
+       "Metal3": 0.7974141391212017,
+       "Metal1": 0.2508291898213324,
+       "Metal2": 0.4009189945454145,
+       "Via1": 0.08106614323604773,
+       "Via2": 0.19655449992987506
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 132.36405086517334,
+    "mesh": {
+     "triangles": 1083602,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 17
+  },
+  {
+   "seq": 31,
+   "origin": "poll:h3+h4",
+   "level": 0,
+   "requested": [
+    8.72,
+    6.68,
+    4.025,
+    0.015,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 2452.458459854126,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)",
+    "header D station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 32,
+   "origin": "poll:h3-h4",
+   "level": 0,
+   "requested": [
+    8.72,
+    6.68,
+    2.025,
+    2.015,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "time_s": 2452.461806535721,
+   "status": "OK",
+   "geometry_hash": "ff596691b4e7374a243bb0a4b17dbae84a9ab1e9b4bb8af4506daeceb19978b5",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1105933192583517,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.72,
+      6.68,
+      2.025,
+      2.015
+     ],
+     "D": [
+      8.72,
+      6.68,
+      2.025,
+      2.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h3-h4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1105933192583517,
+      "P_DS_w": 0.015992543797198285,
+      "P_metal3_w": 0.004499246232717599,
+      "setpoint_relative_error": 3.813616089587413e-12,
+      "kcl_max_relative": 1.0258569340258218e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.368716527167914,
+      "em_by_layer": {
+       "Metal3": 6.368716527167914,
+       "Metal1": 2.0137533560829244,
+       "Metal2": 3.254961907390499,
+       "Via1": 0.6507226332268207,
+       "Via2": 1.563833697382701
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0395771352481828,
+      "P_DS_w": 0.00023390485543245073,
+      "P_metal3_w": 7.028318657761473e-05,
+      "setpoint_relative_error": 3.440766190484131e-12,
+      "kcl_max_relative": 9.610013168924734e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7960043853484209,
+      "em_by_layer": {
+       "Metal3": 0.7960043853484209,
+       "Metal1": 0.2510185232460729,
+       "Metal2": 0.406556680215964,
+       "Via1": 0.08112734741685394,
+       "Via2": 0.19532299521757343
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 138.88645100593567,
+    "mesh": {
+     "triangles": 1083394,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 18
+  },
+  {
+   "seq": 33,
+   "origin": "poll:e_near-",
+   "level": 0,
+   "requested": [
+    8.725,
+    6.72,
+    3.125,
+    1.1500000000000001,
+    0.4,
+    0.0,
+    0.0
+   ],
+   "time_s": 2591.3788936138153,
+   "status": "OK",
+   "geometry_hash": "d90b733633024a38196bf9e0351cbab6c8d0caff40665cce7de693300a3b721e",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1053359486148022,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.725,
+      6.72,
+      3.125,
+      1.15
+     ],
+     "D": [
+      8.725,
+      6.72,
+      3.125,
+      1.15
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.4,
+      "mid": 0.0,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.4,
+      "mid": 0.0,
+      "far": 0.0
+     }
+    },
+    "label": "poll:e_near-"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1053359486148022,
+      "P_DS_w": 0.015916837660049733,
+      "P_metal3_w": 0.004491167097939242,
+      "setpoint_relative_error": 1.0732155904709847e-13,
+      "kcl_max_relative": 1.0110839198379067e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.940193266991272,
+      "em_by_layer": {
+       "Metal3": 6.940193266991272,
+       "Metal1": 2.0090239546985673,
+       "Metal2": 3.0701071793001096,
+       "Via1": 0.6491946343845397,
+       "Via2": 1.5062209551665129
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0346594035449628,
+      "P_DS_w": 0.00023279836579847554,
+      "P_metal3_w": 7.015803933138808e-05,
+      "setpoint_relative_error": 1.8448205925854686e-12,
+      "kcl_max_relative": 9.465765945855093e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.8674320867518244,
+      "em_by_layer": {
+       "Metal3": 0.8674320867518244,
+       "Metal1": 0.2504051240058135,
+       "Metal2": 0.38352443190567354,
+       "Via1": 0.0809290929907219,
+       "Via2": 0.18811773938792528
+      },
+      "em_coverage": {
+       "metal3_required": 60,
+       "metal3_evaluable": 60,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 151.11006569862366,
+    "mesh": {
+     "triangles": 1083612,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 19
+  },
+  {
+   "seq": 34,
+   "origin": "poll:e_mid+",
+   "level": 0,
+   "requested": [
+    8.16,
+    6.2700000000000005,
+    2.88,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 2742.5212399959564,
+   "status": "OK",
+   "geometry_hash": "3c5e78c95dfa349be22a261b39bd4c51995609ff3e7dd4742d495ac6781906fa",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1038817709258948,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.16,
+      6.27,
+      2.88,
+      1.015
+     ],
+     "D": [
+      8.16,
+      6.27,
+      2.88,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:e_mid+"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1038817709258948,
+      "P_DS_w": 0.0158958975014543,
+      "P_metal3_w": 0.004436364447087631,
+      "setpoint_relative_error": 3.8191672047105385e-12,
+      "kcl_max_relative": 9.946703818400062e-09,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.169870625436517,
+      "em_by_layer": {
+       "Metal3": 6.169870625436517,
+       "Metal1": 2.0105883051209443,
+       "Metal2": 3.192024086367263,
+       "Via1": 0.6497002569618422,
+       "Via2": 1.499001386686019
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0332979218164273,
+      "P_DS_w": 0.00023249203240887983,
+      "P_metal3_w": 6.930129334726765e-05,
+      "setpoint_relative_error": 3.950543595957849e-13,
+      "kcl_max_relative": 9.312546946724514e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7711470265495705,
+      "em_by_layer": {
+       "Metal3": 0.7711470265495705,
+       "Metal1": 0.2505985379301654,
+       "Metal2": 0.39873183142489793,
+       "Via1": 0.08099161745782596,
+       "Via2": 0.18721681349746322
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 142.6680736541748,
+    "mesh": {
+     "triangles": 1083126,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 20,
+   "accepted": true
+  },
+  {
+   "seq": 35,
+   "origin": "poll:e_mid+",
+   "level": 0,
+   "requested": [
+    7.6000000000000005,
+    5.86,
+    2.735,
+    1.0150000000000001,
+    0.8,
+    0.8,
+    0.0
+   ],
+   "time_s": 2885.2165350914,
+   "status": "OK",
+   "geometry_hash": "b4a524898b3072d12d9be89ac71272b5c20406ae9914fb19f683513d84ca0b85",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1059846593813258,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      7.6,
+      5.86,
+      2.735,
+      1.015
+     ],
+     "D": [
+      7.6,
+      5.86,
+      2.735,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.8,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.8,
+      "far": 0.0
+     }
+    },
+    "label": "poll:e_mid+"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1059846593813258,
+      "P_DS_w": 0.015926179095081393,
+      "P_metal3_w": 0.0044488838052172755,
+      "setpoint_relative_error": 3.043861459180638e-13,
+      "kcl_max_relative": 9.985094573053197e-09,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.120632213632636,
+      "em_by_layer": {
+       "Metal3": 6.120632213632636,
+       "Metal1": 2.0109505985658664,
+       "Metal2": 3.2575014203131207,
+       "Via1": 0.6498172936286123,
+       "Via2": 1.4792479192019543
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.035265524005339,
+      "P_DS_w": 0.0002329347428996953,
+      "P_metal3_w": 6.949664729397096e-05,
+      "setpoint_relative_error": 3.2325993733669143e-12,
+      "kcl_max_relative": 9.344532760408552e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7649909877739776,
+      "em_by_layer": {
+       "Metal3": 0.7649909877739776,
+       "Metal1": 0.25064117413750486,
+       "Metal2": 0.40690438680668584,
+       "Via1": 0.08100540173236229,
+       "Via2": 0.1847490371309581
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 126.51417231559753,
+    "mesh": {
+     "triangles": 1083187,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 21
+  },
+  {
+   "seq": 36,
+   "origin": "poll:h1+h2",
+   "level": 0,
+   "requested": [
+    9.16,
+    5.2700000000000005,
+    2.88,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3011.7612884044647,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 1 height 9.1600 um outside [1.0, 9.0] um",
+    "header D station 1 height 9.1600 um outside [1.0, 9.0] um"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 37,
+   "origin": "poll:h1-h2",
+   "level": 0,
+   "requested": [
+    7.16,
+    7.2700000000000005,
+    2.88,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3011.7653772830963,
+   "status": "OK",
+   "geometry_hash": "7ab86e7689a2d554d02bb7adac18165685c5d8abc84d7b2cf4b20e6e14d3da8b",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1102573010251107,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      7.16,
+      7.27,
+      2.88,
+      1.015
+     ],
+     "D": [
+      7.16,
+      7.27,
+      2.88,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h1-h2"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1102573010251107,
+      "P_DS_w": 0.015987705134732955,
+      "P_metal3_w": 0.00452152540889158,
+      "setpoint_relative_error": 8.955799065309596e-13,
+      "kcl_max_relative": 1.000547075709569e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.210918912693876,
+      "em_by_layer": {
+       "Metal3": 6.210918912693876,
+       "Metal1": 2.0107724286151623,
+       "Metal2": 3.171790845236461,
+       "Via1": 0.6497595246506545,
+       "Via2": 1.5134822930918508
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0392641223595676,
+      "P_DS_w": 0.0002338344275314232,
+      "P_metal3_w": 7.063188243212556e-05,
+      "setpoint_relative_error": 1.1129985821867194e-12,
+      "kcl_max_relative": 9.373503865407784e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7762780247374043,
+      "em_by_layer": {
+       "Metal3": 0.7762780247374043,
+       "Metal1": 0.2506277693517659,
+       "Metal2": 0.39620389682011603,
+       "Via1": 0.08100106237070631,
+       "Via2": 0.1890271176942578
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 139.9474835395813,
+    "mesh": {
+     "triangles": 1083144,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 22
+  },
+  {
+   "seq": 38,
+   "origin": "poll:h1+h3",
+   "level": 0,
+   "requested": [
+    9.16,
+    6.2700000000000005,
+    1.8800000000000001,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3151.740706682205,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 1 height 9.1600 um outside [1.0, 9.0] um",
+    "header D station 1 height 9.1600 um outside [1.0, 9.0] um"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 39,
+   "origin": "poll:h1-h3",
+   "level": 0,
+   "requested": [
+    7.16,
+    6.2700000000000005,
+    3.88,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3151.7443029880524,
+   "status": "OK",
+   "geometry_hash": "792f6ede2059afcb728ef9f77b882977c561457af75b3ad2f7a9e851f85c9eae",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1095910945268754,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      7.16,
+      6.27,
+      3.88,
+      1.015
+     ],
+     "D": [
+      7.16,
+      6.27,
+      3.88,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h1-h3"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1095910945268754,
+      "P_DS_w": 0.01597811176123425,
+      "P_metal3_w": 0.004532310517413431,
+      "setpoint_relative_error": 1.478446994459167e-12,
+      "kcl_max_relative": 1.002840812299662e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.211907226573417,
+      "em_by_layer": {
+       "Metal3": 6.211907226573417,
+       "Metal1": 2.0098077244373957,
+       "Metal2": 3.139151389604674,
+       "Via1": 0.6494477858810142,
+       "Via2": 1.5172112887380045
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0386416192396257,
+      "P_DS_w": 0.00023369436432938752,
+      "P_metal3_w": 7.080076239905959e-05,
+      "setpoint_relative_error": 1.0093777665550383e-12,
+      "kcl_max_relative": 9.390353053786792e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7764031706537707,
+      "em_by_layer": {
+       "Metal3": 0.7764031706537707,
+       "Metal1": 0.25050829770040184,
+       "Metal2": 0.3921447823712603,
+       "Via1": 0.08096244374981593,
+       "Via2": 0.1894917742691415
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 148.66554999351501,
+    "mesh": {
+     "triangles": 1083346,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 23
+  },
+  {
+   "seq": 40,
+   "origin": "poll:h1+h4",
+   "level": 0,
+   "requested": [
+    9.16,
+    6.2700000000000005,
+    2.88,
+    0.015,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3300.4402680397034,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 1 height 9.1600 um outside [1.0, 9.0] um",
+    "header S station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)",
+    "header D station 1 height 9.1600 um outside [1.0, 9.0] um",
+    "header D station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 41,
+   "origin": "poll:h1-h4",
+   "level": 0,
+   "requested": [
+    7.16,
+    6.2700000000000005,
+    2.88,
+    2.015,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3300.444370031357,
+   "status": "OK",
+   "geometry_hash": "04a6ff7422c3e6963a0b80b7a57a0d6c74f65a844ea1772f6645c7e342a72a8d",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.112527816872622,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      7.16,
+      6.27,
+      2.88,
+      2.015
+     ],
+     "D": [
+      7.16,
+      6.27,
+      2.88,
+      2.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h1-h4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.112527816872622,
+      "P_DS_w": 0.016020400562908158,
+      "P_metal3_w": 0.004555493420296682,
+      "setpoint_relative_error": 1.7976361140388994e-12,
+      "kcl_max_relative": 9.957865682631496e-09,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.260839142137963,
+      "em_by_layer": {
+       "Metal3": 6.260839142137963,
+       "Metal1": 2.0112981671243624,
+       "Metal2": 3.218053429704364,
+       "Via1": 0.6499292223151398,
+       "Via2": 1.5314473446887118
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0413891343881891,
+      "P_DS_w": 0.00023431255523677282,
+      "P_metal3_w": 7.116265846283567e-05,
+      "setpoint_relative_error": 1.2156942119645464e-12,
+      "kcl_max_relative": 9.32057360890135e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7825204086959172,
+      "em_by_layer": {
+       "Metal3": 0.7825204086959172,
+       "Metal1": 0.2507050431735158,
+       "Metal2": 0.4019812429321283,
+       "Via1": 0.08102602560552227,
+       "Via2": 0.1912728034143414
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 143.74056696891785,
+    "mesh": {
+     "triangles": 1083316,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 24
+  },
+  {
+   "seq": 42,
+   "origin": "poll:h2+h3",
+   "level": 0,
+   "requested": [
+    8.16,
+    7.2700000000000005,
+    1.8800000000000001,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3444.2178020477295,
+   "status": "OK",
+   "geometry_hash": "f32ab2790915ba192b0fff4c7c88f08abbffd83ae473f6f2915fd585c97c8497",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.105992286900408,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.16,
+      7.27,
+      1.88,
+      1.015
+     ],
+     "D": [
+      8.16,
+      7.27,
+      1.88,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h2+h3"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.105992286900408,
+      "P_DS_w": 0.0159262889313901,
+      "P_metal3_w": 0.0044221952230835155,
+      "setpoint_relative_error": 7.605027718682322e-13,
+      "kcl_max_relative": 1.0088756449322965e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.186908430131078,
+      "em_by_layer": {
+       "Metal3": 6.186908430131078,
+       "Metal1": 2.012636400591672,
+       "Metal2": 3.324286798111228,
+       "Via1": 0.6503620440407717,
+       "Via2": 1.498557952216258
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0352712364619923,
+      "P_DS_w": 0.00023293602820440514,
+      "P_metal3_w": 6.90791895924466e-05,
+      "setpoint_relative_error": 9.80697005085555e-13,
+      "kcl_max_relative": 9.44477157390033e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7732742065694811,
+      "em_by_layer": {
+       "Metal3": 0.7732742065694811,
+       "Metal1": 0.2508549888117414,
+       "Metal2": 0.41483567625557544,
+       "Via1": 0.08107451150444704,
+       "Via2": 0.1871643414810542
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 134.029869556427,
+    "mesh": {
+     "triangles": 1082912,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 25
+  },
+  {
+   "seq": 43,
+   "origin": "poll:h2-h3",
+   "level": 0,
+   "requested": [
+    8.16,
+    5.2700000000000005,
+    3.88,
+    1.0150000000000001,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3578.2711572647095,
+   "status": "OK",
+   "geometry_hash": "8e573a5e0d2330b299d6a6b0773dd9fe78717b629a4bf20e13587c37f013114f",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1077380478992769,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.16,
+      5.27,
+      3.88,
+      1.015
+     ],
+     "D": [
+      8.16,
+      5.27,
+      3.88,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h2-h3"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1077380478992769,
+      "P_DS_w": 0.01595142788974873,
+      "P_metal3_w": 0.004491251075095812,
+      "setpoint_relative_error": 2.683038976177462e-14,
+      "kcl_max_relative": 1.0093859502168164e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.247823389560739,
+      "em_by_layer": {
+       "Metal3": 6.247823389560739,
+       "Metal1": 2.011142270875867,
+       "Metal2": 3.232132272456869,
+       "Via1": 0.6498790654487518,
+       "Via2": 1.5274190174323101
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.036907028749246,
+      "P_DS_w": 0.0002333040814694558,
+      "P_metal3_w": 7.015892438999161e-05,
+      "setpoint_relative_error": 1.8762769116165146e-12,
+      "kcl_max_relative": 9.452015631262066e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7808929423190317,
+      "em_by_layer": {
+       "Metal3": 0.7808929423190317,
+       "Metal1": 0.2506795861253319,
+       "Metal2": 0.40374380023792666,
+       "Via1": 0.08101780546869122,
+       "Via2": 0.1907690988253494
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 162.5256428718567,
+    "mesh": {
+     "triangles": 1083126,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 26
+  },
+  {
+   "seq": 44,
+   "origin": "poll:h2+h4",
+   "level": 0,
+   "requested": [
+    8.16,
+    7.2700000000000005,
+    2.88,
+    0.015,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3740.843611717224,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)",
+    "header D station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 45,
+   "origin": "poll:h2-h4",
+   "level": 0,
+   "requested": [
+    8.16,
+    5.2700000000000005,
+    2.88,
+    2.015,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3740.850157260895,
+   "status": "OK",
+   "geometry_hash": "ef6e7a163adf7faddfb45c118b08447bfe1d7f79801615ddfc172bff1dc01203",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.110253596376434,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.16,
+      5.27,
+      2.88,
+      2.015
+     ],
+     "D": [
+      8.16,
+      5.27,
+      2.88,
+      2.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h2-h4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.110253596376434,
+      "P_DS_w": 0.015987651787800174,
+      "P_metal3_w": 0.004510763462905889,
+      "setpoint_relative_error": 6.402286108671736e-13,
+      "kcl_max_relative": 1.0109999538113752e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.289634841551327,
+      "em_by_layer": {
+       "Metal3": 6.289634841551327,
+       "Metal1": 2.0124364744081586,
+       "Metal2": 3.300958916667132,
+       "Via1": 0.6502971079225184,
+       "Via2": 1.5395482039511361
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.03926062060943,
+      "P_DS_w": 0.0002338336396374458,
+      "P_metal3_w": 7.046351443537134e-05,
+      "setpoint_relative_error": 6.929642045368686e-13,
+      "kcl_max_relative": 9.46441336477758e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7861201618416865,
+      "em_by_layer": {
+       "Metal3": 0.7861201618416865,
+       "Metal1": 0.2508507219437812,
+       "Metal2": 0.4123239385559368,
+       "Via1": 0.08107311032633062,
+       "Via2": 0.19228655914474682
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 188.26589822769165,
+    "mesh": {
+     "triangles": 1083094,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 27
+  },
+  {
+   "seq": 46,
+   "origin": "poll:h3+h4",
+   "level": 0,
+   "requested": [
+    8.16,
+    6.2700000000000005,
+    3.88,
+    0.015,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3929.1769580841064,
+   "status": "REJECTED_GEOMETRY",
+   "reasons": [
+    "header S station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)",
+    "header D station 4 height 0.0150 um outside [1.0, 9.0] um (after area repair)"
+   ],
+   "score": {
+    "valid": false,
+    "feasible": false,
+    "violation": null,
+    "violation_infinite": true,
+    "f": null,
+    "status": "INVALID"
+   },
+   "electrical": false
+  },
+  {
+   "seq": 47,
+   "origin": "poll:h3-h4",
+   "level": 0,
+   "requested": [
+    8.16,
+    6.2700000000000005,
+    1.8800000000000001,
+    2.015,
+    0.8,
+    0.4,
+    0.0
+   ],
+   "time_s": 3929.1833074092865,
+   "status": "OK",
+   "geometry_hash": "fe4ea056681aa3f7ab43f52b8bd5432026bb7657e60b10caa338cc14573db959",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1098263330485796,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.16,
+      6.27,
+      1.88,
+      2.015
+     ],
+     "D": [
+      8.16,
+      6.27,
+      1.88,
+      2.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.8,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:h3-h4"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1098263330485796,
+      "P_DS_w": 0.015981499195856546,
+      "P_metal3_w": 0.004470175318133308,
+      "setpoint_relative_error": 1.3452202315041481e-12,
+      "kcl_max_relative": 1.0041051504390963e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.25925826307922,
+      "em_by_layer": {
+       "Metal3": 6.25925826307922,
+       "Metal1": 2.01366180771832,
+       "Metal2": 3.3284255076869553,
+       "Via1": 0.6506931605392008,
+       "Via2": 1.5233964103443012
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.038859213278807,
+      "P_DS_w": 0.00023374332298733798,
+      "P_metal3_w": 6.982875135741956e-05,
+      "setpoint_relative_error": 8.419191270074104e-13,
+      "kcl_max_relative": 9.402732259010844e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.7823198711482969,
+      "em_by_layer": {
+       "Metal3": 0.7823198711482969,
+       "Metal1": 0.2509966497449355,
+       "Metal2": 0.41572659907511794,
+       "Via1": 0.08112028678268604,
+       "Via2": 0.19026984924647605
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 180.17019081115723,
+    "mesh": {
+     "triangles": 1083102,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 28
+  },
+  {
+   "seq": 48,
+   "origin": "poll:e_near+",
+   "level": 0,
+   "requested": [
+    8.02,
+    6.165,
+    2.845,
+    1.0150000000000001,
+    1.2,
+    0.4,
+    0.0
+   ],
+   "time_s": 4109.37615776062,
+   "status": "OK",
+   "geometry_hash": "46f2b781cf1d0b3ef1748d90d4212c26a566baf0a73c24c14ae02b1473f38983",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1045927634497223,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.02,
+      6.165,
+      2.845,
+      1.015
+     ],
+     "D": [
+      8.02,
+      6.165,
+      2.845,
+      1.015
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 1.2,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 1.2,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:e_near+"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1045927634497223,
+      "P_DS_w": 0.015906135793685185,
+      "P_metal3_w": 0.004432774044522079,
+      "setpoint_relative_error": 2.886579864025407e-13,
+      "kcl_max_relative": 1.0068579623763957e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 5.62781223843766,
+      "em_by_layer": {
+       "Metal3": 5.62781223843766,
+       "Metal1": 2.011804090564065,
+       "Metal2": 3.229654481154737,
+       "Via1": 0.6500930792259842,
+       "Via2": 1.5243042136416154
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0339630605334758,
+      "P_DS_w": 0.00023264168861842163,
+      "P_metal3_w": 6.924499368809417e-05,
+      "setpoint_relative_error": 3.4611202792689255e-12,
+      "kcl_max_relative": 9.426835677308452e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.703396635698586,
+      "em_by_layer": {
+       "Metal3": 0.703396635698586,
+       "Metal1": 0.250758147698971,
+       "Metal2": 0.4034215256006723,
+       "Via1": 0.08104320477003298,
+       "Via2": 0.19037966661677083
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 135.7895975112915,
+    "mesh": {
+     "triangles": 1083141,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 29
+  },
+  {
+   "seq": 49,
+   "origin": "poll:e_near-",
+   "level": 0,
+   "requested": [
+    8.175,
+    6.315,
+    2.975,
+    1.1400000000000001,
+    0.4,
+    0.4,
+    0.0
+   ],
+   "time_s": 4245.198137283325,
+   "status": "OK",
+   "geometry_hash": "9b374e814ed9dab9ce2c784f2c24d27fcd6e390d3c85557ecbad0d81cce831e0",
+   "score": {
+    "valid": true,
+    "feasible": true,
+    "violation": 0.0,
+    "violation_infinite": false,
+    "f": 1.1046100150017686,
+    "status": "OK"
+   },
+   "electrical": true,
+   "cache": "MISS",
+   "drawn": {
+    "h": {
+     "S": [
+      8.175,
+      6.315,
+      2.975,
+      1.14
+     ],
+     "D": [
+      8.175,
+      6.315,
+      2.975,
+      1.14
+     ]
+    },
+    "e": {
+     "S": {
+      "near": 0.4,
+      "mid": 0.4,
+      "far": 0.0
+     },
+     "D": {
+      "near": 0.4,
+      "mid": 0.4,
+      "far": 0.0
+     }
+    },
+    "label": "poll:e_near-"
+   },
+   "summary": {
+    "status": "OK",
+    "points": [
+     {
+      "I_target_a": 0.12,
+      "status": "OK",
+      "R_DS_on_ohm": 1.1046100150017686,
+      "P_DS_w": 0.01590638421610682,
+      "P_metal3_w": 0.004465309324216159,
+      "setpoint_relative_error": 2.5572137000532775e-12,
+      "kcl_max_relative": 1.0082073290422737e-08,
+      "em_status": "EM_FAIL",
+      "em_max_utilisation": 6.828428828626312,
+      "em_by_layer": {
+       "Metal3": 6.828428828626312,
+       "Metal1": 2.00902538302659,
+       "Metal2": 3.1467958876053403,
+       "Via1": 0.6491951935283203,
+       "Via2": 1.469557612805237
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     },
+     {
+      "I_target_a": 0.015,
+      "status": "OK",
+      "R_DS_on_ohm": 1.0339798978260744,
+      "P_DS_w": 0.0002326454770117436,
+      "P_metal3_w": 6.975382224008495e-05,
+      "setpoint_relative_error": 1.8846035843012032e-12,
+      "kcl_max_relative": 9.437020685686247e-09,
+      "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+      "em_max_utilisation": 0.8534591371885178,
+      "em_by_layer": {
+       "Metal3": 0.8534591371885178,
+       "Metal1": 0.25039624832940316,
+       "Metal2": 0.3930976746842475,
+       "Via1": 0.08092623231491206,
+       "Via2": 0.18353631661386302
+      },
+      "em_coverage": {
+       "metal3_required": 64,
+       "metal3_evaluable": 64,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 6456,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "wall_s": 146.27731800079346,
+    "mesh": {
+     "triangles": 1083110,
+     "h_um": 0.15,
+     "segments": 2800
+    }
+   },
+   "distinct_index": 30
+  }
+ ],
+ "cost": {
+  "wall_s": 4391.654398441315,
+  "python_cpu_s": 3192.203125,
+  "child_cpu_s_sampled_lower_bound": 3388.90625,
+  "peak_tree_rss_bytes": 1778073600,
+  "note": "child CPU sampled every 0.5 s from live ngspice processes (lower bound)"
+ }
+}
