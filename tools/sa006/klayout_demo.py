@@ -36,11 +36,11 @@ def pump(seconds=0.6):
 def composite(name, *widgets):
     pump(0.5)
     pms = [w.grab() for w in widgets]
-    dpr = max(1.0, float(pms[0].devicePixelRatio()))          # HiDPI: pixmaps are in device pixels
-    W = sum(p.width() for p in pms); H = max(p.height() for p in pms)
+    r = pms[0].devicePixelRatio                               # HiDPI: grabs are in device pixels, painting in logical ones
+    dpr = max(1.0, float(r() if callable(r) else r))
+    W = int(sum(p.width() for p in pms) / dpr + 1); H = int(max(p.height() for p in pms) / dpr + 1)
     img = pya.QImage(W, H, pya.QImage.Format_RGB32); img.fill(0xffffffff)
-    img.setDevicePixelRatio(dpr)
-    painter = pya.QPainter(img); x = 0
+    painter = pya.QPainter(img); x = 0.0
     for p in pms:
         painter.drawPixmap(int(x), 0, p); x += p.width() / dpr
     painter.end()
