@@ -47,4 +47,7 @@
 - Stage-2 extension moves must take header area only from stations with slack; uniform compensation made every move infeasible once a station hit H_MIN (superseded run kept).
 - DRC/LVS of the SA-005 taper files: top cell is <name>_TAPER with its own CDL; read the top cell from the file.
 - verify.py steps are resumable (skip completed tags); killing a run loses only the layout in progress.
+- Coupled (sparse) NG200 fixed-current solves take 8-53 min; under parallel load they exceeded 3600 s. Use 7200 s (tools/sa006/verify.py TIMEOUT_S) and do not run them next to the regression suite.
+- Per-candidate solver scratch (validation/sa006/*/*/runs) reached ~37 GB and filled C:. verify.py now refuses to start below 10 GB free and deletes its scratch after successful runs; never delete the cache folders.
+- KLayout's pya QPixmap.devicePixelRatio is a property, not a method; composite screenshots on HiDPI need margins trimmed.
 

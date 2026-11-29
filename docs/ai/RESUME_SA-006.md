@@ -1,6 +1,10 @@
-# SA-006 resume checkpoint (2026-11-29)
+# SA-006 resume checkpoint (historical)
 
-SA-006 is IN PROGRESS. Not complete, not tagged. Do not create `sa006-implementation` until every item below is done.
+SA-006 was completed and tagged `sa006-implementation` on 2026-11-29; see docs/SA-006/REPORT.md and docs/ai/STATUS.md.
+The checkpoint instructions below are kept for the record.
+
+
+(At checkpoint time, 2026-11-29 morning: SA-006 in progress, not tagged.)
 Directives: `docs/directives/SA-006.md` and `docs/directives/SA-006-interim.md` (assessor interim observations 1-6).
 
 ## Done (do NOT recompute)
