@@ -1,0 +1,12 @@
+{
+ "description": "MOSFET R_DS(on) extraction settings used for every PS_NG benchmark (SA-005/SA-006); enter them in the dialog (MOSFET mode) or pass them to MosSetup",
+ "markers": {"9000/0": "drain probe (Metal3 pad D)", "9001/0": "source probe (Metal3 pad S)", "9002/0": "gate binding (marker -> LVS net)", "9003/0": "body binding (marker -> LVS net)"},
+ "device_model": "sg13_lv_nmos (official PSP, pinned ngspice-47 + OSDI, PDK 5e6d592)",
+ "corner": "mos_tt", "temperature_c": 27.0, "VGS_v": 1.2, "VBS_v": 0.0,
+ "width_segments": "contacts (one PSP segment per contact row)",
+ "mesh_size_um": 0.15,
+ "mesh_note": "0.15 um for R and Metal3/Metal2 quantities; <= 0.075 um for quantitative Metal1 local fields",
+ "backend": "auto (dense <= 1500 ports, sparse <= 6000, partitioned above)",
+ "fixed_current_points_a": {"PS_NG10": [0.006, 0.00075], "PS_NG50": [0.03, 0.00375], "PS_NG200": [0.12, 0.015], "PS_NG1000": [0.6, 0.075]},
+ "fixed_voltage_point": {"VDS_v": 0.1, "VGS_v": 1.2}
+}

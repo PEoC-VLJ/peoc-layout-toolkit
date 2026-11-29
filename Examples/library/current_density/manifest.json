@@ -1,0 +1,68 @@
+{
+ "description": "Educational layout library: representative current-density / EM analysis layouts (2D + native 2.5D).\n\n    python tools/sa006/library_examples.py   -> Examples/library/current_density/\n\nPS_NG50 uniform (SA-005 source) and the SA-006 optimised header (Examples/sa006_results/PS_NG50_R1.gds),\nfixed current 30 mA, VGS 1.2 V, h 0.15 um, partitioned backend; |K| and EM-utilisation analysis layouts\nwith ONE shared colour scale per quantity, clipped to the source pad / header / stripe-0 region\n(display simplification only; the scale is computed from the whole field of the baseline).",
+ "current_a": 0.03,
+ "clip_box_um": [
+  -10.5,
+  -12.5,
+  12.0,
+  3.0
+ ],
+ "files": {
+  "PS_NG50_uniform_sheet_current": {
+   "source_gds": "Examples\\sa005_benchmarks\\PS_NG50.gds",
+   "source_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+   "R_DS_on_ohm": 3.3414714575706186,
+   "mode": "sheet_current",
+   "scale": [
+    0.0,
+    17.564351638261552,
+    "mA/um"
+   ],
+   "analysis_gds": "PS_NG50_uniform_sheet_current.gds",
+   "script": "PS_NG50_uniform_sheet_current.lyd25",
+   "gds_bytes": 126156
+  },
+  "PS_NG50_optimised_R1_sheet_current": {
+   "source_gds": "Examples\\sa006_results\\PS_NG50_R1.gds",
+   "source_sha256": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
+   "R_DS_on_ohm": 3.2786080992240785,
+   "mode": "sheet_current",
+   "scale": [
+    0.0,
+    17.564351638261552,
+    "mA/um"
+   ],
+   "analysis_gds": "PS_NG50_optimised_R1_sheet_current.gds",
+   "script": "PS_NG50_optimised_R1_sheet_current.lyd25",
+   "gds_bytes": 121364
+  },
+  "PS_NG50_uniform_em_utilisation": {
+   "source_gds": "Examples\\sa005_benchmarks\\PS_NG50.gds",
+   "source_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+   "R_DS_on_ohm": 3.3414714575706186,
+   "mode": "em_utilisation",
+   "scale": [
+    0.0,
+    1.0,
+    "-"
+   ],
+   "analysis_gds": "PS_NG50_uniform_em_utilisation.gds",
+   "script": "PS_NG50_uniform_em_utilisation.lyd25",
+   "gds_bytes": 53548
+  },
+  "PS_NG50_optimised_R1_em_utilisation": {
+   "source_gds": "Examples\\sa006_results\\PS_NG50_R1.gds",
+   "source_sha256": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
+   "R_DS_on_ohm": 3.2786080992240785,
+   "mode": "em_utilisation",
+   "scale": [
+    0.0,
+    1.0,
+    "-"
+   ],
+   "analysis_gds": "PS_NG50_optimised_R1_em_utilisation.gds",
+   "script": "PS_NG50_optimised_R1_em_utilisation.lyd25",
+   "gds_bytes": 50732
+  }
+ }
+}
