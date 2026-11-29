@@ -1,0 +1,706 @@
+{
+ "schema": "peoc.sa007.drain_cutset/1",
+ "J_metal3_ma_per_um": 2.0,
+ "setpoint_relative_tolerance": 1e-06,
+ "H_MAX_um": 9.0,
+ "H_MIN_um": 1.0,
+ "statement": "Domain D: stations h_i in [H_MIN, H_MAX], extensions e_g in [0, e_max], per-net Metal3 area fixed, pads/stripes/vias/other layers fixed (SA-006 declaration). If the external drain current exceeds J (w_last + e_max + H_MAX), at least one of the two drain-side Metal3 sections C1, C2 exceeds the published Metal3 limit for every design in D. Scope: Metal3 sections only; not a reliability statement.",
+ "benchmarks": {
+  "PS_NG50": {
+   "benchmark": "PS_NG50",
+   "gds": "Examples\\sa005_benchmarks\\PS_NG50.gds",
+   "gds_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+   "layers_present": [
+    "1/0",
+    "10/0",
+    "10/25",
+    "14/0",
+    "19/0",
+    "29/0",
+    "30/0",
+    "30/25",
+    "40/0",
+    "5/0",
+    "5/2",
+    "51/0",
+    "6/0",
+    "63/0",
+    "8/0",
+    "8/2",
+    "8/25",
+    "9000/0",
+    "9001/0",
+    "9002/0",
+    "9003/0"
+   ],
+   "T1_layers_above_metal3": {
+    "Via3": 0,
+    "Metal4": 0,
+    "Via4": 0,
+    "Metal5": 0,
+    "TopVia1": 0,
+    "TopMetal1": 0,
+    "TopVia2": 0,
+    "TopMetal2": 0
+   },
+   "T2_drain_marker": {
+    "marker_count": 1,
+    "marker_inside_D_pad": true,
+    "overlap_metal1_um2": 0.0,
+    "overlap_metal2_um2": 0.0
+   },
+   "T3_via2": {
+    "via2_cuts": 300,
+    "outside_stripes": 0,
+    "under_pads": 0,
+    "in_header_bands": 0,
+    "last_drain_stripe_top_via_um": 4.88,
+    "last_drain_stripe_lead_um": [
+     2.65,
+     8.0
+    ],
+    "y_c1_um": 5.325,
+    "c1_above_all_vias": true
+   },
+   "dimensions": {
+    "wa_um": 31.0,
+    "stripe_widths_um": [
+     2.74
+    ],
+    "w_last_drain_stripe_um": 2.7399999999999984,
+    "w_first_source_stripe_um": 2.74,
+    "gap_um": 0.4,
+    "e_max_um": 1.6500000000000001,
+    "y_dh_um": 8.0,
+    "n_stripes": 10
+   },
+   "T4_topology": [
+    {
+     "layout": "PS_NG50 source",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 5.325,
+     "c2_intervals_um": [
+      [
+       8.0,
+       13.0
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 5.0,
+     "c1_chord_um": [
+      28.26,
+      31.0
+     ],
+     "c1_width_um": 2.74,
+     "omega_area_um2": 129.87176,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 150,
+     "drain_via2_outside_omega": 150,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG50 maximal admissible union (H_MAX headers, all extensions at e_max)",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 5.325,
+     "c2_intervals_um": [
+      [
+       8.0,
+       17.0
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 9.0,
+     "c1_chord_um": [
+      26.61,
+      31.0
+     ],
+     "c1_width_um": 4.39,
+     "omega_area_um2": 152.31986,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 150,
+     "drain_via2_outside_omega": 150,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG50_Elow2.gds",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 5.325,
+     "c2_intervals_um": [
+      [
+       8.0,
+       16.625
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 8.625,
+     "c1_chord_um": [
+      28.26,
+      31.0
+     ],
+     "c1_width_um": 2.74,
+     "omega_area_um2": 146.216885,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 150,
+     "drain_via2_outside_omega": 150,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG50_Eref2.gds",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 5.325,
+     "c2_intervals_um": [
+      [
+       8.0,
+       15.425
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 7.425,
+     "c1_chord_um": [
+      28.26,
+      31.0
+     ],
+     "c1_width_um": 2.74,
+     "omega_area_um2": 140.806085,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 150,
+     "drain_via2_outside_omega": 150,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG50_R1.gds",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 5.325,
+     "c2_intervals_um": [
+      [
+       8.0,
+       16.625
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 8.625,
+     "c1_chord_um": [
+      28.26,
+      31.0
+     ],
+     "c1_width_um": 2.74,
+     "omega_area_um2": 146.216885,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 150,
+     "drain_via2_outside_omega": 150,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG50_R2.gds",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 5.325,
+     "c2_intervals_um": [
+      [
+       8.0,
+       16.625
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 8.625,
+     "c1_chord_um": [
+      28.26,
+      31.0
+     ],
+     "c1_width_um": 2.74,
+     "omega_area_um2": 146.216885,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 150,
+     "drain_via2_outside_omega": 150,
+     "separated": true
+    }
+   ],
+   "T5_capacity": {
+    "stage1": {
+     "w_C1_max_um": 2.7399999999999984,
+     "w_C2_max_um": 9.0,
+     "both_wider_than_0p30_um": true,
+     "capacity_a": 0.023479999999999997
+    },
+    "stage2": {
+     "w_C1_max_um": 4.389999999999999,
+     "w_C2_max_um": 9.0,
+     "both_wider_than_0p30_um": true,
+     "capacity_a": 0.026779999999999998
+    }
+   },
+   "operating_points": {
+    "I_ref": {
+     "I_D_a": 0.03,
+     "I_D_lower_bound_a": 0.029999969999999997,
+     "capacity_stage2_a": 0.026779999999999998,
+     "ratio": 1.1202378640776698,
+     "classification": "INFEASIBLE_PROVEN"
+    },
+    "I_low": {
+     "I_D_a": 0.00375,
+     "I_D_lower_bound_a": 0.0037499962499999997,
+     "capacity_stage2_a": 0.026779999999999998,
+     "ratio": 0.14002973300970872,
+     "classification": "NOT_DECIDED_BY_BOUND"
+    }
+   },
+   "topology_proof": "PROVEN",
+   "sa006_cutset_lead_width_used_um": 4.390000000000001,
+   "note_sa006": "SA-006 cutset_bound used struct.stripe_w (minimum width of all stripes but the last) for both nets; the drain bound uses the measured width of the pad-adjacent drain stripe."
+  },
+  "PS_NG200": {
+   "benchmark": "PS_NG200",
+   "gds": "Examples\\sa005_benchmarks\\PS_NG200.gds",
+   "gds_sha256": "4a202506113d9b62236938776d57750e76bb9534e88a7bab46300b3dfca70a07",
+   "layers_present": [
+    "1/0",
+    "10/0",
+    "10/25",
+    "14/0",
+    "19/0",
+    "29/0",
+    "30/0",
+    "30/25",
+    "40/0",
+    "5/0",
+    "5/2",
+    "51/0",
+    "6/0",
+    "63/0",
+    "8/0",
+    "8/2",
+    "8/25",
+    "9000/0",
+    "9001/0",
+    "9002/0",
+    "9003/0"
+   ],
+   "T1_layers_above_metal3": {
+    "Via3": 0,
+    "Metal4": 0,
+    "Via4": 0,
+    "Metal5": 0,
+    "TopVia1": 0,
+    "TopMetal1": 0,
+    "TopVia2": 0,
+    "TopMetal2": 0
+   },
+   "T2_drain_marker": {
+    "marker_count": 1,
+    "marker_inside_D_pad": true,
+    "overlap_metal1_um2": 0.0,
+    "overlap_metal2_um2": 0.0
+   },
+   "T3_via2": {
+    "via2_cuts": 1200,
+    "outside_stripes": 0,
+    "under_pads": 0,
+    "in_header_bands": 0,
+    "last_drain_stripe_top_via_um": 28.88,
+    "last_drain_stripe_lead_um": [
+     26.59,
+     32.0
+    ],
+    "y_c1_um": 29.295,
+    "c1_above_all_vias": true
+   },
+   "dimensions": {
+    "wa_um": 31.0,
+    "stripe_widths_um": [
+     2.74
+    ],
+    "w_last_drain_stripe_um": 2.7399999999999984,
+    "w_first_source_stripe_um": 2.74,
+    "gap_um": 0.4,
+    "e_max_um": 1.6500000000000001,
+    "y_dh_um": 32.0,
+    "n_stripes": 10
+   },
+   "T4_topology": [
+    {
+     "layout": "PS_NG200 source",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 29.295,
+     "c2_intervals_um": [
+      [
+       32.0,
+       37.0
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 5.0,
+     "c1_chord_um": [
+      28.26,
+      31.0
+     ],
+     "c1_width_um": 2.74,
+     "omega_area_um2": 129.95396,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 600,
+     "drain_via2_outside_omega": 600,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG200 maximal admissible union (H_MAX headers, all extensions at e_max)",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 29.295,
+     "c2_intervals_um": [
+      [
+       32.0,
+       41.0
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 9.0,
+     "c1_chord_um": [
+      26.61,
+      31.0
+     ],
+     "c1_width_um": 4.39,
+     "omega_area_um2": 152.45156,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 600,
+     "drain_via2_outside_omega": 600,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG200_Elow2.gds",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 29.295,
+     "c2_intervals_um": [
+      [
+       32.0,
+       40.660000000000004
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 8.66,
+     "c1_chord_um": [
+      27.46,
+      31.0
+     ],
+     "c1_width_um": 3.54,
+     "omega_area_um2": 148.62009999999998,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 600,
+     "drain_via2_outside_omega": 600,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG200_Eref2.gds",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 29.295,
+     "c2_intervals_um": [
+      [
+       32.0,
+       39.32
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 7.32,
+     "c1_chord_um": [
+      26.66,
+      31.0
+     ],
+     "c1_width_um": 4.34,
+     "omega_area_um2": 144.74124,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 600,
+     "drain_via2_outside_omega": 600,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG200_R1.gds",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 29.295,
+     "c2_intervals_um": [
+      [
+       32.0,
+       41.0
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 9.0,
+     "c1_chord_um": [
+      28.26,
+      31.0
+     ],
+     "c1_width_um": 2.74,
+     "omega_area_um2": 147.98996,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 600,
+     "drain_via2_outside_omega": 600,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG200_R2.gds",
+     "x_c_um": 26.490000000000002,
+     "y_c1_um": 29.295,
+     "c2_intervals_um": [
+      [
+       32.0,
+       40.160000000000004
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 8.16,
+     "c1_chord_um": [
+      27.46,
+      31.0
+     ],
+     "c1_width_um": 3.54,
+     "omega_area_um2": 146.3656,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 600,
+     "drain_via2_outside_omega": 600,
+     "separated": true
+    }
+   ],
+   "T5_capacity": {
+    "stage1": {
+     "w_C1_max_um": 2.7399999999999984,
+     "w_C2_max_um": 9.0,
+     "both_wider_than_0p30_um": true,
+     "capacity_a": 0.023479999999999997
+    },
+    "stage2": {
+     "w_C1_max_um": 4.389999999999999,
+     "w_C2_max_um": 9.0,
+     "both_wider_than_0p30_um": true,
+     "capacity_a": 0.026779999999999998
+    }
+   },
+   "operating_points": {
+    "I_ref": {
+     "I_D_a": 0.12,
+     "I_D_lower_bound_a": 0.11999987999999999,
+     "capacity_stage2_a": 0.026779999999999998,
+     "ratio": 4.480951456310679,
+     "classification": "INFEASIBLE_PROVEN"
+    },
+    "I_low": {
+     "I_D_a": 0.015,
+     "I_D_lower_bound_a": 0.014999984999999999,
+     "capacity_stage2_a": 0.026779999999999998,
+     "ratio": 0.5601189320388349,
+     "classification": "NOT_DECIDED_BY_BOUND"
+    }
+   },
+   "topology_proof": "PROVEN",
+   "sa006_cutset_lead_width_used_um": 4.390000000000001,
+   "note_sa006": "SA-006 cutset_bound used struct.stripe_w (minimum width of all stripes but the last) for both nets; the drain bound uses the measured width of the pad-adjacent drain stripe."
+  },
+  "PS_NG1000": {
+   "benchmark": "PS_NG1000",
+   "gds": "Examples\\sa005_benchmarks\\PS_NG1000.gds",
+   "gds_sha256": "4dce224bc718da1bd3a37d0c6769d50e1620f20eebc88696791d53c16f473e99",
+   "layers_present": [
+    "1/0",
+    "10/0",
+    "10/25",
+    "14/0",
+    "19/0",
+    "29/0",
+    "30/0",
+    "30/25",
+    "40/0",
+    "5/0",
+    "5/2",
+    "51/0",
+    "6/0",
+    "63/0",
+    "8/0",
+    "8/2",
+    "8/25",
+    "9000/0",
+    "9001/0",
+    "9002/0",
+    "9003/0"
+   ],
+   "T1_layers_above_metal3": {
+    "Via3": 0,
+    "Metal4": 0,
+    "Via4": 0,
+    "Metal5": 0,
+    "TopVia1": 0,
+    "TopMetal1": 0,
+    "TopVia2": 0,
+    "TopMetal2": 0
+   },
+   "T2_drain_marker": {
+    "marker_count": 1,
+    "marker_inside_D_pad": true,
+    "overlap_metal1_um2": 0.0,
+    "overlap_metal2_um2": 0.0
+   },
+   "T3_via2": {
+    "via2_cuts": 6000,
+    "outside_stripes": 0,
+    "under_pads": 0,
+    "in_header_bands": 0,
+    "last_drain_stripe_top_via_um": 76.88,
+    "last_drain_stripe_lead_um": [
+     74.59,
+     80.0
+    ],
+    "y_c1_um": 77.295,
+    "c1_above_all_vias": true
+   },
+   "dimensions": {
+    "wa_um": 63.0,
+    "stripe_widths_um": [
+     2.77
+    ],
+    "w_last_drain_stripe_um": 2.769999999999996,
+    "w_first_source_stripe_um": 2.77,
+    "gap_um": 0.4,
+    "e_max_um": 1.665,
+    "y_dh_um": 80.0,
+    "n_stripes": 20
+   },
+   "T4_topology": [
+    {
+     "layout": "PS_NG1000 source",
+     "x_c_um": 58.445,
+     "y_c1_um": 77.295,
+     "c2_intervals_um": [
+      [
+       80.0,
+       85.0
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 5.0,
+     "c1_chord_um": [
+      60.230000000000004,
+      63.0
+     ],
+     "c1_width_um": 2.77,
+     "omega_area_um2": 130.26008,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 3000,
+     "drain_via2_outside_omega": 3000,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG1000 maximal admissible union (H_MAX headers, all extensions at e_max)",
+     "x_c_um": 58.445,
+     "y_c1_um": 77.295,
+     "c2_intervals_um": [
+      [
+       80.0,
+       89.0
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 9.0,
+     "c1_chord_um": [
+      58.565,
+      63.0
+     ],
+     "c1_width_um": 4.4350000000000005,
+     "omega_area_um2": 152.97824,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 3000,
+     "drain_via2_outside_omega": 3000,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG1000_transfer_PS_NG200_Elow2.gds",
+     "x_c_um": 58.445,
+     "y_c1_um": 77.295,
+     "c2_intervals_um": [
+      [
+       80.0,
+       88.66
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 8.66,
+     "c1_chord_um": [
+      59.425000000000004,
+      63.0
+     ],
+     "c1_width_um": 3.575,
+     "omega_area_um2": 149.10443999999998,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 3000,
+     "drain_via2_outside_omega": 3000,
+     "separated": true
+    },
+    {
+     "layout": "PS_NG1000_transfer_PS_NG200_R2.gds",
+     "x_c_um": 58.445,
+     "y_c1_um": 77.295,
+     "c2_intervals_um": [
+      [
+       80.0,
+       88.16
+      ]
+     ],
+     "c2_single_header_chord": true,
+     "c2_width_um": 8.16,
+     "c1_chord_um": [
+      59.425000000000004,
+      63.0
+     ],
+     "c1_width_um": 3.575,
+     "omega_area_um2": 146.82744,
+     "via2_in_omega": 0,
+     "via2_on_cuts": 0,
+     "drain_via2_total": 3000,
+     "drain_via2_outside_omega": 3000,
+     "separated": true
+    }
+   ],
+   "T5_capacity": {
+    "stage1": {
+     "w_C1_max_um": 2.769999999999996,
+     "w_C2_max_um": 9.0,
+     "both_wider_than_0p30_um": true,
+     "capacity_a": 0.02353999999999999
+    },
+    "stage2": {
+     "w_C1_max_um": 4.434999999999996,
+     "w_C2_max_um": 9.0,
+     "both_wider_than_0p30_um": true,
+     "capacity_a": 0.02686999999999999
+    }
+   },
+   "operating_points": {
+    "I_ref": {
+     "I_D_a": 0.6,
+     "I_D_lower_bound_a": 0.5999994,
+     "capacity_stage2_a": 0.02686999999999999,
+     "ratio": 22.32971343505769,
+     "classification": "INFEASIBLE_PROVEN"
+    },
+    "I_low": {
+     "I_D_a": 0.075,
+     "I_D_lower_bound_a": 0.074999925,
+     "capacity_stage2_a": 0.02686999999999999,
+     "ratio": 2.7912141793822114,
+     "classification": "INFEASIBLE_PROVEN"
+    }
+   },
+   "topology_proof": "PROVEN",
+   "sa006_cutset_lead_width_used_um": 4.4350000000000005,
+   "note_sa006": "SA-006 cutset_bound used struct.stripe_w (minimum width of all stripes but the last) for both nets; the drain bound uses the measured width of the pad-adjacent drain stripe."
+  }
+ }
+}

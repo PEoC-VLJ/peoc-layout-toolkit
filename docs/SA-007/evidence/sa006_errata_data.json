@@ -1,0 +1,665 @@
+{
+ "schema": "peoc.sa007.sa006_errata/1",
+ "tag": "sa006-implementation",
+ "frozen_files": {
+  "docs/SA-006/evidence/archive_summary.json": {
+   "sha256": "fbbd64391c46d436f56e94f08bc2fb95abfa394259e946c1bb010d1fa82ba1ee",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/baselines_frozen.json": {
+   "sha256": "3736c95bd60061d1dce92ebad0d848d627dc5da8ba6414c5447bd55cc591f2b0",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/declaration.json": {
+   "sha256": "8d2773df3dc43a038cd361a7d24b668dbbf1231507cc92e76c2f5e61dab7bc75",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/drc_lvs_PS_NG200.json": {
+   "sha256": "b7c574a642d86838dbf7219e8c22a14fa7cc2f2b05abde5c40ad23113c33cd79",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/drc_lvs_PS_NG50.json": {
+   "sha256": "6cb42a5b229d79bff9c1a89b8d8fcc6264b31b2063ece28fdda55231697f209d",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/finalists_PS_NG200.json": {
+   "sha256": "10ffe3128bb1c0775acc880ae28f3ff7e67f9cfc213bc0fc90b17060ef18849d",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/finalists_PS_NG50.json": {
+   "sha256": "2ad3e0fff8590bc5d4404e828fe0d01b17e1ab51e78b3d5b0d3ed90a49cde7ef",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/gui_demo/archive.json": {
+   "sha256": "764cf33a52b0fb35c0385a2381a8df5d9c16aa0fb489d94b68ecc2f6e34241f4",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/gui_demo/config.json": {
+   "sha256": "91e6c720dee3885f9257077c9e73bae40182faf93b291a910cc33a98a1148267",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/gui_demo/progress.json": {
+   "sha256": "2b4f8bc0ea99491170f0acdb12098e4b41ba69ec3c0c15045b1acdeb9e56fc44",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/gui_demo/result.json": {
+   "sha256": "f9c0716b82944d2cf9d4c6550e18b064cdbc4b0b90e9bfc3edda1f2f9d7ded95",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/search_PS_NG200_Elow2.json": {
+   "sha256": "0e06ce1e76ce632426d648a8ff6c634eb12ed87ca196cb8f34b58d01056065e2",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/search_PS_NG200_Eref2.json": {
+   "sha256": "d1d01dbb04bc59d97d389d0b020f3ead47219e753f68ce9ae767df6fefc0ae43",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/search_PS_NG200_R1.json": {
+   "sha256": "652529fe784f6b9ea6cbb67f239e1ca8ae5e5b531bbd1237d6431ede39c43a46",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/search_PS_NG200_R2.json": {
+   "sha256": "5d25ef20a1ee62465e656657ce48ebb60c317cc9b0760ff7d39be3423ad931ba",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/search_PS_NG50_Elow2.json": {
+   "sha256": "280b0837f7877a44ffc0bac87137752d96cdc1f0f3ce65d5d5defbfae5015589",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/search_PS_NG50_Eref2.json": {
+   "sha256": "f3172a76c6ce41dcfbce421e6c35bf9f230702cbb8a208118d694f5f838225a9",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/search_PS_NG50_R1.json": {
+   "sha256": "34b62d0ece17bf35d5592b34260a5a0713e90f9a8ec59378a452986c86b81ade",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/search_PS_NG50_R2.json": {
+   "sha256": "d0fbdb3565a1b6a5795e6a86bc115dbd245f5498317387401073f1152596666b",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/superseded_search_PS_NG50_R2_uniform_compensation.json": {
+   "sha256": "bf5769ff5b85fba880d6e5cedb579cf1ae8b5a121568ae7b9570470ec8c85e4c",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/test_a_junit.xml": {
+   "sha256": "626d74219c53f69bbaeaafbc882a814389168d1f2e73f7561cc4dc2755cafa27",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/test_a_suite.json": {
+   "sha256": "6f669a052034eb6ad361cdcfec3bab84942091dd5c018716789572d772e8285b",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/test_b_analytic.json": {
+   "sha256": "3f917a395453161b45c64507f604d99a015f7c8443c952ad2127ade844f3d558",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/test_i_uncertainty_PS_NG200.json": {
+   "sha256": "27e56a434019def2c92ecdfff73089fbdd559003e2ac646ebcf747868eff99ee",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/test_i_uncertainty_PS_NG50.json": {
+   "sha256": "3e8633b92347997c6a14ae1f2b17d27075fbb823b07a776f9ae609cf02d15dd0",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/test_j_sensitivity_summary_PS_NG200.json": {
+   "sha256": "d69b40fe02e6815ea1ffed677e032ec04f8683088d14f13f23b407b3de3f1ff0",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/test_l_klayout_demo_log.json": {
+   "sha256": "2c828ac79d8792f6c95beef3c2f53d2ac77e543ddbead81ef1c888ed3f965cf2",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/transfer_PS_NG1000.json": {
+   "sha256": "f631a90db5457b6b030275033a4a4ce2f51a8e19f9ed97de1c172aafcc2e2772",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/verify_bias_PS_NG200.json": {
+   "sha256": "bb0d58aaaecd58e878e589300003925a7cf52729830822b0bb4f4a7d7243901d",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/verify_bias_PS_NG50.json": {
+   "sha256": "e637f6b053c28b59616e3d55da665a6f36beb3808ef81ff4510fcc1d3dd0a803",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/verify_coupled_PS_NG200.json": {
+   "sha256": "02624c97600be2ea76b61c7ce0948aa23b7918b5449e117b933989d1aa0b13ad",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/verify_mesh_PS_NG200.json": {
+   "sha256": "380a57de257a82258d84ff815ff2f8e26434fca8c6f4fc8d70e4a5bfd150212f",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/verify_mesh_PS_NG50.json": {
+   "sha256": "fc33988e45e69b206e24a516b5a7bc122c4c96c9a128d73ecf9132c53023f2e8",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/evidence/verify_sensitivity_PS_NG200.json": {
+   "sha256": "72203d8154e2dd2b4bf41e8a9c074f48c134d98030bc9bec51ef6603eece9819",
+   "identical_to_tag": true
+  },
+  "docs/SA-006/REPORT.md": {
+   "sha256": "30b23729261197a971f6142690b6c435e1f1fb7397ae906132da2c1e7a8bde0d",
+   "identical_to_tag": true
+  }
+ },
+ "all_frozen_identical_to_tag": true,
+ "uncertainty": {
+  "PS_NG50:R1_vs_uniform@I_ref": {
+   "improvement_finest": 0.018836065435757554,
+   "budget_total": 1.1478137502075743e-05,
+   "budget_components": {
+    "mesh": 1.0878117133183984e-05,
+    "reference": 6e-07,
+    "setpoint": 2.0368891758456207e-11,
+    "geometry_quantisation": 0.0
+   },
+   "mesh_share": 0.9477249363162579,
+   "ratio_to_budget": 1641.0384901166397,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG50:R1_vs_taper_SA005@I_ref": {
+   "improvement_finest": -0.0005124719881013373,
+   "budget_total": 7.453799127348737e-06,
+   "budget_components": {
+    "mesh": 6.853745720070137e-06,
+    "reference": 6e-07,
+    "setpoint": 5.3407278599593155e-11,
+    "geometry_quantisation": 0.0
+   },
+   "mesh_share": 0.9194969710040959,
+   "ratio_to_budget": -68.75312566728907,
+   "verdict": "WORSE",
+   "sign_stable": true
+  },
+  "PS_NG50:Eref2_vs_uniform@I_ref": {
+   "improvement_finest": 0.014920849710963524,
+   "budget_total": 4.8485574006962785e-05,
+   "budget_components": {
+    "mesh": 1.361758163631599e-05,
+    "reference": 6e-07,
+    "setpoint": 3.2152058793144533e-11,
+    "geometry_quantisation": 3.4267960218588e-05
+   },
+   "mesh_share": 0.2808584185135239,
+   "ratio_to_budget": 307.73792033112386,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG50:Eref2_vs_taper_SA005@I_ref": {
+   "improvement_finest": -0.004504895705673251,
+   "budget_total": 6.677168870756064e-05,
+   "budget_components": {
+    "mesh": 3.190366329852701e-05,
+    "reference": 6e-07,
+    "setpoint": 6.519044563428149e-11,
+    "geometry_quantisation": 3.4267960218588e-05
+   },
+   "mesh_share": 0.4778022529616585,
+   "ratio_to_budget": -67.46715251434334,
+   "verdict": "WORSE",
+   "sign_stable": true
+  },
+  "PS_NG50:R1_vs_uniform@I_low": {
+   "improvement_finest": 0.018946198286785232,
+   "budget_total": 1.1387965093757753e-05,
+   "budget_components": {
+    "mesh": 1.0787950814439284e-05,
+    "reference": 6e-07,
+    "setpoint": 1.4279318468387224e-11,
+    "geometry_quantisation": 0.0
+   },
+   "mesh_share": 0.9473115456204407,
+   "ratio_to_budget": 1663.7035792435368,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG50:R1_vs_taper_SA005@I_low": {
+   "improvement_finest": -0.0005158521728365617,
+   "budget_total": 7.510383981188299e-06,
+   "budget_components": {
+    "mesh": 6.910353862688012e-06,
+    "reference": 6e-07,
+    "setpoint": 3.0118500286372786e-11,
+    "geometry_quantisation": 0.0
+   },
+   "mesh_share": 0.9201065990762632,
+   "ratio_to_budget": -68.68519294468126,
+   "verdict": "WORSE",
+   "sign_stable": true
+  },
+  "PS_NG50:Eref2_vs_uniform@I_low": {
+   "improvement_finest": 0.015006676935169772,
+   "budget_total": 4.870971585326838e-05,
+   "budget_components": {
+    "mesh": 1.3841731209773833e-05,
+    "reference": 6e-07,
+    "setpoint": 2.4424906541753447e-11,
+    "geometry_quantisation": 3.4267960218588e-05
+   },
+   "mesh_share": 0.2841677675039253,
+   "ratio_to_budget": 308.0838529293707,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG50:Eref2_vs_taper_SA005@I_low": {
+   "improvement_finest": -0.004533525368110469,
+   "budget_total": 6.696811586291663e-05,
+   "budget_components": {
+    "mesh": 3.210011538024027e-05,
+    "reference": 6e-07,
+    "setpoint": 4.026408835973901e-11,
+    "geometry_quantisation": 3.4267960218588e-05
+   },
+   "mesh_share": 0.47933430658179227,
+   "ratio_to_budget": -67.6967734524676,
+   "verdict": "WORSE",
+   "sign_stable": true
+  },
+  "PS_NG200:R1_vs_uniform@I_ref": {
+   "improvement_finest": 0.05102042699859244,
+   "budget_total": 2.4895695599376898e-05,
+   "budget_components": {
+    "mesh": 2.4872388570740256e-05,
+    "reference": 2.327623104993978e-08,
+    "setpoint": 3.079758670310184e-11,
+    "geometry_quantisation": 0.0
+   },
+   "mesh_share": 0.9990638129172328,
+   "ratio_to_budget": 2049.3674014824237,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:R1_vs_taper_SA005@I_ref": {
+   "improvement_finest": 0.0020255163274586208,
+   "budget_total": 1.2276822418992194e-05,
+   "budget_components": {
+    "mesh": 1.2253465385358986e-05,
+    "reference": 2.3337490007231375e-08,
+    "setpoint": 1.9543625976818173e-11,
+    "geometry_quantisation": 0.0
+   },
+   "mesh_share": 0.9980974691303611,
+   "ratio_to_budget": 164.98701849145877,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:R2_vs_uniform@I_ref": {
+   "improvement_finest": 0.05297992894419612,
+   "budget_total": 4.436509121705163e-05,
+   "budget_components": {
+    "mesh": 4.015691723946446e-05,
+    "reference": 2.3053617119897113e-08,
+    "setpoint": 3.2968072716244023e-11,
+    "geometry_quantisation": 4.185087392394557e-06
+   },
+   "mesh_share": 0.9051467299593928,
+   "ratio_to_budget": 1194.1805480574194,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:R2_vs_taper_SA005@I_ref": {
+   "improvement_finest": 0.0040861854904779005,
+   "budget_total": 8.10710313666878e-06,
+   "budget_components": {
+    "mesh": 3.898879154085044e-06,
+    "reference": 2.311487607718871e-08,
+    "setpoint": 2.1714111989960354e-11,
+    "geometry_quantisation": 4.185087392394557e-06
+   },
+   "mesh_share": 0.4809213708470346,
+   "ratio_to_budget": 504.0253493255693,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:Eref2_vs_uniform@I_ref": {
+   "improvement_finest": 0.04902863497617427,
+   "budget_total": 4.49279804881644e-05,
+   "budget_components": {
+    "mesh": 3.653450015705939e-05,
+    "reference": 2.327623104993978e-08,
+    "setpoint": 2.931543896522726e-11,
+    "geometry_quantisation": 8.370174784616101e-06
+   },
+   "mesh_share": 0.8131792206125057,
+   "ratio_to_budget": 1091.2717296316073,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:Eref2_vs_taper_SA005@I_ref": {
+   "improvement_finest": -6.91100182581561e-05,
+   "budget_total": 8.463868204076073e-06,
+   "budget_components": {
+    "mesh": 7.033786797450148e-08,
+    "reference": 2.3337490007231375e-08,
+    "setpoint": 1.806147823894359e-11,
+    "geometry_quantisation": 8.370174784616101e-06
+   },
+   "mesh_share": 0.008310369003693583,
+   "ratio_to_budget": -8.165299434231946,
+   "verdict": "WORSE",
+   "sign_stable": true
+  },
+  "PS_NG200:Elow2_vs_uniform@I_ref": {
+   "improvement_finest": 0.05350403692527961,
+   "budget_total": 3.459985187479124e-05,
+   "budget_components": {
+    "mesh": 3.0391465303036824e-05,
+    "reference": 2.327623104993978e-08,
+    "setpoint": 2.2948309919001986e-11,
+    "geometry_quantisation": 4.185087392394557e-06
+   },
+   "mesh_share": 0.8783698095880994,
+   "ratio_to_budget": 1546.366068817236,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:Elow2_vs_taper_SA005@I_ref": {
+   "improvement_finest": 0.004637352666981176,
+   "budget_total": 1.0557582347662928e-05,
+   "budget_components": {
+    "mesh": 6.349145770911946e-06,
+    "reference": 2.3337490007231375e-08,
+    "setpoint": 1.1694349192718317e-11,
+    "geometry_quantisation": 4.185087392394557e-06
+   },
+   "mesh_share": 0.6013825478062618,
+   "ratio_to_budget": 439.2438073672919,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:R1_vs_uniform@I_low": {
+   "improvement_finest": 0.05097514536175496,
+   "budget_total": 2.3961081153495263e-05,
+   "budget_components": {
+    "mesh": 2.394275760242426e-05,
+    "reference": 1.8318014758857433e-08,
+    "setpoint": 5.5363121494641145e-12,
+    "geometry_quantisation": 0.0
+   },
+   "mesh_share": 0.9992352786189561,
+   "ratio_to_budget": 2127.4142445913417,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:R1_vs_taper_SA005@I_low": {
+   "improvement_finest": 0.002026758088321867,
+   "budget_total": 1.2266910979540495e-05,
+   "budget_components": {
+    "mesh": 1.2249164123567802e-05,
+    "reference": 1.7734153170918885e-08,
+    "setpoint": 1.2702801773419502e-11,
+    "geometry_quantisation": 0.0
+   },
+   "mesh_share": 0.9985532742511711,
+   "ratio_to_budget": 165.22155347032503,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:R2_vs_uniform@I_low": {
+   "improvement_finest": 0.0529348316651278,
+   "budget_total": 4.344796970510805e-05,
+   "budget_components": {
+    "mesh": 3.924517364894964e-05,
+    "reference": 1.769205852814239e-08,
+    "setpoint": 1.6605235704976927e-11,
+    "geometry_quantisation": 4.185087392394557e-06
+   },
+   "mesh_share": 0.9032682980428358,
+   "ratio_to_budget": 1218.3499487872368,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:R2_vs_taper_SA005@I_low": {
+   "improvement_finest": 0.004087520231429664,
+   "budget_total": 8.121411594918927e-06,
+   "budget_components": {
+    "mesh": 3.919192233858837e-06,
+    "reference": 1.7108196940203838e-08,
+    "setpoint": 2.3771725328932312e-11,
+    "geometry_quantisation": 4.185087392394557e-06
+   },
+   "mesh_share": 0.48257525038022175,
+   "ratio_to_budget": 503.30169622076255,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:Eref2_vs_uniform@I_low": {
+   "improvement_finest": 0.04898542444181608,
+   "budget_total": 4.410912502298011e-05,
+   "budget_components": {
+    "mesh": 3.572062431511647e-05,
+    "reference": 1.8318014758857433e-08,
+    "setpoint": 7.908488678746533e-12,
+    "geometry_quantisation": 8.370174784616101e-06
+   },
+   "mesh_share": 0.8098239150404055,
+   "ratio_to_budget": 1110.5508081671423,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:Eref2_vs_taper_SA005@I_low": {
+   "improvement_finest": -6.558778361820394e-05,
+   "budget_total": 8.445168833648862e-06,
+   "budget_components": {
+    "mesh": 5.724482088353966e-08,
+    "reference": 1.7734153170918885e-08,
+    "setpoint": 1.5074978302701918e-11,
+    "geometry_quantisation": 8.370174784616101e-06
+   },
+   "mesh_share": 0.0067784104748094395,
+   "ratio_to_budget": -7.76630815915444,
+   "verdict": "WORSE",
+   "sign_stable": true
+  },
+  "PS_NG200:Elow2_vs_uniform@I_low": {
+   "improvement_finest": 0.05345965159723043,
+   "budget_total": 3.3699107164863115e-05,
+   "budget_components": {
+    "mesh": 2.9496143569840427e-05,
+    "reference": 1.7865131854205517e-08,
+    "setpoint": 1.1070773927220521e-11,
+    "geometry_quantisation": 4.185087392394557e-06
+   },
+   "mesh_share": 0.875279675082758,
+   "ratio_to_budget": 1586.3818390111815,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  },
+  "PS_NG200:Elow2_vs_taper_SA005@I_low": {
+   "improvement_finest": 0.004639409095562708,
+   "budget_total": 1.0513974596408031e-05,
+   "budget_components": {
+    "mesh": 6.311587696483656e-06,
+    "reference": 1.7281270266266965e-08,
+    "setpoint": 1.8237263551175907e-11,
+    "geometry_quantisation": 4.185087392394557e-06
+   },
+   "mesh_share": 0.6003046363303876,
+   "ratio_to_budget": 441.26120460170256,
+   "verdict": "IMPROVEMENT_ROBUST",
+   "sign_stable": true
+  }
+ },
+ "ratio_corrections": {
+  "PS_NG200:R1_vs_uniform@I_ref": {
+   "reported_in_SA006_REPORT": 2040,
+   "exact": 2049.3674014824237,
+   "rounded_exact": 2049
+  },
+  "PS_NG200:R1_vs_taper_SA005@I_ref": {
+   "reported_in_SA006_REPORT": 170,
+   "exact": 164.98701849145877,
+   "rounded_exact": 165
+  },
+  "PS_NG200:R2_vs_uniform@I_ref": {
+   "reported_in_SA006_REPORT": 1200,
+   "exact": 1194.1805480574194,
+   "rounded_exact": 1194
+  },
+  "PS_NG200:R2_vs_taper_SA005@I_ref": {
+   "reported_in_SA006_REPORT": 510,
+   "exact": 504.0253493255693,
+   "rounded_exact": 504
+  },
+  "PS_NG200:Elow2_vs_uniform@I_ref": {
+   "reported_in_SA006_REPORT": 1530,
+   "exact": 1546.366068817236,
+   "rounded_exact": 1546
+  },
+  "PS_NG200:Elow2_vs_taper_SA005@I_ref": {
+   "reported_in_SA006_REPORT": 420,
+   "exact": 439.2438073672919,
+   "rounded_exact": 439
+  }
+ },
+ "sensitivity": {
+  "layouts": [
+   "Elow2",
+   "R2",
+   "taper_SA005",
+   "uniform"
+  ],
+  "scenarios": [
+   "Metal3_Rs_max",
+   "Metal3_Rs_min",
+   "T125C_BEOL_reference",
+   "T125C_BEOL_tc1",
+   "Via1_R_max",
+   "Via1_R_min",
+   "Via2_R_max",
+   "Via2_R_min",
+   "corner_mos_ff",
+   "corner_mos_fs",
+   "corner_mos_sf",
+   "corner_mos_ss",
+   "nominal"
+  ],
+  "n_scenarios_excluding_nominal": 12,
+  "layout_scenario_records": 52,
+  "currents_a": [
+   0.015,
+   0.12
+  ],
+  "ok_points": 104,
+  "mesh_um": 0.15,
+  "sampling": "one at a time + 4 correlated PDK MOS corners; no combined BEOL/MOS corners, no other candidates",
+  "gain_vs_taper_range_excl_nominal": [
+   0.0018836324294240203,
+   0.006418356111715817
+  ],
+  "nominal_scenario_R_at_h0p15": {
+   "uniform": 1.1655292842427112,
+   "taper_SA005": 1.1084190730853958,
+   "R2": 1.1038817709258948,
+   "Elow2": 1.1032368027551027
+  },
+  "note_44": "\"44 new computations\" was a campaign progress figure (entries computed in the resumed session); it is not a quantity of the frozen record. The record holds 52 layout x scenario entries (4 x 13).",
+  "temperature_note": "125 C scenarios evaluate R at 125 C (BEOL reference values or TC1) and screen EM against the published reference limits: not a validated 125 C lifetime rule."
+ },
+ "searches": {
+  "PS_NG50:R1": {
+   "termination": "STEP_MIN_REACHED",
+   "classification": "OPTIMISED_LOCAL",
+   "distinct": 44,
+   "budget": 60,
+   "incumbent_f": 3.2786080992240785,
+   "best_valid_f": 3.2786080992240785,
+   "best_feasible_f": 3.2786080992240785,
+   "incumbent_feasible_flag": true,
+   "problem": "R",
+   "feasible_flag_meaning": "Problem R: feasible = electrically and geometrically valid (no EM constraint)"
+  },
+  "PS_NG50:R2": {
+   "termination": "STEP_MIN_REACHED",
+   "classification": "OPTIMISED_LOCAL",
+   "distinct": 12,
+   "budget": 60,
+   "incumbent_f": 3.2786080992240785,
+   "best_valid_f": 3.2786080992240785,
+   "best_feasible_f": 3.2786080992240785,
+   "incumbent_feasible_flag": true,
+   "problem": "R",
+   "feasible_flag_meaning": "Problem R: feasible = electrically and geometrically valid (no EM constraint)"
+  },
+  "PS_NG50:Eref2": {
+   "termination": "STEP_MIN_REACHED",
+   "classification": "INFEASIBLE_PROVEN",
+   "distinct": 55,
+   "budget": 60,
+   "incumbent_f": 3.291480886456883,
+   "best_valid_f": 3.2786080992240785,
+   "best_feasible_f": null,
+   "incumbent_feasible_flag": false,
+   "problem": "E",
+   "feasible_flag_meaning": "Problem E: EM-feasible in the declared Metal3 scope at the search current"
+  },
+  "PS_NG50:Elow2": {
+   "termination": "STEP_MIN_REACHED",
+   "classification": "FEASIBLE_IN_DECLARED_SCOPE",
+   "distinct": 1,
+   "budget": 60,
+   "incumbent_f": 3.0663728621926745,
+   "best_valid_f": 3.0663728621926745,
+   "best_feasible_f": 3.0663728621926745,
+   "incumbent_feasible_flag": true,
+   "problem": "E",
+   "feasible_flag_meaning": "Problem E: EM-feasible in the declared Metal3 scope at the search current"
+  },
+  "PS_NG200:R1": {
+   "termination": "BUDGET_EXHAUSTED",
+   "classification": "OPTIMISED_LOCAL",
+   "distinct": 30,
+   "budget": 30,
+   "incumbent_f": 1.1061227421534252,
+   "best_valid_f": 1.1061227421534252,
+   "best_feasible_f": 1.1061227421534252,
+   "incumbent_feasible_flag": true,
+   "problem": "R",
+   "feasible_flag_meaning": "Problem R: feasible = electrically and geometrically valid (no EM constraint)"
+  },
+  "PS_NG200:R2": {
+   "termination": "BUDGET_EXHAUSTED",
+   "classification": "OPTIMISED_LOCAL",
+   "distinct": 30,
+   "budget": 30,
+   "incumbent_f": 1.1038817709258948,
+   "best_valid_f": 1.1038817709258948,
+   "best_feasible_f": 1.1038817709258948,
+   "incumbent_feasible_flag": true,
+   "problem": "R",
+   "feasible_flag_meaning": "Problem R: feasible = electrically and geometrically valid (no EM constraint)"
+  },
+  "PS_NG200:Eref2": {
+   "termination": "BUDGET_EXHAUSTED",
+   "classification": "INFEASIBLE_PROVEN",
+   "distinct": 30,
+   "budget": 30,
+   "incumbent_f": 1.1084887764111813,
+   "best_valid_f": 1.1038817709258948,
+   "best_feasible_f": null,
+   "incumbent_feasible_flag": false,
+   "problem": "E",
+   "feasible_flag_meaning": "Problem E: EM-feasible in the declared Metal3 scope at the search current"
+  },
+  "PS_NG200:Elow2": {
+   "termination": "BUDGET_EXHAUSTED",
+   "classification": "FEASIBLE_IN_DECLARED_SCOPE",
+   "distinct": 30,
+   "budget": 30,
+   "incumbent_f": 1.0326934890210346,
+   "best_valid_f": 1.0326934890210346,
+   "best_feasible_f": 1.0326934890210346,
+   "incumbent_feasible_flag": true,
+   "problem": "E",
+   "feasible_flag_meaning": "Problem E: EM-feasible in the declared Metal3 scope at the search current"
+  }
+ },
+ "leakage": {
+  "ng1000_assumption_string": "|I_G| + |I_B| <= 0 A (measured on the evaluated points)",
+  "ng1000_recorded_max_IG_plus_IB_a": 1.5725729727522523e-07,
+  "sa006_report_max_over_526_points_a": 3.4e-08,
+  "correction": "The source-side bound needs |I_S| >= I_D - |I_G| - |I_B| for every design; a sample maximum is not a bound over the domain. Replaced by the drain-side proof (drain_cutset_proof.json), which needs only the prescribed drain current."
+ }
+}
