@@ -166,8 +166,10 @@ def step_drc(bench):
     sys.path.insert(0, str(ROOT / 'tools/sa003'))
     from drc_lvs import run_drc, run_lvs
     import klayout.db as kdb
-    out = {}
+    out = (load(f'drc_lvs_{bench}.json') or {}).get('results', {})             # resumable (keyed by tag and file hash)
     for tag, gds, _, _ in layouts(bench):
+        if tag in out and out[tag].get('gds_sha256') == sha256(gds):
+            continue
         ly = kdb.Layout(); ly.read(str(gds)); cell = ly.top_cell().name
         cdl = BENCH / f'{cell}.cdl'                       # generated files keep the source top cell (and its CDL)
         wd = (RAW / 'drc' / f'{bench}_{tag}').resolve()
@@ -184,9 +186,9 @@ def step_drc(bench):
 
 def step_coupled(bench, tags=('uniform', 'taper_SA005', 'R1', 'R2', 'Elow2')):
     i_ref, i_low = currents(bench)
-    out = {}
+    out = (load(f'verify_coupled_{bench}.json') or {}).get('results', {})      # resumable: completed layouts are kept
     for tag, gds, st, _ in layouts(bench):
-        if tag not in tags:
+        if tag not in tags or tag in out:
             continue
         a = run_point(gds, st, backend='partitioned', currents_a=(i_ref, i_low), tag=f'{bench}_{tag}_part')
         b = run_point(gds, st, backend='sparse', currents_a=(i_ref, i_low), tag=f'{bench}_{tag}_sparse')
@@ -218,9 +220,9 @@ def step_mesh(bench, hs=(0.15, 0.1, 0.075), tags=None):
 
 def step_bias(bench, tags=None):
     i_ref, _ = currents(bench)
-    out = {}
+    out = (load(f'verify_bias_{bench}.json') or {}).get('results', {})         # resumable
     for tag, gds, st, _ in layouts(bench):
-        if tags and tag not in tags:
+        if (tags and tag not in tags) or tag in out:
             continue
         out[tag] = dict(vgs_1p0_fixed_current=run_point(gds, st, currents_a=(i_ref,), vgs=1.0, tag=f'{bench}_{tag}_vgs1'),
                         fixed_voltage_vds_0p1=run_point(gds, st, currents_a=(), fixed_vds=(0.1,), tag=f'{bench}_{tag}_fv'))
@@ -307,7 +309,11 @@ def step_transfer(bench='PS_NG1000', src='PS_NG200'):
                                                   area_error_by_net_um2=cand.area_error_by_net, gds=str(path.relative_to(ROOT)), gds_sha256=rec['gds_sha256'])
         rows.append((f'transfer_{prob}', path, provenance.load(path), None))
     rows[0] = ('uniform', BENCH / f'{bench}.gds', provenance.load(BENCH / f'{bench}.gds'), None)
+    done = (load(f'transfer_{bench}.json') or {}).get('results', {})           # resumable: completed runs are kept
     for tag, gds, st, _ in rows:
+        prev = (done.get(tag) or {}).get('run')
+        if prev and prev.get('prepare_status') == 'PREPARED' and prev.get('gds_sha256') == sha256(gds):
+            out['results'].setdefault(tag, {}).update(run=prev); continue
         r = run_point(gds, st, currents_a=(i_ref, i_low), tag=f'{bench}_{tag}')
         out['results'].setdefault(tag, {}).update(run=r)
         print(bench, tag, r['prepare_status'], [p.get('R_DS_on_ohm') for p in r['points']], round(r['cost']['wall_s']), flush=True)

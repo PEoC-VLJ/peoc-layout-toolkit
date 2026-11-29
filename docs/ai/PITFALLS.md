@@ -42,3 +42,9 @@
 - tools/sa003/drc_lvs.py runs the decks with cwd = output folder: pass ABSOLUTE gds/workdir paths, else the log path fails (Errno ENOENT).
 - Header station boundaries often lie under a stripe junction: no clean header cut exists there. Coverage comes from the column-centre cut of every free header segment plus cuts on both sides of steps inside free segments.
 - The NG50/NG200 Metal3 cut-set (pad-adjacent stripe lead + first header segment) caps the net current at 2 mA/um x (w_lead + h_max): at 0.6 mA/finger EM feasibility is impossible for every Metal3 shape in the family (INFEASIBLE_PROVEN); Metal1/Metal2 also fail there.
+- KLayout leaks PYTHONHOME/PYTHONPATH (its Python 3.11) into child processes: strip them before starting the CPython worker (SRE module mismatch otherwise).
+- A generated candidate GDS has merged Metal3 per net: geometry.recognise() refuses it; use optimisation/provenance.load() (sidecar JSON + exact hash check).
+- Stage-2 extension moves must take header area only from stations with slack; uniform compensation made every move infeasible once a station hit H_MIN (superseded run kept).
+- DRC/LVS of the SA-005 taper files: top cell is <name>_TAPER with its own CDL; read the top cell from the file.
+- verify.py steps are resumable (skip completed tags); killing a run loses only the layout in progress.
+

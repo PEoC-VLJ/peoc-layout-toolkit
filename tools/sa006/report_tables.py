@@ -51,6 +51,29 @@ def searches(bench):
               f"{f(c['child_cpu_s_sampled_lower_bound'] / 60, 1)} |")
 
 
+_IDEAL = {}
+
+
+def r_ideal(bench, i_target, vgs=1.2, corner='mos_tt', temperature_c=27.0):
+    """R_ideal (all PSP segments at the external bias) is independent of the Metal3 geometry: taken from any
+    cached search evaluation of the same benchmark, current, VGS, corner and temperature."""
+    key = (bench, round(i_target, 12), vgs, corner, temperature_c)
+    if key not in _IDEAL:
+        import glob
+        _IDEAL[key] = None
+        for fn in glob.glob(str(Path(__file__).resolve().parents[2] / 'validation/sa006' / bench / 'cache' / '*.json')):
+            rec = json.loads(Path(fn).read_text(encoding='utf8'))
+            st = rec.get('settings') or {}
+            if st.get('vgs_v') != vgs or st.get('corner') != corner or st.get('temperature_c') != temperature_c:
+                continue
+            for p in rec.get('points') or []:
+                if p.get('R_ideal_ohm') and abs(p['I_target_a'] - i_target) <= 1e-12 * i_target:
+                    _IDEAL[key] = p['R_ideal_ohm']; break
+            if _IDEAL[key]:
+                break
+    return _IDEAL[key]
+
+
 def _pt(run, k):
     pts = (run or {}).get('points') or []
     return pts[k] if len(pts) > k else {}
@@ -77,7 +100,8 @@ def compare(bench, h=0.15):
             by = em.get('max_utilisation_by_layer') or {}
             seg = p.get('segments') or {}
             cov = em.get('coverage') or {}
-            rex = p['R_DS_on_ohm'] - (p.get('R_ideal_ohm') or float('nan')) if p.get('R_ideal_ohm') else None
+            ri = p.get('R_ideal_ohm') or r_ideal(bench, currents(bench)[k])
+            rex = p['R_DS_on_ohm'] - ri if ri else None
             print(f"| {t} | {f(p['R_DS_on_ohm'], 6)} | {pct(p['R_DS_on_ohm'] / u['R_DS_on_ohm'] - 1) if u.get('R_DS_on_ohm') else '-'} | "
                   f"{pct(p['R_DS_on_ohm'] / tp['R_DS_on_ohm'] - 1) if tp.get('R_DS_on_ohm') else '-'} | {f(p['P_DS_w'] * 1e3, 5)} | "
                   f"{f(p['P_all_terminals_w'] * 1e3, 5)} | {f(pl.get('30/0', 0) * 1e3, 5)} | {f(pl.get('10/0', 0) * 1e3, 4)} | {f(pl.get('8/0', 0) * 1e3, 4)} | "
