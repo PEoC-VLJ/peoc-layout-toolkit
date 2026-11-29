@@ -29,7 +29,7 @@ ALIASES = {}            # bench -> {finalist: finalist with the identical geomet
 STAGE = dict(R1=1, R2=2, Eref2=2, Elow2=2)
 MIN_FREE_BYTES = 10 * 2 ** 30   # stop cleanly below 10 GB free
 KEEP_SCRATCH = False
-TIMEOUT_S = 3600      # coupled (sparse) NG200 netlists need minutes under load; SA-005 used 3600 s
+TIMEOUT_S = 7200      # coupled (sparse) NG200 fixed-current solves: 12 min idle, > 60 min under heavy parallel load
 
 
 def finalists(bench):
