@@ -50,12 +50,19 @@ A marker must lie on one conductor; if it overlaps two metals the tool reports A
 
 1. `File > Open` the GDS; load the layer properties `third_party/ihp_sg13g2_pycell/libs.tech/klayout/tech/sg13g2.lyp`
    (right-click the layer panel > Load Layer Properties).
-2. Open the dialog with `Tools > Probe resistance / MOSFET R_DS(on) (SA-002/SA-003)` (macro
-   `resources/PEoC_Probe_Resistance.lym`; it acts on the layout of the current view).
+2. Open the dialog with `Tools > Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)`
+   (macro `resources/PEoC_Probe_Resistance.lym`; it acts on the layout of the current view). Releases up to SA-007 named this
+   entry `Probe resistance / MOSFET R_DS(on) (SA-002/SA-003)`; it is the same macro.
 3. **Extraction** tab: passive mode (two markers) or MOSFET mode (settings in `library/configs/mos_extraction_PS_benchmarks.json`).
-4. **Field analysis (SA-004)** tab: potential, \|K\|, \|J\|, Joule power, EM utilisation; arrows; region/section/via inspection;
+   *Check inputs* verifies the marker layers before a run; *Model scope / help* lists what the model does and does not cover.
+   The bold line under the buttons is the result (R at the actual operating point); details and diagnostics follow below it.
+4. **Field analysis** tab: potential, \|K\|, \|J\|, Joule power, EM utilisation; arrows; region/section/via inspection;
    *Lock range* keeps one colour scale for comparing layouts or operating points; raw export (JSON).
-5. **Metal3 optimisation (SA-006)** tab (PS_NG family only): *Validate layout* (other geometry is refused), choose stage,
+   *Cross-section along last ruler*: a ruler across the whole conductor (both ends outside the metal) is a complete cross-section
+   (KCL-consistent current and an EM check); a ruler ending inside the metal is a partial cut (line integral of K over the
+   segment, no EM check). The result always states which estimator was used.
+5. **Metal3 optimisation** tab (PS_NG family only): *Validate layout* (other geometry is refused; the drain-side capacity proof
+   for both currents is shown immediately), choose stage,
    objective, currents, budget, output file; *Start optimisation*; progress and history update live; *Cancel* keeps the best result;
    *Compare baseline / optimised* draws both at the same current with the same locked range.
 

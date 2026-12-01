@@ -1,0 +1,121 @@
+# Release notes: 0.5.0rc1 (release candidate, SA-008)
+
+**Status.** Release candidate of the first stable local academic release of the KLayout power-transistor resistance
+extractor for IHP SG13G2.
+- The stable designation (0.5.0) depends on the Scientific Assessor's review of SA-008.
+- It is not a production, sign-off or certified release.
+
+**Version scheme.** The project version line continues from `0.4.0.dev6` (frozen baseline, tag `v0.4.0.dev6-baseline`).
+- `0.5.0rc1` is the first release candidate after the SA-001 to SA-008 milestones (PEP 440).
+- No milestone tag has been moved.
+
+## What changed since SA-007 (`b42bd2e`)
+
+### Scientific corrections (production code)
+
+**F-C1: cross-section current.** `FieldSolution.cross_section` now classifies every cut and reports a selected current
+with its estimator.
+- **COMPLETE cut.** Every interval ends on the conductor boundary and the cut separates the conductor. The selected
+  current is the consistent (KCL) flux.
+- **PARTIAL or NOT_SEPARATING cut.** The selected current is the finite-segment line integral of K.
+- **Cut through an ideal patch.** No selected current (`*_UNRESOLVED`).
+- **Coverage mismatch.** No selected current.
+- **Refusals.** Zero-length rulers, rulers on no metal and rulers crossing two polygons are refused with a code
+  (`ZERO_LENGTH`, `NO_METAL`, `AMBIGUOUS_CUT`).
+- **EM.** Only complete single-interval cuts enter EM classification. Any other cut is UNKNOWN, never PASS.
+- **Unchanged fields.** The raw `I_line_a` and `I_consistent_a` are unchanged.
+
+**F-C2: terminal-footprint conformity.** Each ideal terminal patch must match its drawn footprint. This covers external
+probes, MOSFET drain/source probes and finger Contact groups.
+- **Measure.** Relative symmetric difference, gate 0.5 % per piece, with topology checks.
+- **Otherwise.** The status is `FOOTPRINT_MISMATCH` or `FOOTPRINT_TOPOLOGY`. No resistance or field is returned, and
+  nothing is cached.
+- **Diagnostic-only mode.** `diagnostic_on_mismatch=True` returns the values only under `diagnostic_only`, labelled
+  NOT VALID.
+
+**Mesh defect found by the F-C2 gate.** At re-entrant corners and thin channels of a Contact ∪ Via1-landing union, a mesh
+triangle could have all three vertices on the patch while lying outside it. Such triangles were made equipotential.
+- **Size.** 0.6–0.9 % excess patch area per finger contact group at h 0.15.
+- **Fix.** The mesher inserts such triangles' centroids as Steiner points (`geometry/conforming.py`).
+- **Effect.** MOSFET results change slightly; see the SA-008 report, Test E.
+
+**Drain-side capacity proof in production.** New module `optimisation/capacity_proof.py`, which replaces the
+leakage-dependent `em_scope.cutset_bound` in the optimiser.
+- **Preconditions.** All are checked on the actual geometry and on the maximal admissible union.
+- **Statuses.** `INFEASIBLE_PROVEN` (strict exceedance only), `NOT_DECIDED_BY_BOUND` or `UNSUPPORTED`.
+- **Reproduces SA-007.** 26.78 / 26.78 / 26.87 mA.
+- **Legacy code.** `cutset_bound` is kept, deprecated, only to reproduce SA-006 records.
+
+### Interface
+**Dialog title and tabs.**
+- Title: "Power-transistor resistance extractor 0.5.0rc1 - IHP SG13G2".
+- Tabs: **Extraction**, **Field analysis**, **Metal3 optimisation**. The milestone codes were removed from the labels; the
+  menu entry is unchanged.
+
+**Extraction tab.**
+- **Grouped inputs.** Task, Terminals (with marker help), Mesh/solver/excitation, MOSFET operating point.
+- **Headline.** A bold result line with R, bias, current, mesh and technology. The status is text (`[OK]` / `[!]`), never
+  colour only.
+- **New buttons.** **Check inputs** verifies the marker layers and that the layout is saved for MOSFET mode, before a
+  run. **Model scope / help** shows the scope and limitations.
+- **Result text.** Uses engineering units. It shows the MOSFET loss split with the gate/body identity term and the footprint
+  conformity.
+
+**Field analysis.**
+- The ruler result leads with the selected current, estimator and cut status.
+- EM is evaluated only for complete cuts.
+- The raw estimators are shown as "Advanced".
+
+**Metal3 optimisation.**
+- A scope line.
+- The capacity proof for both currents, updated with the stage and currents.
+- Proposal counts: new, cache, rejected, duplicates.
+- Best V_DS/I, best EM-feasible and minimum violation shown separately.
+- A plain-language classification and termination reason.
+- Default work directory `validation/optimiser_runs/`.
+- Generated candidates are recognised and refused with guidance.
+
+## Compatibility
+**Result and export schema.** Additions only.
+- New keys: `cross_section.{I_selected_a, estimator, cut_status, complete_cut, I_consistent_applicable, reason,
+  intervals, separating, units}`, `footprint_conformity`, `diagnostic_only`, optimiser `capacity_proof`.
+- Removed from optimiser results: `cutset_bound`, replaced by `capacity_proof`.
+- A non-conforming extraction now has status `FOOTPRINT_MISMATCH` instead of OK.
+- Older JSON files keep their meaning; they are evidence at their own revision.
+
+**Cache.** The evaluation cache key contains the SHA-256 of the solver/geometry/EM sources. SA-006 cache entries are
+therefore never returned to this release.
+- The SA-006 caches (`validation/sa006/*/cache`, 269 entries) are kept unchanged.
+- Manifest: `docs/SA-008/evidence/baseline_before.json`.
+
+**Scripting API.** `ProbeResistanceDialog.set_inputs`, `set_mos_inputs`, `run`, `tabs` and `output` are unchanged.
+`summary()` and `mos_summary()` return the detail text.
+
+## Supported environment
+| Component | Version |
+|---|---|
+| OS | Windows 10/11 x64 (tested on Windows 11) |
+| KLayout | 0.30.x (tested 0.30.12 with its embedded Python 3.11 for the GUI) |
+| Python (solver worker, tests) | CPython 3.13 with numpy, scipy, klayout (pip `klayout>=0.30.12,<0.31`), pytest |
+| PSP runtime | ngspice-47 + PSP 103.6 OSDI, pinned, git-ignored (`docs/runtime/BOOTSTRAP.md`) |
+| PDK | IHP-Open-PDK commit 5e6d592 (vendored, not redistributed in the release ZIP) |
+| Technology values | `ihp_sg13g2_spec_rev1p2.json` (IHP SG13G2 Process Specification Rev. 1.2) |
+
+## Known limitations (unchanged physics)
+- **Silicon validation:** NOT ESTABLISHED.
+- **Physical model:**
+  - The contact/diffusion reference plane is unresolved.
+  - Metal1 contact-segmentation convergence is NOT demonstrated.
+  - Contact EM is NOT_MODELLED.
+  - No electrothermal coupling.
+- **EM screening:** published limits at the reference conditions; not a lifetime prediction.
+- **Optimisation:**
+  - Supported only for the PS_NG Metal3 comb/header family, with a bounded budget and local results.
+  - NG1000 is a coarse-mesh transfer only.
+- **Footprints:** non-Manhattan terminal footprints are refused unless the mesh represents them within 0.5 %. A finer mesh
+  does not always help.
+- **Native 2.5D:** needs KLayout with OpenGL. It extrudes 2-D sheet fields and is not a 3-D solution.
+
+## Rollback
+- **Code.** The previous code is tag `sa007-implementation` (or `b42bd2e`). Check it out in a separate worktree.
+- **Installed plug-in.** Use `tools/install/manage_versions.ps1` (uninstall/rollback with verified backups), as before.

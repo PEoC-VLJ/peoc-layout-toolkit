@@ -1,28 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <klayout-macro>
- <description>Probe resistance / MOSFET R_DS(on) (SA-002/SA-003)</description>
+ <description>Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)</description>
  <version/>
  <category>pymacros</category>
  <prolog/>
  <epilog/>
  <doc/>
- <autorun>false</autorun>
+ <autorun>true</autorun>
  <autorun-early>false</autorun-early>
  <priority>0</priority>
  <shortcut/>
- <show-in-menu>true</show-in-menu>
+ <show-in-menu>false</show-in-menu>
  <group-name/>
- <menu-path>tools_menu.end</menu-path>
+ <menu-path/>
  <interpreter>python</interpreter>
  <dsl-interpreter-name/>
- <text># Opens the marker-probe dialog (passive resistance SA-002 / MOSFET R_DS(on) SA-003) for the layout in the current view.
+ <text># Registers Tools > "Power-transistor resistance extractor ..." (autorun). Triggering it opens the extraction dialog
+# (passive resistance, MOSFET R_DS(on), field analysis, Metal3 optimisation) for the layout in the current view.
+# Install: copy this file to &lt;KLayout home&gt;\pymacros and set PEOC_REPO to the repository folder (docs/SA-008/USER_GUIDE.md).
+# Running it from the repository (resources/) also works without PEOC_REPO.
 import os, sys
 from pathlib import Path
-_here = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
-_repo = _here.parent if (_here.parent / "pyproject.toml").is_file() else Path(os.environ.get("PEOC_REPO", _here))
-if str(_repo) not in sys.path:
-    sys.path.insert(0, str(_repo))
-from klayout_power_switch_extractor.ui.probe_tool import show_dialog
-_peoc_probe_dialog = show_dialog()
+import pya
+
+TITLE = "Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)"
+
+
+def _peoc_repo():
+    here = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
+    if (here.parent / "pyproject.toml").is_file():
+        return here.parent
+    return Path(os.environ.get("PEOC_REPO", here))
+
+
+def _peoc_open(*_):
+    repo = str(_peoc_repo())
+    if repo not in sys.path:
+        sys.path.insert(0, repo)
+    try:
+        from klayout_power_switch_extractor.ui.probe_tool import show_dialog
+    except Exception as exc:
+        pya.MessageBox.warning("Power-transistor resistance extractor",
+                               f"Cannot import the extractor from {repo}: {exc}. Set PEOC_REPO to the repository folder.",
+                               pya.MessageBox.Ok)
+        return
+    global _peoc_probe_dialog
+    _peoc_probe_dialog = show_dialog()
+
+
+_mw = pya.Application.instance().main_window()
+if _mw is not None:
+    _menu = _mw.menu()
+    if not _menu.is_valid("tools_menu.peoc_extractor"):
+        _peoc_action = pya.Action()
+        _peoc_action.title = TITLE
+        _peoc_action.on_triggered(_peoc_open)
+        _menu.insert_item("tools_menu.end", "peoc_extractor", _peoc_action)
 </text>
 </klayout-macro>
