@@ -248,6 +248,32 @@ def optimise():
     return out
 
 
+def watch():
+    """User-acceptance feedback U5: the dialog follows the current layout and guides the conductor choice."""
+    p = copy_of('passive', 'drain_bus_probes_watch.gds')
+    v = open_view(p)
+    d = dialog(v); pump(1.5)
+    out = dict(status_initial=d.layout_status.text)
+    d.marker_a.setText('9000/0'); d.marker_b.setText('9001/0'); pump(1.5)
+    out['status_auto'] = d.layout_status.text
+    out['check_inputs'] = d.show_check()
+    d.run(); pump(0.5); out['run_auto'] = d.headline.text
+    shot('13_layout_check_ambiguous.png', d)
+    d.set_inputs(technology=0, layer_a='Metal2', layer_b='Metal1', mesh_um=0.1, current_ma=1.0); pump(1.5)
+    out['status_chosen'] = d.layout_status.text
+    d.run(); pump(0.8); out['run_chosen'] = d.headline.text
+    shot('14_layout_check_resolved.png', d)
+    pn = copy_of('nmos', 'NMOS_watch.gds'); v2 = open_view(pn); pump(2.5)          # user opens another layout
+    out['after_switch'] = dict(source=d.source.text, headline=d.headline.text, extraction_cleared=d.extraction is None,
+                               status=d.layout_status.text, view_followed=d.view.active_cellview().filename() == str(pn).replace('\\', '/') or
+                               d.view.active_cellview().filename() == str(pn))
+    d.set_mos_inputs(gate=(0, '9002/0'), body=(0, '9003/0')); pump(1.5)
+    out['mos_status'] = d.layout_status.text
+    shot('15_layout_switched_mosfet.png', d)
+    d.close()
+    return out
+
+
 def optimise_review():
     """Reuse the finished run validation/sa008/demo_ng50: progress text, Compare twice (both layouts, one locked range), cancel."""
     p = copy_of('ng50', 'PS_NG50_review.gds')
@@ -282,6 +308,8 @@ def optimise_review():
 
 
 try:
+    if PART == 'watch':
+        step('watch', lambda: log['checks'].setdefault('watch', watch()))
     if PART == 'optimise_review':
         step('optimise_review', lambda: log['checks'].setdefault('optimise_review', optimise_review()))
     if PART in ('extract', 'all'):

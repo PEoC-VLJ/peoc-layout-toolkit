@@ -1,4 +1,4 @@
-# KLayout power-transistor resistance extractor (IHP SG13G2) — 0.5.0rc1
+# KLayout power-transistor resistance extractor (IHP SG13G2) — 0.5.0rc2
 
 Marker-defined effective resistance and MOSFET R_DS(on) from real GDS layouts (full 2-D sheet FEM of the metal stack,
 lumped vias, official LVS + PSP 103.6 via ngspice), current density / Joule power / EM screening with native KLayout 2.5D,

@@ -82,12 +82,17 @@ class ProbeResistanceDialog(pya.QDialog):
             self.tech.addItem(label)
         self.tech.currentIndexChanged = lambda *_: self._fill_layers()
         form.addRow('Technology', self.tech)
+        tech_note = self.tech_note = pya.QLabel('Verified technology: IHP SG13G2 (Process Specification Rev. 1.2 values, official LVS and PSP '
+                               'model). Other entries are illustrative workflow tests without verified values.')
+        tech_note.setWordWrap(True); tech_note.setStyleSheet('color: #52514e'); form.addRow('', tech_note)
         self.marker_a = pya.QLineEdit('9000/0'); self.marker_b = pya.QLineEdit('9001/0')
         self.layer_a = pya.QComboBox(); self.layer_b = pya.QComboBox()
         self.label_a = pya.QLabel('Probe A marker (V = 1 V)'); self.label_b = pya.QLabel('Probe B marker (V = 0 V)')
         tform.addRow(self.label_a, self.marker_a); tform.addRow('    conductor', self.layer_a)
         tform.addRow(self.label_b, self.marker_b); tform.addRow('    conductor', self.layer_b)
-        hint = pya.QLabel(MARKER_HELP); hint.setWordWrap(True); tform.addRow(hint)
+        self.layout_status = pya.QLabel(''); self.layout_status.setWordWrap(True)
+        self.layout_status.setTextFormat(pya.Qt.RichText); tform.addRow(self.layout_status)
+        hint = self.marker_hint = pya.QLabel(MARKER_HELP); hint.setWordWrap(True); hint.setStyleSheet('color: #52514e'); tform.addRow(hint)
         self.mesh = pya.QDoubleSpinBox(); self.mesh.setDecimals(3); self.mesh.setRange(0.005, 10.0); self.mesh.setValue(0.2)
         self.mesh.setSuffix(' \u00b5m'); nform.addRow('Mesh size h', self.mesh)
         self.solver = pya.QComboBox(); self.solver.addItem('direct (sparse LU)'); self.solver.addItem('pcg (Jacobi CG)')
@@ -165,6 +170,15 @@ class ProbeResistanceDialog(pya.QDialog):
         box.addWidget(self.splitter)
         self._fill_layers()
         self._mode_changed()
+        # live layout watch (like the legacy toolkit): follow the current layout and its markers
+        self._sig = None; self._layout_key = self._current_layout_key()
+        for w in (self.marker_a, self.marker_b, self.gate_ref, self.body_ref):
+            w.textChanged = lambda *_: self.update_marker_status()
+        for c in (self.layer_a, self.layer_b, self.gate_mode, self.body_mode):
+            c.currentIndexChanged = lambda *_: self.update_marker_status()
+        self._watch = pya.QTimer(self); self._watch.setInterval(800); self._watch.timeout = lambda *_: self.watch_layout()
+        self._watch.start()
+        self.update_marker_status()
 
     # -------------------------------------------------------------- helpers
     HEAD_STYLES = dict(ok=('#2e7d32', '#eef7ee'), warn=('#ef6c00', '#fff4e5'), error=('#c62828', '#fdecea'), info=('#607d8b', '#f3f5f7'))
@@ -190,6 +204,140 @@ class ProbeResistanceDialog(pya.QDialog):
             return (w, h, W, H)
         except Exception:
             return None
+
+    # -------------------------------------------------------------- live layout watch
+    def _current_layout_key(self):
+        try:
+            v = pya.LayoutView.current()
+            if v is None:
+                return None
+            cv = v.active_cellview()
+            if not cv.is_valid():
+                return None
+            mw = pya.Application.instance().main_window()
+            return (qt_get(mw, 'current_view_index', None), cv.index(), cv.filename(), cv.cell.name if cv.cell else None)
+        except Exception:
+            return None
+
+    def _marker_signature(self):
+        try:
+            cv = self.view.active_cellview(); ly = cv.layout(); cell = cv.cell
+        except Exception:
+            return None
+        out = []
+        for e in (self.marker_a, self.marker_b, self.gate_ref, self.body_ref):
+            t = qt_str(e).strip()
+            try:
+                l, d = (int(x) for x in t.split('/')); li = ly.find_layer(l, d)
+                out.append((t, None if li is None else str(cell.dbbox_per_layer(li))))
+            except Exception:
+                out.append((t, None))
+        return (tuple(out), bool(cv.is_dirty()))
+
+    def sync_layout_watch(self):
+        """Adopt the current view as the dialog's layout without clearing results (used after the dialog itself
+        opens or selects a view, e.g. Compare baseline / optimised)."""
+        v = pya.LayoutView.current()
+        if v is not None:
+            self.view = v
+        self._layout_key = self._current_layout_key(); self._sig = None
+        self.source.setText(self._source_text())
+
+    def watch_layout(self):
+        if not qt_get(self, 'isVisible', True):
+            return
+        key = self._current_layout_key()
+        if key != self._layout_key:
+            self._layout_key = key
+            self.view = pya.LayoutView.current()
+            self.source.setText(self._source_text())
+            if key is None:
+                self._set_head('No layout open: open a layout in KLayout (File > Open).')
+            else:
+                name = Path(key[2]).name if key[2] else '(unsaved layout)'
+                had = self.extraction is not None or self.fields.fs is not None
+                self.extraction = None; self.fields.set_field(None); self.output.clear()
+                self._set_head(f'Layout {name} - cell {key[3]} selected.'
+                               + (' Previous results belonged to another layout and were cleared.' if had else '')
+                               + ' Set the terminals and press Extract.')
+                if getattr(self, 'optimiser', None) is not None:
+                    self.optimiser.struct = None; self.optimiser.refresh_source()
+                    self.optimiser.valid.setText('not validated (layout changed): press Validate layout')
+            self._sig = None
+        sig = self._marker_signature()
+        if sig != self._sig:
+            self._sig = sig
+            self.update_marker_status()
+
+    def marker_report(self):
+        """Per terminal marker: shapes present and conductors under it (exact boolean, limited to the marker box)."""
+        try:
+            cv = self.view.active_cellview(); ly = cv.layout(); cell = cv.cell
+        except Exception:
+            return None
+        rows = [('A' if not self._mos() else 'Drain', self.marker_a, self.layer_a),
+                ('B' if not self._mos() else 'Source', self.marker_b, self.layer_b)]
+        if self._mos():
+            if qt_int(self.gate_mode, 'currentIndex') == 0:
+                rows.append(('Gate', self.gate_ref, None))
+            if qt_int(self.body_mode, 'currentIndex') == 0:
+                rows.append(('Body', self.body_ref, None))
+        out = []
+        for label, edit, combo in rows:
+            t = qt_str(edit).strip(); r = dict(label=label, marker=t, shapes=0, overlaps=[], chosen=None, combo=combo)
+            try:
+                l, d = (int(x) for x in t.split('/'))
+            except ValueError:
+                r['error'] = 'not a layer/datatype pair'; out.append(r); continue
+            li = ly.find_layer(l, d)
+            if li is None or cell.begin_shapes_rec(li).at_end():
+                out.append(r); continue
+            mreg = pya.Region(cell.begin_shapes_rec(li)); r['shapes'] = mreg.count()
+            if combo is not None:
+                box = mreg.bbox()
+                for name, c in self._stack.conductors.items():
+                    cl, cd = (int(x) for x in c.gds.split('/')); lc = ly.find_layer(cl, cd)
+                    if lc is None:
+                        continue
+                    creg = pya.Region(cell.begin_shapes_rec_touching(lc, box))
+                    if not (creg & mreg).is_empty():
+                        r['overlaps'].append(name)
+                r['chosen'] = self._layer(combo)
+            out.append(r)
+        return out
+
+    def update_marker_status(self):
+        rows = self.marker_report()
+        if rows is None:
+            self.layout_status.setText('<span style="color:#c62828">[!] No layout open.</span>'); return rows
+        ok_all = True; lines = []
+        for r in rows:
+            combo = r.pop('combo', None)
+            if combo is not None:
+                combo.setStyleSheet('')
+            if r.get('error'):
+                ok_all = False; lines.append(f"[!] {r['label']} marker {r['marker']}: {r['error']}"); continue
+            if not r['shapes']:
+                ok_all = False; lines.append(f"[!] {r['label']} marker {r['marker']}: no shapes in this cell - draw a box on {r['marker']}"); continue
+            if combo is None:
+                lines.append(f"[OK] {r['label']} marker {r['marker']}: {r['shapes']} shape(s)"); continue
+            ov = r['overlaps']
+            if not ov:
+                ok_all = False; lines.append(f"[!] {r['label']} marker {r['marker']}: over no conductor - move it over the metal")
+            elif r['chosen'] is None and len(ov) > 1:
+                ok_all = False; combo.setStyleSheet('border: 2px solid #ef6c00')
+                lines.append(f"[!] {r['label']} marker {r['marker']}: over {', '.join(ov)} - choose the conductor for probe {r['label']}")
+            elif r['chosen'] is None:
+                lines.append(f"[OK] {r['label']} marker {r['marker']}: on {ov[0]} (only conductor under it)")
+            elif r['chosen'] not in ov:
+                ok_all = False; combo.setStyleSheet('border: 2px solid #ef6c00')
+                lines.append(f"[!] {r['label']} marker {r['marker']}: chosen {r['chosen']} is not under the marker (under: {', '.join(ov)})")
+            else:
+                lines.append(f"[OK] {r['label']} marker {r['marker']}: on {r['chosen']}")
+        colour = '#2e7d32' if ok_all else '#ef6c00'
+        self.layout_status.setText(f'<span style="color:{colour}"><b>Layout check:</b><br>' + '<br>'.join(lines) + '</span>')
+        self._markers_ok = ok_all
+        return rows
 
     def _cellview(self):
         if self.view is None:
@@ -217,6 +365,8 @@ class ProbeResistanceDialog(pya.QDialog):
         self.current.setEnabled(not mos); self.solver.setEnabled(not mos); self.common.setEnabled(not mos)
         if mos and qt_get(self.mesh, 'value', 0.2) == 0.2:
             self.mesh.setValue(0.3)
+        if hasattr(self, '_sig'):
+            self.update_marker_status()
 
     def _fill_layers(self):
         stack = make_stack(TECHNOLOGIES[qt_int(self.tech, 'currentIndex')][1])
@@ -225,6 +375,8 @@ class ProbeResistanceDialog(pya.QDialog):
             for name, c in stack.conductors.items():
                 combo.addItem(f'{name} ({c.gds})')
         self._stack = stack
+        if hasattr(self, '_sig'):
+            self.update_marker_status()
 
     def _layer(self, combo):
         i = qt_int(combo, 'currentIndex')
@@ -361,6 +513,10 @@ class ProbeResistanceDialog(pya.QDialog):
             if li is None or cv.cell.begin_shapes_rec(li).at_end():
                 probs.append(f'{name} marker layer {text} has no shapes in cell {cv.cell.name}: draw a box on {text} over the '
                              'terminal metal (Edit > Box), or enter the right marker layer')
+        for r in (self.marker_report() or []):
+            if r.get('combo') is not None and r['shapes'] and r['chosen'] is None and len(r['overlaps']) > 1:
+                probs.append(f"{r['label']} marker {r['marker']} lies over {', '.join(r['overlaps'])}: choose its conductor "
+                             f"in the 'conductor' box below the marker")
         if self._mos():
             path = cv.filename()
             if not path or not Path(path).is_file():

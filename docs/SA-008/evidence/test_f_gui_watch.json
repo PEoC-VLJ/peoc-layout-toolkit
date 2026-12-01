@@ -1,0 +1,89 @@
+{
+ "schema": "peoc.sa008.test_f/1",
+ "part": "watch",
+ "klayout": "KLayout 0.30.12",
+ "steps": [
+  {
+   "step": "watch",
+   "ok": true,
+   "wall_s": 20.719179153442383,
+   "result": {
+    "status_initial": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[!] A marker 9000/0: over Metal1, Metal2 - choose the conductor for probe A<br>[OK] B marker 9001/0: on Metal1 (only conductor under it)</span>",
+    "status_auto": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[!] A marker 9000/0: over Metal1, Metal2 - choose the conductor for probe A<br>[OK] B marker 9001/0: on Metal1 (only conductor under it)</span>",
+    "check_inputs": [
+     "A marker 9000/0 lies over Metal1, Metal2: choose its conductor in the 'conductor' box below the marker"
+    ],
+    "run_auto": "[!] INPUT: A marker 9000/0 lies over Metal1, Metal2: choose its conductor in the 'conductor' box below the marker",
+    "status_chosen": "<span style=\"color:#2e7d32\"><b>Layout check:</b><br>[OK] A marker 9000/0: on Metal2<br>[OK] B marker 9001/0: on Metal1</span>",
+    "run_chosen": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "after_switch": {
+     "source": "NMOS_watch.gds - cell NMOS_NG1_W5_L013",
+     "headline": "Layout NMOS_watch.gds - cell NMOS_NG1_W5_L013 selected. Previous results belonged to another layout and were cleared. Set the terminals and press Extract.",
+     "extraction_cleared": true,
+     "status": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[OK] A marker 9000/0: on Metal2<br>[!] B marker 9001/0: chosen Metal1 is not under the marker (under: Metal2)</span>",
+     "view_followed": true
+    },
+    "mos_status": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[OK] Drain marker 9000/0: on Metal2<br>[!] Source marker 9001/0: chosen Metal1 is not under the marker (under: Metal2)<br>[OK] Gate marker 9002/0: 1 shape(s)<br>[OK] Body marker 9003/0: 1 shape(s)</span>"
+   }
+  }
+ ],
+ "checks": {
+  "watch": {
+   "status_initial": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[!] A marker 9000/0: over Metal1, Metal2 - choose the conductor for probe A<br>[OK] B marker 9001/0: on Metal1 (only conductor under it)</span>",
+   "status_auto": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[!] A marker 9000/0: over Metal1, Metal2 - choose the conductor for probe A<br>[OK] B marker 9001/0: on Metal1 (only conductor under it)</span>",
+   "check_inputs": [
+    "A marker 9000/0 lies over Metal1, Metal2: choose its conductor in the 'conductor' box below the marker"
+   ],
+   "run_auto": "[!] INPUT: A marker 9000/0 lies over Metal1, Metal2: choose its conductor in the 'conductor' box below the marker",
+   "status_chosen": "<span style=\"color:#2e7d32\"><b>Layout check:</b><br>[OK] A marker 9000/0: on Metal2<br>[OK] B marker 9001/0: on Metal1</span>",
+   "run_chosen": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+   "after_switch": {
+    "source": "NMOS_watch.gds - cell NMOS_NG1_W5_L013",
+    "headline": "Layout NMOS_watch.gds - cell NMOS_NG1_W5_L013 selected. Previous results belonged to another layout and were cleared. Set the terminals and press Extract.",
+    "extraction_cleared": true,
+    "status": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[OK] A marker 9000/0: on Metal2<br>[!] B marker 9001/0: chosen Metal1 is not under the marker (under: Metal2)</span>",
+    "view_followed": true
+   },
+   "mos_status": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[OK] Drain marker 9000/0: on Metal2<br>[!] Source marker 9001/0: chosen Metal1 is not under the marker (under: Metal2)<br>[OK] Gate marker 9002/0: 1 shape(s)<br>[OK] Body marker 9003/0: 1 shape(s)</span>"
+  }
+ },
+ "errors": [],
+ "screenshots": [
+  {
+   "file": "13_layout_check_ambiguous.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    845,
+    698
+   ]
+  },
+  {
+   "file": "14_layout_check_resolved.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    845,
+    698
+   ]
+  },
+  {
+   "file": "15_layout_switched_mosfet.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    845,
+    698
+   ]
+  }
+ ],
+ "dialog_fit": [
+  844,
+  697,
+  1280,
+  758
+ ],
+ "sources_unchanged": {
+  "passive": true,
+  "nmos": true,
+  "ng50": true,
+  "ng10": true
+ }
+}

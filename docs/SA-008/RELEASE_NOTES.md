@@ -1,4 +1,14 @@
-# Release notes: 0.5.0rc1 (release candidate, SA-008)
+# Release notes: 0.5.0rc2 (release candidate, SA-008)
+
+## 0.5.0rc2 (2026-12-02, after the first user acceptance test)
+- **Live layout check.** The dialog follows the current KLayout layout and view. It clears results that belonged to
+  another layout and, under the markers, shows whether each marker has shapes and which conductors lie under it.
+- **Conductor choice.** An ambiguous marker is shown before Extract, with the conductor box framed, and Extract tells you
+  where to choose. Previously the result was a bare AMBIGUOUS_LAYER.
+- **Technology scope.** A visible note states that IHP SG13G2 is the only verified technology.
+- **Unchanged.** No numerical or model change; the installed macro file is unchanged.
+
+## 0.5.0rc1
 
 **Status.** Release candidate of the first stable local academic release of the KLayout power-transistor resistance
 extractor for IHP SG13G2.

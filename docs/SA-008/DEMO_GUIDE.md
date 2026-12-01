@@ -1,6 +1,6 @@
 # Demonstration guide (7–9 minutes)
 
-**Release.** 0.5.0rc1, KLayout power-transistor resistance extractor for IHP SG13G2.
+**Release.** 0.5.0rc2, KLayout power-transistor resistance extractor for IHP SG13G2.
 
 **Requirements.**
 - **Live steps** run in seconds; the slowest is the MOSFET at about 5 s. No internet is needed.
@@ -34,7 +34,7 @@
 
 **Steps.**
 1. Select the `drain_bus_probes.gds` view and open the tool (Tools menu).
-2. **Extraction** tab, Mode *Passive*:
+2. **Extraction** tab, Mode *Passive*. The *Layout check* shows that marker A lies over Metal1 and Metal2. Choose:
    - probe A 9000/0, conductor **Metal2**;
    - probe B 9001/0, conductor **Metal1**;
    - mesh **0.1 µm**;
@@ -49,8 +49,8 @@ resistances. It is not a shortest-path estimate.
 
 ### 2. Change the conductor geometry (1 min, LIVE)
 
-**Steps.** Select the `drain_bus_probes_metal2_plus_0p1um.gds` view (the same layout with Metal2 widened by 0.1 µm per side)
-and press **Extract** with the same settings.
+**Steps.** Select the `drain_bus_probes_metal2_plus_0p1um.gds` view (the same layout with Metal2 widened by 0.1 µm per side).
+The dialog follows the view by itself; press **Extract** with the same settings.
 
 **Expected.** `R = 8.116 Ω`, which is 0.67 % lower.
 
@@ -61,7 +61,7 @@ separate file.
 
 **Steps.**
 1. Select the `NMOS_NG1_W5_L013.gds` view. Mode *MOSFET*, with these settings:
-   - drain 9000/0, source 9001/0;
+   - drain 9000/0, source 9001/0, both conductors back to *auto*;
    - gate 9002/0, body 9003/0;
    - mesh 0.15 µm;
    - V_DS 0.1 V, V_GS 1.2 V, 27 °C, mos_tt;

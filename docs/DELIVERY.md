@@ -1,12 +1,13 @@
 # Academic delivery: KLayout power-transistor resistance extractor (IHP SG13G2)
 
-**Release identifier.** 0.5.0rc1, release candidate for user acceptance. The stable designation (0.5.0) requires the
+**Release identifier.** 0.5.0rc2, release candidate for user acceptance. The stable designation (0.5.0) requires the
 Scientific Assessor's approval and a successful user acceptance test.
 
 **Git.**
 - Branch `sa008-release`.
-- Delivery tag `v0.5.0rc1` (to resolve it: `git rev-parse v0.5.0rc1`).
-- Production code last changed in `fa4ce51`.
+- Delivery tag `v0.5.0rc2` (to resolve it: `git rev-parse v0.5.0rc2`). The earlier `v0.5.0rc1` is kept.
+- rc2 adds the live layout check after the first user acceptance test.
+- Production code last changed in the commit tagged `v0.5.0rc2`.
 - Accepted scientific implementation: tag `sa008-implementation` (`38763aa`).
 - Earlier milestones: `sa007-implementation` (`cfe2f4f`), `sa006-implementation` (`4d60c3b`).
 

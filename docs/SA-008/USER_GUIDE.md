@@ -1,4 +1,4 @@
-# User guide: power-transistor resistance extractor 0.5.0rc1 (IHP SG13G2)
+# User guide: power-transistor resistance extractor 0.5.0rc2 (IHP SG13G2)
 
 This guide supersedes `docs/SA-007/USER_GUIDE.md` for this release. The SA-007 guide is kept unchanged as historical
 evidence.
@@ -42,8 +42,15 @@ A terminal is a box on a marker layer drawn over the metal (`Edit > Box`).
 | 9002/0 | gate (MOSFET, marker -> LVS net) |
 | 9003/0 | body (MOSFET, marker -> LVS net) |
 
-**Choosing the conductor.** If a marker overlaps several metals, choose the conductor explicitly. Otherwise the result is
-AMBIGUOUS_LAYER.
+**Layout check (live).** The dialog follows the layout of the current KLayout view.
+- **New layout.** When you open another layout or switch views, the *Layout* line updates and results that belonged to
+  the previous layout are cleared.
+- **Marker status.** Under the markers, the *Layout check* shows for every marker whether it has shapes and which
+  conductors lie under it. It updates while you draw or move markers.
+
+**Choosing the conductor.** If a marker lies over several metals, the check says so in orange and frames that marker's
+*conductor* box. Choose the conductor there; Extract will not run until you do. If the chosen conductor is not under the
+marker, the check says that too.
 
 **Check inputs.** Press **Check inputs** before **Extract**. It checks:
 - that every marker layer has shapes in the cell;

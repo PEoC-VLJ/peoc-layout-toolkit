@@ -1,3 +1,7 @@
+# 0.5.0rc2 — live layout check (2026-12-02)
+
+After the first user acceptance test: the dialog follows the current layout, shows per-marker conductor overlaps and guides an ambiguous conductor choice; technology scope note. No numerical change.
+
 # 0.5.0rc1 — SA-008 release candidate (2026-12-01)
 
 Release candidate of the KLayout power-transistor resistance extractor. Details: `docs/SA-008/RELEASE_NOTES.md`.

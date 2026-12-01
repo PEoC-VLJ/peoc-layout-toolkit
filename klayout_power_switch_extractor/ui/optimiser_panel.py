@@ -385,6 +385,8 @@ class OptimiserPanel(pya.QWidget):
                 if mw.view(i) is views[k] or mw.view(i) == views[k]:
                     mw.select_view(i)
             self.show_compare(k, view=views[k])
+            if hasattr(self.dlg, 'sync_layout_watch'):
+                self.dlg.sync_layout_watch()             # the dialog switched views itself: keep the drawn comparison
             self._cmp_shown = True; self._cmp_next = 1 - k
             d = self.compare_data[k]
             self.status.setText(f"Showing {d['label'].upper()}: |K| with the colour range locked for both layouts, same fixed current. "
