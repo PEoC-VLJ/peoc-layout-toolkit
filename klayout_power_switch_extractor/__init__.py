@@ -6,7 +6,7 @@ _source_ui = _Path(__file__).resolve().parents[1] / "src"
 if _source_ui.is_dir() and str(_source_ui) not in _sys.path:
     _sys.path.insert(0,str(_source_ui))
 
-__version__ = "0.4.0.dev6"
+__version__ = "0.5.0rc1"
 __author__ = "PEoC Development Team"
 
 from klayout_power_switch_extractor.core.models import (

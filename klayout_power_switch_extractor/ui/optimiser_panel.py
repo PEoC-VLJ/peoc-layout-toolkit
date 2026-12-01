@@ -1,4 +1,4 @@
-"""SA-006 KLayout workflow: Metal3 shape optimisation tab of the probe/MOSFET extraction dialog.
+"""Metal3 shape optimisation tab of the extraction dialog (SA-006 workflow; SA-008 proof and progress display).
 
 The optimisation runs in a separate Python process (klayout_power_switch_extractor.optimisation.workflow)
 so the GUI stays responsive; this panel writes its configuration, polls the progress file,
@@ -20,6 +20,7 @@ from pathlib import Path
 import pya
 
 from .qtcompat import qt_get, qt_int, qt_str
+from ..resistance import presentation as pres
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -74,11 +75,22 @@ class OptimiserPanel(pya.QWidget):
         for b in (self.start_btn, self.cancel_btn, self.export_btn, self.arch_btn, self.cmp_btn):
             btns.addWidget(b)
         self.status = pya.QLabel('idle'); self.status.setWordWrap(True)
+        self.status.setStyleSheet('font-weight: bold; padding: 3px')
+        self.proof = pya.QLabel('Capacity proof: validate the layout first'); self.proof.setWordWrap(True)
+        self.counts = pya.QLabel(''); self.counts.setWordWrap(True)
         self.plot = pya.QLabel(); self.plot.setMinimumHeight(170)
         self.history = pya.QPlainTextEdit(); self.history.setReadOnly(True); self.history.setMinimumHeight(160)
         box = pya.QVBoxLayout(self)
-        box.addLayout(form); box.addLayout(btns); box.addWidget(self.status); box.addWidget(self.plot); box.addWidget(self.history)
+        scope = pya.QLabel('Supported: PS_NG comb/header family only; fixed per-net Metal3 area; fixed current(s); bounded budget; '
+                           'local search (no global optimum claimed). The source GDS is never modified.')
+        scope.setWordWrap(True)
+        box.addWidget(scope); box.addLayout(form); box.addLayout(btns); box.addWidget(self.status); box.addWidget(self.proof)
+        box.addWidget(self.counts); box.addWidget(self.plot); box.addWidget(self.history)
         self.timer = pya.QTimer(self); self.timer.setInterval(1000); self.timer.timeout = lambda *_: self.poll()
+        self.proofs = {}
+        self.stage.currentIndexChanged = lambda *_: self.update_proof()
+        self.i_ref.valueChanged = lambda *_: self.update_proof()
+        self.i_low.valueChanged = lambda *_: self.update_proof()
         self.refresh_source()
 
     # ------------------------------------------------------------------ helpers
@@ -102,17 +114,39 @@ class OptimiserPanel(pya.QWidget):
         try:
             s = G.recognise(p)
         except G.UnsupportedLayout as exc:
-            self.valid.setText(f'UNSUPPORTED_LAYOUT: {exc}. Only the PS_NG comb/header family is optimised; '
-                               'arbitrary geometry is not.'); self.struct = None; return None
+            side = Path(p).with_suffix('.json')
+            extra = (' This file has an optimisation provenance sidecar: it is a generated candidate (merged Metal3); open its '
+                     'source layout to optimise again.' if side.is_file() else '')
+            self.valid.setText(f'[!] UNSUPPORTED_LAYOUT: {exc}. Only the PS_NG comb/header family is optimised; arbitrary '
+                               'geometry is not (passive / MOSFET extraction still works on it).' + extra)
+            self.struct = None; self.proof.setText('Capacity proof: not applicable (unsupported layout)'); return None
         self.struct = s
         fingers = 10 * len(s.stripes_of('S')) * s.rows
         self.i_ref.setValue(0.6 * fingers); self.i_low.setValue(0.6 * fingers / 8)
-        self.valid.setText(f"SUPPORTED: {s.name}, WA = {s.wa} um, {len(s.stripes)} comb stripes, {s.rows} rows, "
-                           f"Metal3 per net {s.metal3_area_by_net['S']:.3f} um^2 (frozen); {fingers} fingers assumed "
+        self.valid.setText(f"[OK] SUPPORTED: {s.name}, WA = {s.wa} \u00b5m, {len(s.stripes)} comb stripes, {s.rows} rows, "
+                           f"Metal3 per net {s.metal3_area_by_net['S']:.3f} \u00b5m\u00b2 (frozen); {fingers} fingers assumed "
                            f"(10 per unit cell) for the default currents 0.6 / 0.075 mA per finger")
         if not qt_str(self.workdir):
-            self.workdir.setText(str(ROOT / 'validation' / 'sa006' / 'gui' / f'{s.name}_{time.strftime("%Y%m%d_%H%M%S")}'))
+            self.workdir.setText(str(ROOT / 'validation' / 'optimiser_runs' / f'{s.name}_{time.strftime("%Y%m%d_%H%M%S")}'))
+        self.update_proof()
         return s
+
+    def update_proof(self):
+        """Drain-side capacity proof (geometry only) for both currents and the selected stage."""
+        if self.struct is None:
+            return None
+        from ..optimisation import capacity_proof, geometry as G
+        from ..profiles.canonical import load_canonical
+        fam = G.Family(stations=4, groups=('near', 'mid', 'far') if qt_int(self.stage, 'currentIndex') == 1 else ())
+        st = load_canonical()
+        out = []
+        self.proofs = {}
+        for lab, w in (('I_ref', self.i_ref), ('I_low', self.i_low)):
+            p = capacity_proof.drain_capacity_proof(self.struct, fam, float(qt_get(w, 'value', 0)) * 1e-3, stack=st)
+            self.proofs[lab] = p
+            out.append(f'{lab}: ' + pres.proof_text(p))
+        self.proof.setText(f'Capacity proof (stage {fam.stage}, Metal3, drain side):\n' + '\n'.join(out))
+        return self.proofs
 
     # ------------------------------------------------------------------ run
     def start(self):
@@ -168,16 +202,36 @@ class OptimiserPanel(pya.QWidget):
             self.result = json.loads(rp.read_text(encoding='utf8')) if rp.is_file() else None
             same = _sha(self.cfg['gds']) == self.source_sha
             fin = (self.result or {}).get('final') or {}
-            self.status.setText(f"finished: {(rec or {}).get('termination')} / {(rec or {}).get('classification')}; "
-                                f"exit {self.proc.returncode}; source SHA-256 unchanged: {same}; final GDS: {fin.get('exported_gds') or fin.get('gds')}")
+            res = self.result or {}
+            cls = res.get('classification') or (rec or {}).get('classification')
+            term = res.get('termination') or (rec or {}).get('termination')
+            ok = self.proc.returncode == 0 and self.result is not None
+            self.status.setText(f"{'[OK] finished' if ok else '[!] stopped / failed'}: {pres.OPT_CLASS_TEXT.get(cls, cls)} "
+                                f"(termination: {term}); exit code {self.proc.returncode}; source GDS unchanged: {same}"
+                                + ('' if ok else '. The run did not complete: no final result (see workflow.log in the work directory).'))
+            if res.get('capacity_proof'):
+                self.proof.setText('Capacity proof (from the run):\n' + '\n'.join(f'{k}: ' + pres.proof_text(v) for k, v in res['capacity_proof'].items()))
+            if fin.get('gds'):
+                self.history.appendPlainText(f"final candidate: {fin.get('gds')} (export it with 'Export final GDS...')")
 
     def show_progress(self, rec):
         hist = [h for h in rec.get('history') or [] if (h.get('score') or {}).get('valid')]
         inc = rec.get('incumbent') or {}
         sc = inc.get('score') or {}
-        self.status.setText(f"{rec.get('state')}: {rec.get('distinct_evaluations', 0)} / {rec.get('budget')} distinct evaluations, "
-                            f"incumbent f = {sc.get('f')} ohm, feasible {sc.get('feasible')}, violation {sc.get('violation')}, "
-                            f"termination {rec.get('termination')}, {rec.get('wall_s', 0):.0f} s")
+        hs = rec.get('history') or []
+        n_cache = sum(1 for h in hs if h.get('cache') == 'HIT'); n_new = sum(1 for h in hs if h.get('cache') == 'MISS')
+        n_rej = sum(1 for h in hs if str(h.get('status')).startswith('REJECTED')); n_dup = sum(1 for h in hs if h.get('status') == 'DUPLICATE_GEOMETRY')
+        valid = [h['score'] for h in hs if (h.get('score') or {}).get('valid')]
+        best_r = min((v['f'] for v in valid), default=None)
+        feas = [v['f'] for v in valid if v.get('feasible')]
+        viol = [v['violation'] for v in valid if v.get('violation') is not None]
+        bf = rec.get('best_feasible') or {}
+        self.status.setText(f"{rec.get('state')}: {rec.get('distinct_evaluations', 0)} / {rec.get('budget')} new evaluations, "
+                            f"{rec.get('wall_s', 0):.0f} s" + (f"; termination {rec.get('termination')}" if rec.get('termination') else ''))
+        self.counts.setText(f"Proposals {len(hs)}: new {n_new}, from cache {n_cache}, rejected geometry {n_rej}, duplicates {n_dup}. "
+                            f"Best V_DS/I so far: {pres.eng(best_r, 'Ω', 6)}; best EM-feasible (in scope): "
+                            f"{pres.eng((bf.get('score') or {}).get('f') or (min(feas) if feas else None), 'Ω', 6)}; "
+                            f"minimum EM violation: {min(viol) if viol else 'n/a'}; current incumbent {pres.eng(sc.get('f'), 'Ω', 6)}")
         lines = ['seq  status                f [ohm]        feasible  violation   accepted']
         for h in rec.get('history') or []:
             s = h.get('score') or {}

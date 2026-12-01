@@ -211,7 +211,8 @@ class PatternSearch:
                    proposals=len(self.archive), level=level, wall_s=time.time() - self.t0,
                    incumbent=incumbent and dict(vec=incumbent[0], score=incumbent[1].to_json()),
                    best_feasible=self.best_feasible and dict(vec=self.best_feasible[0], score=self.best_feasible[1].to_json()),
-                   history=[dict(seq=e['seq'], score=e.get('score'), accepted=e.get('accepted'), status=e.get('status')) for e in self.archive])
+                   history=[dict(seq=e['seq'], score=e.get('score'), accepted=e.get('accepted'), status=e.get('status'),
+                                 cache=e.get('cache'), origin=e.get('origin')) for e in self.archive])
         self.progress_path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.progress_path.with_suffix('.tmp')
         tmp.write_text(json.dumps(rec, indent=1, default=str), encoding='utf8'); tmp.replace(self.progress_path)

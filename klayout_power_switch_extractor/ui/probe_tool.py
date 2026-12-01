@@ -22,6 +22,13 @@ from ..resistance.probe_extraction import extract_probe_resistance, ProbeSpec, t
 from ..resistance.mos_extraction import MosOnResistanceExtraction, MosSetup, NetBinding, SUPPORTED_CORNERS
 from .qtcompat import qt_get, qt_int, qt_str
 from .field_panel import FieldPanel
+from ..resistance import presentation as pres
+from .. import __version__
+
+MARKER_HELP = ('Terminals are marker boxes on their own layers (defaults: 9000/0 = probe A / drain, 9001/0 = probe B / source, '
+               '9002/0 = gate, 9003/0 = body). Draw a box on the marker layer over the metal of the terminal (Edit > Box). '
+               'If the box overlaps several metals, choose the conductor explicitly. Prefer axis-aligned boxes: other shapes may be '
+               'refused by the footprint check.')
 
 TECHNOLOGIES = [
     ('IHP SG13G2 - spec Rev. 1.2, target (nominal)', 'sg13g2:target'),
@@ -58,11 +65,13 @@ class ProbeResistanceDialog(pya.QDialog):
         self.view = view or pya.LayoutView.current()
         self.extraction = None
         self.markers = []
-        self.setWindowTitle('Probe resistance extraction: passive (SA-002) / MOSFET R_DS(on) (SA-003)')
+        self.setWindowTitle(f'Power-transistor resistance extractor {__version__} - IHP SG13G2')
         self._mos_cache = None
-        form = pya.QFormLayout()
+        task_box = pya.QGroupBox('Task'); form = pya.QFormLayout(task_box)
+        term_box = pya.QGroupBox('Terminals (marker layer -> conductor)'); tform = pya.QFormLayout(term_box)
+        num_box = pya.QGroupBox('Mesh, solver and excitation'); nform = pya.QFormLayout(num_box)
         self.source = pya.QLabel(self._source_text())
-        form.addRow('Layout', self.source)
+        form.addRow('Layout (read only)', self.source)
         self.mode = pya.QComboBox()
         self.mode.addItem('Passive interconnect resistance (bias-independent)')
         self.mode.addItem('MOSFET on-resistance R_DS(on) (bias-dependent, PSP)')
@@ -76,18 +85,19 @@ class ProbeResistanceDialog(pya.QDialog):
         self.marker_a = pya.QLineEdit('9000/0'); self.marker_b = pya.QLineEdit('9001/0')
         self.layer_a = pya.QComboBox(); self.layer_b = pya.QComboBox()
         self.label_a = pya.QLabel('Probe A marker (V = 1 V)'); self.label_b = pya.QLabel('Probe B marker (V = 0 V)')
-        form.addRow(self.label_a, self.marker_a); form.addRow('  conductor', self.layer_a)
-        form.addRow(self.label_b, self.marker_b); form.addRow('  conductor', self.layer_b)
+        tform.addRow(self.label_a, self.marker_a); tform.addRow('    conductor', self.layer_a)
+        tform.addRow(self.label_b, self.marker_b); tform.addRow('    conductor', self.layer_b)
+        hint = pya.QLabel(MARKER_HELP); hint.setWordWrap(True); tform.addRow(hint)
         self.mesh = pya.QDoubleSpinBox(); self.mesh.setDecimals(3); self.mesh.setRange(0.005, 10.0); self.mesh.setValue(0.2)
-        self.mesh.setSuffix(' um'); form.addRow('Mesh size', self.mesh)
+        self.mesh.setSuffix(' \u00b5m'); nform.addRow('Mesh size h', self.mesh)
         self.solver = pya.QComboBox(); self.solver.addItem('direct (sparse LU)'); self.solver.addItem('pcg (Jacobi CG)')
-        form.addRow('Solver', self.solver)
+        nform.addRow('Linear solver', self.solver)
         self.common = pya.QCheckBox('Allow one probe to join several islands (intentional common terminal)')
-        form.addRow('', self.common)
+        nform.addRow('', self.common)
         self.current = pya.QDoubleSpinBox(); self.current.setDecimals(3); self.current.setRange(0.0, 1e4); self.current.setValue(0.0)
-        self.current.setSuffix(' mA'); form.addRow('Physical excitation I_A (0 = none)', self.current)
+        self.current.setSuffix(' mA'); nform.addRow('Physical current I_A for fields (0 = none)', self.current)
         # ---- MOSFET mode controls
-        self.mos_box = pya.QGroupBox('MOSFET operating point (official LVS devices + PSP; G/B are ideal bias nodes)')
+        self.mos_box = pya.QGroupBox('MOSFET operating point (official LVS devices + PSP 103.6; gate and body are ideal bias nodes)')
         mf = pya.QFormLayout(self.mos_box)
         self.gate_mode = pya.QComboBox(); self.body_mode = pya.QComboBox()
         for combo in (self.gate_mode, self.body_mode):
@@ -99,7 +109,7 @@ class ProbeResistanceDialog(pya.QDialog):
         def spin(lo, hi, val, dec, suffix):
             s = pya.QDoubleSpinBox(); s.setDecimals(dec); s.setRange(lo, hi); s.setValue(val); s.setSuffix(suffix); return s
         self.vds = spin(-2.0, 2.0, 0.05, 4, ' V'); self.vgs = spin(-2.0, 2.0, 1.0, 3, ' V'); self.vbs = spin(-2.0, 2.0, 0.0, 3, ' V')
-        self.temp = spin(-60.0, 200.0, 27.0, 1, ' C')
+        self.temp = spin(-60.0, 200.0, 27.0, 1, ' \u00b0C')
         mf.addRow('V_DS (external)', self.vds); mf.addRow('V_GS (external)', self.vgs); mf.addRow('V_BS (external)', self.vbs)
         mf.addRow('Temperature', self.temp)
         self.corner = pya.QComboBox()
@@ -109,31 +119,37 @@ class ProbeResistanceDialog(pya.QDialog):
         self.segments = pya.QSpinBox(); self.segments.setRange(0, 64); self.segments.setValue(0)
         self.segments.setSpecialValueText('contacts (one per Contact row; SA-004 default)')
         mf.addRow('Width segments per finger', self.segments)
-        self.output = pya.QPlainTextEdit(); self.output.setReadOnly(True); self.output.setMinimumHeight(260)
+        self.output = pya.QPlainTextEdit(); self.output.setReadOnly(True); self.output.setMinimumHeight(200)
         self.output.setMinimumWidth(560)
-        run = pya.QPushButton('Extract'); run.clicked = self.run
+        self.headline = pya.QLabel('No result yet: set the terminals and press Extract.'); self.headline.setWordWrap(True)
+        self.headline.setStyleSheet('font-weight: bold; font-size: 11pt; padding: 4px')
+        self.headline.setTextInteractionFlags(pya.Qt.TextSelectableByMouse)
+        run = self.extract_btn = pya.QPushButton('Extract'); run.clicked = self.run; run.setDefault(True)
+        check = pya.QPushButton('Check inputs'); check.clicked = lambda *_: self.show_check()
         export = pya.QPushButton('Export JSON...'); export.clicked = self.export
         clear = pya.QPushButton('Clear overlay'); clear.clicked = self.clear_overlay
+        about = pya.QPushButton('Model scope / help'); about.clicked = lambda *_: self.show_scope()
         close = pya.QPushButton('Close'); close.clicked = self.close
         buttons = pya.QHBoxLayout()
-        for b in (run, export, clear, close):
+        for b in (run, check, export, clear, about, close):
             buttons.addWidget(b)
         self.tabs = pya.QTabWidget()
-        page = self._page = pya.QWidget(self); pl = pya.QVBoxLayout(page); pl.addLayout(form); pl.addWidget(self.mos_box)
+        page = self._page = pya.QWidget(self); pl = pya.QVBoxLayout(page)
+        pl.addWidget(task_box); pl.addWidget(term_box); pl.addWidget(num_box); pl.addWidget(self.mos_box); pl.addStretch(1)
         self.tabs.addTab(page, 'Extraction')
         self.fields = FieldPanel(self)
         self.overlay = self.fields.mode            # SA-002/SA-003 compatibility: indices 0..2 unchanged
-        self.tabs.addTab(self.fields, 'Field analysis (SA-004)')
-        try:                                        # SA-006: Metal3 shape optimisation (separate process; no other UI change)
+        self.tabs.addTab(self.fields, 'Field analysis')
+        try:                                        # Metal3 shape optimisation (separate process)
             from .optimiser_panel import OptimiserPanel
             self.optimiser = OptimiserPanel(self)
-            self.tabs.addTab(self.optimiser, 'Metal3 optimisation (SA-006)')
+            self.tabs.addTab(self.optimiser, 'Metal3 optimisation')
         except Exception as exc:                    # never break the extraction workflows
             self.optimiser = None
             self._optimiser_error = f'{type(exc).__name__}: {exc}'
         self.run_context = None
         box = pya.QVBoxLayout(self)
-        box.addWidget(self.tabs); box.addLayout(buttons); box.addWidget(self.output)
+        box.addWidget(self.tabs); box.addLayout(buttons); box.addWidget(self.headline); box.addWidget(self.output)
         self._fill_layers()
         self._mode_changed()
 
@@ -231,7 +247,8 @@ class ProbeResistanceDialog(pya.QDialog):
         self.extraction = dict(schema='peoc.mos_gui_result/1', mode='MOSFET_ON_RESISTANCE', status=point['status'],
                                prepare=x.prepared, point=point, fields=point.get('fields'),
                                layout=dict(path=path, sha256=key[1], note='GDS read only'))
-        text = self.mos_summary(x.prepared, point)
+        head, text = pres.mos_summary(x.prepared, point)
+        self.headline.setText(head)
         fs = point.get('_field')
         if fs is not None:
             from ..resistance.em_screening import screen
@@ -247,6 +264,9 @@ class ProbeResistanceDialog(pya.QDialog):
         return text
 
     def mos_summary(self, prep, r):
+        return pres.mos_summary(prep, r)[1]
+
+    def _legacy_mos_summary(self, prep, r):
         lines = ['MODE: MOSFET on-resistance (bias-dependent; NOT a passive resistance)', f"Status: {r['status']}"]
         b = r.get('bias', {})
         lines.append(f"Bias: VDS = {b.get('VDS_v')} V, VGS = {b.get('VGS_v')} V, VBS = {b.get('VBS_v')} V (external, VS = 0)")
@@ -280,13 +300,87 @@ class ProbeResistanceDialog(pya.QDialog):
         return '\n'.join(lines)
 
     # -------------------------------------------------------------- actions
+    # -------------------------------------------------------------- pre-run checks and help
+    def check_inputs(self):
+        """Problems found before a run (empty list = ready). Marker layers must hold shapes in the cell."""
+        probs = []
+        try:
+            cv = self._cellview()
+        except Exception as exc:
+            return [str(exc)]
+        ly = cv.layout()
+        markers = [('A' if not self._mos() else 'drain', qt_str(self.marker_a).strip()),
+                   ('B' if not self._mos() else 'source', qt_str(self.marker_b).strip())]
+        if self._mos():
+            for name, combo, edit in (('gate', self.gate_mode, self.gate_ref), ('body', self.body_mode, self.body_ref)):
+                if qt_int(combo, 'currentIndex') == 0:
+                    markers.append((name, qt_str(edit).strip()))
+        for name, text in markers:
+            try:
+                l, d = (int(v) for v in text.split('/'))
+            except ValueError:
+                probs.append(f'{name} marker "{text}" is not a layer/datatype pair such as 9000/0'); continue
+            li = ly.find_layer(l, d)
+            if li is None or cv.cell.begin_shapes_rec(li).at_end():
+                probs.append(f'{name} marker layer {text} has no shapes in cell {cv.cell.name}: draw a box on {text} over the '
+                             'terminal metal (Edit > Box), or enter the right marker layer')
+        if self._mos():
+            path = cv.filename()
+            if not path or not Path(path).is_file():
+                probs.append('MOSFET mode reads the GDS file on disk (official LVS): save the layout first')
+            elif cv.is_dirty():
+                probs.append('the view has unsaved edits; MOSFET mode reads the file on disk: save first (to a new name)')
+        return probs
+
+    def show_check(self):
+        probs = self.check_inputs()
+        if probs:
+            self.headline.setText('[!] INPUT: ' + probs[0])
+            self.output.setPlainText('Input check:\n' + '\n'.join(f' - {p}' for p in probs) + '\n\n' + MARKER_HELP)
+        else:
+            self.headline.setText('[OK] Inputs ready: marker layers found' + (' and layout saved' if self._mos() else ''))
+        return probs
+
+    def show_scope(self):
+        box = pya.QMessageBox(self)
+        box.setWindowTitle('Model scope and limitations')
+        box.setText(pres.SCOPE_TEXT)
+        box.exec_()
+
+    def _busy(self, on, text=None):
+        if on:
+            self.headline.setText(text or 'Running ...')
+            self.extract_btn.setEnabled(False)
+            pya.QApplication.setOverrideCursor(pya.QCursor(pya.Qt.WaitCursor))
+            pya.QApplication.processEvents()
+        else:
+            pya.QApplication.restoreOverrideCursor()
+            self.extract_btn.setEnabled(True)
+
+    # -------------------------------------------------------------- actions
     def run(self):
+        probs = self.check_inputs()
+        if probs:
+            self.headline.setText('[!] INPUT: ' + probs[0])
+            self.output.setPlainText('Not started. Input check:\n' + '\n'.join(f' - {p}' for p in probs) + '\n\n' + MARKER_HELP)
+            self.extraction = None; self.fields.set_field(None)
+            return
+        self._busy(True, 'Running the MOSFET extraction (LVS + PSP; a few seconds for small layouts) ...' if self._mos()
+                   else 'Running the passive extraction ...')
+        try:
+            self._run()
+        finally:
+            self._busy(False)
+
+    def _run(self):
         if self._mos():
             try:
                 self.output.setPlainText(self.run_mos())
                 self.draw_overlay()
             except Exception as exc:
+                self.headline.setText(f'[!] ERROR: {type(exc).__name__}: {str(exc)[:200]}')
                 self.output.setPlainText(f'ERROR: {type(exc).__name__}: {exc}')
+                self.extraction = None; self.fields.set_field(None)
             return
         try:
             cv = self._cellview()
@@ -305,7 +399,8 @@ class ProbeResistanceDialog(pya.QDialog):
                                          sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest() if path and Path(path).is_file() else None,
                                          in_memory_edits=bool(cv.is_dirty()),
                                          note='Geometry read from the layout in the KLayout view; file on disk not modified.')
-            text = self.summary(self.extraction)
+            head, text = pres.passive_summary(self.extraction)
+            self.headline.setText(head)
             fs = self.extraction.get('_field')
             if fs is not None:
                 from ..resistance.em_screening import screen
@@ -320,9 +415,14 @@ class ProbeResistanceDialog(pya.QDialog):
             self.output.setPlainText(text)
             self.draw_overlay()
         except Exception as exc:  # show, do not crash the GUI
+            self.headline.setText(f'[!] ERROR: {type(exc).__name__}: {str(exc)[:200]}')
             self.output.setPlainText(f'ERROR: {type(exc).__name__}: {exc}')
+            self.extraction = None; self.fields.set_field(None)
 
     def summary(self, r):
+        return pres.passive_summary(r)[1]
+
+    def _legacy_summary(self, r):
         lines = [f"Status: {r['status']}"]
         if 'resistance' in r:
             R = r['resistance']['R_eff_ohm']; I = r['resistance']['I_A_at_1V_A']
@@ -393,7 +493,7 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def field_summary(self, fs, em):
         en = fs.energy_check()
-        lines = ['FIELD ANALYSIS (SA-004): fields on the original FEM mesh' + ('' if fs.physical else ' (1 V NORMALISATION, not physical)'),
+        lines = ['FIELD ANALYSIS: fields on the original FEM mesh' + ('' if fs.physical else ' (1 V NORMALISATION, not physical)'),
                  f"  energy: field-integrated {en['P_field_integrated_w'] * 1e6:.6g} uW = original-matrix quadratic form to "
                  f"{en['field_vs_quadratic_relative']:.1e}; terminal power to {en['terminals_vs_quadratic_relative']:.1e}"]
         rec = fs.meta.get('recovery')
