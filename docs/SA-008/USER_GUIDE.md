@@ -21,7 +21,7 @@ evidence.
 | KLayout | 0.30.x; the dialog runs in KLayout's embedded Python, the optimiser in the CPython above |
 | Install (one file) | copy `resources/PEoC_Probe_Resistance.lym` to `%USERPROFILE%\KLayout\pymacros\`; set the user variable `PEOC_REPO` to this repository folder; restart KLayout |
 | Uninstall / roll back | delete that `.lym` file (and `PEOC_REPO`); to use an earlier code state, check out its tag (e.g. `sa007-implementation`) in a separate worktree and point `PEOC_REPO` to it |
-| Try without installing | `powershell -ExecutionPolicy Bypass -File tools\sa008resh_launch.ps1 -Interactive` (KLayout with an empty, temporary configuration) |
+| Try without installing | `powershell -ExecutionPolicy Bypass -File tools\sa008\fresh_launch.ps1 -Interactive` (KLayout with an empty, temporary configuration) |
 | Open the tool | KLayout: open a layout, then `Tools > Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)` |
 
 - **Three tabs:** **Extraction**, **Field analysis**, **Metal3 optimisation**.

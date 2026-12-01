@@ -129,7 +129,7 @@ def case_p2():
                          consistent_rel_error=rel(c['I_consistent_a'] / I0, frac) if not c.get('refused') else None,
                          wall_s=time.perf_counter() - t, **c))
     return dict(reference_fraction=frac, chord=dict(x_um=xc, y_um=[-yc, yc]), levels=rows,
-                note='SA-008: the annulus terminals fail the footprint gate, so the field is a labelled diagnostic-only solution')
+                note='SA-008 (after addendum A2): the annulus terminals conform after the F-C2 root-cause fix; the field is a release-valid solution')
 
 
 def case_p3():

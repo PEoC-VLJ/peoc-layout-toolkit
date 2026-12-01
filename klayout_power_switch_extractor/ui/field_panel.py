@@ -53,11 +53,11 @@ class FieldPanel(pya.QWidget):
         self.vmax.setValue(1.0)
         grid.addWidget(pya.QLabel('Min'), r, 0); grid.addWidget(self.vmin, r, 1); grid.addWidget(pya.QLabel('Max'), r, 2); grid.addWidget(self.vmax, r, 3); r += 1
         self.arrows = pya.QCheckBox('Sheet-current arrows, pitch'); self.pitch = pya.QDoubleSpinBox()
-        self.pitch.setDecimals(3); self.pitch.setRange(0.02, 50.0); self.pitch.setValue(0.5); self.pitch.setSuffix(' um')
+        self.pitch.setDecimals(3); self.pitch.setRange(0.02, 50.0); self.pitch.setValue(0.5); self.pitch.setSuffix(' µm')
         self.show_vias = pya.QCheckBox('Via cuts coloured by utilisation'); self.show_vias.setChecked(True)
         grid.addWidget(self.arrows, r, 0); grid.addWidget(self.pitch, r, 1); grid.addWidget(self.show_vias, r, 2, 1, 2); r += 1
         self.bar = pya.QLabel(); self.bar.setMinimumHeight(22)
-        self.legend = pya.QLabel('No field'); self.legend.setWordWrap(True)
+        self.legend = pya.QLabel('No field yet: run Extract (passive: set a physical current I_A > 0 for absolute fields and EM screening).'); self.legend.setWordWrap(True)
         grid.addWidget(self.bar, r, 0, 1, 4); r += 1
         grid.addWidget(self.legend, r, 0, 1, 4); r += 1
         draw = pya.QPushButton('Draw'); draw.clicked = lambda *_: self.draw()
@@ -67,7 +67,7 @@ class FieldPanel(pya.QWidget):
         grid.addWidget(d25, r, 2, 1, 2); r += 1
         # inspection
         self.layer = pya.QComboBox()
-        self.region = pya.QLineEdit('x0, y0, x1, y1  (um)')
+        self.region = pya.QLineEdit(''); self.region.setPlaceholderText('x0, y0, x1, y1 in µm (or use Region from last ruler)')
         grid.addWidget(pya.QLabel('Inspect layer'), r, 0); grid.addWidget(self.layer, r, 1); grid.addWidget(self.region, r, 2, 1, 2); r += 1
         self.only_layer = pya.QCheckBox('Draw only the inspect layer (otherwise upper metals cover lower ones)')
         self.d25_view_box = pya.QCheckBox('2.5D: only the visible view area'); self.d25_view_box.setChecked(True)
@@ -136,7 +136,7 @@ class FieldPanel(pya.QWidget):
         self.clear()
         mode = self._mode()
         if mode is None or self.fs is None:
-            self.legend.setText('No field' if self.fs is None else 'Display off'); return None
+            self.legend.setText('No field yet: run Extract (passive: set a physical current I_A > 0 for absolute fields and EM screening).' if self.fs is None else 'Display off'); return None
         run = self.context or {}
         self.state = fd.OverlayState(self.fs.field_id, run.get('gds_sha256'), run.get('inputs_key'), mode)
         st, why = self._valid()

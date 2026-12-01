@@ -75,7 +75,8 @@ def step(name, fn):
 
 def dialog(view):
     from klayout_power_switch_extractor.ui.probe_tool import ProbeResistanceDialog
-    d = ProbeResistanceDialog(mw, view); d.resize(980, 1000); d.show(); pump(0.8)
+    d = ProbeResistanceDialog(mw, view); fit = d.fit_to_screen(); d.show(); pump(0.8)
+    log.setdefault('dialog_fit', fit)            # (w, h, available W, available H) in logical pixels
     return d
 
 

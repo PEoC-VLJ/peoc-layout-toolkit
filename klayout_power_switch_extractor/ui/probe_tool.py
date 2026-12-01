@@ -119,10 +119,12 @@ class ProbeResistanceDialog(pya.QDialog):
         self.segments = pya.QSpinBox(); self.segments.setRange(0, 64); self.segments.setValue(0)
         self.segments.setSpecialValueText('contacts (one segment per Contact row; default)')
         mf.addRow('Width segments per finger', self.segments)
-        self.output = pya.QPlainTextEdit(); self.output.setReadOnly(True); self.output.setMinimumHeight(200)
-        self.output.setMinimumWidth(560)
+        self.output = pya.QPlainTextEdit(); self.output.setReadOnly(True); self.output.setMinimumHeight(110)
+        self.output.setMinimumWidth(520)
+        mono = pya.QFont('Consolas'); mono.setPointSize(9); self.output.setFont(mono)
+        self.output.setPlaceholderText('Details, numerical checks, EM screening and diagnostics of the last run appear here.')
         self.headline = pya.QLabel('No result yet: set the terminals and press Extract.'); self.headline.setWordWrap(True)
-        self.headline.setStyleSheet('font-weight: bold; font-size: 11pt; padding: 4px')
+        self._set_head('No result yet: set the terminals and press Extract.')
         self.headline.setTextInteractionFlags(pya.Qt.TextSelectableByMouse)
         run = self.extract_btn = pya.QPushButton('Extract'); run.clicked = self.run; run.setDefault(True)
         check = pya.QPushButton('Check inputs'); check.clicked = lambda *_: self.show_check()
@@ -136,24 +138,59 @@ class ProbeResistanceDialog(pya.QDialog):
         self.tabs = pya.QTabWidget()
         page = self._page = pya.QWidget(self); pl = pya.QVBoxLayout(page)
         pl.addWidget(task_box); pl.addWidget(term_box); pl.addWidget(num_box); pl.addWidget(self.mos_box); pl.addStretch(1)
-        self.tabs.addTab(page, 'Extraction')
+        self._scrolls = []                          # keep Python references (pya would delete them)
+
+        def scrolled(w):
+            sa = pya.QScrollArea(); sa.setWidget(w); sa.setWidgetResizable(True); sa.setFrameShape(pya.QFrame.NoFrame)
+            self._scrolls.append(sa)
+            return sa
+        self.tabs.addTab(scrolled(page), 'Extraction')
         self.fields = FieldPanel(self)
         self.overlay = self.fields.mode            # SA-002/SA-003 compatibility: indices 0..2 unchanged
-        self.tabs.addTab(self.fields, 'Field analysis')
+        self.tabs.addTab(scrolled(self.fields), 'Field analysis')
         try:                                        # Metal3 shape optimisation (separate process)
             from .optimiser_panel import OptimiserPanel
             self.optimiser = OptimiserPanel(self)
-            self.tabs.addTab(self.optimiser, 'Metal3 optimisation')
+            self.tabs.addTab(scrolled(self.optimiser), 'Metal3 optimisation')
         except Exception as exc:                    # never break the extraction workflows
             self.optimiser = None
             self._optimiser_error = f'{type(exc).__name__}: {exc}'
         self.run_context = None
-        box = pya.QVBoxLayout(self)
-        box.addWidget(self.tabs); box.addLayout(buttons); box.addWidget(self.headline); box.addWidget(self.output)
+        results = self._results = pya.QWidget(self); rl = pya.QVBoxLayout(results); rl.setContentsMargins(0, 0, 0, 0)
+        rl.addLayout(buttons); rl.addWidget(self.headline); rl.addWidget(self.output)
+        self.splitter = pya.QSplitter(pya.Qt.Vertical, self)
+        self.splitter.addWidget(self.tabs); self.splitter.addWidget(results)
+        self.splitter.setStretchFactor(0, 3); self.splitter.setStretchFactor(1, 2); self.splitter.setChildrenCollapsible(False)
+        box = pya.QVBoxLayout(self); box.setContentsMargins(8, 8, 8, 8)
+        box.addWidget(self.splitter)
         self._fill_layers()
         self._mode_changed()
 
     # -------------------------------------------------------------- helpers
+    HEAD_STYLES = dict(ok=('#2e7d32', '#eef7ee'), warn=('#ef6c00', '#fff4e5'), error=('#c62828', '#fdecea'), info=('#607d8b', '#f3f5f7'))
+
+    def _set_head(self, text):
+        """Result line: the text itself states the status ([OK] / [!]); the colour only repeats it."""
+        t = str(text)
+        kind = ('error' if t.startswith('[!] ERROR') else 'warn' if t.startswith('[!]') else
+                'ok' if t.startswith(('[OK]', 'Passive resistance', 'MOSFET  R_DS')) else 'info')
+        fg, bg = self.HEAD_STYLES[kind]
+        self.headline.setStyleSheet(f'font-weight: bold; font-size: 11pt; padding: 6px; color: #1a1a1a; '
+                                    f'background: {bg}; border-left: 6px solid {fg}')
+        self.headline.setText(t)
+
+    def fit_to_screen(self):
+        """Initial size within the available area of the screen holding the KLayout window (Windows scaling aware)."""
+        try:
+            scr = pya.QApplication.desktop().availableGeometry(self.parentWidget() or self)
+            W, H, X, Y = qt_get(scr, 'width'), qt_get(scr, 'height'), qt_get(scr, 'x'), qt_get(scr, 'y')
+            w, h = int(min(1040, 0.66 * W)), int(0.92 * H)
+            self.resize(w, h); self.move(int(X + W - w - 12), int(Y + 8))
+            self.splitter.setSizes([int(0.6 * h), int(0.4 * h)])
+            return (w, h, W, H)
+        except Exception:
+            return None
+
     def _cellview(self):
         if self.view is None:
             raise RuntimeError('No layout view is open')
@@ -248,7 +285,7 @@ class ProbeResistanceDialog(pya.QDialog):
                                prepare=x.prepared, point=point, fields=point.get('fields'),
                                layout=dict(path=path, sha256=key[1], note='GDS read only'))
         head, text = pres.mos_summary(x.prepared, point)
-        self.headline.setText(head)
+        self._set_head(head)
         fs = point.get('_field')
         if fs is not None:
             from ..resistance.em_screening import screen
@@ -335,10 +372,10 @@ class ProbeResistanceDialog(pya.QDialog):
     def show_check(self):
         probs = self.check_inputs()
         if probs:
-            self.headline.setText('[!] INPUT: ' + probs[0])
+            self._set_head('[!] INPUT: ' + probs[0])
             self.output.setPlainText('Input check:\n' + '\n'.join(f' - {p}' for p in probs) + '\n\n' + MARKER_HELP)
         else:
-            self.headline.setText('[OK] Inputs ready: marker layers found' + (' and layout saved' if self._mos() else ''))
+            self._set_head('[OK] Inputs ready: marker layers found' + (' and layout saved' if self._mos() else ''))
         return probs
 
     def show_scope(self):
@@ -349,7 +386,7 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def _busy(self, on, text=None):
         if on:
-            self.headline.setText(text or 'Running ...')
+            self._set_head(text or 'Running ...')
             self.extract_btn.setEnabled(False)
             pya.QApplication.setOverrideCursor(pya.QCursor(pya.Qt.WaitCursor))
             pya.QApplication.processEvents()
@@ -361,7 +398,7 @@ class ProbeResistanceDialog(pya.QDialog):
     def run(self):
         probs = self.check_inputs()
         if probs:
-            self.headline.setText('[!] INPUT: ' + probs[0])
+            self._set_head('[!] INPUT: ' + probs[0])
             self.output.setPlainText('Not started. Input check:\n' + '\n'.join(f' - {p}' for p in probs) + '\n\n' + MARKER_HELP)
             self.extraction = None; self.fields.set_field(None)
             return
@@ -378,7 +415,7 @@ class ProbeResistanceDialog(pya.QDialog):
                 self.output.setPlainText(self.run_mos())
                 self.draw_overlay()
             except Exception as exc:
-                self.headline.setText(f'[!] ERROR: {type(exc).__name__}: {str(exc)[:200]}')
+                self._set_head(f'[!] ERROR: {type(exc).__name__}: {str(exc)[:200]}')
                 self.output.setPlainText(f'ERROR: {type(exc).__name__}: {exc}')
                 self.extraction = None; self.fields.set_field(None)
             return
@@ -400,7 +437,7 @@ class ProbeResistanceDialog(pya.QDialog):
                                          in_memory_edits=bool(cv.is_dirty()),
                                          note='Geometry read from the layout in the KLayout view; file on disk not modified.')
             head, text = pres.passive_summary(self.extraction)
-            self.headline.setText(head)
+            self._set_head(head)
             fs = self.extraction.get('_field')
             if fs is not None:
                 from ..resistance.em_screening import screen
@@ -415,7 +452,7 @@ class ProbeResistanceDialog(pya.QDialog):
             self.output.setPlainText(text)
             self.draw_overlay()
         except Exception as exc:  # show, do not crash the GUI
-            self.headline.setText(f'[!] ERROR: {type(exc).__name__}: {str(exc)[:200]}')
+            self._set_head(f'[!] ERROR: {type(exc).__name__}: {str(exc)[:200]}')
             self.output.setPlainText(f'ERROR: {type(exc).__name__}: {exc}')
             self.extraction = None; self.fields.set_field(None)
 
@@ -504,7 +541,9 @@ class ProbeResistanceDialog(pya.QDialog):
             j = r['J_a_per_um2']
             lines.append(f"  {r['layer_name']}: raw max |K| {r['K_a_per_um'] * 1e3:.4g} mA/um" + (f" (|J| {j * 100:.4g} MA/cm2)" if j else '')
                          + f" at ({r['centroid_um'][0]:.3f}, {r['centroid_um'][1]:.3f}) {r['flags'] or ''}")
-        lines.append(f"  EM screening: {em['status']} {em.get('counts', '')} - {em['classification'][:120]}...")
+        lines.append('EM SCREENING (published SG13G2 limits at the reference conditions 105 °C / 11 years / DC; '
+                     'a screening, not a lifetime prediction)')
+        lines.append(f"  overall: {em['status']} {em.get('counts', '')}")
         if em.get('arrays'):
             worst = max(em['arrays'], key=lambda a: a['max_utilisation'] or 0)
             lines.append(f"  worst via array: {worst['cut_name']} x{worst['n_cuts']} max utilisation {worst['max_utilisation']:.3g}, "
@@ -539,5 +578,6 @@ class ProbeResistanceDialog(pya.QDialog):
 def show_dialog():
     mw = pya.Application.instance().main_window()
     dialog = ProbeResistanceDialog(mw, pya.LayoutView.current())
+    dialog.fit_to_screen()
     dialog.show()
     return dialog

@@ -15,9 +15,13 @@ extractor for IHP SG13G2.
 
 **F-C1: cross-section current.** `FieldSolution.cross_section` now classifies every cut and reports a selected current
 with its estimator.
-- **COMPLETE cut.** Every interval ends on the conductor boundary and the cut separates the conductor. The selected
-  current is the consistent (KCL) flux.
-- **PARTIAL or NOT_SEPARATING cut.** The selected current is the finite-segment line integral of K.
+- **COMPLETE cut.** Every interval of the ruler inside the conductor ends on the conductor boundary (outer edge or a
+  hole), and the meshed coverage equals the drawn chord. The selected current is the consistent (KCL) flux.
+  - Separation is not required. A cut that does not separate the conductor (for example, from an edge into a hole) is
+    still complete. It reports `separating = false` with a note that current can bypass it, so it is not the total
+    terminal current.
+- **PARTIAL cut** (at least one ruler end inside the metal). The selected current is the finite-segment line integral of K.
+  This value depends on the mesh.
 - **Cut through an ideal patch.** No selected current (`*_UNRESOLVED`).
 - **Coverage mismatch.** No selected current.
 - **Refusals.** Zero-length rulers, rulers on no metal and rulers crossing two polygons are refused with a code
@@ -33,11 +37,19 @@ probes, MOSFET drain/source probes and finger Contact groups.
 - **Diagnostic-only mode.** `diagnostic_on_mismatch=True` returns the values only under `diagnostic_only`, labelled
   NOT VALID.
 
-**Mesh defect found by the F-C2 gate.** At re-entrant corners and thin channels of a Contact ∪ Via1-landing union, a mesh
-triangle could have all three vertices on the patch while lying outside it. Such triangles were made equipotential.
+**F-C2 root cause.** Mesh nodes on slanted footprint edges were dropped from the terminal by an exact point-in-polygon
+test. The test now uses closed membership with a 1e-9 µm tolerance (`resistance/physical_network.py`). All tested
+non-Manhattan footprints now conform, and the gate remains as a safety net.
+
+**Mesh defect found by the F-C2 gate.** A mesh triangle could have all three vertices on one terminal's patches (re-entrant
+corners of a Contact ∪ Via1-landing union, or gaps between the contacts of one finger group) while lying outside them.
+Such triangles were made equipotential.
 - **Size.** 0.6–0.9 % excess patch area per finger contact group at h 0.15.
-- **Fix.** The mesher inserts such triangles' centroids as Steiner points (`geometry/conforming.py`).
-- **Effect.** MOSFET results change slightly; see the SA-008 report, Test E.
+- **Fix.** The mesher inserts the centroids of such triangles, but only within one contraction group (`geometry/conforming.py`,
+  groups passed from the network).
+- **Effect.**
+  - Passive results are unchanged.
+  - MOSFET NG1 changes by 2.6e-9 and NG10 by 3.9e-7, with identical EM classifications (SA-008 report, Test E).
 
 **Drain-side capacity proof in production.** New module `optimisation/capacity_proof.py`, which replaces the
 leakage-dependent `em_scope.cutset_bound` in the optimiser.

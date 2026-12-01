@@ -61,7 +61,7 @@ class OptimiserPanel(pya.QWidget):
         self.area = pya.QLabel('per-net Metal3 area frozen to the source (union area)'); form.addRow('Area budget', self.area)
         self.budget = pya.QSpinBox(); self.budget.setRange(1, 500); self.budget.setValue(8)
         form.addRow('Evaluation budget (distinct)', self.budget)
-        self.mesh = spin(0.02, 1.0, 0.15, 3, ' um'); form.addRow('Mesh size', self.mesh)
+        self.mesh = spin(0.02, 1.0, 0.15, 3, ' µm'); form.addRow('Mesh size', self.mesh)
         self.python = pya.QLineEdit(default_python()); form.addRow('Python (numpy, scipy, klayout)', self.python)
         self.workdir = pya.QLineEdit(''); form.addRow('Work directory', self.workdir)
         self.out = pya.QLineEdit(''); self.out.setPlaceholderText('empty = do not export (choose explicitly)')

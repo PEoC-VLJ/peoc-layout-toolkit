@@ -109,40 +109,44 @@ def passive_summary(r):
                 f"{tech.get('profile_id')} {tech.get('value_set')})")
     else:
         head = f"{badge(st)}  {STATUS_ADVICE.get(st, 'No result.')}"
-    L = [f"Status: {badge(st)}"]
+    L = ['RESULT', f"  Status: {badge(st)}"]
     if st == 'OK':
         res = r['resistance']
-        L.append(f"R_eff = {res['R_eff_ohm']:.6g} Ω = (V_A - V_B) / I_A, linear passive network (bias independent)")
+        L.append(f"  R_eff = {res['R_eff_ohm']:.6g} Ω = (V_A - V_B) / I_A, linear passive network (bias independent)")
         pe = r.get('physical_excitation')
         if pe:
-            L.append(f"Excitation: I_A = {eng(pe['I_A_a'], 'A')} -> V_AB = {eng(pe['V_AB_v'], 'V')}, P = {eng(pe['power_w'], 'W')}")
+            L.append(f"  Excitation: I_A = {eng(pe['I_A_a'], 'A')} -> V_AB = {eng(pe['V_AB_v'], 'V')}, P = {eng(pe['power_w'], 'W')}")
             for name, f in r['fields']['per_layer'].items():
                 j = f.get('max_current_density_MA_per_cm2')
                 L.append(f"  {name}: raw peak |K| {f['max_sheet_current_mA_per_um']:.3g} mA/µm" + (f" (|J| {j:.3g} MA/cm²)" if j else '')
                          + ' - mesh dependent near corners')
+    L.append('TERMINALS')
     for k in ('A', 'B'):
         p = (r.get('probes') or {}).get(k)
         if p:
-            L.append(f"Probe {k}: marker {p['marker']} -> {p['layer']} ({p['binding']}), footprint {p['footprint_area_um2']:.4g} µm²")
+            L.append(f"  Probe {k}: marker {p['marker']} -> {p['layer']} ({p['binding']}), footprint {p['footprint_area_um2']:.4g} µm²")
     fc = r.get('footprint_conformity')
     if fc:
         if fc['status'] == 'CONFORMING':
             worst = max((t['max_piece_symmetric_difference_relative'] or 0.0) for t in fc['terminals'].values())
-            L.append(f"Terminal footprints: conforming (worst shape mismatch {100 * worst:.2g} %, "
+            L.append(f"  Terminal footprints: conforming (worst shape mismatch {100 * worst:.2g} %, "
                      f"limit {100 * fc['gate']['max_relative_symmetric_difference']:.1f} %)")
         else:
             for n in fc['failures']:
                 t = fc['terminals'][n]
-                L.append(f"Terminal {n} on {t.get('layer_name')}: drawn {t['intended_area_um2']:.4g} µm², meshed {t['represented_area_um2']:.4g} µm², "
+                L.append(f"  Terminal {n} on {t.get('layer_name')}: drawn {t['intended_area_um2']:.4g} µm², meshed {t['represented_area_um2']:.4g} µm², "
                          f"mismatch {100 * (t['max_piece_symmetric_difference_relative'] or 0):.2f} % (limit 0.5 %)")
     if 'numerics' in r and 'conservation' in r:
         n = r['numerics']; c = r['conservation']
-        L += [f"Mesh {mesh} µm: {n['matrix_dim']} nodes, {n['triangles']} triangles, {n['vias']} vias; solver {n['method']}, "
+        L += ['NUMERICAL CHECKS (discretisation and solver; not physical accuracy)', f"  Mesh {mesh} µm: {n['matrix_dim']} nodes, {n['triangles']} triangles, {n['vias']} vias; solver {n['method']}, "
               f"residual {n['relative_residual']:.1e}",
-              f"Conservation: KCL {c['kcl_free_node_normalised']:.1e}, power balance {c['power_balance_relative']:.1e}",
-              f"Power split at 1 V: metal {c['p_metal_w']:.4g} W, vias {c['p_vias_w']:.4g} W"]
-    L.append(f"Technology: {tech.get('profile_id')} [{tech.get('classification')}, {tech.get('value_set')}]")
-    L += [f"Note: {d}" for d in r.get('diagnostics', [])] + [f"Warning: {w}" for w in r.get('warnings', [])]
+              f"  Conservation: KCL {c['kcl_free_node_normalised']:.1e}, power balance {c['power_balance_relative']:.1e}",
+              f"  Power split at 1 V: metal {c['p_metal_w']:.4g} W, vias {c['p_vias_w']:.4g} W"]
+    L += ['MODEL', f"  Technology: {tech.get('profile_id')} [{tech.get('classification')}, {tech.get('value_set')}]; "
+                   'sheet model with lumped vias; not silicon-validated (Model scope / help)']
+    diag = [f"  Note: {d}" for d in r.get('diagnostics', [])] + [f"  Warning: {w}" for w in r.get('warnings', [])]
+    if diag:
+        L += ['DIAGNOSTICS'] + diag
     if r.get('timings'):
         L.append(f"Time {r['timings']['total_s']:.2f} s")
     return head, '\n'.join(L)
@@ -160,31 +164,36 @@ def mos_summary(prep, r):
     else:
         diag = (r.get('diagnostics') or prep.get('diagnostics') or ['no result'])
         head = f"{badge(st)}  " + (STATUS_ADVICE.get(st) or str(diag[0])[:200])
-    L = ['Mode: MOSFET on-resistance (bias dependent, nonlinear: never rescaled)', f"Status: {badge(st)}",
-         f"Bias: V_DS = {b.get('VDS_v')} V, V_GS = {b.get('VGS_v')} V, V_BS = {b.get('VBS_v')} V (external, V_S = 0); drive: {drive}"]
+    L = ['RESULT', '  Mode: MOSFET on-resistance (bias dependent, nonlinear: never rescaled)', f"  Status: {badge(st)}",
+         f"  Bias: V_DS = {b.get('VDS_v')} V, V_GS = {b.get('VGS_v')} V, V_BS = {b.get('VBS_v')} V (external, V_S = 0); drive: {drive}"]
     if r.get('R_DS_on_ohm') is not None:
         e = r['external']['currents_into_network_a']
-        L += [f"R_DS(on) = {r['R_DS_on_ohm']:.6g} Ω = (V_D - V_S) / I_D",
-              f"I_D = {eng(e['D'], 'A')}, I_S = {eng(e['S'], 'A')}, I_G = {e['G']:.2e} A, I_B = {e['B']:.2e} A (into the network)"]
+        L += [f"  R_DS(on) = {r['R_DS_on_ohm']:.6g} Ω = (V_D - V_S) / I_D",
+              f"  I_D = {eng(e['D'], 'A')}, I_S = {eng(e['S'], 'A')}, I_G = {e['G']:.2e} A, I_B = {e['B']:.2e} A (into the network)"]
         eq = r['energy_equivalent_resistance_ohm']
         comp = eq['components']
-        L.append('Loss split P_k / I_D² [Ω]: ' + ', '.join(f'{k} {v:.4g}' for k, v in comp.items() if not k.startswith('metal_')))
+        L.append('LOSS SPLIT')
+        L.append('  P_k / I_D² [Ω]: ' + ', '.join(f'{k} {v:.4g}' for k, v in comp.items() if not k.startswith('metal_')))
         L.append('  per metal layer: ' + ', '.join(f'{LAYER_NAMES.get(k[6:], k[6:])} {v:.4g}' for k, v in comp.items() if k.startswith('metal_')))
         L.append(f"  identity: R_DS(on) = metals + vias + devices - (V_G I_G + V_B I_B) / I_D²; gate/body term "
                  f"{eq['gate_body_term_ohm']:.2e} Ω, residual {eq['identity_residual_ohm']:.1e} Ω")
         s = r['finger_current_statistics']
-        L.append(f"Finger I_D: min {eng(s['min_a'], 'A')}, max {eng(s['max_a'], 'A')}, spread {s['spread_relative'] * 100:.3g} %")
-        L.append(f"Conservation: KCL {r['kcl']['max_relative']:.1e}, power balance {r['power']['balance_relative']:.1e}")
+        L.append(f"  Finger I_D: min {eng(s['min_a'], 'A')}, max {eng(s['max_a'], 'A')}, spread {s['spread_relative'] * 100:.3g} %")
+        L += ['NUMERICAL CHECKS (discretisation and solver; not physical accuracy)',
+              f"  Conservation: KCL {r['kcl']['max_relative']:.1e}, power balance {r['power']['balance_relative']:.1e}"]
     if prep.get('status') == 'PREPARED':
         n = prep['numerics']
-        L.append(f"Devices: {len(prep['fingers'])} LVS fingers ({prep['fingers'][0]['model']}); gate -> {prep['gate']['net_name']}, "
+        L.append(f"  Devices: {len(prep['fingers'])} LVS fingers ({prep['fingers'][0]['model']}); gate -> {prep['gate']['net_name']}, "
                  f"body -> {prep['body']['net_name']}; width segments {prep.get('width_segments')}")
-        L.append(f"Network: mesh {n['mesh_size_um']} µm, {n['network_nodes']} nodes, {n['triangles']} triangles, {n['vias']} vias")
+        L.append(f"  Network: mesh {n['mesh_size_um']} µm, {n['network_nodes']} nodes, {n['triangles']} triangles, {n['vias']} vias")
         fc = prep.get('footprint_conformity') or {}
         if fc:
-            L.append(f"Terminal patches: {fc['status']} ({fc.get('finger_groups_checked')} finger contact groups + D/S probes)")
-        L.append('Model boundary: ' + prep['model_boundary']['production'] + '. Excluded: ' + prep['model_boundary']['excluded'])
-    L += [f"Note: {d}" for d in (r.get('diagnostics') or prep.get('diagnostics') or [])] + [f"Warning: {w}" for w in prep.get('warnings', [])]
+            L.append(f"  Terminal patches: {fc['status']} ({fc.get('finger_groups_checked')} finger contact groups + D/S probes)")
+        L += ['MODEL', '  ' + prep['model_boundary']['production'] + '. Excluded: ' + prep['model_boundary']['excluded']
+              + '. Not silicon-validated (Model scope / help).']
+    diag = [f"  Note: {d}" for d in (r.get('diagnostics') or prep.get('diagnostics') or [])] + [f"  Warning: {w}" for w in prep.get('warnings', [])]
+    if diag:
+        L += ['DIAGNOSTICS'] + diag
     return head, '\n'.join(L)
 
 
