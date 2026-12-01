@@ -28,7 +28,7 @@
 
 | Test | Verdict | Measured | Evidence |
 |---|---|---|---|
-| A Baseline and cache protection | **PASS** | 128 frozen files: 0 modified, 0 removed, 1 added (new demo fixture); 269 SA-006 cache entries byte-identical; code fingerprint a02ad01a -> 8a4bf68b (old entries cannot be returned); runtime verify rc 0; new runs only in `validation/sa008/` | `baseline_before.json`, `baseline_after.json` |
+| A Baseline and cache protection | **PASS** | 127 frozen files (SA-006/SA-007 docs and evidence, all example layouts): 0 modified, 0 removed, 0 added; 269 SA-006 cache entries byte-identical; code fingerprint a02ad01a -> ff9865f9 (old entries cannot be returned); runtime verify rc 0; new runs only in `validation/sa008/` | `baseline_before.json`, `baseline_after.json` |
 | B F-C1 independent correction | **PASS** | see 3.1 | `test_b_cross_section_before/after.json`, `tests/test_sa008_cross_section.py` |
 | C F-C2 fail-safe conformity | **PASS** | see 3.2 | `test_c_footprint_before/after.json`, `test_c_mos_prepare.json`, `tests/test_sa008_footprint.py` |
 | D Production cut-set proof | **PASS** | capacities 26.78 / 26.78 / 26.87 mA, relative difference to SA-007 0; all 6 SA-007 classifications reproduced; 7 adversarial cases UNSUPPORTED | `test_d_capacity_proof.json`, `tests/test_sa008_capacity_proof.py` |
@@ -36,8 +36,8 @@
 | F Actual GUI and diagnostics | **PASS** | real KLayout 0.30.12 GUI, see section 4; 6 defects found there and fixed | `test_f_gui_*.json`, `screenshots/raw/` |
 | G Educational / demo workflow | **PASS** | live examples reproduced in the GUI; every frozen showcase number verified against the SA-006/SA-007 records | `test_g_showcase_numbers.json`, `DEMO_GUIDE.md`, `Examples/README.md` s.7 |
 | H Release usability | **PASS** | fresh KLayout process with an empty isolated home: Tools entry present, dialog 0.5.0rc1 opens with 3 tabs, package loaded from this repository; user home untouched | `test_h_fresh_launch.json`, `RELEASE_NOTES.md` |
-| I Full regression | see section 6 | | `test_i_full_regression.json`, `test_i_full_junit.xml` |
-| J Reproducibility and handover | **PASS** (on completion of I) | report, manifests, guides, raw screenshots, review ZIP verified against the final revision | `reproducibility_manifest.json`, `validation/sa008/review/SA-008_review.zip` |
+| I Full regression | **PASS** | 500 collected (468 pre-SA-008 + 32 SA-008), 500 passed, 0 failed, 0 skipped, 0 deselected, PSP runtime required; 42.7 min | `test_i_full_regression.json`, `test_i_full_junit.xml` |
+| J Reproducibility and handover | **PASS** | report, manifests, guides, raw screenshots, review ZIP verified against the final revision | `reproducibility_manifest.json`, `validation/sa008/review/SA-008_review.zip` |
 
 ## 3. Before/after findings
 
@@ -174,7 +174,7 @@ examples.
   - Footprint conformity line of a two-piece terminal (conforming, 0 %).
 - **Optimiser.**
   - Validation shows the proof.
-  - Live 8-evaluation run (875 s, separate process; the GUI stayed responsive).
+  - Live 8-evaluation run (875 s, separate process; the GUI stayed responsive). The search ran on revision c276c67; its baseline and final values were re-solved by **Compare** on the final code with identical R (3.341475 / 3.279394 Ω).
   - Export with sidecar; the exported GDS reopened with its provenance hash verified, and recognised as a generated
     candidate.
   - Compare draws both layouts with one locked range (0–17.56 mA/µm): baseline 3.3415 Ω EM_FAIL (2.04), optimised
@@ -212,12 +212,12 @@ examples.
 
 ## 5. Resources
 
-**Solver wall time used in SA-008 runs:** about 45 min against the 2 h planning budget.
+**Solver wall time used in SA-008 runs:** about 75 min against the 2 h planning budget, excluding the regressions.
 - GUI optimiser run 875 s.
 - Compare and cancel runs about 10 min in total.
 - Evidence scripts about 6 min.
 - Focused tests 13 min.
-- The full regression is listed separately.
+- Full regressions: 3 runs of about 43 min each (two found real defects).
 
 **Limits respected.**
 - One heavy job at a time.
@@ -228,7 +228,33 @@ examples.
 
 ## 6. Full regression (Test I)
 
-*Filled from `test_i_full_regression.json`; see below.*
+**Command.** `python -m pytest tests Testing -q -p no:cacheprovider --junitxml=docs/SA-008/evidence/test_i_full_junit.xml`.
+- Final production revision `dcfbc00`. Later commits change only evidence and documents.
+- PSP runtime verified AVAILABLE (rc 0) before the run.
+
+**Result.**
+- 500 collected: the expected 468 from SA-006/SA-007 (459 + 9) plus 32 new SA-008 tests.
+- **500 passed, 0 failed, 0 skipped, 0 deselected.**
+- Wall time 2565 s.
+- 8 warnings: the existing FutureWarning of the legacy educational pipeline; no new warning.
+
+**History of earlier full runs (failures found and fixed, none hidden).**
+1. **Run 1** (release candidate 4b00ca9): 497 passed, 3 failed. Multi-contact finger groups were bridged by the narrowed
+   notch rule. Fixed by addendum A3 (contraction groups).
+2. **Run 2** (bccf895): 499 passed, 1 failed. An SA-005 test substitutes the reference triangulator with the original
+   `triangulate()` signature, which the new keyword broke. Fixed by passing the groups through the existing `info`
+   argument (dcfbc00).
+3. **Run 3** (dcfbc00): 500 / 500 passed.
+
+No test was removed or relaxed. The one intentionally changed expectation is `test_e_tapered_smooth_conductor` (SA-004),
+which needed no change: it passes after the F-C2 root-cause fix.
+
+**New tests.**
+- `tests/test_sa008_cross_section.py`: F-C1 estimator, refusals, EM scope.
+- `tests/test_sa008_footprint.py`: gate metric, topology, landings, refusal path, closed membership.
+- `tests/test_sa008_capacity_proof.py`: SA-007 reproduction, sign/stage/boundary, adversarial geometry, workflow
+  classification.
+- `tests/test_sa008_gui_logic.py`: result and proof text, scope text, progress writer under a Windows file lock.
 
 ## 7. Known limitations (unchanged physics; out of scope)
 
@@ -276,4 +302,23 @@ examples.
 
 ## 9. Release recommendation
 
-*See the end of this report (after Test I).*
+**Mandatory gates.** A–J all PASS. Test C of SA-007 can be closed:
+- F-C1 is corrected and the estimator is always stated.
+- The F-C2 root cause is fixed, and the gate remains as a tested safety net.
+- The drain-side proof is in production.
+
+**Recommendation.** Designate **0.5.0rc1** as the first stable local academic release (0.5.0), subject to the Scientific
+Assessor's review.
+
+**The release remains:**
+- an academic tool;
+- not silicon-validated;
+- not sign-off;
+- not a fabrication-ready layout generator.
+
+**Restrictions to keep in mind.** The open physical items listed in section 7.
+
+**Revision.**
+- Implementation tag `sa008-implementation` on the final commit of branch `sa008-release`. Tags `sa006-implementation` and
+  `sa007-implementation` are unchanged.
+- No merge into the main branch and no push were performed; the merge decision is left to the user and the assessor.

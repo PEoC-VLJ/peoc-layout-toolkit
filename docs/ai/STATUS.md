@@ -12,29 +12,26 @@ Last updated: 2026-12-01
 | SA-005 scalable extraction, NG10..NG1000 benchmarks | accepted with scientific restrictions | 03261e2, `sa005-implementation` |
 | SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions (assessor, 2026-11-29) | 4d60c3b, `sa006-implementation` |
 | SA-007 independent validation, positioning, handover | accepted with scientific restrictions (assessor, 2026-11-29): C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
-| SA-008 release consolidation (F-C1, F-C2, drain proof, GUI, release) | authorised 2026-12-01, in progress on branch `sa008-release` | from b42bd2e |
+| SA-008 release consolidation, 0.5.0rc1 | implemented, awaiting assessor review | branch `sa008-release`, `sa008-implementation` |
 
-Last full acceptance run: 459 passed, 0 failed, 0 skipped (SA-006). SA-007 changed no production code: focused tests only.
+Last full acceptance run: 500 passed, 0 failed, 0 skipped (SA-008, dcfbc00, PSP required, 42.7 min).
 
 ## SA-006 outcome (docs/SA-006/REPORT.md; corrections in docs/SA-007/SA-006_ERRATA.md)
 - NG200 header+comb -0.409 / -0.464 % vs SA-005 taper (165-504x empirical budget), -5.3 % vs uniform; 15 mA EM-feasible.
 - NG50: automated 0.05 % WORSE than the manual taper. NG1000 transfer -14 % R (h 0.15, unrefined), EM INFEASIBLE_PROVEN.
 - Finalists Examples/sa006_results/; library Examples/README.md; caches validation/sa006/*/cache (git-ignored, keep).
 
-## SA-007 outcome (docs/SA-007/REPORT.md)
-- Drain-side cut-set proof (26.78/26.78/26.87 mA) accepted within the design family; NOT yet in production code.
-- Test C PARTIAL PASS (assessor): references agree R <= 1e-3, fields <= 1e-3, but two unresolved production defects:
-  F-C1 (I_consistent wrong on partial cuts), F-C2 (non-Manhattan footprint deficit, no warning/rejection).
-- Test D: coupled / partitioned vs independent ngspice netlist <= 1.5e-14 / 7e-10 (coupling test, not geometry).
-- Test E: SILICON_VALIDATION_NOT_ESTABLISHED; Kelvin protocol proposed. Test F: segmentation NOT_DEMONSTRATED.
-- Prior art: open reproducible engineering case study; no novelty or superiority claim. Handover: docs/SA-007/USER_GUIDE.md.
+## SA-008 outcome (docs/SA-008/REPORT.md)
+- F-C1: cut classified, estimator selected (complete -> KCL flux, partial -> line integral); EM only on complete single cuts.
+- F-C2: root cause fixed (closed patch membership); 0.5 % conformity gate; notch-triangle mesh fix; MOS changes <= 4e-7.
+- Drain-side proof in production (26.78/26.78/26.87 mA, SA-007 reproduced). GUI verified in real KLayout; 6 GUI defects fixed.
+- Install: copy resources/PEoC_Probe_Resistance.lym to <KLayout home>/pymacros + PEOC_REPO. Guides docs/SA-008/.
 
 ## Next
-- SA-008 authorised (docs/directives/SA-008.md): fix F-C1/F-C2, production drain proof, GUI, demo, local release.
-  No SA-009, publication, submission or push. GPU: future optional only.
+- Await assessor review of SA-008 (stable 0.5.0 designation). No SA-009, publication, submission or push. GPU: optional future.
 
 ## Open items
 - PSP reference plane (RSW1 vs contact/diffusion) unresolved; needs Kelvin structures (SA-007 REPORT s.4).
 - Metal1 contact segmentation NOT DEMONSTRATED; needs a contact/diffusion model (separate directive).
-- F-C1, F-C2 and drain-proof integration wait for SA-008. Full-stack comparator designed only (prior_art.md s.5).
+- Full-stack comparator designed only (prior_art.md s.5). Legacy ZIP installer ships the dev6 app, not this dialog.
 - Native 2.5D needs OpenGL KLayout. .claude/ and docs/directives/README.md are untracked user files.

@@ -1,64 +1,62 @@
 {
  "schema": "peoc.sa008.test_i/1",
- "revision": "4b00ca95cba2149fe5ebb5258a69a13acb3b7b5c",
+ "revision": "4176909cfb821643837fca56d6687b04ecf960c9",
  "command": "python -m pytest tests Testing -q -p no:cacheprovider --junitxml=docs/SA-008/evidence/test_i_full_junit.xml",
  "collected": 500,
- "passed": 499,
- "failed": 1,
+ "passed": 500,
+ "failed": 0,
  "error": 0,
  "skipped": 0,
- "wall_s": 2578.0,
- "failed_tests": [
-  "tests.test_sa005_mesher::test_b_network_operator_identical_and_analytic"
- ],
+ "wall_s": 2565.0,
+ "failed_tests": [],
  "skipped_tests": [],
  "sa008_tests": 32,
  "slowest": [
   {
-   "seconds": 420.897,
+   "seconds": 434.863,
    "test": "tests.test_windows_delivery::test_powershell_install_upgrade_uninstall_integrity_and_rollback"
   },
   {
-   "seconds": 303.399,
+   "seconds": 303.323,
    "test": "tests.test_sa003_layout::test_K_convergence_failure_in_workflow"
   },
   {
-   "seconds": 300.067,
+   "seconds": 300.054,
    "test": "tests.test_sa004_mos::test_failed_operating_point_has_no_field"
   },
   {
-   "seconds": 187.13,
+   "seconds": 186.819,
    "test": "tests.test_cache_aware_release::test_install_before_and_after_normal_pytest_cache_generation"
   },
   {
-   "seconds": 155.102,
+   "seconds": 151.793,
    "test": "tests.test_cache_aware_release::test_powershell_cached_release_and_python_policy_parity"
   },
   {
-   "seconds": 126.834,
+   "seconds": 118.294,
    "test": "tests.test_reproducible_delivery::test_deterministic_build_complete_manifest_and_no_legacy_sources"
   },
   {
-   "seconds": 73.717,
+   "seconds": 73.518,
    "test": "tests.test_sa006_mos::test_sa005_taper_metal3_coverage_restored"
   },
   {
-   "seconds": 67.416,
+   "seconds": 66.612,
    "test": "tests.test_sa006_mos::test_candidate_resolved_with_actual_psp_and_conservation"
   },
   {
-   "seconds": 56.579,
+   "seconds": 56.375,
    "test": "tests.test_sa006_mos::test_unreachable_current_and_resource_limit_and_cancellation"
   },
   {
-   "seconds": 44.39,
+   "seconds": 42.653,
    "test": "Testing.unit.test_installer::test_build_dist_packaging"
   }
  ],
  "log_tail": [
-  "FAILED tests/test_sa005_mesher.py::test_b_network_operator_identical_and_analytic",
-  "1 failed, 499 passed, 8 warnings, 8 subtests passed in 2576.29s (0:42:56)",
-  "WALL 2578"
+  "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+  "500 passed, 8 warnings, 8 subtests passed in 2564.67s (0:42:44)",
+  "WALL 2565"
  ],
  "baseline_expected": "459 (SA-006) + 9 (SA-007) = 468 before SA-008 tests"
 }

@@ -1,0 +1,232 @@
+{
+ "schema": "peoc.sa008.manifest/1",
+ "head": "1265ecd07066f0fcd13244ddf78773731597f200",
+ "branch": "sa008-release",
+ "start": "b42bd2e",
+ "tags": {
+  "sa006-implementation": "4d60c3b933bd8614da4899d8a682e0a3e8e04db5",
+  "sa007-implementation": "cfe2f4f0155d4959cca3561b9ca780165a723c80"
+ },
+ "changed_since_start_in_frozen_or_example_paths": [
+  "Examples/README.md"
+ ],
+ "note_changes": "Examples/README.md (catalogue labels + exercises) is an explicitly revised document; no layout or frozen record changed (a demo fixture added during SA-008 was removed again, addendum A3)",
+ "python": "3.13.2",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "runtime_verify_returncode": 0,
+ "runtime_tail": [
+  " \"problems\": [],",
+  " \"status\": \"AVAILABLE\"",
+  "}"
+ ],
+ "evidence": {
+  "baseline_after.json": {
+   "sha256": "9e01015ae819c2910adaedbc170ab0db089206f2dcb331961b987f9a3dae4547",
+   "bytes": 81212,
+   "command": "python tools/sa008/baseline.py --label after"
+  },
+  "baseline_before.json": {
+   "sha256": "e9aca85d11991ce839a6962248d5c08ddbba7cc1f9f3b69563e33bcdf73d453e",
+   "bytes": 81213,
+   "command": "python tools/sa008/baseline.py --label before"
+  },
+  "experimental_declaration.md": {
+   "sha256": "8e222e25a6b5416f8a53e6c559a2d8bcd4517b4096565b05c70e0aa884a8fd1d",
+   "bytes": 15163,
+   "command": "hand-written document"
+  },
+  "test_b_cross_section_after.json": {
+   "sha256": "a4be4e12dace401a18cd02165872165694d4b1e2bfccba295c5f460807b4887f",
+   "bytes": 21277,
+   "command": "python tools/sa008/fc1_cross_section.py --label after"
+  },
+  "test_b_cross_section_before.json": {
+   "sha256": "561f112a597151653651ebe6dc050287c1c43c67b497be697a35f043e3c466b7",
+   "bytes": 12884,
+   "command": "python tools/sa008/fc1_cross_section.py --label before (on b42bd2e code)"
+  },
+  "test_c_footprint_after.json": {
+   "sha256": "2bb608e89c14617a761c5ae8eacda3586729547102b8a6365ed651a45680f63c",
+   "bytes": 26941,
+   "command": "python tools/sa008/fc2_footprint.py --label after"
+  },
+  "test_c_footprint_before.json": {
+   "sha256": "8f7af4b406c0266c87f00e6781564608e4cba4926095803ae7887aa008f261db",
+   "bytes": 6781,
+   "command": "python tools/sa008/fc2_footprint.py --label before (on b42bd2e code)"
+  },
+  "test_c_mos_prepare.json": {
+   "sha256": "c15f7c5d6c48c46cd139437e0370c9466fe136510c36d4c993932d43cf93cbb9",
+   "bytes": 927,
+   "command": "python tools/sa008/mos_footprint_smoke.py"
+  },
+  "test_d_capacity_proof.json": {
+   "sha256": "ab12b1663ff04190f33ce8bd550664aa9a4fdf424078a7ef3458ff3b01cbe2c1",
+   "bytes": 22512,
+   "command": "python tools/sa008/wp3_proof.py"
+  },
+  "test_e_attribution_passive.json": {
+   "sha256": "05bc9e2d37a730cf210398d00b7db39a5196ba284a8fb5a10bcc2ee628536c22",
+   "bytes": 958,
+   "command": "python tools/sa008/attribute_passive.py"
+  },
+  "test_e_nonregression_new.json": {
+   "sha256": "72b1a65b06af92ba3f19d243a431ea5e0f8cf468ca5e1216dc468ace45d1100b",
+   "bytes": 2628,
+   "command": "python tools/sa008/nonregression.py --code new"
+  },
+  "test_e_nonregression_old.json": {
+   "sha256": "085b3f604d9e3d1a1e02073206b236c8e1ca78bf483bce26ef509641f5c75cd8",
+   "bytes": 2598,
+   "command": "python tools/sa008/nonregression.py --code old"
+  },
+  "test_f_gui_extract.json": {
+   "sha256": "f7183ca996401b225e4696b455a4c24224e14d120a5c3d5d9f73ed53be55be90",
+   "bytes": 2876,
+   "command": "PEOC_GUI_PART=extract klayout_app.exe -e -rm tools/sa008/klayout_gui_check.py"
+  },
+  "test_f_gui_fields.json": {
+   "sha256": "eb3cf5051fb138cac8363c2a9c9b72ac67f9cb0ee995db08d8f3661d3e482bff",
+   "bytes": 5761,
+   "command": "PEOC_GUI_PART=fields klayout_app.exe -e -rm tools/sa008/klayout_gui_check.py"
+  },
+  "test_f_gui_optimise.json": {
+   "sha256": "a5e1d31f2dbf6befd5ca35fe8b91e8ef29eb9327868dcc0bc92597e7c3171db8",
+   "bytes": 5461,
+   "command": "PEOC_GUI_PART=optimise klayout_app.exe -e -rm tools/sa008/klayout_gui_check.py"
+  },
+  "test_f_gui_optimise_review.json": {
+   "sha256": "086f2aaa76fa415b2b272d642fee4abc209649a7e3cdfabace7e99219b7f7a6d",
+   "bytes": 4215,
+   "command": "hand-written document"
+  },
+  "test_g_showcase_numbers.json": {
+   "sha256": "aec4d5e3d781ddee8be9586dcdab15416a187d4a043b4f4d1d4500ca9f8d8ce9",
+   "bytes": 1255,
+   "command": "python tools/sa008/showcase.py"
+  },
+  "test_h_fresh_launch.json": {
+   "sha256": "1cda2ac899d171901b6ac2d9a2bcbdf24bcb0eadeb13f869b353ff43228bb5a4",
+   "bytes": 1408,
+   "command": "powershell -File tools/sa008/fresh_launch.ps1"
+  },
+  "test_i_full_junit.xml": {
+   "sha256": "8779142026a1d1770a85f9461a5cc14e48ae374de8fe184375c3267bf23fe25d",
+   "bytes": 61413,
+   "command": "python -m pytest tests Testing --junitxml=..."
+  },
+  "test_i_full_regression.json": {
+   "sha256": "a0e41183b6a4d47b87a66b4eb8cddc166a29409802c07a123a16034b41f6a687",
+   "bytes": 1937,
+   "command": "python tools/sa008/regression_summary.py"
+  },
+  "screenshots/raw/00_fresh_launch_dialog.png": {
+   "sha256": "0450b30cd3e3ee0cd52651d96c738d4a2249751afad3636265ee25d9174ab371",
+   "bytes": 60393,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/01_passive_extraction.png": {
+   "sha256": "5f7272c43ea94d1b9840b24095e9d5d11d825b9e678f7b3221e91b041d709030",
+   "bytes": 158347,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/02_passive_modified_copy.png": {
+   "sha256": "df8d58010d9c817a9fc26c0c3f5a6ca0fcf9bb197a63b2ca97fd187afd6f3999",
+   "bytes": 58705,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/03_mosfet_invalid_gate_marker.png": {
+   "sha256": "f507a1c92f72f46f3a5770fd183993aa371965b10a6ceec54182509a4165bade",
+   "bytes": 67777,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/04_mosfet_result.png": {
+   "sha256": "e28b62dc473b907c4042dc622ce47567e0055e2049fa0afd21b2b74ae506a2bb",
+   "bytes": 81572,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/05_field_K_locked_with_rulers.png": {
+   "sha256": "c2a833d7b942845edb71b313861f4abbd1605fd9d4a3ef884084a6417e051fcd",
+   "bytes": 217904,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/06_native_2p5d.png": {
+   "sha256": "b8c9e98cb57ffb4ab62b7ee084240f439ab47868517d8ae4d0d8a49c9a76e812",
+   "bytes": 119026,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/07_footprint_conformity.png": {
+   "sha256": "b984f26aca0685f16bef104371ae1ef3229a8fc5f68e7c41d01664a936106dc0",
+   "bytes": 60892,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/08_optimiser_validated_with_proof.png": {
+   "sha256": "20e62c5652fe14c57affdbcf9fb3619d4d02f6025662e6c1ae8ece77c572609d",
+   "bytes": 62202,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/09_optimiser_finished.png": {
+   "sha256": "24d36e84c23301d5a9a0e5d96d1166f75a8404cb2c0dbef08f14a55c0b5378bb",
+   "bytes": 85519,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/10_compare_baseline_locked.png": {
+   "sha256": "db23ea1256b6e2ac7b12d319d0b1ed31f66149b3b3f09fe9a98ec6e1500cff4f",
+   "bytes": 194289,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/10b_compare_optimised_locked.png": {
+   "sha256": "f0c6fc2b38aff7e66133df15f092f63aebb9575ad28a72ccfa88ce30c08f4949",
+   "bytes": 180269,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/11_optimiser_cancelled.png": {
+   "sha256": "e5892cd03d395a69d09817de54546220198d44ae66cd55418ae43f4bf06ec4c6",
+   "bytes": 84284,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  },
+  "screenshots/raw/12_optimiser_unsupported.png": {
+   "sha256": "1ce8afde849f66f510eb73bb6155f5f73013cbae467ec2478d305f7c3085368b",
+   "bytes": 64061,
+   "command": "tools/sa008/klayout_gui_check.py (raw grab, unedited)"
+  }
+ },
+ "source_layouts": {
+  "Examples/1.gds": "a197f9c56a6cebf88330558b30dd421f1a4d9aa9ca55025d8e4703cb92f16e33",
+  "Examples/constructed_dev3/metal_bypass.gds": "686b83660cbdcb6534926a3614ea47108dce1a2ec45b0c70aa5ee9e8bad90fcf",
+  "Examples/constructed_dev3/rectangle_constructed.gds": "6118d187849a22b77e85f7f0026cac4ccffee7194076b043677fecbc19697b3d",
+  "Examples/constructed_dev3/single_nmos_lvs_benchmark.gds": "15c5d2ff219714704bb9438f87921c672a54a41c3c652832f54e2af7cc439fc7",
+  "Examples/constructed_dev3/source_no_vias.gds": "90e8902223c1c4dcba957ea0bd0d62c5a20a4bf0b8cb452fed41d78e38d1a59b",
+  "Examples/constructed_dev3/source_three_vias.gds": "8de7f251272fda6e95a576ac4166b71c6f40a9eb45f2df000f30a4f1f96e112c",
+  "Examples/constructed_dev3/trapezoid_constructed.gds": "eaea8508fff27d40ea1a3885e4c0dcc923a8f53233c8554681e2e4873901d99d",
+  "Examples/constructed_dev3/triangle_constructed.gds": "f11c30fa754ba00fc42172f1a7b7933e28d2f1972b677e3cc2dd3413bb3e83f9",
+  "Examples/constructed_dev5/constructed_five_source_vias.gds": "1ad0af718899dff5f3b1cf636687a784856372a017acb08e3576640fdcf78548",
+  "Examples/inverter.gds": "912ff0dce0b480f450c5162c4c6cc00f6a3bdd97be79c3c6a0e196505389ebe3",
+  "Examples/library/current_density/PS_NG50_optimised_R1_em_utilisation.gds": "08a9499aeba5ebe3c92d63fb253ec5a1b7303bcf4d57d30bfb2556a20ab11f9a",
+  "Examples/library/current_density/PS_NG50_optimised_R1_sheet_current.gds": "030d5db9634910ca490d4b676311aeab3970e960ddef9adbe229d8ef7eb8c8b6",
+  "Examples/library/current_density/PS_NG50_uniform_em_utilisation.gds": "eee3a3f05d8cf7da80a66c3d3fcadc7f155faca35573c9296ff8b3f775072324",
+  "Examples/library/current_density/PS_NG50_uniform_sheet_current.gds": "6e5bef942a0cea0a6c038c5d26cec9525f3d2476e6601c572d9af6970af659f0",
+  "Examples/sa002_demo/drain_bus_probes.gds": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+  "Examples/sa003_fixture/constructed_dev5_markers.gds": "3e2aea17ae80774d43c7fbd07dabbf63a79b5211e64cd4945fd508fabe218c90",
+  "Examples/sa003_nmos/NMOS_NG10_PLUS_PMOS.gds": "ea6d2f13472243e09b40894591ce61b972178fef81dc272014762127777b602e",
+  "Examples/sa003_nmos/NMOS_NG10_W5_L013.gds": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+  "Examples/sa003_nmos/NMOS_NG1_W5_L013.gds": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+  "Examples/sa005_benchmarks/PS_NG10.gds": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097",
+  "Examples/sa005_benchmarks/PS_NG1000.gds": "4dce224bc718da1bd3a37d0c6769d50e1620f20eebc88696791d53c16f473e99",
+  "Examples/sa005_benchmarks/PS_NG200.gds": "4a202506113d9b62236938776d57750e76bb9534e88a7bab46300b3dfca70a07",
+  "Examples/sa005_benchmarks/PS_NG200_TAPER.gds": "761235d1b4de731c7033940c74d7d651a207c2429ba91d1104fcdb58eb371607",
+  "Examples/sa005_benchmarks/PS_NG50.gds": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+  "Examples/sa005_benchmarks/PS_NG50_TAPER.gds": "7f78c4eab68927d2a04155d3224c1465939c5af7196891eb2a6ac6aa5fe18b7d",
+  "Examples/sa006_results/PS_NG1000_transfer_PS_NG200_Elow2.gds": "3117b03c67e9b03c4f6a80427b6f23e1785cfd896ca20fd658ac735872f5121b",
+  "Examples/sa006_results/PS_NG1000_transfer_PS_NG200_R2.gds": "20422520b8eed7a09b88788df5728e9e3ab9c70cf59e572dd68aa51b61d560ef",
+  "Examples/sa006_results/PS_NG200_Elow2.gds": "334e7b3af759f2c576c85a37e08db8bfd0ec5e1c2b3e704c022ab8f732b42885",
+  "Examples/sa006_results/PS_NG200_Eref2.gds": "27f3fb58eca3e66e34eab66382290c115dd6adc986789a1639470389e9881077",
+  "Examples/sa006_results/PS_NG200_R1.gds": "a806f1b8e3da09070749fd79aabe9fa8cfa1ff04d6be4dd6640e8dd9acee1ec2",
+  "Examples/sa006_results/PS_NG200_R2.gds": "694abacf75f427d9ecb78f8ff2b0d2aeb540c9ec8d055c67592f82bd642121f0",
+  "Examples/sa006_results/PS_NG50_Elow2.gds": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
+  "Examples/sa006_results/PS_NG50_Eref2.gds": "9a6379959309dd5495efb65a4e0ad2108d99a76373f1cf6b7e33e53932ee131d",
+  "Examples/sa006_results/PS_NG50_R1.gds": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
+  "Examples/sa006_results/PS_NG50_R2.gds": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957"
+ },
+ "cache_policy": "SA-006 caches validation/sa006/*/cache untouched (manifest in baseline_before/after.json); SA-008 runs used validation/sa008/* only; cache keys contain the code fingerprint"
+}
