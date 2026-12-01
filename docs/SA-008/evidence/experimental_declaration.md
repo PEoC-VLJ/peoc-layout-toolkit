@@ -152,3 +152,30 @@ the new proof.
   - Solver budget exhausted.
   - Disk below 10 GB.
   - A genuine regression in a frozen reference: stop and report, no threshold change.
+
+## Addendum A1 (committed before the after-fix evidence runs)
+
+**Finding.** During WP2 development, the gate applied as declared refused every MOSFET preparation.
+- Preparation only: NMOS_NG1, and PS_NG10 with 280 finger contact groups.
+- Finger contact groups showed 41-134 % symmetric difference (`test_c_mos_prepare.json` history in the WP2 commit).
+
+**Cause 1: ownership.** By the documented model, a Via1 landing patch that overlaps a Contact group is contracted into the
+same ideal node.
+- The intended patch of a terminal is therefore its footprint UNION the model-merged landing patches on the same layer.
+- These landings are reported separately (`model_merged_landings`, `model_merged_landing_area_um2`). This is the model
+  definition, not a geometry repair.
+
+**Cause 2: mesh defect of the F-C2 class.** At re-entrant corners and thin channels of a patch union, Delaunay formed
+triangles whose three vertices lie on the patch contour but whose centroid lies outside it. These were contracted into the
+equipotential: 0.6-0.9 % excess per group at h 0.15.
+- **Correction** (`geometry/conforming.py`): such triangles get their centroid inserted as a Steiner point, then the domain
+  is re-triangulated inside the existing recovery loop.
+- **Result.** Both cases then conform exactly (0.0 %).
+
+**Unchanged.** Gate, metric and tolerances are not changed.
+
+**Consequence for Test E.**
+- The MOSFET mesh changes near Contact/Via unions, and passive meshes change wherever a patch union has such notches.
+- Same-mesh agreement with SA-007 (NG1 141.54 Ohm at 1e-6) is therefore checked by re-running the pre-SA-008 code
+  (revision b42bd2e). The post-fix change is reported as an intentional correction with its magnitude.
+- Not a relaxed criterion: the post-fix value is not required to equal SA-007; its deviation is reported.

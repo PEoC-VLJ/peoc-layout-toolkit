@@ -1,0 +1,766 @@
+{
+ "schema": "peoc.sa008.test_b/1",
+ "label": "after_wp1",
+ "units": {
+  "current": "A",
+  "length": "um"
+ },
+ "sign": "positive from the left to the right of p0 -> p1",
+ "R1": {
+  "status": "OK",
+  "R_ohm": 0.49500000000001726,
+  "K_exact_a_per_um": 0.0005,
+  "cuts": [
+   {
+    "name": "full",
+    "p0": [
+     5,
+     -0.5
+    ],
+    "p1": [
+     5,
+     2.5
+    ],
+    "exact_a": 0.001,
+    "expected_status": "COMPLETE",
+    "primary_a": 0.0010000000000000508,
+    "primary_rel_error": 5.074066167232161e-14,
+    "refused": false,
+    "I_line_a": 0.0010000000000000469,
+    "I_consistent_a": 0.0010000000000000508,
+    "I_selected_a": 0.0010000000000000508,
+    "estimator": "consistent_flux",
+    "cut_status": "COMPLETE",
+    "I_consistent_applicable": true,
+    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 1.9999999999979998,
+    "covered_length_um": 1.9999999999999967,
+    "intervals": [
+     {
+      "t": [
+       0.166666666667,
+       0.833333333333
+      ],
+      "length_um": 1.9999999999979998,
+      "ends_on_ring": [
+       0,
+       0
+      ],
+      "separating": true
+     }
+    ]
+   },
+   {
+    "name": "full_reversed",
+    "p0": [
+     5,
+     2.5
+    ],
+    "p1": [
+     5,
+     -0.5
+    ],
+    "exact_a": -0.001,
+    "expected_status": "COMPLETE",
+    "primary_a": -0.0010000000000000466,
+    "primary_rel_error": 4.662069341687669e-14,
+    "refused": false,
+    "I_line_a": -0.0010000000000000473,
+    "I_consistent_a": -0.0010000000000000466,
+    "I_selected_a": -0.0010000000000000466,
+    "estimator": "consistent_flux",
+    "cut_status": "COMPLETE",
+    "I_consistent_applicable": true,
+    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 1.9999999999979998,
+    "covered_length_um": 1.9999999999999978,
+    "intervals": [
+     {
+      "t": [
+       0.166666666667,
+       0.833333333333
+      ],
+      "length_um": 1.9999999999979998,
+      "ends_on_ring": [
+       0,
+       0
+      ],
+      "separating": true
+     }
+    ]
+   },
+   {
+    "name": "full_oblique",
+    "p0": [
+     4,
+     -0.5
+    ],
+    "p1": [
+     6,
+     2.5
+    ],
+    "exact_a": 0.001,
+    "expected_status": "COMPLETE",
+    "primary_a": 0.001000000000000047,
+    "primary_rel_error": 4.705437428587089e-14,
+    "refused": false,
+    "I_line_a": 0.001000000000000044,
+    "I_consistent_a": 0.001000000000000047,
+    "I_selected_a": 0.001000000000000047,
+    "estimator": "consistent_flux",
+    "cut_status": "COMPLETE",
+    "I_consistent_applicable": true,
+    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 2.4037008503069224,
+    "covered_length_um": 2.40370085030932,
+    "intervals": [
+     {
+      "t": [
+       0.166666666667,
+       0.833333333333
+      ],
+      "length_um": 2.4037008503069224,
+      "ends_on_ring": [
+       0,
+       0
+      ],
+      "separating": true
+     }
+    ]
+   },
+   {
+    "name": "full_on_mesh_line",
+    "p0": [
+     5.0,
+     -0.001
+    ],
+    "p1": [
+     5.0,
+     2.001
+    ],
+    "exact_a": 0.001,
+    "expected_status": "COMPLETE",
+    "primary_a": 0.0010000000000000508,
+    "primary_rel_error": 5.074066167232161e-14,
+    "refused": false,
+    "I_line_a": 0.0010000000000000469,
+    "I_consistent_a": 0.0010000000000000508,
+    "I_selected_a": 0.0010000000000000508,
+    "estimator": "consistent_flux",
+    "cut_status": "COMPLETE",
+    "I_consistent_applicable": true,
+    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 1.9999999999979996,
+    "covered_length_um": 1.9999999999999967,
+    "intervals": [
+     {
+      "t": [
+       0.0004995005,
+       0.9995004995
+      ],
+      "length_um": 1.9999999999979996,
+      "ends_on_ring": [
+       0,
+       0
+      ],
+      "separating": true
+     }
+    ]
+   },
+   {
+    "name": "partial_straight",
+    "p0": [
+     5,
+     0.5
+    ],
+    "p1": [
+     5,
+     1.5
+    ],
+    "exact_a": 0.0005,
+    "expected_status": "PARTIAL",
+    "primary_a": 0.0005000000000000236,
+    "primary_rel_error": 4.7271214720367993e-14,
+    "refused": false,
+    "I_line_a": 0.0005000000000000236,
+    "I_consistent_a": 0.0006250000000000328,
+    "I_selected_a": 0.0005000000000000236,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "2 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 1.0,
+    "covered_length_um": 0.9999999999999986,
+    "intervals": [
+     {
+      "t": [
+       0.0,
+       1.0
+      ],
+      "length_um": 1.0,
+      "ends_on_ring": [
+       null,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   },
+   {
+    "name": "partial_oblique",
+    "p0": [
+     4.5,
+     0.5
+    ],
+    "p1": [
+     5.5,
+     1.5
+    ],
+    "exact_a": 0.0005,
+    "expected_status": "PARTIAL",
+    "primary_a": 0.0005000000000000238,
+    "primary_rel_error": 4.7488055154865094e-14,
+    "refused": false,
+    "I_line_a": 0.0005000000000000238,
+    "I_consistent_a": 0.000625000000000029,
+    "I_selected_a": 0.0005000000000000238,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "2 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 1.4142135623730951,
+    "covered_length_um": 1.4142135623730958,
+    "intervals": [
+     {
+      "t": [
+       0.0,
+       1.0
+      ],
+      "length_um": 1.4142135623730951,
+      "ends_on_ring": [
+       null,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   },
+   {
+    "name": "partial_one_end_outside",
+    "p0": [
+     5,
+     -0.5
+    ],
+    "p1": [
+     5,
+     1.0
+    ],
+    "exact_a": 0.0005,
+    "expected_status": "PARTIAL",
+    "primary_a": 0.0005000000000000228,
+    "primary_rel_error": 4.5536491244391186e-14,
+    "refused": false,
+    "I_line_a": 0.0005000000000000228,
+    "I_consistent_a": 0.0005625000000000278,
+    "I_selected_a": 0.0005000000000000228,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "1 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 1.0000000000005,
+    "covered_length_um": 0.9999999999999987,
+    "intervals": [
+     {
+      "t": [
+       0.333333333333,
+       1.0
+      ],
+      "length_um": 1.0000000000005,
+      "ends_on_ring": [
+       0,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   },
+   {
+    "name": "through_terminal_patch",
+    "p0": [
+     0.2,
+     -0.5
+    ],
+    "p1": [
+     0.2,
+     2.5
+    ],
+    "exact_a": null,
+    "expected_status": "UNRESOLVED",
+    "primary_a": 0.0,
+    "primary_rel_error": null,
+    "refused": false,
+    "I_line_a": 0.0,
+    "I_consistent_a": 0.0,
+    "I_selected_a": 0.0,
+    "estimator": "consistent_flux",
+    "cut_status": "COMPLETE_UNRESOLVED",
+    "I_consistent_applicable": true,
+    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected. The cut crosses an ideal/equipotential patch: current inside the patch is not resolved (indicative only)",
+    "flags": [
+     "IDEAL_PATCH"
+    ],
+    "unresolved": true,
+    "conductor_width_um": 1.9999999999979998,
+    "covered_length_um": 1.999999999999996,
+    "intervals": [
+     {
+      "t": [
+       0.166666666667,
+       0.833333333333
+      ],
+      "length_um": 1.9999999999979998,
+      "ends_on_ring": [
+       0,
+       0
+      ],
+      "separating": true
+     }
+    ]
+   }
+  ],
+  "invalid": {
+   "zero_length": {
+    "refused": true,
+    "reason": "ZERO_LENGTH: the cross-section ruler has zero length"
+   },
+   "no_metal": {
+    "refused": true,
+    "reason": "NO_METAL: the ruler does not cross any meshed 8/0 conductor of this solution"
+   }
+  },
+  "conservation": {
+   "kcl_free_node_normalised": 6.59472476627366e-15,
+   "power_balance_relative": 3.4952041261250395e-14
+  }
+ },
+ "H1": {
+  "status": "OK",
+  "cuts": [
+   {
+    "name": "full_two_intervals",
+    "exact_a": 0.001,
+    "expected_status": "COMPLETE",
+    "primary_a": 0.0010000000000131102,
+    "primary_rel_error": 1.311017266969472e-11,
+    "refused": false,
+    "I_line_a": 0.0009998118112616542,
+    "I_consistent_a": 0.0010000000000131102,
+    "I_selected_a": 0.0010000000000131102,
+    "estimator": "consistent_flux",
+    "cut_status": "COMPLETE",
+    "I_consistent_applicable": true,
+    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 3.0000000000000004,
+    "covered_length_um": 3.0,
+    "intervals": [
+     {
+      "t": [
+       0.1,
+       0.4
+      ],
+      "length_um": 1.5000000000000002,
+      "ends_on_ring": [
+       0,
+       1
+      ],
+      "separating": true
+     },
+     {
+      "t": [
+       0.6,
+       0.9
+      ],
+      "length_um": 1.5000000000000002,
+      "ends_on_ring": [
+       1,
+       0
+      ],
+      "separating": true
+     }
+    ]
+   },
+   {
+    "name": "outer_to_hole",
+    "exact_a": 0.0005,
+    "expected_status": "NOT_SEPARATING",
+    "primary_a": 0.0004999275906760947,
+    "primary_rel_error": 0.00014481864781066417,
+    "refused": false,
+    "I_line_a": 0.0004999275906760947,
+    "I_consistent_a": 0.0005000000000065533,
+    "I_selected_a": 0.0004999275906760947,
+    "estimator": "line_integral",
+    "cut_status": "NOT_SEPARATING",
+    "I_consistent_applicable": false,
+    "reason": "the ends lie on the boundary but the cut does not separate the conductor (e.g. outer edge to a hole): finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 1.5000000000000002,
+    "covered_length_um": 1.4999999999999998,
+    "intervals": [
+     {
+      "t": [
+       0.2,
+       0.8
+      ],
+      "length_um": 1.5000000000000002,
+      "ends_on_ring": [
+       0,
+       1
+      ],
+      "separating": false
+     }
+    ]
+   },
+   {
+    "name": "partial_in_lower_arm",
+    "exact_a": null,
+    "expected_status": "PARTIAL",
+    "primary_a": 0.0002993173492553254,
+    "primary_rel_error": null,
+    "refused": false,
+    "I_line_a": 0.0002993173492553254,
+    "I_consistent_a": 0.0003327693608382022,
+    "I_selected_a": 0.0002993173492553254,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "2 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 0.8999999999999999,
+    "covered_length_um": 0.8999999999999996,
+    "intervals": [
+     {
+      "t": [
+       0.0,
+       1.0
+      ],
+      "length_um": 0.8999999999999999,
+      "ends_on_ring": [
+       null,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   }
+  ],
+  "note": "outer_to_hole reference I/2 by the mirror symmetry about y = 2"
+ },
+ "T2": {
+  "status": "OK",
+  "two_polygons": {
+   "refused": true,
+   "reason": "AMBIGUOUS_CUT: the ruler crosses 2 separate 8/0 polygons (nets A-B net); draw it across one conductor"
+  },
+  "through_via_landing": {
+   "refused": false,
+   "I_line_a": 0.0,
+   "I_consistent_a": 0.0,
+   "I_selected_a": 0.0,
+   "estimator": "consistent_flux",
+   "cut_status": "COMPLETE_UNRESOLVED",
+   "I_consistent_applicable": true,
+   "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected. The cut crosses an ideal/equipotential patch: current inside the patch is not resolved (indicative only)",
+   "flags": [
+    "IDEAL_PATCH"
+   ],
+   "unresolved": true,
+   "conductor_width_um": 1.9999999999979998,
+   "covered_length_um": 2.000000000000017,
+   "intervals": [
+    {
+     "t": [
+      0.166666666667,
+      0.833333333333
+     ],
+     "length_um": 1.9999999999979998,
+     "ends_on_ring": [
+      0,
+      0
+     ],
+     "separating": true
+    }
+   ]
+  },
+  "clean_full": {
+   "refused": false,
+   "I_line_a": 0.0010000000000031275,
+   "I_consistent_a": 0.0010000000000032713,
+   "I_selected_a": 0.0010000000000032713,
+   "estimator": "consistent_flux",
+   "cut_status": "COMPLETE",
+   "I_consistent_applicable": true,
+   "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+   "flags": [],
+   "unresolved": false,
+   "conductor_width_um": 1.9999999999979998,
+   "covered_length_um": 1.9999999999999967,
+   "intervals": [
+    {
+     "t": [
+      0.166666666667,
+      0.833333333333
+     ],
+     "length_um": 1.9999999999979998,
+     "ends_on_ring": [
+      0,
+      0
+     ],
+     "separating": true
+    }
+   ]
+  }
+ },
+ "P3": {
+  "reference": "SA-007 independent FV, Richardson (frozen record)",
+  "reference_fraction": 0.5372866057630362,
+  "levels": [
+   {
+    "h_um": 0.2,
+    "extraction_status": "OK",
+    "primary_rel_error": 3.091462938319638e-05,
+    "line_rel_error": 3.091462938319638e-05,
+    "consistent_rel_error": 0.052557180156551336,
+    "refused": false,
+    "I_line_a": 0.000537303215779326,
+    "I_consistent_a": 0.0005655248746978261,
+    "I_selected_a": 0.000537303215779326,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "1 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 2.0,
+    "covered_length_um": 1.999999999999997,
+    "intervals": [
+     {
+      "t": [
+       0.0,
+       1.0
+      ],
+      "length_um": 2.0,
+      "ends_on_ring": [
+       0,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   },
+   {
+    "h_um": 0.1,
+    "extraction_status": "OK",
+    "primary_rel_error": 1.1809092057044136e-06,
+    "line_rel_error": 1.1809092057044136e-06,
+    "consistent_rel_error": 0.04936036871431413,
+    "refused": false,
+    "I_line_a": 0.0005372859712763373,
+    "I_consistent_a": 0.000563807270728762,
+    "I_selected_a": 0.0005372859712763373,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "1 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 2.0,
+    "covered_length_um": 1.999999999999997,
+    "intervals": [
+     {
+      "t": [
+       0.0,
+       1.0
+      ],
+      "length_um": 2.0,
+      "ends_on_ring": [
+       0,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   },
+   {
+    "h_um": 0.05,
+    "extraction_status": "OK",
+    "primary_rel_error": 6.506365448810439e-05,
+    "line_rel_error": 6.506365448810439e-05,
+    "consistent_rel_error": 0.024740086315118034,
+    "refused": false,
+    "I_line_a": 0.0005373215635931147,
+    "I_consistent_a": 0.0005505791227655705,
+    "I_selected_a": 0.0005373215635931147,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "1 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 2.0,
+    "covered_length_um": 2.000000000000016,
+    "intervals": [
+     {
+      "t": [
+       0.0,
+       1.0
+      ],
+      "length_um": 2.0,
+      "ends_on_ring": [
+       0,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   }
+  ]
+ },
+ "P2": {
+  "reference_fraction": 0.35241638234956674,
+  "chord": {
+   "x_um": 1.5,
+   "y_um": [
+    -3.0,
+    3.0
+   ]
+  },
+  "levels": [
+   {
+    "h_um": 0.4,
+    "extraction_status": "OK",
+    "primary_fraction": 0.3399718258171312,
+    "primary_rel_error": 0.03531208296693655,
+    "line_rel_error": 0.03531208296693655,
+    "consistent_rel_error": 0.001708327295960084,
+    "wall_s": 0.32272549999993316,
+    "refused": false,
+    "I_line_a": 0.0003399718258171312,
+    "I_consistent_a": 0.0003518143398240555,
+    "I_selected_a": 0.0003399718258171312,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "2 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 6.0,
+    "covered_length_um": 5.999999999999996,
+    "intervals": [
+     {
+      "t": [
+       0.0,
+       1.0
+      ],
+      "length_um": 6.0,
+      "ends_on_ring": [
+       null,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   },
+   {
+    "h_um": 0.2,
+    "extraction_status": "OK",
+    "primary_fraction": 0.35208892279504744,
+    "primary_rel_error": 0.000929183689861733,
+    "line_rel_error": 0.000929183689861733,
+    "consistent_rel_error": 0.01109048612694838,
+    "wall_s": 2.1846894999998767,
+    "refused": false,
+    "I_line_a": 0.00035208892279504743,
+    "I_consistent_a": 0.00035632485134892396,
+    "I_selected_a": 0.00035208892279504743,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "2 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 6.0,
+    "covered_length_um": 6.000000000000008,
+    "intervals": [
+     {
+      "t": [
+       0.0,
+       1.0
+      ],
+      "length_um": 6.0,
+      "ends_on_ring": [
+       null,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   },
+   {
+    "h_um": 0.1,
+    "extraction_status": "OK",
+    "primary_fraction": 0.35206122821868396,
+    "primary_rel_error": 0.0010077685052974946,
+    "line_rel_error": 0.0010077685052974946,
+    "consistent_rel_error": 0.02339332584975291,
+    "wall_s": 9.797178499999973,
+    "refused": false,
+    "I_line_a": 0.000352061228218684,
+    "I_consistent_a": 0.0003606605736166613,
+    "I_selected_a": 0.000352061228218684,
+    "estimator": "line_integral",
+    "cut_status": "PARTIAL",
+    "I_consistent_applicable": false,
+    "reason": "2 ruler end(s) inside the metal: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "flags": [],
+    "unresolved": false,
+    "conductor_width_um": 6.0,
+    "covered_length_um": 5.9999999999999885,
+    "intervals": [
+     {
+      "t": [
+       0.0,
+       1.0
+      ],
+      "length_um": 6.0,
+      "ends_on_ring": [
+       null,
+       null
+      ],
+      "separating": null
+     }
+    ]
+   }
+  ],
+  "note": "SA-008: the annulus terminals fail the footprint gate, so the field is a labelled diagnostic-only solution"
+ },
+ "wall_s": 13.621825400000034
+}
