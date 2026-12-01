@@ -301,7 +301,7 @@ class MeshGenerator2D:
     @classmethod
     def create_polygon_mesh(cls, polygon_input, holes=None, max_edge_length=None,
                             sheet_rho=1.0, dbu=0.001, interior_refinement=True,
-                            provenance=None, refinement_regions=(), budget=None):
+                            provenance=None, refinement_regions=(), budget=None, refinement_groups=None):
         """Conforming linear triangular FEM; no synthetic or fan fallback.
 
         Negative cotangent weights are retained: clipping them changes the FEM
@@ -325,9 +325,15 @@ class MeshGenerator2D:
             from types import SimpleNamespace
             from .contact_footprints import intersections
             domain=SimpleNamespace(outer=tuple(outer),holes=tuple(all_holes))
-            refinement_regions=tuple(piece for hull,voids in refinement_regions for piece in intersections(hull,voids,domain))
+            labels=list(refinement_groups) if refinement_groups is not None and len(refinement_groups)==len(refinement_regions) else None
+            pieces,plabels=[],[]
+            for k,(hull,voids) in enumerate(refinement_regions):
+                for piece in intersections(hull,voids,domain):
+                    pieces.append(piece); plabels.append(labels[k] if labels else None)
+            refinement_regions=tuple(pieces); refinement_groups=tuple(plabels) if labels else None
         tinfo={}
-        nodes,triangles,area=triangulate(outer,all_holes,step,interior_refinement,refinement_regions,budget=budget,info=tinfo)
+        nodes,triangles,area=triangulate(outer,all_holes,step,interior_refinement,refinement_regions,budget=budget,info=tinfo,
+                                         groups=refinement_groups if refinement_regions else None)
         meta=dict(provenance or {})
         if tinfo.get('fallback'):meta['mesh_fallback']=tinfo['fallback']
         meta.update(mesh_size_um=step,area_um2=area,contours_verified=True,units="um",

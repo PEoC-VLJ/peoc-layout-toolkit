@@ -87,10 +87,11 @@ def test_mismatch_path_returns_no_quantitative_result(tmp_path, monkeypatch):
     assert d['diagnostic_only']['label'].startswith('NOT VALID') and d['diagnostic_only']['resistance']['R_eff_ohm'] > 0
 
 
-def test_pieces_bridged_by_the_mesh_are_refused(tmp_path):
+def test_terminal_pieces_1nm_apart_are_represented_separately(tmp_path):
+    # SA-008 A3: the mesh refines between pieces of one contraction group (before: bridged -> FOOTPRINT_TOPOLOGY)
     p = write_gds(tmp_path / 'gap.gds', {M1: [(0, 0, 10, 4)], PA: [(1, 1, 2, 3), (2.001, 1, 3, 3)], PB: [(9.5, -0.5, 10.5, 4.5)]})
     r = extract_probe_resistance(str(p), sg13g2(), ProbeSpec(PA), ProbeSpec(PB), mesh_size_um=0.2)
-    assert r['status'] == 'FOOTPRINT_TOPOLOGY' and 'resistance' not in r and 'one-to-one' in ' '.join(r['diagnostics'])
+    assert r['status'] == 'OK' and r['footprint_conformity']['terminals']['A']['max_piece_symmetric_difference_relative'] < 1e-6
 
 
 def test_closed_member_includes_contour():

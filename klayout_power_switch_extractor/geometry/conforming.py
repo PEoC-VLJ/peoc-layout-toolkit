@@ -61,14 +61,14 @@ def _encode(a, b, n):
 MERGE_TOL_UM = 1e-9
 
 
-def triangulate(outer, holes, step, interior=True, refinement_regions=(), budget=None, info=None):
+def triangulate(outer, holes, step, interior=True, refinement_regions=(), budget=None, info=None, groups=None):
     """Conforming triangulation (see module docstring). If boundary recovery fails because two seeds
     are closer than the coordinate key resolution (e.g. a lattice point and a footprint sample
     1e-12 um apart that round to different 12-decimal keys), the domain is meshed again with seeds
     closer than MERGE_TOL_UM merged into one node (boundary vertices are never moved). The retry is
     recorded in `info` (fallback); domains that mesh without it are unchanged (Test B)."""
     try:
-        out = _triangulate(outer, holes, step, interior, refinement_regions, budget, None)
+        out = _triangulate(outer, holes, step, interior, refinement_regions, budget, None, groups=groups)
         if info is not None:
             info['fallback'] = None
         return out
@@ -79,7 +79,7 @@ def triangulate(outer, holes, step, interior=True, refinement_regions=(), budget
         if 'coordinate precision' not in msg and 'Cannot recover' not in msg:
             raise
         merges = []
-        out = _triangulate(outer, holes, step, interior, refinement_regions, budget, MERGE_TOL_UM, merges)
+        out = _triangulate(outer, holes, step, interior, refinement_regions, budget, MERGE_TOL_UM, merges, groups=groups)
         if info is not None:
             kinds = {}
             for new_kind, kept_kind, dist in merges:
@@ -120,7 +120,7 @@ def _member_index(px, py, polys, tol=1e-9):
     return idx
 
 
-def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge_tol, merges=None):
+def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge_tol, merges=None, groups=None):
     import numpy as np
     from scipy.spatial import Delaunay
     from .mesh import sample_polygon_boundary, points_in_polygon_with_holes
@@ -151,7 +151,7 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
     # Recover ideal landing union contours as true internal mesh edges. Merely
     # clamping sampled points can bias resistance and break translation symmetry.
     phase[0] = 'feature_contour'
-    feature_polys=[]
+    feature_polys=[]; feature_groups=None
     if refinement_regions:
         from .contact_footprints import region, QUANTUM_UM
         from .mesh import pya as db, extract_polygon_coordinates
@@ -169,6 +169,21 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
             for ring in [hull]+voids:
                 ids=[node(p) for p in sample_polygon_boundary(ring,local_step)]
                 constraints.extend((a,b) for a,b in zip(ids,ids[1:]+ids[:1]) if a!=b)
+    if feature_polys and groups is not None and len(groups)==len(refinement_regions):
+        # contraction components: merged patch polygons joined when they hold regions of the same group label
+        rep=np.array([[float(h[0][0]),float(h[0][1])] for h,_ in refinement_regions])
+        comp=_member_index(rep[:,0],rep[:,1],feature_polys)
+        parent=list(range(len(feature_polys)))
+        def _find(a):
+            while parent[a]!=a:
+                parent[a]=parent[parent[a]]; a=parent[a]
+            return a
+        first={}
+        for k,lab in enumerate(groups):
+            if comp[k]<0 or lab is None: continue
+            if lab in first: parent[_find(int(comp[k]))]=_find(first[lab])
+            else: first[lab]=int(comp[k])
+        feature_groups=np.array([_find(i) for i in range(len(feature_polys))],dtype=np.int64)
     # Seed each feature interior locally; the rest keeps its global spacing.
     phase[0] = 'feature_seed'
     for hull, voids in refinement_regions:
@@ -262,17 +277,17 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
             # SA-008 (F-C2 class): a triangle whose three vertices lie in/on an ideal-patch union but whose
             # centroid lies outside it (re-entrant corners, thin channels) would be contracted into the
             # equipotential patch. Insert its centroid as a Steiner point and re-triangulate.
-            # only triangles whose three vertices lie in the SAME merged patch polygon (they would be contracted
-            # into one node); vertices on different, separate patches are never contracted together
+            # only triangles whose three vertices will be contracted into ONE node: same merged patch polygon,
+            # or separate polygons of the same contraction group (one electrode's patches, e.g. the contacts of a
+            # finger group; touching patches join a group). Vertices of unrelated patches are never contracted.
             member=_member_index(coords[:,0],coords[:,1],feature_polys)
+            if feature_groups is not None:
+                member=np.where(member>=0,feature_groups[np.maximum(member,0)],-1)
             ms=member[simp]
             allin=(ms[:,0]>=0)&(ms[:,0]==ms[:,1])&(ms[:,1]==ms[:,2])
             if allin.any():
-                cen=coords[simp[allin]].mean(axis=1); own=ms[allin,0]
-                outside=np.zeros(len(cen),bool)
-                for k in np.unique(own):
-                    sel=own==k
-                    outside[sel]=~_closed_member(cen[sel,0],cen[sel,1],[feature_polys[int(k)]],tol=0.0)
+                cen=coords[simp[allin]].mean(axis=1)
+                outside=~_closed_member(cen[:,0],cen[:,1],feature_polys,tol=0.0)
                 outside&=points_in_polygon_with_holes(cen[:,0],cen[:,1],outer,holes)
                 if outside.any():
                     phase[0]='patch_notch'

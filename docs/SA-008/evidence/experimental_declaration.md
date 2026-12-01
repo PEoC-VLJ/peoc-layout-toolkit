@@ -221,3 +221,32 @@ Two findings from the focused regression run of the development code (156 passed
     refusing, and the refusal path is still tested (synthetic fixtures in `tests/test_sa008_footprint.py`).
   - The F-C1 P2 check now uses a release-valid field rather than a diagnostic-only one.
   - Results change only for non-Manhattan terminal footprints; Manhattan footprints already had exact membership.
+
+## Addendum A3 (committed before the final evidence and regression reruns)
+
+**Finding.** The first full regression of the release candidate (`validation/sa008/full_regression.log`) had 3 failures in
+accepted SA-003/SA-004 MOSFET tests (497 passed). With coarse width segmentation (k = 1), a finger contact group holds
+several separate contact squares contracted into one node.
+- The A1 notch correction had been narrowed to "triangles inside one merged patch polygon" to avoid refining between
+  separate via landings (which changed passive R by 1.45e-5).
+- With that narrowing, the Metal1 between the contacts of one group was bridged again. The gate refused it as
+  FOOTPRINT_TOPOLOGY (drawn 0.1024 um2, meshed 0.1776 um2).
+
+**Correction.** The network builder passes a contraction-group label per refinement region (electrode name, or one label
+per via landing). The mesher joins merged patch polygons that hold the same label, and refines a triangle only when its
+three vertices fall in one contraction component and its centroid lies outside every patch. This is exactly the
+node-contraction condition.
+
+**Development result.**
+- The 3 tests pass.
+- Separate via landings are not refined.
+- A terminal drawn as two boxes 1 nm apart, a 1 nm sliver, a 1 nm dot and a 1 nm pinhole all conform (0.0). A needle
+  notch is refused by the mesher (GEOMETRY_OR_SOLVER_ERROR).
+
+**Consequences.**
+- No constructed geometry now triggers the conformity gate. The gate is kept as a safety net and its refusal path is
+  tested with synthetic and forced-failure fixtures.
+- The demo shows the conformity line instead of a refusal. The split-marker demo fixture added earlier in SA-008 is
+  removed.
+- Gate, tolerances and the Test E criteria are unchanged. All after-fix evidence and the full regression are rerun on the
+  final revision.

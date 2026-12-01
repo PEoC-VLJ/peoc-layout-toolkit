@@ -178,6 +178,7 @@ def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
     uf=_UnionFind()
     domain_nodes={}
     refinements={d.polygon_id:[] for d in snapshot.domains}
+    refine_groups={d.polygon_id:[] for d in snapshot.domains}     # SA-008: contraction group of each refinement region
     dom_by_layer={}
     for d in snapshot.domains:
         dom_by_layer.setdefault(d.layer,[]).append((d,_bbox(d.outer)))
@@ -190,6 +191,7 @@ def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
                 hit=hit or bool(pieces)
                 if pieces and not (region(domain.outer,domain.holes)-region(outer,holes)).is_empty():
                     refinements[domain.polygon_id].extend(pieces)
+                    refine_groups[domain.polygon_id].extend(['el:'+str(electrode.port_id)]*len(pieces))
             if not hit:
                 raise ValueError(f'Unresolved electrode footprint {electrode.port_id} patch {index}: no physical metal overlap')
     for rule in bridges:
@@ -203,6 +205,7 @@ def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
                     pieces=intersections(cut.outer,cut.holes,domain)
                     landed=landed or bool(pieces)
                     refinements[domain.polygon_id].extend(pieces)
+                    refine_groups[domain.polygon_id].extend(['cut:'+str(cut.polygon_id)]*len(pieces))
                 if not landed:
                     raise ValueError(f'Missing physical landing for cut {cut.polygon_id} on {layer}; not a mesh-resolution failure')
     # Controlled resource handling: estimate before meshing (area / h^2 plus refinement seeds).
@@ -223,7 +226,7 @@ def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
         mesh=MeshGenerator2D.create_polygon_mesh(list(d.outer),holes=[list(h_) for h_ in d.holes],
             max_edge_length=h,sheet_rho=float(layers[d.layer]),
             provenance={**snapshot.provenance,'layer':d.layer,'polygon_id':d.polygon_id},
-            refinement_regions=tuple(refinements[d.polygon_id]),budget=budget)
+            refinement_regions=tuple(refinements[d.polygon_id]),refinement_groups=tuple(refine_groups[d.polygon_id]),budget=budget)
         start=uf.extend(mesh.node_count)
         ids=np.arange(start,start+mesh.node_count,dtype=np.int64)
         domain_nodes[d.polygon_id]=(d,mesh,ids);meshes[d.polygon_id]=mesh
