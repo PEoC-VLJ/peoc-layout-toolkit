@@ -246,9 +246,12 @@ class FieldPanel(pya.QWidget):
         return last
 
     def _box(self):
-        parts = [float(x) for x in qt_str(self.region).replace(';', ',').split(',') if x.strip()]
+        try:
+            parts = [float(x) for x in qt_str(self.region).replace(';', ',').split(',') if x.strip()]
+        except ValueError:
+            parts = []
         if len(parts) != 4:
-            raise ValueError('Region must be "x0, y0, x1, y1" in um')
+            raise ValueError('Region must be four numbers "x0, y0, x1, y1" in µm (or use "Region from last ruler")')
         return parts
 
     def _guard(self):
@@ -269,7 +272,10 @@ class FieldPanel(pya.QWidget):
             x0, y0, x1, y1 = a.p1.x, a.p1.y, a.p2.x, a.p2.y
             self.region.setText(f'{x0:.4f}, {y0:.4f}, {x1:.4f}, {y1:.4f}')
         else:
-            x0, y0, x1, y1 = self._box()
+            try:
+                x0, y0, x1, y1 = self._box()
+            except ValueError as exc:
+                return f'Region average not computed: {exc}.'
         lay = self._layer_gds()
         r = self.fs.region_average(lay, [(min(x0, x1), min(y0, y1)), (max(x0, x1), min(y0, y1)), (max(x0, x1), max(y0, y1)), (min(x0, x1), max(y0, y1))])
         m = pya.Marker(self.dlg.view); m.set(pya.DBox(x0, y0, x1, y1)); m.color = 0xffffff; m.frame_color = 0xff0000; m.line_width = 2
@@ -301,7 +307,10 @@ class FieldPanel(pya.QWidget):
         g = self._guard()
         if g:
             return g
-        x0, y0 = self._box()[:2]
+        try:
+            x0, y0 = self._box()[:2]
+        except ValueError as exc:
+            return f'Point not inspected: {exc}; the first two numbers are the point.'
         r = fd.inspect_point(self.fs, self._layer_gds(), x0, y0)
         return json.dumps(r, indent=1) if r else f'({x0}, {y0}) is not on a meshed {self._layer_gds()} element'
 

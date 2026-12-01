@@ -125,10 +125,13 @@ def message(conf, terminal_label=lambda n: n):
     out = []
     for name in conf['failures']:
         t = conf['terminals'][name]
-        out.append(f"Terminal {terminal_label(name)} on {t.get('layer_name') or t['layer']}: drawn {t['intended_area_um2']:.4g} µm², "
-                   f"meshed {t['represented_area_um2']:.4g} µm², shape mismatch {100 * (t['max_piece_symmetric_difference_relative'] or 0):.2f} % "
-                   f"(limit {100 * GATE_REL:.1f} %)" + (f"; {'; '.join(t['topology_issues'])}" if t['topology_issues'] else '') + '.')
-    out.append('The mesh does not represent the terminal footprint, so the result is not quantitative. Use a Manhattan '
-               '(axis-aligned) marker, or try a finer mesh; a finer mesh does not always help (resource limits, '
-               'unsupported shapes).')
+        head = f"Terminal {terminal_label(name)} on {t.get('layer_name') or t['layer']}: drawn {t['intended_area_um2']:.4g} µm², meshed {t['represented_area_um2']:.4g} µm²"
+        if t['topology_issues']:
+            out.append(head + f"; its {len(t['pieces'])} drawn piece(s) are not represented one-to-one by the mesh ("
+                       + '; '.join(dict.fromkeys(t['topology_issues'])) + '), e.g. pieces closer than the mesh can resolve are bridged.')
+        else:
+            out.append(head + f", shape mismatch {100 * (t['max_piece_symmetric_difference_relative'] or 0):.2f} % (limit {100 * GATE_REL:.1f} %).")
+    out.append('The mesh does not represent the terminal footprint, so the result is not quantitative. Use one axis-aligned '
+               'marker box per terminal (merge or separate nearby pieces), or try a finer mesh; a finer mesh does not always '
+               'help (resource limits, unsupported shapes).')
     return ' '.join(out)

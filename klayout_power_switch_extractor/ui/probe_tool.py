@@ -117,7 +117,7 @@ class ProbeResistanceDialog(pya.QDialog):
             self.corner.addItem(c)
         mf.addRow('Process corner', self.corner)
         self.segments = pya.QSpinBox(); self.segments.setRange(0, 64); self.segments.setValue(0)
-        self.segments.setSpecialValueText('contacts (one per Contact row; SA-004 default)')
+        self.segments.setSpecialValueText('contacts (one segment per Contact row; default)')
         mf.addRow('Width segments per finger', self.segments)
         self.output = pya.QPlainTextEdit(); self.output.setReadOnly(True); self.output.setMinimumHeight(200)
         self.output.setMinimumWidth(560)

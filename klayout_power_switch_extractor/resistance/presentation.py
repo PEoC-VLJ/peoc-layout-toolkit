@@ -89,6 +89,10 @@ STATUS_ADVICE = {
 }
 
 
+LAYER_NAMES = {'8/0': 'Metal1', '10/0': 'Metal2', '30/0': 'Metal3', '50/0': 'Metal4', '67/0': 'Metal5', '126/0': 'TopMetal1',
+               '134/0': 'TopMetal2'}         # SG13G2 GDS numbers (display only)
+
+
 def badge(status):
     """Status text that does not rely on colour."""
     return f'[OK] {status}' if status in ('OK', 'SOLVED', 'CONVERGED', 'PREPARED') else f'[!] {status}'
@@ -165,7 +169,7 @@ def mos_summary(prep, r):
         eq = r['energy_equivalent_resistance_ohm']
         comp = eq['components']
         L.append('Loss split P_k / I_D² [Ω]: ' + ', '.join(f'{k} {v:.4g}' for k, v in comp.items() if not k.startswith('metal_')))
-        L.append('  per metal layer: ' + ', '.join(f'{k[6:]} {v:.4g}' for k, v in comp.items() if k.startswith('metal_')))
+        L.append('  per metal layer: ' + ', '.join(f'{LAYER_NAMES.get(k[6:], k[6:])} {v:.4g}' for k, v in comp.items() if k.startswith('metal_')))
         L.append(f"  identity: R_DS(on) = metals + vias + devices - (V_G I_G + V_B I_B) / I_D²; gate/body term "
                  f"{eq['gate_body_term_ohm']:.2e} Ω, residual {eq['identity_residual_ohm']:.1e} Ω")
         s = r['finger_current_statistics']

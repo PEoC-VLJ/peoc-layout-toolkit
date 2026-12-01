@@ -81,10 +81,16 @@ def test_mismatch_path_returns_no_quantitative_result(tmp_path, monkeypatch):
     monkeypatch.setattr(fpc, 'check', failing)
     r = extract_probe_resistance(str(p), sg13g2(), ProbeSpec(PA), ProbeSpec(PB), mesh_size_um=0.25, keep_fields=True)
     assert r['status'] == 'FOOTPRINT_MISMATCH' and 'resistance' not in r and '_field' not in r and 'fields' not in r
-    assert 'Manhattan' in ' '.join(r['diagnostics']) and 'not always help' in ' '.join(r['diagnostics'])
+    assert 'axis-aligned' in ' '.join(r['diagnostics']) and 'not always help' in ' '.join(r['diagnostics'])
     d = extract_probe_resistance(str(p), sg13g2(), ProbeSpec(PA), ProbeSpec(PB), mesh_size_um=0.25, diagnostic_on_mismatch=True)
     assert d['status'] == 'FOOTPRINT_MISMATCH' and 'resistance' not in d
     assert d['diagnostic_only']['label'].startswith('NOT VALID') and d['diagnostic_only']['resistance']['R_eff_ohm'] > 0
+
+
+def test_pieces_bridged_by_the_mesh_are_refused(tmp_path):
+    p = write_gds(tmp_path / 'gap.gds', {M1: [(0, 0, 10, 4)], PA: [(1, 1, 2, 3), (2.001, 1, 3, 3)], PB: [(9.5, -0.5, 10.5, 4.5)]})
+    r = extract_probe_resistance(str(p), sg13g2(), ProbeSpec(PA), ProbeSpec(PB), mesh_size_um=0.2)
+    assert r['status'] == 'FOOTPRINT_TOPOLOGY' and 'resistance' not in r and 'one-to-one' in ' '.join(r['diagnostics'])
 
 
 def test_closed_member_includes_contour():
