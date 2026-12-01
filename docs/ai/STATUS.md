@@ -1,6 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-
-Last updated: 2026-11-29
+Last updated: 2026-12-01
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -13,6 +12,7 @@ Last updated: 2026-11-29
 | SA-005 scalable extraction, NG10..NG1000 benchmarks | accepted with scientific restrictions | 03261e2, `sa005-implementation` |
 | SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions (assessor, 2026-11-29) | 4d60c3b, `sa006-implementation` |
 | SA-007 independent validation, positioning, handover | accepted with scientific restrictions (assessor, 2026-11-29): C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
+| SA-008 release consolidation (F-C1, F-C2, drain proof, GUI, release) | authorised 2026-12-01, in progress on branch `sa008-release` | from b42bd2e |
 
 Last full acceptance run: 459 passed, 0 failed, 0 skipped (SA-006). SA-007 changed no production code: focused tests only.
 
@@ -30,8 +30,8 @@ Last full acceptance run: 459 passed, 0 failed, 0 skipped (SA-006). SA-007 chang
 - Prior art: open reproducible engineering case study; no novelty or superiority claim. Handover: docs/SA-007/USER_GUIDE.md.
 
 ## Next
-- SA-008 (software consolidation, release readiness: F-C1, F-C2, drain proof, safeguards) proposed, NOT authorised.
-  No implementation, simulations, publication or submission until user + assessor approve. GPU: future optional only.
+- SA-008 authorised (docs/directives/SA-008.md): fix F-C1/F-C2, production drain proof, GUI, demo, local release.
+  No SA-009, publication, submission or push. GPU: future optional only.
 
 ## Open items
 - PSP reference plane (RSW1 vs contact/diffusion) unresolved; needs Kelvin structures (SA-007 REPORT s.4).
