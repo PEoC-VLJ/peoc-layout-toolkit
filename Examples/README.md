@@ -91,3 +91,21 @@ python -m klayout_power_switch_extractor.optimisation.workflow Examples/library/
 python tools/sa006/library_examples.py          # regenerates library/current_density
 python tools/sa006/verify.py PS_NG50 drc        # official DRC/LVS of baselines and finalists
 ```
+
+## 7. Exercises (release 0.5.0rc1; expected results verified in SA-008)
+
+Work on copies. The numbers are the release values at the stated settings; small differences on other machines are numerical
+round-off only.
+
+| # | Task | Expected result | What it teaches |
+|---|---|---|---|
+| E1 | `sa002_demo/drain_bus_probes.gds`, passive, A 9000/0 Metal2, B 9001/0 Metal1, h 0.1 µm | R = 8.171 Ω | full voltage solve; probe layer binding |
+| E2 | E1 at h 0.2 and 0.05 µm | total R changes little; raw peak \|K\| changes much more | converged R does not mean converged local peaks |
+| E3 | E1 on a copy with Metal2 sized +0.1 µm per side | R = 8.116 Ω | where the resistance sits; source never modified |
+| E4 | E1 with I_A = 1 mA; Field analysis, ruler across the 0.16 µm Metal1 lead (both ends outside), then a ruler ending mid-width | complete: 1.000 mA, consistent flux, EM utilisation 2.78 (FAIL at this demo current); partial: 0.500 mA, line integral, no EM check | complete vs partial cross-sections |
+| E5 | `library/demo/split_marker_terminal.gds`, passive, h 0.2 µm; then merge the two A boxes into one and extract again | first FOOTPRINT_TOPOLOGY (no number), then a normal result | why the tool refuses unrepresentable terminals |
+| E6 | `sa003_nmos/NMOS_NG1_W5_L013.gds`, MOSFET, V_DS 0.1 V, V_GS 1.2 V, h 0.15 µm, mos_tt, 27 °C | R_DS(on) = 141.5 Ω, I_D = 706.5 µA; devices dominate the loss split | metal vs device share of R_DS(on) |
+| E7 | E6 at V_GS 0.8 V and at V_DS 0.05 V | R_DS(on) rises at lower V_GS; changes with V_DS (nonlinear) | R_DS(on) is a bias-dependent static ratio, never rescaled |
+| E8 | `sa005_benchmarks/PS_NG50.gds`, Metal3 optimisation, Validate; switch stage 1/2 and the currents | 30 mA: infeasibility proven (capacity 23.48 mA stage 1, 26.78 mA stage 2); 3.75 mA: not decided | a necessary-condition proof vs sampled EM results |
+| E9 | E8, Problem R, stage 1, budget 8, h 0.15 µm (about 15 min) | uniform 3.3415 Ω -> 3.2794 Ω, BUDGET_EXHAUSTED, local result | constrained local search at equal Metal3 area |
+| E10 | Compare `sa006_results/PS_NG200_Elow2.gds` and `sa005_benchmarks/PS_NG200_TAPER.gds` (frozen SA-006 numbers in `docs/SA-007/evidence/tables.md`) | -0.464 % R at 120 mA; EM utilisation 0.769 vs 0.969 at 15 mA | judging a 0.5 % improvement against its numerical budget and the unquantified physical uncertainty |

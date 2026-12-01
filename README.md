@@ -1,3 +1,27 @@
+# KLayout power-transistor resistance extractor (IHP SG13G2) — 0.5.0rc1
+
+Marker-defined effective resistance and MOSFET R_DS(on) from real GDS layouts (full 2-D sheet FEM of the metal stack,
+lumped vias, official LVS + PSP 103.6 via ngspice), current density / Joule power / EM screening with native KLayout 2.5D,
+and constrained Metal3 shape optimisation for a supported power-switch family. Academic research tool: not silicon-validated,
+not a sign-off tool (see *Model scope / help* in the dialog).
+
+**Start here**
+
+| | |
+|---|---|
+| Install (one file) | copy `resources/PEoC_Probe_Resistance.lym` to `%USERPROFILE%\KLayout\pymacros\`, set user variable `PEOC_REPO` to this folder, restart KLayout |
+| Open | `Tools > Power-transistor resistance extractor (...)` on an open layout |
+| Check the PSP runtime | `python tools/runtime/verify_psp_runtime.py` |
+| First example | `docs/SA-008/USER_GUIDE.md`, section 2 (expected R = 8.171 Ω) |
+| Demonstration | `docs/SA-008/DEMO_GUIDE.md` |
+| Release notes, compatibility, rollback | `docs/SA-008/RELEASE_NOTES.md` |
+| Examples and exercises | `Examples/README.md` |
+| Scientific record | `docs/SA-00N/REPORT.md` (SA-001 to SA-008), `docs/ai/STATUS.md` |
+
+---
+
+*Historical dev6 notes (Spanish), kept unchanged:*
+
 # PEoC Layout Toolkit — 0.4.0.dev6
 
 Fuente canónica de desarrollo dev6. Las releases ZIP existentes se conservan como respaldo; no se han borrado históricos en esta iteración.

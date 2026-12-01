@@ -116,6 +116,26 @@ therefore never returned to this release.
   does not always help.
 - **Native 2.5D:** needs KLayout with OpenGL. It extrudes 2-D sheet fields and is not a 3-D solution.
 
-## Rollback
-- **Code.** The previous code is tag `sa007-implementation` (or `b42bd2e`). Check it out in a separate worktree.
-- **Installed plug-in.** Use `tools/install/manage_versions.ps1` (uninstall/rollback with verified backups), as before.
+## Installation, uninstall and rollback
+
+**Installation (verified in a fresh process with an empty KLayout home, Test H).**
+1. Copy `resources/PEoC_Probe_Resistance.lym` to `<KLayout home>\pymacros\` (`%USERPROFILE%\KLayout\pymacros\`).
+2. Set the user environment variable `PEOC_REPO` to the repository folder.
+3. Restart KLayout.
+
+The macro registers **Tools > Power-transistor resistance extractor (...)** at start-up. The code runs from the repository:
+nothing else is copied, and no PDK, cache or user file is redistributed.
+
+**Uninstall.** Delete the `.lym` file and the variable.
+
+**Rollback.** Check out tag `sa007-implementation` (or `b42bd2e`) in a separate worktree and point `PEOC_REPO` at it. That
+older macro shows the entry `Probe resistance / MOSFET R_DS(on) (SA-002/SA-003)` in the menu.
+
+**Legacy installer.** The ZIP installer `tools/install/install.py` / `manage_versions.ps1` installs the legacy dev6 *PEoC
+Layout Toolkit* app (`PEoC_Layout_Toolkit.lym`). It does not install this extractor dialog and is unchanged in this release.
+
+**Dependencies.**
+- KLayout 0.30.x with numpy/scipy available to its embedded Python (true for the tested installation).
+- CPython 3.13 with numpy, scipy and klayout, for the optimiser worker.
+- The pinned ngspice-47/PSP runtime, for MOSFET mode (`python tools/runtime/verify_psp_runtime.py`).
+- No network access is needed for the saved demonstration.

@@ -59,3 +59,14 @@
 - solve_partitioned / _postprocess need problem.system (element blocks + lumped) for passive power; a synthetic network needs an adapter (tools/sa007/coupled_reference.py).
 - tools/sa004/run_evidence.metrics() expects dense-reduction numerics; with the partitioned backend fill those keys with None (tools/sa007/segmentation.py).
 - The source-side cut-set bound needs a leakage bound over the domain; use the drain side (prescribed current), verified by tools/sa007/drain_cutset.py. recognise() does not check that every Via2 lies in a stripe; the drain audit does.
+
+## Release consolidation (SA-008)
+- cross_section: COMPLETE = every interval ends on the conductor boundary (separation not needed: consistent flux = edge-current sum across the dual path); `separating` False only means a bypass exists. EM additionally needs exactly ONE interval (width rule per line).
+- Terminal/landing patch nodes need CLOSED membership (tolerance 1e-9 um): exact point-in-polygon dropped nodes on slanted footprint edges (root cause of F-C2).
+- Delaunay can make a triangle whose 3 vertices lie on a patch contour but which lies outside the patch (re-entrant corners, thin channels): it is contracted into the equipotential. conforming inserts its centroid; only for vertices in ONE merged patch polygon (otherwise extra refinement changes accepted results, 1.45e-5 on drain_bus_probes).
+- Multi-piece terminals whose pieces are closer than the mesh resolves are bridged (same node): footprint gate -> FOOTPRINT_TOPOLOGY.
+- Via landings overlapping a contact group are contracted into its node: include them as model-merged landings in the intended patch.
+- Python patch scripts on Windows: write with the file's original line endings (tools/sa008/fix_eol.py); never heredoc multi-line Python with nested quotes.
+- KLayout: plain show-in-menu macros in <home>/pymacros were not listed in the menu in our tests; the release macro registers its Tools action itself (autorun). `-rm` start-up scripts run BEFORE user autorun macros. Quit test instances with a deferred close, not app.exit inside a timer callback (heap crash).
+- KLAYOUT_HOME=<empty temp folder> gives an isolated configuration for fresh-launch tests without touching the user's KLayout home.
+- The PSP runtime (validation/dev4) is git-ignored: an old-revision worktree needs a junction to it for comparison runs.

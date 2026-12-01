@@ -1,3 +1,12 @@
+# 0.5.0rc1 — SA-008 release candidate (2026-12-01)
+
+Release candidate of the KLayout power-transistor resistance extractor. Details: `docs/SA-008/RELEASE_NOTES.md`.
+- Cross-section current: estimator selected by cut completeness (F-C1); only complete single-interval cuts are EM-checked.
+- Terminal-footprint conformity gate and its root-cause fix (closed patch membership); patch-notch mesh correction (F-C2).
+- Production drain-side Metal3 capacity proof replaces the leakage-dependent bound in the optimiser.
+- Dialog consolidation: grouped inputs, result headline, input check, scope/help, proof and progress display;
+  single-file macro installation with PEOC_REPO.
+
 # 0.4.0.dev6 — Installation ownership and explicit legacy migration
 
 Hash-catalogued migration with preview-bound approval, verified external backup and rollback; truthful uninstall status; process name/PID reporting; preserved user profiles. Native test checkpoints improve diagnosis without changing PSP–PEX.
