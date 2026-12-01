@@ -40,6 +40,7 @@ _DIVERGING = [(0.019608, 0.188235, 0.380392), (0.129412, 0.400000, 0.674510), (0
               (0.992157, 0.858824, 0.780392), (0.956863, 0.647059, 0.509804), (0.839216, 0.376471, 0.301961),
               (0.698039, 0.094118, 0.168627), (0.403922, 0.000000, 0.121569)]
 UNRESOLVED_RGB = 0x9a9a9a      # grey + hatch: model-constrained / unknown
+ZERO_RGB = 0xd9d9d9            # light grey, solid: exactly zero / below the logarithmic range (log scale only)
 CLIP_FRAME_RGB = 0xff00ff      # magenta frame: clipped display value
 
 
@@ -67,6 +68,7 @@ class ColourScale:
     nbins: int = 16
     unit: str = ''
     fixed: bool = False                  # user-fixed (comparison between simulations)
+    log: bool = False                    # logarithmic bins (unsigned quantities, vmin > 0); zero handled separately
 
     @property
     def cmap(self):
@@ -74,10 +76,17 @@ class ColourScale:
 
     @property
     def edges(self):
+        if self.log:
+            return np.geomspace(self.vmin, self.vmax, self.nbins + 1)
         return np.linspace(self.vmin, self.vmax, self.nbins + 1)
 
     def bin_of(self, values):
         v = np.asarray(values, float)
+        if self.log:
+            lv = np.log10(np.maximum(v, 1e-300)); l0, l1 = math.log10(self.vmin), math.log10(self.vmax)
+            b = np.floor((lv - l0) / ((l1 - l0) or 1.0) * self.nbins).astype(int)
+            clipped_hi = v > self.vmax; clipped_lo = v < self.vmin
+            return np.clip(b, 0, self.nbins - 1), clipped_lo, clipped_hi
         span = (self.vmax - self.vmin) or 1.0
         b = np.floor((v - self.vmin) / span * self.nbins).astype(int)
         clipped_hi = v > self.vmax; clipped_lo = v < self.vmin
@@ -89,7 +98,7 @@ class ColourScale:
 
     def legend(self):
         e = self.edges
-        return dict(unit=self.unit, cmap=self.cmap, nbins=self.nbins, fixed=self.fixed,
+        return dict(unit=self.unit, cmap=self.cmap, nbins=self.nbins, fixed=self.fixed, log=self.log,
                     bins=[dict(index=b, lo=float(e[b]), hi=float(e[b + 1]), rgb=f'#{c:06x}') for b, c in enumerate(self.bin_colours())],
                     clipped='values outside [vmin, vmax] use the end bin colour with a magenta frame and are counted',
                     unresolved=f'#{UNRESOLVED_RGB:06x} hatched: model-constrained (ideal patch / equipotential) or UNKNOWN')
@@ -174,7 +183,7 @@ def display_records(fs, mode, scale=None, *, reference=None, em_report=None, nbi
     """Everything a renderer needs: per triangle (polygon, colour, style) + legend + counts."""
     vals = element_values(fs, mode, reference=reference, em_report=em_report)
     sc = scale or auto_scale(vals, mode, nbins=nbins)
-    recs, counts = [], dict(ok=0, unresolved=0, unknown=0, floating=0, clipped_high=0, clipped_low=0)
+    recs, counts = [], dict(ok=0, unresolved=0, unknown=0, floating=0, clipped_high=0, clipped_low=0, zero=0)
     area = dict(clipped_high=0.0, total=0.0)
     cols = sc.bin_colours()
     for e, v, s in vals:
@@ -185,6 +194,11 @@ def display_records(fs, mode, scale=None, *, reference=None, em_report=None, nbi
             area['total'] += float(e['area'][t])
             if st != 'ok' or not math.isfinite(v[t]):
                 recs.append(dict(xy=e['xy'][t], layer=e['layer'], value=None, status=st, rgb=UNRESOLVED_RGB, hatched=True, clipped=None))
+                continue
+            if sc.log and v[t] <= 0:                    # log scale: exactly zero is shown distinctly, never as 'small'
+                counts['zero'] += 1
+                recs.append(dict(xy=e['xy'][t], layer=e['layer'], value=float(v[t]), status='ok', rgb=ZERO_RGB, hatched=False,
+                                 clipped='zero', bin=-1))
                 continue
             clip = 'high' if hi[t] else ('low' if lo[t] else None)
             if clip:
@@ -281,3 +295,91 @@ def inspect_point(fs, layer, x, y):
                         q_w_per_um2=float(e['q'][t]), element_area_um2=float(e['area'][t]), flags=flag_names(e['flags'][t]),
                         representation='raw element value (phi linearly interpolated inside the element)')
     return None
+
+
+# ------------------------------------------------------------------------------------- SA-008 final delivery additions
+def auto_scale_log(values, mode, *, nbins=12, decades=4.0):
+    """Logarithmic automatic range for unsigned quantities: vmax = maximum, vmin = max(1st percentile of the positive
+    values, vmax / 10**decades). Values <= 0 are shown as ZERO (light grey), values in (0, vmin) as clipped low."""
+    m = MODES[mode]
+    if m['signed'] or mode == 'em_utilisation':
+        raise ValueError(f'logarithmic scale not available for {m["label"]}')
+    ok = np.concatenate([v[s == 'ok'] for _, v, s in values]) if values else np.zeros(0)
+    pos = ok[np.isfinite(ok) & (ok > 0)]
+    if not len(pos):
+        return ColourScale(1e-6, 1.0, False, nbins, m['unit'], log=True)
+    hi = float(pos.max()); lo = max(float(np.percentile(pos, 1)), hi / 10 ** decades)
+    return ColourScale(lo, hi if hi > lo else lo * 10, False, nbins, m['unit'], log=True)
+
+
+def layer_summary(fs):
+    """Per conductor layer: Joule power share and maximum |K| (resolved elements only)."""
+    out = {}
+    for e in fs.elements():
+        ok = (e['flags'] & (IDEAL | EQUIPOTENTIAL | FLOATING)) == 0
+        r = out.setdefault(e['layer'], dict(layer=e['layer'], name=e['layer_name'], power_w=0.0, kmax_a_per_um=0.0, elements=0))
+        r['power_w'] += float(e['P'].sum()); r['elements'] += int(len(e['area']))
+        if ok.any():
+            r['kmax_a_per_um'] = max(r['kmax_a_per_um'], float(e['Kmag'][ok].max()))
+    tot = sum(r['power_w'] for r in out.values()) or 1.0
+    for r in out.values():
+        r['power_share'] = r['power_w'] / tot
+    return out
+
+
+VECTOR_THRESHOLD_REL = 0.02        # no arrow where |K| < 2 % of the layer maximum (direction not meaningful there)
+
+
+def current_vectors(fs, layer, *, pitch_um, rel_threshold=VECTOR_THRESHOLD_REL, length_fraction=0.85, box=None):
+    """Sheet-current vectors K (conventional current, A/um) of ONE conductor layer, sampled on a regular grid of pitch
+    `pitch_um` (mesh independent). A sample is drawn only if it lies inside a meshed triangle of that layer that is a
+    resolved field element (not an ideal / equipotential / floating patch) and |K| >= rel_threshold * max|K| of the layer.
+    Arrow length = length_fraction * pitch * |K| / max|K| (linear in |K|); the direction is the element K vector.
+    Returns dict(arrows=[dict(x, y, dx, dy, K_a_per_um)], kmax_a_per_um, threshold_a_per_um, pitch_um, skipped=dict(...))."""
+    kmax = 0.0; samples = []; skipped = dict(ideal_or_equipotential=0, below_threshold=0)
+    for e in fs.elements():
+        if e['layer'] != layer:
+            continue
+        ok = (e['flags'] & (IDEAL | EQUIPOTENTIAL | FLOATING)) == 0
+        if ok.any():
+            kmax = max(kmax, float(e['Kmag'][ok].max()))
+        xy = e['xy']
+        x0, y0 = xy[:, :, 0].min(), xy[:, :, 1].min(); x1, y1 = xy[:, :, 0].max(), xy[:, :, 1].max()
+        if box is not None:
+            x0, y0, x1, y1 = max(x0, box[0]), max(y0, box[1]), min(x1, box[2]), min(y1, box[3])
+            if x0 > x1 or y0 > y1:
+                continue
+        gx = (np.arange(math.ceil(x0 / pitch_um - 0.5), math.floor(x1 / pitch_um - 0.5) + 1) + 0.5) * pitch_um
+        gy = (np.arange(math.ceil(y0 / pitch_um - 0.5), math.floor(y1 / pitch_um - 0.5) + 1) + 0.5) * pitch_um
+        if not len(gx) or not len(gy):
+            continue
+        a, b, c = xy[:, 0, :], xy[:, 1, :], xy[:, 2, :]
+        d = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+        tx0, tx1 = xy[:, :, 0].min(axis=1), xy[:, :, 0].max(axis=1); ty0, ty1 = xy[:, :, 1].min(axis=1), xy[:, :, 1].max(axis=1)
+        for px in gx:
+            colsel = np.flatnonzero((tx0 <= px + 1e-12) & (tx1 >= px - 1e-12))
+            if not len(colsel):
+                continue
+            for py in gy:
+                cand = colsel[(ty0[colsel] <= py + 1e-12) & (ty1[colsel] >= py - 1e-12)]
+                if not len(cand):
+                    continue
+                l1 = ((b[cand, 0] - px) * (c[cand, 1] - py) - (b[cand, 1] - py) * (c[cand, 0] - px)) / d[cand]
+                l2 = ((c[cand, 0] - px) * (a[cand, 1] - py) - (c[cand, 1] - py) * (a[cand, 0] - px)) / d[cand]
+                inside = np.flatnonzero((l1 >= -1e-12) & (l2 >= -1e-12) & (1 - l1 - l2 >= -1e-12))
+                if not len(inside):
+                    continue
+                t = cand[inside[0]]
+                if not ok[t]:
+                    skipped['ideal_or_equipotential'] += 1; continue
+                samples.append((float(px), float(py), float(e['K'][t][0]), float(e['K'][t][1]), float(e['Kmag'][t])))
+    thr = rel_threshold * kmax
+    arrows = []
+    scale = length_fraction * pitch_um / kmax if kmax > 0 else 0.0      # um of arrow per (A/um) of K
+    for x, y, kx, ky, km in samples:
+        if km <= 0 or km < thr:
+            skipped['below_threshold'] += 1; continue
+        arrows.append(dict(x=x, y=y, dx=kx * scale, dy=ky * scale, K_a_per_um=km))
+    return dict(layer=layer, arrows=arrows, kmax_a_per_um=kmax, threshold_a_per_um=thr, pitch_um=pitch_um,
+                length_rule=f'arrow length = {length_fraction:g} x pitch x |K| / max|K| (linear)', skipped=skipped,
+                direction='conventional current (positive charge flow, + to -); electrons flow in the opposite direction')
