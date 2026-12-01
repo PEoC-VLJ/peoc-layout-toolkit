@@ -92,6 +92,27 @@ def triangulate(outer, holes, step, interior=True, refinement_regions=(), budget
         return out
 
 
+def _closed_member(px, py, polys, tol=1e-9):
+    """Points (arrays) inside or on the contour of any (hull, voids) polygon."""
+    import numpy as np
+    from .mesh import points_in_polygon_with_holes
+    out = np.zeros(len(px), bool)
+    for hull, voids in polys:
+        hx = [p[0] for p in hull]; hy = [p[1] for p in hull]
+        sel = np.flatnonzero((px >= min(hx) - tol) & (px <= max(hx) + tol) & (py >= min(hy) - tol) & (py <= max(hy) + tol) & ~out)
+        if not sel.size:
+            continue
+        hit = points_in_polygon_with_holes(px[sel], py[sel], hull, voids)
+        for ring in [hull] + list(voids):
+            a = np.asarray(ring, float); b = np.roll(a, -1, axis=0); e = b - a
+            qx, qy = px[sel][:, None], py[sel][:, None]
+            t = np.clip(((qx - a[:, 0]) * e[:, 0] + (qy - a[:, 1]) * e[:, 1]) / np.maximum((e * e).sum(axis=1), 1e-300), 0, 1)
+            dist = np.hypot(a[:, 0] + t * e[:, 0] - qx, a[:, 1] + t * e[:, 1] - qy).min(axis=1)
+            hit |= dist <= tol
+        out[sel] |= hit
+    return out
+
+
 def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge_tol, merges=None):
     import numpy as np
     from scipy.spatial import Delaunay
@@ -123,6 +144,7 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
     # Recover ideal landing union contours as true internal mesh edges. Merely
     # clamping sampled points can bias resistance and break translation symmetry.
     phase[0] = 'feature_contour'
+    feature_polys=[]
     if refinement_regions:
         from .contact_footprints import region, QUANTUM_UM
         from .mesh import pya as db, extract_polygon_coordinates
@@ -136,6 +158,7 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
         if local_step<=0:raise ValueError('Degenerate refinement footprint')
         for poly in features.each():
             hull,voids=extract_polygon_coordinates(poly,QUANTUM_UM)
+            feature_polys.append((hull,voids))
             for ring in [hull]+voids:
                 ids=[node(p) for p in sample_polygon_boundary(ring,local_step)]
                 constraints.extend((a,b) for a,b in zip(ids,ids[1:]+ids[:1]) if a!=b)
@@ -228,6 +251,24 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
         e.sort(axis=1)
         edges=set((e[:,0]*n+e[:,1]).tolist())
         missing={(a,b) for a,b in constraints if _encode(a,b,n) not in edges}
+        if not missing and feature_polys:
+            # SA-008 (F-C2 class): a triangle whose three vertices lie in/on an ideal-patch union but whose
+            # centroid lies outside it (re-entrant corners, thin channels) would be contracted into the
+            # equipotential patch. Insert its centroid as a Steiner point and re-triangulate.
+            member=_closed_member(coords[:,0],coords[:,1],feature_polys)
+            allin=member[simp].all(axis=1)
+            if allin.any():
+                cen=coords[simp[allin]].mean(axis=1)
+                outside=~_closed_member(cen[:,0],cen[:,1],feature_polys,tol=0.0)
+                outside&=points_in_polygon_with_holes(cen[:,0],cen[:,1],outer,holes)
+                if outside.any():
+                    phase[0]='patch_notch'
+                    before=len(points)
+                    for q in cen[outside]:
+                        node((float(q[0]),float(q[1])))
+                    phase[0]='recovery_midpoint'
+                    if len(points)>before:
+                        continue
         if not missing: break
         refined=[];new_boundary=set()
         for a,b in constraints:

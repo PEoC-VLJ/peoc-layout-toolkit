@@ -113,7 +113,13 @@ def run(cfg):
     evaluate = lambda cand, origin: ev.evaluate(cand, family=family, label=origin, cancel=cancel)
     search = PatternSearch(space, evaluate, problem, budget=int(cfg.get('budget', 30)), archive_path=wd / 'archive.json',
                            progress_path=progress, cancel=cancel, name=cfg.get('label', 'search'))
-    state(state='running', structure=dict(name=struct.name, wa=struct.wa, stripes=len(struct.stripes), rows=struct.rows))
+    # SA-008 WP3: drain-side capacity proof (geometry only) for every prescribed current, before the search
+    from . import capacity_proof
+    from ..profiles.canonical import load_canonical
+    proofs = {f'point{k}': capacity_proof.drain_capacity_proof(struct, family, i, stack=load_canonical())
+              for k, i in enumerate(settings.currents_a)}
+    state(state='running', structure=dict(name=struct.name, wa=struct.wa, stripes=len(struct.stripes), rows=struct.rows),
+          capacity_proof={k: {x: v.get(x) for x in ('status', 'capacity_a', 'ratio', 'explanation', 'reason')} for k, v in proofs.items()})
     starts = [('uniform', uniform_start(struct, family)), ('taper4', taper_start(struct, family))]
     # current-weighted start needs the uniform solution (cached: costs at most one evaluation)
     sc, e, rec = search.try_point(starts[0][1], origin='start:uniform', level=0)
@@ -127,8 +133,8 @@ def run(cfg):
     for lab, v in cfg.get('extra_starts', []):
         starts.append((lab, list(v)))
     result = search.run(starts)
-    bound = em_scope.cutset_bound(struct, family, settings.currents_a[problem.point]) if problem.kind == 'E' else None
-    result.update(classification=classify(result, problem, bound, search.archive), cutset_bound=bound, current_weighted=cw_info,
+    bound = proofs[f'point{problem.point}'] if problem.kind == 'E' else None
+    result.update(classification=classify(result, problem, bound, search.archive), capacity_proof=proofs, current_weighted=cw_info,
                   family=dict(stations=family.stations, groups=family.groups, symmetric=family.symmetric),
                   settings=settings.to_json(), problem=dict(kind=problem.kind, point=problem.point),
                   cache=dict(hits=cache.hits, misses=cache.misses, refused=cache.refused), structure=struct.name,

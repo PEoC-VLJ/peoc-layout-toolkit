@@ -331,6 +331,24 @@ class MosOnResistanceExtraction:
                     raise MosConfigurationError('SHORT', f'Finger landing {key} coincides with an external probe footprint')
                 port_name[key] = nm
                 port_rows[nm] = system.index[int(node)]
+            # SA-008 F-C2: every ideal terminal patch (external D/S probes, finger Contact groups) must conform
+            from . import footprint_conformity as fpc
+            terms = {'D': dict(row=system.index[network.drain], layer=d['gds'], layer_name=d['layer'], pieces=_pieces(d['footprint'])),
+                     'S': dict(row=system.index[network.source], layer=so['gds'], layer_name=so['layer'], pieces=_pieces(so['footprint']))}
+            for f in fingers:
+                for j in range(k):
+                    for t in ('D', 'S'):
+                        terms[f'{f["device_id"]}:{t}:{j}'] = dict(row=system.index[int(node_of[(f['device_id'], t, j)])], layer='8/0',
+                                                                 layer_name='Metal1', pieces=_round_patches(segs[f['device_id']][t][j]))
+            conf = fpc.check(system, terms, fpc.landing_patches(network, system))
+            rec['footprint_conformity'] = dict({x: conf[x] for x in ('status', 'failures', 'gate')},
+                                               terminals={n: v for n, v in conf['terminals'].items() if n in ('D', 'S') or n in conf['failures']},
+                                               finger_groups_checked=len(terms) - 2,
+                                               finger_groups_max_symmetric_difference_relative=max(
+                                                   (v['max_piece_symmetric_difference_relative'] or 0.0 for n, v in conf['terminals'].items()
+                                                    if n not in ('D', 'S')), default=None))
+            if conf['status'] != fpc.STATUS_OK:
+                raise MosConfigurationError(conf['status'], fpc.message(conf, lambda n: {'D': 'drain probe', 'S': 'source probe'}.get(n, f'finger contact group {n}')))
             n_ports = len(port_rows)
             use = (s.backend if s.backend in ('dense', 'sparse', 'partitioned') else
                    ('dense' if n_ports <= s.max_dense_ports else ('sparse' if n_ports <= s.max_coupled_ports else 'partitioned')))

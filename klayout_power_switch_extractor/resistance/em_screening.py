@@ -100,6 +100,23 @@ def classify(current_a, limit):
     return dict(status=PASS if u <= 1.0 + EQUAL_TOL else FAIL, utilisation=u)
 
 
+def classify_cut(cs, limit):
+    """EM classification of one cross-section record (SA-008 F-C1): only a COMPLETE cut of the
+    conductor is a physical cross-section; any other cut (partial, not separating, coverage mismatch)
+    is UNKNOWN (never PASS). A complete cut through an ideal patch is UNRESOLVED as before."""
+    if not cs.get('complete_cut'):
+        return dict(status=UNKNOWN, utilisation=None,
+                    reason=f"COVERAGE: {cs.get('cut_status')} cut is not a complete cross-section ({cs.get('reason')})")
+    if len(cs.get('intervals') or []) != 1:
+        return dict(status=UNKNOWN, utilisation=None,
+                    reason=f"COVERAGE: the cut crosses {len(cs.get('intervals') or [])} separate metal intervals; width rules apply per line")
+    cl = classify(cs['I_consistent_a'], limit)
+    st = cl['status']
+    if cs['unresolved'] and st in (PASS, FAIL):
+        st = UNRESOLVED
+    return dict(cl, status=st)
+
+
 def _cut_by_gds(stack, gds):
     for c in stack.cuts.values():
         if c.gds == gds:
@@ -169,12 +186,10 @@ def screen(fs, *, sections=None, pitch_um=0.1, gap_um=0.5, contact_groups=None):
         cs = fs.cross_section(s['layer'], s['p0'], s['p1'], pid=s.get('pid'), name=s.get('name'))
         cond = st.conductor_by_gds(s['layer'])
         lim = metal_limit(cond, cs['conductor_width_um'])
-        cl = classify(cs['I_consistent_a'], lim)
-        status = cl['status']
-        if cs['unresolved'] and status in (PASS, FAIL):
-            status = UNRESOLVED
-        rows.append(dict(cs, axis=s.get('axis'), position_um=s.get('position_um'), piece=s.get('piece'), limit=lim, status=status,
-                         utilisation=cl['utilisation'], current_used='I_consistent_a (algebraically conservative flux)'))
+        cl = classify_cut(cs, lim)
+        rows.append(dict(cs, axis=s.get('axis'), position_um=s.get('position_um'), piece=s.get('piece'), limit=lim, status=cl['status'],
+                         utilisation=cl['utilisation'], em_reason=cl.get('reason'),
+                         current_used='I_consistent_a (algebraically conservative flux) of a complete cut only'))
     vias = fs.vias()
     vrows = []
     for v in vias:

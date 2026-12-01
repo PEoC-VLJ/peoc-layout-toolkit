@@ -348,18 +348,48 @@ class FieldSolution:
                                'P_terminals = sum over terminal/port rows of V (K v)')
 
     # ---- integrals
+    def _polygons_crossed(self, layer, p0, p1):
+        """Element blocks of `layer` whose conductor polygon the closed segment p0-p1 enters."""
+        lo, hi = np.minimum(p0, p1), np.maximum(p0, p1)
+        out = []
+        for e in self.elements():
+            if e['layer'] != layer:
+                continue
+            bb = e.get('_bbox')
+            if bb is None:
+                bb = e['_bbox'] = (e['xy'][:, :, 0].min(), e['xy'][:, :, 1].min(), e['xy'][:, :, 0].max(), e['xy'][:, :, 1].max())
+            if bb[2] < lo[0] - 1e-9 or bb[0] > hi[0] + 1e-9 or bb[3] < lo[1] - 1e-9 or bb[1] > hi[1] + 1e-9:
+                continue
+            if _chord_length(self.network.domains[e['pid']], p0, p1) > 1e-12:
+                out.append(e)
+        return out
+
     def cross_section(self, layer, p0, p1, *, pid=None, name=None):
         """Current through the segment p0 -> p1 on one conductor polygon. Positive = from the
-        left to the right of the direction p0 -> p1 (unit normal n = (dy, -dx)/|d|).
+        left to the right of the direction p0 -> p1 (unit normal n = (dy, -dx)/|d|). Units: A.
 
-        I_line        = sum_e (K_e . n) * length(segment within e)      (discrete field; mesh dependent)
+        I_line        = sum_e (K_e . n) * length(segment within e)      (finite-segment integral of the
+                        raw element sheet current K in A/um over the segment in um; mesh dependent; a
+                        segment on an element edge is shared 1/2 : 1/2 between the two elements)
         I_consistent  = sum over crossing elements of the element nodal currents of the
                         nodes on the left side (variationally consistent flux): equal, by
-                        algebraic KCL, to the net injection on that side of the cut."""
+                        algebraic KCL, to the net injection on that side of the cut ONLY when the
+                        cut is complete (SA-007 F-C1: 2-9 % wrong, non-convergent on partial cuts).
+
+        SA-008 selection (I_selected_a, estimator, cut_status):
+          COMPLETE            every interval of the segment inside the polygon ends on the polygon
+                              boundary (outer ring or hole) and meshed coverage = chord: consistent flux
+                              (`separating` False = a bypass exists around the cut; addendum A2)
+          COMPLETE_UNRESOLVED as COMPLETE but crossing an ideal/equipotential patch: no selected current
+                              (patch nodes on both sides; raw diagnostics kept; EM: UNRESOLVED)
+          PARTIAL             an end lies inside the metal: line integral
+          PARTIAL_UNRESOLVED  partial cut through an ideal patch: no selected current
+          COVERAGE_MISMATCH   meshed coverage != geometric chord (e.g. along a boundary): none
+        The ruler is never extended to the conductor width."""
         p0 = np.asarray(p0, float); p1 = np.asarray(p1, float)
         d = p1 - p0; length = float(np.hypot(*d))
         if length <= 0:
-            raise ValueError('Degenerate cross-section')
+            raise ValueError('ZERO_LENGTH: the cross-section ruler has zero length')
         n = np.array([d[1], -d[0]]) / length
         mid = 0.5 * (p0 + p1)
         self.elements()
@@ -368,10 +398,16 @@ class FieldSolution:
         else:
             el = [e for e in self.elements() if e['layer'] == layer and (pid is None or e['pid'] == pid)]
         if pid is None:
-            hits = [e for e in el if _point_in_domain(self.network.domains[e['pid']], mid)]
-            if len(hits) != 1:
-                raise ValueError(f'Cross-section midpoint lies in {len(hits)} {layer} polygons; give pid explicitly')
+            hits = self._polygons_crossed(layer, p0, p1)
+            if not hits:
+                raise ValueError(f'NO_METAL: the ruler does not cross any meshed {layer} conductor of this solution')
+            if len(hits) > 1:
+                nets = sorted({str(h['net']) for h in hits})
+                raise ValueError(f'AMBIGUOUS_CUT: the ruler crosses {len(hits)} separate {layer} polygons (nets {", ".join(nets)}); '
+                                 'draw it across one conductor')
             el = hits
+        if not el:
+            raise ValueError(f'NO_METAL: no meshed {layer} polygon {pid!r}')
         e = el[0]
         xy = e['xy']
         lo, hi = np.minimum(p0, p1), np.maximum(p0, p1)
@@ -409,14 +445,50 @@ class FieldSolution:
         gx = -e['E'][cand, 0]; gy = -e['E'][cand, 1]
         nodal = (e['area'][cand] / e['sheet_rho'])[:, None] * (bx * gx[:, None] + by * gy[:, None])   # (G_e v_e)_i
         i_cons = float(np.sum(np.where(left, nodal, 0.0)[straddle]))
-        width = _chord_length(self.network.domains[e['pid']], p0, p1)
+        dom = self.network.domains[e['pid']]
+        width = _chord_length(dom, p0, p1)
         fl = np.bitwise_or.reduce(e['flags'][cand][use]) if use.any() else 0
+        covered = float((seg * weight)[use].sum())
+        if width <= 1e-12 or not use.any():
+            raise ValueError(f'NO_METAL: the ruler does not cross the meshed {layer} polygon {e["pid"]}')
+        unresolved = bool(fl & (IDEAL | EQUIPOTENTIAL | FLOATING))
+        topo = cut_topology(dom, p0, p1)
+        coverage_ok = abs(covered - width) <= 1e-6 * max(width, 1.0)
+        if not coverage_ok:
+            status, sel, est = 'COVERAGE_MISMATCH', None, None
+            reason = (f'meshed coverage {covered:.9g} um != chord {width:.9g} um (ruler along a conductor or mesh boundary?); '
+                      'no current is reported')
+        elif topo['complete'] and unresolved:
+            status, sel, est = 'COMPLETE_UNRESOLVED', None, None
+            reason = ('complete cut, but it crosses an ideal/equipotential patch (terminal, via landing or contact group): the '
+                      'patch nodes lie on both sides, so neither estimator is defined; no current is reported '
+                      '(move the ruler off the patch)')
+        elif topo['complete']:
+            status, sel, est = 'COMPLETE', i_cons, 'consistent_flux'
+            reason = 'complete cut: every interval ends on the conductor boundary; consistent (KCL) flux selected'
+            if not topo['separating']:
+                reason += ('. The cut does not separate the conductor (a hole or loop lets current bypass it): this is the '
+                           'current through this cross-section, not the total terminal current')
+        else:
+            status = 'PARTIAL'
+            why = f"{topo['interior_ends']} ruler end(s) inside the metal"
+            if unresolved:
+                status += '_UNRESOLVED'; sel = est = None
+                reason = f'{why}; the segment crosses an ideal/equipotential patch, so the finite-segment integral is not defined'
+            else:
+                sel, est = i_line, 'line_integral'
+                reason = (f'{why}: finite-segment line integral of the raw element K selected (mesh dependent; refine to check); '
+                          'the consistent flux is NOT applicable to this cut')
         return dict(name=name, layer=layer, layer_name=e['layer_name'], pid=e['pid'], net=e['net'], p0_um=p0.tolist(), p1_um=p1.tolist(),
                     normal=n.tolist(), segment_length_um=length, conductor_width_um=width, I_line_a=i_line, I_consistent_a=i_cons,
+                    I_selected_a=sel, estimator=est, cut_status=status, complete_cut=status in ('COMPLETE', 'COMPLETE_UNRESOLVED'),
+                    I_consistent_applicable=status == 'COMPLETE', reason=reason,
+                    intervals=topo['intervals'], interior_ends=topo['interior_ends'], separating=topo['separating'],
                     line_vs_consistent_relative=abs(i_line - i_cons) / max(abs(i_cons), 1e-300),
-                    triangles_crossed=int(use.sum()), flags=flag_names(fl), unresolved=bool(fl & (IDEAL | EQUIPOTENTIAL | FLOATING)),
-                    covered_length_um=float((seg * weight)[use].sum()),
-                    definition='positive from the left to the right of p0->p1; I_line from raw element K, I_consistent from element nodal currents')
+                    triangles_crossed=int(use.sum()), flags=flag_names(fl), unresolved=unresolved,
+                    covered_length_um=covered, units=dict(I='A', K='A/um', length='um'),
+                    definition='positive from the left to the right of p0->p1; I_line from raw element K, I_consistent from element '
+                               'nodal currents; I_selected per cut_status (consistent only for complete cuts)')
 
     def region_average(self, layer, polygon, *, name=None, exclude_ideal=True):
         """Area-weighted averages over a physically specified CONVEX region (exact clipping)."""
@@ -591,6 +663,72 @@ def _clean(o):
 def _point_in_domain(dom, p):
     from ..geometry.mesh import point_in_polygon_with_holes
     return point_in_polygon_with_holes(float(p[0]), float(p[1]), list(dom['outer']), [list(h) for h in dom['holes']])
+
+
+def _ring_distance(ring, q):
+    a = np.asarray(ring, float); b = np.roll(a, -1, axis=0); e = b - a
+    t = np.clip(((q - a) * e).sum(axis=1) / np.maximum((e * e).sum(axis=1), 1e-300), 0.0, 1.0)
+    return float(np.min(np.hypot(*(a + t[:, None] * e - q).T)))
+
+
+def cut_topology(dom, p0, p1, tol_um=1e-7):
+    """Intervals of the closed segment p0-p1 inside the conductor polygon (outer ring 0, holes 1..),
+    with the ring on which each interval end lies (None = end strictly inside the metal), and the
+    SA-008 completeness rule: every end on the boundary and no interval a bridge of the ring graph
+    (vertices = rings, edges = intervals), i.e. every interval belongs to a separating cut."""
+    p0 = np.asarray(p0, float); p1 = np.asarray(p1, float); d = p1 - p0; L = float(np.hypot(*d))
+    rings = [list(dom['outer'])] + [list(h) for h in dom['holes']]
+    ts = [0.0, 1.0]
+    for ring in rings:
+        for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]):
+            e = np.array([bx - ax, by - ay]); den = d[0] * e[1] - d[1] * e[0]
+            if abs(den) < 1e-18:
+                continue
+            w = np.array([ax, ay]) - p0
+            t = (w[0] * e[1] - w[1] * e[0]) / den; s = (w[0] * d[1] - w[1] * d[0]) / den
+            if 0 <= t <= 1 and -1e-12 <= s <= 1 + 1e-12:
+                ts.append(float(t))
+    ts = sorted(set(round(t, 12) for t in ts))
+    runs = []
+    for a, b in zip(ts, ts[1:]):
+        if b - a <= 1e-15:
+            continue
+        if _point_in_domain(dom, p0 + 0.5 * (a + b) * d):
+            if runs and abs(runs[-1][1] - a) <= 1e-12:
+                runs[-1][1] = b
+            else:
+                runs.append([a, b])
+
+    def ring_of(t):
+        q = p0 + t * d
+        dist = [_ring_distance(r, q) for r in rings]
+        k = int(np.argmin(dist))
+        return k if dist[k] <= tol_um else None
+
+    iv = [dict(t=[a, b], length_um=(b - a) * L, ends_on_ring=[ring_of(a), ring_of(b)]) for a, b in runs]
+    interior = sum(1 for x in iv for r in x['ends_on_ring'] if r is None)
+    edges = [tuple(x['ends_on_ring']) for x in iv]
+
+    def connected(a, b, skip):
+        parent = list(range(len(rings)))
+        def find(u):
+            while parent[u] != u:
+                parent[u] = parent[parent[u]]; u = parent[u]
+            return u
+        for k, (u, v) in enumerate(edges):
+            if k != skip:
+                parent[find(u)] = find(v)
+        return find(a) == find(b)
+
+    for k, (u, v) in enumerate(edges):
+        iv[k]['separating'] = None if (u is None or v is None) else (u == v or connected(u, v, k))
+    separating = bool(iv) and interior == 0 and all(x['separating'] for x in iv)
+    # SA-008 addendum A2: the consistent flux sum_{e straddling} sum_{i left} (G_e v)_i reduces (zero row sums,
+    # antisymmetric pairs cancel) to the sum of edge currents between left and right nodes of the straddling
+    # elements, i.e. the discrete flux across the dual path of the cut. It is exact whenever every interval ends
+    # on the conductor boundary (no element extends the cut beyond its ends). Separation is NOT required; it is
+    # reported because a non-separating cut does not carry the total current (bypass around a hole/loop).
+    return dict(intervals=iv, interior_ends=interior, separating=separating, complete=bool(iv) and interior == 0)
 
 
 def _chord_length(dom, p0, p1):

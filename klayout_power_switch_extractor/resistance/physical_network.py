@@ -251,7 +251,11 @@ def build_network(snapshot, electrical, source: Electrode | ElectrodeGroup,
         c=o[np.searchsorted(sx,x0-1e-9,'left'):np.searchsorted(sx,x1+1e-9,'right')]
         c=np.sort(c[(xy[c,1]>=y0-1e-9)&(xy[c,1]<=y1+1e-9)])     # original node order
         if not c.size: return []
-        ins=points_in_polygon_with_holes(xy[c,0],xy[c,1],outer,holes)
+        # SA-008 (F-C2 root cause): closed membership with a 1e-9 um tolerance. Nodes sampled on a slanted
+        # footprint edge (rounded to 12 decimals) could fall a hair outside an exact point-in-polygon test and
+        # be dropped from the equipotential patch (area deficit of non-Manhattan footprints).
+        from ..geometry.conforming import _closed_member
+        ins=_closed_member(xy[c,0],xy[c,1],[(list(outer),[list(h) for h in holes])])
         return ids[c[ins]].tolist()
     def resolve_electrode(electrode):
         resolved=[]

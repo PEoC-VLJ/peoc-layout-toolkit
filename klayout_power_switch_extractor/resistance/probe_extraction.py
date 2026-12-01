@@ -203,10 +203,15 @@ def _bind(lay, stack, spec, name):
 
 def extract_probe_resistance(layout_input, stack, probe_a=ProbeSpec(DEFAULT_PROBE_A), probe_b=ProbeSpec(DEFAULT_PROBE_B), *,
                              cell_name=None, mesh_size_um=0.5, method='direct', allow_common_terminal=False,
-                             excitation=None, keep_fields=False):
+                             excitation=None, keep_fields=False, diagnostic_on_mismatch=False):
     """Return a result dict. Configuration problems are reported as status codes,
     not exceptions, so the UI can show them. excitation: None, {'current_a': I} or
-    {'voltage_v': V} for scaled physical fields (the resistance does not depend on it)."""
+    {'voltage_v': V} for scaled physical fields (the resistance does not depend on it).
+
+    SA-008 (F-C2): the meshed equipotential patch of each probe must conform to the drawn footprint
+    (resistance.footprint_conformity). Otherwise status FOOTPRINT_MISMATCH / FOOTPRINT_TOPOLOGY, no
+    'resistance' and no field; with diagnostic_on_mismatch=True the solve still runs and its values are
+    returned only under result['diagnostic_only'] (labelled NOT VALID)."""
     t_start = time.perf_counter()
     timings = {}
     result = dict(schema='peoc.probe_extraction/1', status=None, diagnostics=[], warnings=[])
@@ -299,6 +304,16 @@ def extract_probe_resistance(layout_input, stack, probe_a=ProbeSpec(DEFAULT_PROB
         system = assemble_network(network)
         timings['assembly_s'] = system.assembly_s
         ia_idx, ib_idx = system.index[network.drain], system.index[network.source]
+        from . import footprint_conformity as fpc
+        conf = fpc.check(system, {p['name']: dict(row=idx, layer=p['gds'], layer_name=p['layer'], pieces=_pieces(p['footprint']))
+                                  for idx, p in ((ia_idx, a), (ib_idx, b))}, fpc.landing_patches(network, system))
+        result['footprint_conformity'] = conf
+        mismatch = conf['status'] != fpc.STATUS_OK
+        if mismatch:
+            result['status'] = conf['status']
+            result['diagnostics'].append(fpc.message(conf, lambda n: f'probe {n}'))
+            if not diagnostic_on_mismatch:
+                return _finish(result, timings, t_start)
         sol = solve_dirichlet(system.matrix, {'A': ([ia_idx], 1.0), 'B': ([ib_idx], 0.0)}, method=method)
         timings.update({f'{k}_s': v for k, v in sol.timings_s.items() if k != 'factor_nnz'})
         result['numerics'] = dict(method=sol.method, converged=sol.converged, iterations=sol.iterations,
@@ -345,6 +360,11 @@ def extract_probe_resistance(layout_input, stack, probe_a=ProbeSpec(DEFAULT_PROB
                                                   'material values at the reference temperature)' if excitation else None,
                                                   gds_sha256=result['layout']['sha256'], mesh_size_um=mesh_size_um,
                                                   net_names={'A': 'A-B net'}))
+        if mismatch:                          # diagnostic-only: never a quantitative result
+            diag = {k: result.pop(k) for k in ('resistance', 'fields', 'physical_excitation', '_field') if k in result}
+            diag['label'] = 'NOT VALID: terminal footprint not represented by the mesh (diagnostic only, not a result)'
+            result['diagnostic_only'] = diag
+            return _finish(result, timings, t_start)
         result['status'] = 'OK'
         if result['connectivity']['same_island']:
             result['diagnostics'].append('A and B lie on the same conductor island.')

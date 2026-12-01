@@ -167,11 +167,11 @@ def _classify_section(fs, spec, stack):
                    reason=f"COVERAGE: chord {w:.6f} um != described width {spec['expected_width_um']:.6f} um (not a clean cross-section)")
         return row
     lim = em.metal_limit(stack.conductor_by_gds(spec['layer']), w)
-    cl = em.classify(cs['I_consistent_a'], lim)
-    st = cl['status']
-    if cs['unresolved'] and st in (em.PASS, em.FAIL):
-        st = em.UNRESOLVED
-    row.update(status=st, utilisation=cl['utilisation'], limit_mA=lim.get('limit_mA'), rule=lim.get('rule'), rule_kind=lim.get('kind'))
+    cl = em.classify_cut(cs, lim)
+    row.update(status=cl['status'], utilisation=cl['utilisation'], limit_mA=lim.get('limit_mA'), rule=lim.get('rule'), rule_kind=lim.get('kind'),
+               cut_status=cs['cut_status'])
+    if cl.get('reason') and cl['status'] == em.UNKNOWN:
+        row['reason'] = cl['reason']
     return row
 
 
@@ -226,12 +226,10 @@ def evaluate(fs, struct, desc, stack, *, net_current_a, other_layers=('8/0', '10
     for s in secs:
         cs = fs.cross_section(s['layer'], s['p0'], s['p1'], pid=s.get('pid'))
         lim = em.metal_limit(stack.conductor_by_gds(s['layer']), cs['conductor_width_um'])
-        cl = em.classify(cs['I_consistent_a'], lim)
-        st = cl['status']
-        if cs['unresolved'] and st in (em.PASS, em.FAIL):
-            st = em.UNRESOLVED
+        cl = em.classify_cut(cs, lim)
         other.append(dict(layer=s['layer'], layer_name=cs['layer_name'], p0=s['p0'], p1=s['p1'], width_um=cs['conductor_width_um'],
-                          I_a=cs['I_consistent_a'], status=st, utilisation=cl['utilisation']))
+                          I_a=cs['I_consistent_a'], status=cl['status'], utilisation=cl['utilisation'], cut_status=cs['cut_status'],
+                          reason=cl.get('reason')))
     vrows = via_rows(fs, stack)
     by_stripe = {}
     for v in vrows:
@@ -299,7 +297,11 @@ def summarise(m3, other, vias, jn, flux, *, uncertainty=0.0):
 
 
 def cutset_bound(struct, family, current_a, *, j_max_ma_per_um=2.0, h_max_um=H_MAX_UM, other_terminal_current_a=0.0):
-    """Necessary condition from a mandatory cut set of each net (s.5 infeasibility semantics).
+    """DEPRECATED (SA-008): historical SA-006 source-side bound, kept only to reproduce SA-006 records
+    (tools/sa006). It needs a gate/body leakage bound that was only sampled (SA-007 erratum E1). Production
+    code uses optimisation.capacity_proof.drain_capacity_proof.
+
+    Necessary condition from a mandatory cut set of each net (s.5 infeasibility semantics).
 
     Cut set C(net) = {lead section of the pad-adjacent stripe, header section at the centre of the
     first opposite-net column}. Every current path between the net's pad and its Via2 cuts on

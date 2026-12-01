@@ -17,6 +17,7 @@ import pya
 
 from ..resistance import field_display as fd
 from ..resistance.field_analysis import flag_names
+from ..resistance.presentation import format_cross_section
 from .qtcompat import qt_get, qt_int, qt_str
 
 # index order keeps the SA-002/SA-003 meaning of 0..2 (none, potential, sheet current)
@@ -74,6 +75,9 @@ class FieldPanel(pya.QWidget):
         b1 = pya.QPushButton('Region average'); b1.clicked = lambda *_: self.dlg.report(self.inspect_region())
         b2 = pya.QPushButton('Region from last ruler'); b2.clicked = lambda *_: self.dlg.report(self.inspect_region(from_ruler=True))
         b3 = pya.QPushButton('Cross-section along last ruler'); b3.clicked = lambda *_: self.dlg.report(self.section_from_ruler())
+        b3.setToolTip('Current through the last ruler. A ruler across the whole conductor (both ends outside the metal) is a complete '
+                      'cross-section: KCL-consistent current and an EM check. A ruler ending inside the metal is a partial cut: '
+                      'line integral of K over the segment only, no EM check.')
         b4 = pya.QPushButton('Point (x0, y0)'); b4.clicked = lambda *_: self.dlg.report(self.inspect_point())
         for k, b in enumerate((b1, b2, b3, b4)):
             grid.addWidget(b, r, k)
@@ -285,21 +289,13 @@ class FieldPanel(pya.QWidget):
             return g
         a = self._ruler()
         if a is None:
-            return 'No ruler in the view: draw one across the conductor (both ends outside the metal).'
+            return 'No ruler in the view: draw one (ruler tool) across the conductor; both ends outside the metal for a complete cross-section.'
         lay = self._layer_gds()
         try:
             cs = self.fs.cross_section(lay, (a.p1.x, a.p1.y), (a.p2.x, a.p2.y))
         except ValueError as exc:
             return f'Cross-section refused: {exc}'
-        from ..resistance import em_screening as em
-        lim = em.metal_limit(self.fs.stack.conductor_by_gds(lay), cs['conductor_width_um'])
-        cl = em.classify(cs['I_consistent_a'], lim) if self.fs.physical else dict(status='NOT_APPLICABLE', utilisation=None)
-        return (f"Cross-section on {cs['layer_name']} ({cs['net']}): drawn width {cs['conductor_width_um']:.5g} um\n"
-                f"  I (consistent flux) = {cs['I_consistent_a'] * 1e3:+.6g} mA; I (line integral of raw K) = {cs['I_line_a'] * 1e3:+.6g} mA "
-                f"(discretisation difference {cs['line_vs_consistent_relative'] * 100:.3g} %)\n"
-                f"  EM: {lim.get('rule', lim.get('reason'))} limit {lim.get('limit_mA')} mA -> {cl['status']}"
-                + (f" (utilisation {cl['utilisation']:.4g})" if cl.get('utilisation') is not None else '')
-                + (f"\n  flags: {cs['flags']}" if cs['flags'] else '') + f"\n  {cs['definition']}")
+        return format_cross_section(cs, self.fs)
 
     def inspect_point(self):
         g = self._guard()
