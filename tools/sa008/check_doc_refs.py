@@ -19,8 +19,8 @@ SEARCH = ['', 'docs/SA-008/screenshots/raw/', 'docs/SA-008/figures/', 'Examples/
 def candidates(text):
     for tok in re.findall(r'`([^`]+)`', text):
         tok = tok.strip()
-        if ' ' in tok or tok.startswith(('python ', 'powershell', 'git ', '%', '-')):
-            continue
+        if ' ' in tok or tok.startswith(('python ', 'powershell', 'git ', '%', '-', '.')) or re.fullmatch(r'\d+/\d+', tok):
+            continue                                   # commands, extension fragments, layer/datatype pairs
         if '/' in tok or tok.endswith(EXT):
             yield tok
 
@@ -32,6 +32,10 @@ def resolve(tok):
         hits = glob.glob(str(ROOT / (base + t)))
         if hits:
             return base + t, len(hits)
+    if '/' not in t:                                   # bare file name: must be unique in the examples/docs tree
+        hits = glob.glob(str(ROOT / 'Examples' / '**' / t), recursive=True) + glob.glob(str(ROOT / 'docs' / '**' / t), recursive=True)
+        if len(hits) == 1:
+            return Path(hits[0]).relative_to(ROOT).as_posix(), 1
     return None, 0
 
 

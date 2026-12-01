@@ -1,58 +1,171 @@
-# Demonstration guide (5–10 minutes)
+# Demonstration guide (7–9 minutes)
 
-**Purpose.** An academic demonstration of what the extractor computes and of what it does not claim.
+**Release.** 0.5.0rc1, KLayout power-transistor resistance extractor for IHP SG13G2.
 
-**Rehearsal.** Every step was rehearsed in the real KLayout GUI. Evidence: `docs/SA-008/evidence/test_f_gui_*.json`. Raw
-screenshots: `docs/SA-008/screenshots/raw/`.
+**Requirements.**
+- **Live steps** run in seconds; the slowest is the MOSFET at about 5 s. No internet is needed.
+- **PRECOMPUTED** marks saved results that are only shown, never recomputed during the talk.
+- **Fallback.** The figures in `docs/SA-008/figures/` (F1–F6) and the raw GUI screenshots in
+  `docs/SA-008/screenshots/raw/`.
 
-**Live vs frozen data.**
-- *Live* steps run in seconds; the slowest is the MOSFET at about 5 s.
-- *Frozen* data are SA-006 results with the SA-007 errata, shown from saved files and clearly labelled. No long solve runs
-  during the presentation.
+## Before the audience arrives (5 min)
 
-**Before the audience arrives.**
-- **Runtime check.** Run `python tools/runtime/verify_psp_runtime.py`; it must report AVAILABLE.
-- **KLayout set-up.**
-  - Start KLayout and load `third_party/ihp_sg13g2_pycell/libs.tech/klayout/tech/sg13g2.lyp`.
-  - Copy the three example layouts to a scratch folder; never demo on the originals.
-- **Fallback.** The static slides are the screenshots listed at the end, with the numbers below. They are the same verified
-  data.
+1. **Check the runtime.** Run `python tools/runtime/verify_psp_runtime.py` from the project folder. It must end with
+   AVAILABLE; it is needed for the MOSFET step only.
+2. **Start KLayout as usual.** `Tools` must show **Power-transistor resistance extractor (passive R, MOSFET R_DS(on),
+   fields, Metal3 optimisation)**. If it is missing, see `docs/DELIVERY.md`, Installation.
+3. **Open the layouts.** In KLayout, `File > Open` these files, all read-only for the tool:
+   - `Examples/sa002_demo/drain_bus_probes.gds`
+   - `Examples/library/demo/drain_bus_probes_metal2_plus_0p1um.gds`
+   - `Examples/sa003_nmos/NMOS_NG1_W5_L013.gds`
+   - `Examples/sa005_benchmarks/PS_NG50.gds`
+
+   Load the layer colours once per view: right-click the layer panel > *Load Layer Properties* >
+   `third_party/ihp_sg13g2_pycell/libs.tech/klayout/tech/sg13g2.lyp`.
+4. **Open the figures.** Have these figures open in an image viewer:
+   - `docs/SA-008/figures/F2_current_density_uniform_vs_optimised.png`
+   - `docs/SA-008/figures/F4_metal3_geometry_uniform_manual_automated.png`
+   - `docs/SA-008/figures/F5_resistance_comparison.png`
+   - `docs/SA-008/figures/F6_em_screening_ng200.png`
 
 ## Sequence
 
-| # | Time | Do | Show / expected | Say |
-|---|---|---|---|---|
-| 1 | 1 min | Open copy of `drain_bus_probes.gds`; Tools > Power-transistor resistance extractor; passive, A 9000/0 Metal2, B 9001/0 Metal1, h 0.1 µm, I_A 1 mA; **Extract** | `Passive resistance R = 8.171 Ω`; footprints conforming; KCL ~1e-12 (live) | full 2-D voltage solve of the metal sheets with lumped vias; not shortest-path; R from SG13G2 Rev. 1.2 sheet values |
-| 2 | 1 min | On the copy widen Metal2 by 0.1 µm per side, save as new name, **Extract** | `R = 8.116 Ω` (-0.67 %); source SHA-256 unchanged (live) | wider bus -> lower sheet resistance per length; the tool never edits the source |
-| 3 | 1.5 min | Field analysis: Sheet current \|K\|, Lock range, Draw; ruler across the Metal1 lead (both ends outside) -> Cross-section; then a ruler ending mid-metal | complete cut: `+1.000 mA [consistent (KCL) flux]`, EM FAIL utilisation 2.78 at the arbitrary 1 mA demo current; partial: `+500.0 µA [line integral]`, no EM check (live) | estimator and scope are always stated; a partial ruler is never an EM check (SA-007 finding F-C1 corrected) |
-| 4 | 0.5 min | Open native 2.5D view | binned layers, physical scale | display of 2-D sheet fields, not a 3-D solution |
-| 5 | 1.5 min | Open `NMOS_NG1_W5_L013.gds`; MOSFET, gate marker 9999/0, **Extract**; correct to 9002/0, **Extract** | `[!] INPUT: gate marker layer 9999/0 has no shapes ...`, then `R_DS(on) = 141.5 Ω at V_DS 100.0 mV, V_GS 1.2 V, I_D 706.5 µA`; loss split; KCL 2e-9 (live) | static V_DS/I_D at the bias, not differential; PSP unmodified; contact/diffusion plane unresolved |
-| 6 | 0.5 min | In the step-1 result, point at *Terminal footprints: conforming (worst shape mismatch 0 %, limit 0.5 %)* | every terminal patch is compared with the drawn footprint before the solve | a terminal the mesh cannot represent is refused (FOOTPRINT_MISMATCH / FOOTPRINT_TOPOLOGY) instead of returning a wrong number; the root cause of SA-007 F-C2 is fixed, the gate stays as a safety net (refusal path covered by `tests/test_sa008_footprint.py`) |
-| 7 | 1.5 min | Open copy of `PS_NG50.gds`; Metal3 optimisation, **Validate layout** | proof text: 30 mA *EM infeasibility PROVEN* (stage 1 capacity 23.48 mA), 3.75 mA *not decided by the bound* (live, geometry only) | KCL on the drain side with a prescribed current; no leakage assumption (SA-007 E1) |
-| 8 | 1 min | Show the finished saved run `validation/sa008/demo_ng50` (or start it and cancel) | uniform 3.3415 Ω -> 3.2794 Ω in 8 evaluations, *local improvement within the budget*; export with provenance sidecar (precomputed, 15 min) | local search in a fixed family at equal Metal3 area; not a global optimum; EM fails at 30 mA as proven |
-| 9 | 1.5 min | Showcase (frozen SA-006): `Examples/sa006_results/PS_NG200_*`, `docs/SA-007/figures/fig1_R_vs_taper.png`, `fig2_em_15mA_scenarios.png` | NG200 Elow2: -5.35 % vs uniform, -0.464 % vs manual taper at 120 mA (h 0.075 µm; 439x the empirical numerical budget); at 15 mA EM utilisation 0.769 (taper 0.969, uniform 1.078 FAIL); NG50: automated 0.051 % WORSE than manual; NG1000 transfer -14.6 % at 600 mA (coarse h 0.15, unrefined), EM INFEASIBLE_PROVEN | comparisons within one model and one family; physical-model uncertainty not included; the negative NG50 result is reported |
-| 10 | 0.5 min | Model scope / help | the limitation list | silicon validation not established; EM is screening at 105 °C / 11 y; not sign-off; no fabrication-ready layout |
+### 1. Small live resistance extraction (1 min, LIVE)
 
-**Verified numbers.** Every frozen number above was checked by `tools/sa008/showcase.py`
-(`docs/SA-008/evidence/test_g_showcase_numbers.json`). Every live number comes from the release revision (Test F/E
-evidence).
+**Steps.**
+1. Select the `drain_bus_probes.gds` view and open the tool (Tools menu).
+2. **Extraction** tab, Mode *Passive*:
+   - probe A 9000/0, conductor **Metal2**;
+   - probe B 9001/0, conductor **Metal1**;
+   - mesh **0.1 µm**;
+   - physical current I_A **1 mA**.
+3. Press **Extract**.
 
-## Screenshots (raw, unedited grabs from the real KLayout GUI)
+**Expected.** Green result line `Passive resistance R = 8.171 Ω`. In the details: terminal footprints *conforming*, KCL
+about 1e-12.
 
-| File | Content |
-|---|---|
-| `00_fresh_launch_dialog.png` | dialog opened from the Tools menu in a fresh KLayout with an empty configuration |
-| `01_passive_extraction.png` | passive extraction, result line, layout |
-| `02_passive_modified_copy.png` | modified copy re-extracted |
-| `03_mosfet_invalid_gate_marker.png` | input check message |
-| `04_mosfet_result.png` | MOSFET result with loss split and conservation |
-| `05_field_K_locked_with_rulers.png` | \|K\| with locked range, complete and partial ruler results |
-| `06_native_2p5d.png` | native 2.5D view |
-| `07_footprint_conformity.png` | footprint conformity line of a two-piece terminal (1 nm gap), conforming |
-| `08_optimiser_validated_with_proof.png` | supported layout with capacity proof |
-| `09_optimiser_finished.png` | finished run: counts, best R / feasible / violation |
-| `10_compare_baseline_locked.png` | baseline vs optimised at the same current and locked range |
-| `11_optimiser_cancelled.png` | cancelled run, incumbent kept |
-| `12_optimiser_unsupported.png` | unsupported layout refused |
+**Say.** R comes from a full 2-D voltage solve of the metal sheets with lumped vias, using the IHP SG13G2 Rev. 1.2 sheet
+resistances. It is not a shortest-path estimate.
 
-For longer sessions, the exercises in `Examples/README.md` (section *Exercises*) extend steps 1–8.
+### 2. Change the conductor geometry (1 min, LIVE)
+
+**Steps.** Select the `drain_bus_probes_metal2_plus_0p1um.gds` view (the same layout with Metal2 widened by 0.1 µm per side)
+and press **Extract** with the same settings.
+
+**Expected.** `R = 8.116 Ω`, which is 0.67 % lower.
+
+**Say.** A wider bus means a lower resistance per length. The tool never edits a source file; the modified copy is a
+separate file.
+
+### 3. Nonlinear MOSFET resistance (1.5 min, LIVE)
+
+**Steps.**
+1. Select the `NMOS_NG1_W5_L013.gds` view. Mode *MOSFET*, with these settings:
+   - drain 9000/0, source 9001/0;
+   - gate 9002/0, body 9003/0;
+   - mesh 0.15 µm;
+   - V_DS 0.1 V, V_GS 1.2 V, 27 °C, mos_tt;
+   - width segments *contacts*.
+2. Press **Extract** (about 5 s).
+3. **Optional.** Change the gate marker to `9999/0` and press **Extract** to show the input check (`[!] INPUT: ... no
+   shapes`); then set it back.
+
+**Expected.** `R_DS(on) = 141.5 Ω at V_DS 100.0 mV, V_GS 1.2 V, I_D 706.5 µA`. The LOSS SPLIT shows that the devices
+dominate.
+
+**Say.** This is the static ratio V_DS/I_D at the bias, not a differential resistance. The official LVS devices and the
+unmodified PSP model are coupled to the extracted metal. The result is nonlinear, so it is never rescaled.
+
+### 4. Current density and native 2.5D (1.5 min, LIVE)
+
+**Steps.**
+1. Go back to the `drain_bus_probes.gds` view and press **Extract** again (I_A = 1 mA).
+2. Open the **Field analysis** tab:
+   - Display *Sheet current |K|*;
+   - tick **Lock range**;
+   - press **Draw**.
+3. Draw a ruler across a Metal1 lead and press **Cross-section along last ruler**:
+   - Ruler with both ends outside the metal: `complete cross-section`, 1.000 mA, consistent flux, EM check.
+   - Ruler ending inside the metal: `partial cut`, line integral, *not an EM check*.
+4. Press **Open native 2.5D view** (OpenGL); use the `fit_*` camera presets.
+
+**Say.**
+- The ruler result always states its estimator and scope.
+- The 2.5D view extrudes 2-D sheet fields; it is not a 3-D solution.
+
+**Fallback.** `docs/SA-008/figures/F3_native_2p5d.png` and `docs/SA-008/screenshots/raw/05_field_K_locked_with_rulers.png`.
+
+### 5. Uniform versus optimised power transistor (1.5 min, LIVE geometry + PRECOMPUTED fields)
+
+**Steps.**
+1. Select the `PS_NG50.gds` view and open the **Metal3 optimisation** tab.
+2. Press **Validate layout** (LIVE, instant). The panel shows the drain-side capacity proof:
+   - at 30 mA, *EM infeasibility PROVEN* (Metal3 capacity 23.48 mA, stage 1);
+   - at 3.75 mA, *not decided by the bound*.
+3. Show `docs/SA-008/figures/F2_current_density_uniform_vs_optimised.png` (PRECOMPUTED with this release, 8-evaluation run,
+   about 15 min).
+   - Uniform 3.3415 Ω -> automated 3.2794 Ω at 30 mA.
+   - Same locked |K| scale.
+   - Both EM_FAIL, as proven.
+4. Show `docs/SA-008/figures/F4_metal3_geometry_uniform_manual_automated.png`.
+
+**Say.**
+- This is a local search in a fixed layout family at equal Metal3 area. It is not a global optimum.
+- The proof uses KCL on the drain side with the prescribed current, and needs no leakage assumption.
+
+### 6. Verified NG200 and NG1000 results (1.5 min, PRECOMPUTED, frozen SA-006 evidence)
+
+Show `docs/SA-008/figures/F5_resistance_comparison.png` and `docs/SA-008/figures/F6_em_screening_ng200.png`.
+
+**NG200 at 120 mA, automated Elow2 vs uniform and manual taper.**
+- **−5.35 %** R vs uniform and **−0.464 %** vs the manual taper. Finest mesh 0.075 µm; 439× the empirical numerical budget.
+- **EM at 15 mA:** utilisation 0.769, PASS in scope. Manual taper 0.969 PASS; uniform 1.078 FAIL.
+- **EM at 120 mA:** every shape fails, as proven (capacity 26.78 mA).
+
+**NG50.** The automated result is **0.051 % worse** than the manual taper. This is a reported negative result.
+
+**NG1000 transfer of the NG200 rule.** −14.6 % R at 600 mA on a coarse, unrefined mesh; EM proven infeasible.
+
+**Optional.** Open `Examples/sa006_results/PS_NG200_Elow2.gds` in KLayout to show the real automated layout.
+
+**Say.** These numbers compare layouts within one model and one family. The physical-model uncertainty is not included.
+
+### 7. Limitations and future research (1 min)
+
+Press **Model scope / help** in the dialog.
+
+**Limitations to state.**
+- Silicon validation is **not established**: no compatible Kelvin measurement exists.
+- The contact/diffusion reference plane is unresolved.
+- Metal1 contact-segmentation convergence is not demonstrated.
+- Contact EM is not modelled.
+- EM is a screening at 105 °C / 11 years, not a lifetime prediction.
+- Not sign-off; no fabrication-ready layout.
+
+**Future research.**
+- Kelvin test structures to fix the reference plane (protocol in `docs/SA-007/REPORT.md`).
+- A contact/diffusion resistance model.
+- Electrothermal coupling.
+- A full-stack, thick-top-metal comparator.
+- Broader layout families and global search.
+- Optional GPU acceleration.
+
+## Fallback (no KLayout, no runtime)
+
+Show, in order:
+1. `docs/SA-008/figures/F1_multifinger_layouts.png`
+2. Screenshots in `docs/SA-008/screenshots/raw/`:
+   - `docs/SA-008/screenshots/raw/01_passive_extraction.png`
+   - `docs/SA-008/screenshots/raw/02_passive_modified_copy.png`
+   - `docs/SA-008/screenshots/raw/04_mosfet_result.png`
+3. `docs/SA-008/figures/F3_native_2p5d.png`
+4. `docs/SA-008/figures/F2_current_density_uniform_vs_optimised.png` and
+   `docs/SA-008/figures/F4_metal3_geometry_uniform_manual_automated.png`
+5. `docs/SA-008/figures/F5_resistance_comparison.png` and `docs/SA-008/figures/F6_em_screening_ng200.png`
+
+The numbers are the same as in the live sequence.
+
+**Verification.**
+- Every number above was verified: live values in `docs/SA-008/evidence/test_f_gui_extract.json` and
+  `docs/SA-008/evidence/test_f_gui_fields.json`, frozen values in `docs/SA-008/evidence/test_g_showcase_numbers.json`.
+- Every referenced file was checked to exist: `docs/SA-008/evidence/demo_reference_check.json`.

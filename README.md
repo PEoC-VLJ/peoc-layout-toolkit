@@ -5,7 +5,7 @@ lumped vias, official LVS + PSP 103.6 via ngspice), current density / Joule powe
 and constrained Metal3 shape optimisation for a supported power-switch family. Academic research tool: not silicon-validated,
 not a sign-off tool (see *Model scope / help* in the dialog).
 
-**Start here**
+**Start here: [`docs/DELIVERY.md`](docs/DELIVERY.md)** (install, demonstration, examples, results, limitations, revision).
 
 | | |
 |---|---|
@@ -16,7 +16,7 @@ not a sign-off tool (see *Model scope / help* in the dialog).
 | Demonstration | `docs/SA-008/DEMO_GUIDE.md` |
 | Release notes, compatibility, rollback | `docs/SA-008/RELEASE_NOTES.md` |
 | Examples and exercises | `Examples/README.md` |
-| Scientific record | `docs/SA-00N/REPORT.md` (SA-001 to SA-008), `docs/ai/STATUS.md` |
+| Scientific record | `docs/SA-008/REPORT.md` and the earlier milestone reports in `docs/`, `docs/ai/STATUS.md` |
 
 ---
 

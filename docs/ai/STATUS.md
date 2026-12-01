@@ -12,7 +12,7 @@ Last updated: 2026-12-01
 | SA-005 scalable extraction, NG10..NG1000 benchmarks | accepted with scientific restrictions | 03261e2, `sa005-implementation` |
 | SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions (assessor, 2026-11-29) | 4d60c3b, `sa006-implementation` |
 | SA-007 independent validation, positioning, handover | accepted with scientific restrictions (assessor, 2026-11-29): C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
-| SA-008 release consolidation, 0.5.0rc1 | implemented, awaiting assessor review | branch `sa008-release`, `sa008-implementation` |
+| SA-008 release consolidation, 0.5.0rc1 | accepted; final delivery prepared (user acceptance pending) | 38763aa `sa008-implementation`; delivery `v0.5.0rc1` |
 
 Last full acceptance run: 500 passed, 0 failed, 0 skipped (SA-008, dcfbc00, PSP required, 42.7 min).
 
@@ -28,7 +28,7 @@ Last full acceptance run: 500 passed, 0 failed, 0 skipped (SA-008, dcfbc00, PSP 
 - Install: copy resources/PEoC_Probe_Resistance.lym to <KLayout home>/pymacros + PEOC_REPO. Guides docs/SA-008/.
 
 ## Next
-- Await assessor review of SA-008 (stable 0.5.0 designation). No SA-009, publication, submission or push. GPU: optional future.
+- User acceptance test docs/SA-008/ACCEPTANCE_TEST.md, then assessor approval of 0.5.0. Entry point docs/DELIVERY.md. No SA-009/push.
 
 ## Open items
 - PSP reference plane (RSW1 vs contact/diffusion) unresolved; needs Kelvin structures (SA-007 REPORT s.4).
