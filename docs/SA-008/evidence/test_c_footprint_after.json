@@ -5,15 +5,24 @@
   {
    "case": "P2_annulus_h0.4",
    "h_um": 0.4,
-   "status": "FOOTPRINT_MISMATCH",
-   "R_ohm": null,
+   "status": "OK",
+   "R_ohm": 0.024020695147933563,
    "diagnostic_only_R_ohm": null,
-   "footprint_check": null,
+   "footprint_check": {
+    "A": {
+     "boolean_area_um2": 3.1414640000000005,
+     "meshed_area_um2": 3.141464,
+     "relative_difference": 1.4136377493107116e-16
+    },
+    "B": {
+     "boolean_area_um2": 28.270400000000002,
+     "meshed_area_um2": 28.270400000000002,
+     "relative_difference": 0.0
+    }
+   },
    "footprint_conformity": {
-    "status": "FOOTPRINT_MISMATCH",
-    "failures": [
-     "B"
-    ],
+    "status": "CONFORMING",
+    "failures": [],
     "terminals": {
      "A": {
       "status": "CONFORMING",
@@ -21,6 +30,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 3.1414640000000005,
       "represented_area_um2": 3.1414640000000005,
+      "footprint_area_um2": 3.1414640000000005,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -39,24 +51,27 @@
       "topology_issues": []
      },
      "B": {
-      "status": "FOOTPRINT_MISMATCH",
+      "status": "CONFORMING",
       "layer": "8/0",
       "layer_name": "Metal1",
       "intended_area_um2": 28.270400000000006,
-      "represented_area_um2": 26.605146000000005,
-      "area_deficit_relative": 0.05890450789518367,
-      "max_piece_symmetric_difference_relative": 0.05890450789518365,
+      "represented_area_um2": 28.270400150000004,
+      "footprint_area_um2": 28.270400000000006,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
+      "area_deficit_relative": -5.305902930280467e-09,
+      "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
        {
         "piece": 0,
         "intended_area_um2": 28.270400000000006,
-        "represented_area_um2": 26.605146000000005,
-        "symmetric_difference_um2": 1.6652540000000002,
-        "symmetric_difference_relative": 0.05890450789518365,
+        "represented_area_um2": 28.270400150000004,
+        "symmetric_difference_um2": 0.0,
+        "symmetric_difference_relative": 0.0,
         "floor_um2": 0.0011309526000000002,
         "allowed_um2": 0.14248295260000005,
         "represented_components": 1,
-        "conforming": false
+        "conforming": true
        }
       ],
       "topology_issues": []
@@ -70,23 +85,32 @@
     }
    },
    "diagnostics": [
-    "Terminal probe B on Metal1: drawn 28.27 \u00b5m\u00b2, meshed 26.61 \u00b5m\u00b2, shape mismatch 5.89 % (limit 0.5 %). The mesh does not represent the terminal footprint, so the result is not quantitative. Use a Manhattan (axis-aligned) marker, or try a finer mesh; a finer mesh does not always help (resource limits, unsupported shapes)."
+    "A and B lie on the same conductor island."
    ],
    "source_unchanged": true,
-   "wall_s": 0.4499303999998574
+   "wall_s": 0.8130844000002071
   },
   {
    "case": "P2_annulus_h0.2",
    "h_um": 0.2,
-   "status": "FOOTPRINT_MISMATCH",
-   "R_ohm": null,
+   "status": "OK",
+   "R_ohm": 0.024197863905600383,
    "diagnostic_only_R_ohm": null,
-   "footprint_check": null,
+   "footprint_check": {
+    "A": {
+     "boolean_area_um2": 3.1414640000000005,
+     "meshed_area_um2": 3.141464,
+     "relative_difference": 1.4136377493107116e-16
+    },
+    "B": {
+     "boolean_area_um2": 28.270400000000002,
+     "meshed_area_um2": 28.270400000000002,
+     "relative_difference": 0.0
+    }
+   },
    "footprint_conformity": {
-    "status": "FOOTPRINT_MISMATCH",
-    "failures": [
-     "B"
-    ],
+    "status": "CONFORMING",
+    "failures": [],
     "terminals": {
      "A": {
       "status": "CONFORMING",
@@ -94,6 +118,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 3.1414640000000005,
       "represented_area_um2": 3.1414640000000005,
+      "footprint_area_um2": 3.1414640000000005,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -112,24 +139,27 @@
       "topology_issues": []
      },
      "B": {
-      "status": "FOOTPRINT_MISMATCH",
+      "status": "CONFORMING",
       "layer": "8/0",
       "layer_name": "Metal1",
       "intended_area_um2": 28.270400000000006,
-      "represented_area_um2": 27.310488740000004,
-      "area_deficit_relative": 0.0339546401890317,
-      "max_piece_symmetric_difference_relative": 0.03395556624596751,
+      "represented_area_um2": 28.270400150000004,
+      "footprint_area_um2": 28.270400000000006,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
+      "area_deficit_relative": -5.305902930280467e-09,
+      "max_piece_symmetric_difference_relative": 1.3356726470088855e-06,
       "pieces": [
        {
         "piece": 0,
         "intended_area_um2": 28.270400000000006,
-        "represented_area_um2": 27.310488740000004,
-        "symmetric_difference_um2": 0.9599374400000001,
-        "symmetric_difference_relative": 0.03395556624596751,
+        "represented_area_um2": 28.270400150000004,
+        "symmetric_difference_um2": 3.7760000000000004e-05,
+        "symmetric_difference_relative": 1.3356726470088855e-06,
         "floor_um2": 0.0011309526000000002,
         "allowed_um2": 0.14248295260000005,
         "represented_components": 1,
-        "conforming": false
+        "conforming": true
        }
       ],
       "topology_issues": []
@@ -143,23 +173,32 @@
     }
    },
    "diagnostics": [
-    "Terminal probe B on Metal1: drawn 28.27 \u00b5m\u00b2, meshed 27.31 \u00b5m\u00b2, shape mismatch 3.40 % (limit 0.5 %). The mesh does not represent the terminal footprint, so the result is not quantitative. Use a Manhattan (axis-aligned) marker, or try a finer mesh; a finer mesh does not always help (resource limits, unsupported shapes)."
+    "A and B lie on the same conductor island."
    ],
    "source_unchanged": true,
-   "wall_s": 1.3534021000000394
+   "wall_s": 6.290688000000046
   },
   {
    "case": "P2_annulus_h0.1",
    "h_um": 0.1,
-   "status": "FOOTPRINT_MISMATCH",
-   "R_ohm": null,
+   "status": "OK",
+   "R_ohm": 0.024250313436571032,
    "diagnostic_only_R_ohm": null,
-   "footprint_check": null,
+   "footprint_check": {
+    "A": {
+     "boolean_area_um2": 3.1414640000000005,
+     "meshed_area_um2": 3.141464,
+     "relative_difference": 1.4136377493107116e-16
+    },
+    "B": {
+     "boolean_area_um2": 28.270400000000002,
+     "meshed_area_um2": 28.270400000000002,
+     "relative_difference": 0.0
+    }
+   },
    "footprint_conformity": {
-    "status": "FOOTPRINT_MISMATCH",
-    "failures": [
-     "B"
-    ],
+    "status": "CONFORMING",
+    "failures": [],
     "terminals": {
      "A": {
       "status": "CONFORMING",
@@ -167,6 +206,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 3.1414640000000005,
       "represented_area_um2": 3.1414638300000006,
+      "footprint_area_um2": 3.1414640000000005,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 5.411489670262283e-08,
       "max_piece_symmetric_difference_relative": 4.723912163246181e-08,
       "pieces": [
@@ -185,24 +227,27 @@
       "topology_issues": []
      },
      "B": {
-      "status": "FOOTPRINT_MISMATCH",
+      "status": "CONFORMING",
       "layer": "8/0",
       "layer_name": "Metal1",
       "intended_area_um2": 28.270400000000006,
-      "represented_area_um2": 27.851618500000004,
-      "area_deficit_relative": 0.014813426764389659,
-      "max_piece_symmetric_difference_relative": 0.014813426764389608,
+      "represented_area_um2": 28.270402942400004,
+      "footprint_area_um2": 28.270400000000006,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
+      "area_deficit_relative": -1.0408059306971331e-07,
+      "max_piece_symmetric_difference_relative": 4.392580225253268e-08,
       "pieces": [
        {
         "piece": 0,
         "intended_area_um2": 28.270400000000006,
-        "represented_area_um2": 27.851618500000004,
-        "symmetric_difference_um2": 0.4187815000000001,
-        "symmetric_difference_relative": 0.014813426764389608,
+        "represented_area_um2": 28.270402942400004,
+        "symmetric_difference_um2": 1.2418000000000001e-06,
+        "symmetric_difference_relative": 4.392580225253268e-08,
         "floor_um2": 0.0011309526000000002,
         "allowed_um2": 0.14248295260000005,
         "represented_components": 1,
-        "conforming": false
+        "conforming": true
        }
       ],
       "topology_issues": []
@@ -216,10 +261,10 @@
     }
    },
    "diagnostics": [
-    "Terminal probe B on Metal1: drawn 28.27 \u00b5m\u00b2, meshed 27.85 \u00b5m\u00b2, shape mismatch 1.48 % (limit 0.5 %). The mesh does not represent the terminal footprint, so the result is not quantitative. Use a Manhattan (axis-aligned) marker, or try a finer mesh; a finer mesh does not always help (resource limits, unsupported shapes)."
+    "A and B lie on the same conductor island."
    ],
    "source_unchanged": true,
-   "wall_s": 16.822386099999903
+   "wall_s": 26.340458000000126
   },
   {
    "case": "octagon_h0.2",
@@ -249,6 +294,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 2.8297420000000004,
       "represented_area_um2": 2.8297433526000004,
+      "footprint_area_um2": 2.8297420000000004,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": -4.779941068847071e-07,
       "max_piece_symmetric_difference_relative": 2.3896171453086534e-07,
       "pieces": [
@@ -272,6 +320,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 2.0000000000000004,
       "represented_area_um2": 2.0000000000000004,
+      "footprint_area_um2": 2.0000000000000004,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -301,7 +352,7 @@
     "A and B lie on the same conductor island."
    ],
    "source_unchanged": true,
-   "wall_s": 0.4094876000001477
+   "wall_s": 0.6612646000003224
   },
   {
    "case": "octagon_h0.1",
@@ -331,6 +382,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 2.8297420000000004,
       "represented_area_um2": 2.8297420000000004,
+      "footprint_area_um2": 2.8297420000000004,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -354,6 +408,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 2.0000000000000004,
       "represented_area_um2": 2.0000000000000004,
+      "footprint_area_um2": 2.0000000000000004,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -383,7 +440,7 @@
     "A and B lie on the same conductor island."
    ],
    "source_unchanged": true,
-   "wall_s": 1.327101999999968
+   "wall_s": 1.8382274999999026
   },
   {
    "case": "P1_rectangle_clipped_markers",
@@ -413,6 +470,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 1.0000000000000002,
       "represented_area_um2": 1.0000000000000002,
+      "footprint_area_um2": 1.0000000000000002,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -436,6 +496,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 1.0000000000000002,
       "represented_area_um2": 1.0000000000000002,
+      "footprint_area_um2": 1.0000000000000002,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -465,7 +528,7 @@
     "A and B lie on the same conductor island."
    ],
    "source_unchanged": true,
-   "wall_s": 0.11013709999997445
+   "wall_s": 0.206449899999825
   },
   {
    "case": "tiny_0p01um_square",
@@ -495,6 +558,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 0.00010000000000000002,
       "represented_area_um2": 0.00010000000000000002,
+      "footprint_area_um2": 0.00010000000000000002,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -518,6 +584,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 1.0000000000000002,
       "represented_area_um2": 1.0000000000000002,
+      "footprint_area_um2": 1.0000000000000002,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -547,40 +616,52 @@
     "A and B lie on the same conductor island."
    ],
    "source_unchanged": true,
-   "wall_s": 0.47995540000010806
+   "wall_s": 0.7156565999998747
   },
   {
    "case": "rotated_square_h0.1",
    "h_um": 0.1,
-   "status": "FOOTPRINT_MISMATCH",
-   "R_ohm": null,
+   "status": "OK",
+   "R_ohm": 0.21155540472381695,
    "diagnostic_only_R_ohm": null,
-   "footprint_check": null,
+   "footprint_check": {
+    "A": {
+     "boolean_area_um2": 0.4999780000000001,
+     "meshed_area_um2": 0.4999780000000471,
+     "relative_difference": 9.404002794698041e-14
+    },
+    "B": {
+     "boolean_area_um2": 2.0000000000000004,
+     "meshed_area_um2": 2.0,
+     "relative_difference": 2.2204460492503126e-16
+    }
+   },
    "footprint_conformity": {
-    "status": "FOOTPRINT_MISMATCH",
-    "failures": [
-     "A"
-    ],
+    "status": "CONFORMING",
+    "failures": [],
     "terminals": {
      "A": {
-      "status": "FOOTPRINT_MISMATCH",
+      "status": "CONFORMING",
       "layer": "8/0",
       "layer_name": "Metal1",
       "intended_area_um2": 0.4999780000000001,
-      "represented_area_um2": 0.4901523018000001,
-      "area_deficit_relative": 0.019652261099488394,
-      "max_piece_symmetric_difference_relative": 0.019651815479881117,
+      "represented_area_um2": 0.4999778276000001,
+      "footprint_area_um2": 0.4999780000000001,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
+      "area_deficit_relative": 3.448151718637101e-07,
+      "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
        {
         "piece": 0,
         "intended_area_um2": 0.4999780000000001,
-        "represented_area_um2": 0.4901523018000001,
-        "symmetric_difference_um2": 0.009825475400000002,
-        "symmetric_difference_relative": 0.019651815479881117,
+        "represented_area_um2": 0.4999778276000001,
+        "symmetric_difference_um2": 0.0,
+        "symmetric_difference_relative": 0.0,
         "floor_um2": 5.6567200000000016e-05,
         "allowed_um2": 0.0025564572000000008,
         "represented_components": 1,
-        "conforming": false
+        "conforming": true
        }
       ],
       "topology_issues": []
@@ -591,6 +672,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 2.0000000000000004,
       "represented_area_um2": 2.0000000000000004,
+      "footprint_area_um2": 2.0000000000000004,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -617,10 +701,10 @@
     }
    },
    "diagnostics": [
-    "Terminal probe A on Metal1: drawn 0.5 \u00b5m\u00b2, meshed 0.4902 \u00b5m\u00b2, shape mismatch 1.97 % (limit 0.5 %). The mesh does not represent the terminal footprint, so the result is not quantitative. Use a Manhattan (axis-aligned) marker, or try a finer mesh; a finer mesh does not always help (resource limits, unsupported shapes)."
+    "A and B lie on the same conductor island."
    ],
    "source_unchanged": true,
-   "wall_s": 0.9835434999999961
+   "wall_s": 0.9737795999999435
   },
   {
    "case": "two_piece_terminal",
@@ -650,6 +734,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 1.5000000000000002,
       "represented_area_um2": 1.5000000000000002,
+      "footprint_area_um2": 1.5000000000000002,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -684,6 +771,9 @@
       "layer_name": "Metal1",
       "intended_area_um2": 2.0000000000000004,
       "represented_area_um2": 2.0000000000000004,
+      "footprint_area_um2": 2.0000000000000004,
+      "model_merged_landings": 0,
+      "model_merged_landing_area_um2": 0.0,
       "area_deficit_relative": 0.0,
       "max_piece_symmetric_difference_relative": 0.0,
       "pieces": [
@@ -713,7 +803,7 @@
     "A and B lie on the same conductor island."
    ],
    "source_unchanged": true,
-   "wall_s": 0.3233866999999009
+   "wall_s": 0.19218480000017735
   }
  ],
  "invalid": {
@@ -739,5 +829,5 @@
    "source_unchanged": true
   }
  },
- "wall_s": 22.475429300000087
+ "wall_s": 38.254274200000054
 }

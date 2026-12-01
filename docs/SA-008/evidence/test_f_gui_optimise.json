@@ -1,0 +1,147 @@
+{
+ "schema": "peoc.sa008.test_f/1",
+ "part": "optimise",
+ "klayout": "KLayout 0.30.12",
+ "steps": [
+  {
+   "step": "optimise",
+   "ok": true,
+   "wall_s": 1222.6744809150696,
+   "result": {
+    "validated": true,
+    "proof_text": "Capacity proof (stage 1, Metal3, drain side):\nI_ref: EM infeasibility PROVEN at 30.00 mA (Metal3, drain side): capacity 23.48 mA, ratio 1.28. Every shape of the family fails Metal3 EM; the search can still minimise R or the violation.\nI_low: At 3.750 mA: capacity bound 23.48 mA not exceeded (ratio 0.16); feasibility is decided only by evaluated candidates.",
+    "classification": "OPTIMISED_LOCAL",
+    "termination": "BUDGET_EXHAUSTED",
+    "incumbent": 3.2793939186015195,
+    "history": 0,
+    "exported": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/validation/sa008/gui/PS_NG50_optimised_export.gds",
+    "export_sidecar": true,
+    "compare": [
+     {
+      "label": "baseline",
+      "R": 3.3414753371836707,
+      "em": "EM_FAIL",
+      "max_util": 2.0435311069503643
+     },
+     {
+      "label": "optimised",
+      "R": 3.279393918591343,
+      "em": "EM_FAIL",
+      "max_util": 1.919279015530016
+     }
+    ],
+    "status_text": "baseline drawn with a locked colour range; select the optimised view and press again to draw it with the SAME range (show_compare(1))",
+    "counts_text": "Proposals 13: new 0, from cache 0, rejected geometry 4, duplicates 1. Best V_DS/I so far: 3.27939 \u03a9; best EM-feasible (in scope): 3.27939 \u03a9; minimum EM violation: 0.0; current incumbent 3.27939 \u03a9",
+    "source_unchanged": true,
+    "reopen_provenance": "OK (hash verified)",
+    "reopen_validate": [
+     false,
+     "[!] UNSUPPORTED_LAYOUT: S and D pads (rectangles carrying the labels) not found. Only the PS_NG comb/header family is optimised; arbitrary geometry is not (passive / MOSFET extraction still works on it). This file has an optimisation proven"
+    ],
+    "cancel": {
+     "exit": 0,
+     "status_text": "[OK] finished: no valid candidate was evaluated (termination: CANCELLED); exit code 0; source GDS unchanged: True",
+     "termination": "CANCELLED",
+     "children_alive": false
+    },
+    "unsupported": [
+     true,
+     "[!] UNSUPPORTED_LAYOUT: no Metal3 (30/0). Only the PS_NG comb/header family is optimised; arbitrary geometry is not (passive / MOSFET extraction still works on it)."
+    ]
+   }
+  }
+ ],
+ "checks": {
+  "optimise": {
+   "validated": true,
+   "proof_text": "Capacity proof (stage 1, Metal3, drain side):\nI_ref: EM infeasibility PROVEN at 30.00 mA (Metal3, drain side): capacity 23.48 mA, ratio 1.28. Every shape of the family fails Metal3 EM; the search can still minimise R or the violation.\nI_low: At 3.750 mA: capacity bound 23.48 mA not exceeded (ratio 0.16); feasibility is decided only by evaluated candidates.",
+   "classification": "OPTIMISED_LOCAL",
+   "termination": "BUDGET_EXHAUSTED",
+   "incumbent": 3.2793939186015195,
+   "history": 0,
+   "exported": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/validation/sa008/gui/PS_NG50_optimised_export.gds",
+   "export_sidecar": true,
+   "compare": [
+    {
+     "label": "baseline",
+     "R": 3.3414753371836707,
+     "em": "EM_FAIL",
+     "max_util": 2.0435311069503643
+    },
+    {
+     "label": "optimised",
+     "R": 3.279393918591343,
+     "em": "EM_FAIL",
+     "max_util": 1.919279015530016
+    }
+   ],
+   "status_text": "baseline drawn with a locked colour range; select the optimised view and press again to draw it with the SAME range (show_compare(1))",
+   "counts_text": "Proposals 13: new 0, from cache 0, rejected geometry 4, duplicates 1. Best V_DS/I so far: 3.27939 \u03a9; best EM-feasible (in scope): 3.27939 \u03a9; minimum EM violation: 0.0; current incumbent 3.27939 \u03a9",
+   "source_unchanged": true,
+   "reopen_provenance": "OK (hash verified)",
+   "reopen_validate": [
+    false,
+    "[!] UNSUPPORTED_LAYOUT: S and D pads (rectangles carrying the labels) not found. Only the PS_NG comb/header family is optimised; arbitrary geometry is not (passive / MOSFET extraction still works on it). This file has an optimisation proven"
+   ],
+   "cancel": {
+    "exit": 0,
+    "status_text": "[OK] finished: no valid candidate was evaluated (termination: CANCELLED); exit code 0; source GDS unchanged: True",
+    "termination": "CANCELLED",
+    "children_alive": false
+   },
+   "unsupported": [
+    true,
+    "[!] UNSUPPORTED_LAYOUT: no Metal3 (30/0). Only the PS_NG comb/header family is optimised; arbitrary geometry is not (passive / MOSFET extraction still works on it)."
+   ]
+  }
+ },
+ "errors": [],
+ "screenshots": [
+  {
+   "file": "08_optimiser_validated_with_proof.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    981,
+    1170
+   ]
+  },
+  {
+   "file": "09_optimiser_finished.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    981,
+    1170
+   ]
+  },
+  {
+   "file": "10_compare_baseline_locked.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    2261,
+    1170
+   ]
+  },
+  {
+   "file": "11_optimiser_cancelled.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    981,
+    1170
+   ]
+  },
+  {
+   "file": "12_optimiser_unsupported.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    981,
+    1170
+   ]
+  }
+ ],
+ "sources_unchanged": {
+  "passive": true,
+  "nmos": true,
+  "ng50": true,
+  "ng10": true
+ }
+}

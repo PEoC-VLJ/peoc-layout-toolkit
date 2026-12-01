@@ -1,0 +1,744 @@
+{
+ "schema": "peoc.sa008.test_d/1",
+ "method": "drain-side Metal3 cut set C1 + C2 (KCL on the drain pad side; SA-007 E1)",
+ "setpoint_relative_tolerance": 1e-06,
+ "benchmarks": {
+  "PS_NG50": {
+   "gds": "Examples\\sa005_benchmarks\\PS_NG50.gds",
+   "candidates": [
+    "PS_NG50_Elow2.gds",
+    "PS_NG50_Eref2.gds",
+    "PS_NG50_R1.gds",
+    "PS_NG50_R2.gds"
+   ],
+   "stage2_I_ref_full": {
+    "method": "drain-side Metal3 cut set C1 + C2 (KCL on the drain pad side; SA-007 E1)",
+    "stage": 2,
+    "drive": "fixed_current",
+    "current_a": 0.03,
+    "setpoint_relative_tolerance": 1e-06,
+    "units": {
+     "current": "A",
+     "width": "um",
+     "limit": "A"
+    },
+    "source_gds": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa005_benchmarks\\PS_NG50.gds",
+    "source_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+    "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+    "preconditions": {
+     "T1_no_upper_metal_path": {
+      "ok": true,
+      "shapes": {
+       "Metal4": 0,
+       "Metal5": 0,
+       "TopMetal1": 0,
+       "TopMetal2": 0,
+       "TopVia1": 0,
+       "TopVia2": 0,
+       "Via3": 0,
+       "Via4": 0
+      }
+     },
+     "T2_drain_injection_metal3_only": {
+      "ok": true,
+      "marker": "9000/0",
+      "marker_shapes": 1,
+      "inside_D_pad": true,
+      "overlap_lower_conductors_um2": {
+       "Metal1": 0.0,
+       "Metal2": 0.0
+      }
+     },
+     "T3_via2_and_chord_placement": {
+      "ok": true,
+      "via2_cuts": 300,
+      "outside_stripes": 0,
+      "under_pads": 0,
+      "in_header_bands": 0,
+      "pad_adjacent_drain_stripe_ok": true,
+      "last_stripe_top_via_um": 4.88,
+      "y_c1_um": 5.325
+     },
+     "T4_topology": {
+      "ok": true,
+      "layouts": [
+       {
+        "layout": "source",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 5.325,
+        "c1_width_um": 2.74,
+        "c2_width_um": 5.0,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 129.87176
+       },
+       {
+        "layout": "maximal admissible union (stage 2)",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 5.325,
+        "c1_width_um": 4.39,
+        "c2_width_um": 9.0,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 152.31986
+       },
+       {
+        "layout": "PS_NG50_Elow2.gds",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 5.325,
+        "c1_width_um": 2.74,
+        "c2_width_um": 8.625,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 146.216885
+       },
+       {
+        "layout": "PS_NG50_Eref2.gds",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 5.325,
+        "c1_width_um": 2.74,
+        "c2_width_um": 7.425,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 140.806085
+       },
+       {
+        "layout": "PS_NG50_R1.gds",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 5.325,
+        "c1_width_um": 2.74,
+        "c2_width_um": 8.625,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 146.216885
+       },
+       {
+        "layout": "PS_NG50_R2.gds",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 5.325,
+        "c1_width_um": 2.74,
+        "c2_width_um": 8.625,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 146.216885
+       }
+      ]
+     },
+     "T5_widths_and_rule": {
+      "ok": true,
+      "w_C1_max_um": 4.389999999999999,
+      "w_C2_max_um": 9.0,
+      "w_last_drain_stripe_um": 2.7399999999999984,
+      "e_max_um": 1.6500000000000001,
+      "rule": "JMAXM3",
+      "rule_value_mA_per_um": 2.0,
+      "applies_when": "drawn width > 0.3 um",
+      "same_rule_at_min_and_max": true
+     }
+    },
+    "status": "INFEASIBLE_PROVEN",
+    "capacity_a": 0.026779999999999998,
+    "required_current_lower_bound_a": 0.029999969999999997,
+    "ratio": 1.1202378640776698,
+    "chords": {
+     "C1": "lead of the pad-adjacent drain stripe (w <= 4.39 um)",
+     "C2": "drain header at the first source column centre (h <= 9 um)"
+    },
+    "explanation": "|I_D| >= 30 mA exceeds the Metal3 capacity 26.78 mA of the two drain-side sections (JMAXM3, 2.0 mA/um): every Metal3 shape of this family (stage 2) violates the Metal3 EM limit at this current (ratio 1.12)."
+   },
+   "capacity_vs_sa007": {
+    "production_a": 0.026779999999999998,
+    "sa007_a": 0.026779999999999998,
+    "relative": 0.0
+   },
+   "operating_points": {
+    "stage1_I_ref_pos": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.023479999999999997,
+     "ratio": 1.277681856899489,
+     "reason": null
+    },
+    "stage1_I_ref_neg": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.023479999999999997,
+     "ratio": 1.277681856899489,
+     "reason": null
+    },
+    "stage1_I_low_pos": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.023479999999999997,
+     "ratio": 0.15971023211243612,
+     "reason": null
+    },
+    "stage1_I_low_neg": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.023479999999999997,
+     "ratio": 0.15971023211243612,
+     "reason": null
+    },
+    "stage2_I_ref_pos": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 1.1202378640776698,
+     "reason": null
+    },
+    "stage2_I_ref_neg": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 1.1202378640776698,
+     "reason": null
+    },
+    "stage2_I_low_pos": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.14002973300970872,
+     "reason": null
+    },
+    "stage2_I_low_neg": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.14002973300970872,
+     "reason": null
+    },
+    "stage2_exactly_at_capacity": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.9999989999999999,
+     "reason": null
+    },
+    "stage2_just_above_with_tolerance": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 1.000000001,
+     "reason": null
+    },
+    "stage2_below": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.98999901,
+     "reason": null
+    }
+   },
+   "sa007_classifications": {
+    "I_ref": "INFEASIBLE_PROVEN",
+    "I_low": "NOT_DECIDED_BY_BOUND"
+   },
+   "source_unchanged": true
+  },
+  "PS_NG200": {
+   "gds": "Examples\\sa005_benchmarks\\PS_NG200.gds",
+   "candidates": [
+    "PS_NG200_Elow2.gds",
+    "PS_NG200_Eref2.gds",
+    "PS_NG200_R1.gds",
+    "PS_NG200_R2.gds"
+   ],
+   "stage2_I_ref_full": {
+    "method": "drain-side Metal3 cut set C1 + C2 (KCL on the drain pad side; SA-007 E1)",
+    "stage": 2,
+    "drive": "fixed_current",
+    "current_a": 0.12,
+    "setpoint_relative_tolerance": 1e-06,
+    "units": {
+     "current": "A",
+     "width": "um",
+     "limit": "A"
+    },
+    "source_gds": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa005_benchmarks\\PS_NG200.gds",
+    "source_sha256": "4a202506113d9b62236938776d57750e76bb9534e88a7bab46300b3dfca70a07",
+    "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+    "preconditions": {
+     "T1_no_upper_metal_path": {
+      "ok": true,
+      "shapes": {
+       "Metal4": 0,
+       "Metal5": 0,
+       "TopMetal1": 0,
+       "TopMetal2": 0,
+       "TopVia1": 0,
+       "TopVia2": 0,
+       "Via3": 0,
+       "Via4": 0
+      }
+     },
+     "T2_drain_injection_metal3_only": {
+      "ok": true,
+      "marker": "9000/0",
+      "marker_shapes": 1,
+      "inside_D_pad": true,
+      "overlap_lower_conductors_um2": {
+       "Metal1": 0.0,
+       "Metal2": 0.0
+      }
+     },
+     "T3_via2_and_chord_placement": {
+      "ok": true,
+      "via2_cuts": 1200,
+      "outside_stripes": 0,
+      "under_pads": 0,
+      "in_header_bands": 0,
+      "pad_adjacent_drain_stripe_ok": true,
+      "last_stripe_top_via_um": 28.88,
+      "y_c1_um": 29.295
+     },
+     "T4_topology": {
+      "ok": true,
+      "layouts": [
+       {
+        "layout": "source",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 29.295,
+        "c1_width_um": 2.74,
+        "c2_width_um": 5.0,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 129.95396
+       },
+       {
+        "layout": "maximal admissible union (stage 2)",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 29.295,
+        "c1_width_um": 4.39,
+        "c2_width_um": 9.0,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 152.45156
+       },
+       {
+        "layout": "PS_NG200_Elow2.gds",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 29.295,
+        "c1_width_um": 3.54,
+        "c2_width_um": 8.66,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 148.62009999999998
+       },
+       {
+        "layout": "PS_NG200_Eref2.gds",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 29.295,
+        "c1_width_um": 4.34,
+        "c2_width_um": 7.32,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 144.74124
+       },
+       {
+        "layout": "PS_NG200_R1.gds",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 29.295,
+        "c1_width_um": 2.74,
+        "c2_width_um": 9.0,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 147.98996
+       },
+       {
+        "layout": "PS_NG200_R2.gds",
+        "ok": true,
+        "x_c_um": 26.490000000000002,
+        "y_c1_um": 29.295,
+        "c1_width_um": 3.54,
+        "c2_width_um": 8.16,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 146.3656
+       }
+      ]
+     },
+     "T5_widths_and_rule": {
+      "ok": true,
+      "w_C1_max_um": 4.389999999999999,
+      "w_C2_max_um": 9.0,
+      "w_last_drain_stripe_um": 2.7399999999999984,
+      "e_max_um": 1.6500000000000001,
+      "rule": "JMAXM3",
+      "rule_value_mA_per_um": 2.0,
+      "applies_when": "drawn width > 0.3 um",
+      "same_rule_at_min_and_max": true
+     }
+    },
+    "status": "INFEASIBLE_PROVEN",
+    "capacity_a": 0.026779999999999998,
+    "required_current_lower_bound_a": 0.11999987999999999,
+    "ratio": 4.480951456310679,
+    "chords": {
+     "C1": "lead of the pad-adjacent drain stripe (w <= 4.39 um)",
+     "C2": "drain header at the first source column centre (h <= 9 um)"
+    },
+    "explanation": "|I_D| >= 120 mA exceeds the Metal3 capacity 26.78 mA of the two drain-side sections (JMAXM3, 2.0 mA/um): every Metal3 shape of this family (stage 2) violates the Metal3 EM limit at this current (ratio 4.48)."
+   },
+   "capacity_vs_sa007": {
+    "production_a": 0.026779999999999998,
+    "sa007_a": 0.026779999999999998,
+    "relative": 0.0
+   },
+   "operating_points": {
+    "stage1_I_ref_pos": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.023479999999999997,
+     "ratio": 5.110727427597956,
+     "reason": null
+    },
+    "stage1_I_ref_neg": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.023479999999999997,
+     "ratio": 5.110727427597956,
+     "reason": null
+    },
+    "stage1_I_low_pos": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.023479999999999997,
+     "ratio": 0.6388409284497445,
+     "reason": null
+    },
+    "stage1_I_low_neg": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.023479999999999997,
+     "ratio": 0.6388409284497445,
+     "reason": null
+    },
+    "stage2_I_ref_pos": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 4.480951456310679,
+     "reason": null
+    },
+    "stage2_I_ref_neg": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 4.480951456310679,
+     "reason": null
+    },
+    "stage2_I_low_pos": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.5601189320388349,
+     "reason": null
+    },
+    "stage2_I_low_neg": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.5601189320388349,
+     "reason": null
+    },
+    "stage2_exactly_at_capacity": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.9999989999999999,
+     "reason": null
+    },
+    "stage2_just_above_with_tolerance": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 1.000000001,
+     "reason": null
+    },
+    "stage2_below": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.98999901,
+     "reason": null
+    }
+   },
+   "sa007_classifications": {
+    "I_ref": "INFEASIBLE_PROVEN",
+    "I_low": "NOT_DECIDED_BY_BOUND"
+   },
+   "source_unchanged": true
+  },
+  "PS_NG1000": {
+   "gds": "Examples\\sa005_benchmarks\\PS_NG1000.gds",
+   "candidates": [
+    "PS_NG1000_transfer_PS_NG200_Elow2.gds",
+    "PS_NG1000_transfer_PS_NG200_R2.gds"
+   ],
+   "stage2_I_ref_full": {
+    "method": "drain-side Metal3 cut set C1 + C2 (KCL on the drain pad side; SA-007 E1)",
+    "stage": 2,
+    "drive": "fixed_current",
+    "current_a": 0.6,
+    "setpoint_relative_tolerance": 1e-06,
+    "units": {
+     "current": "A",
+     "width": "um",
+     "limit": "A"
+    },
+    "source_gds": "C:\\Users\\jduro\\OneDrive - KU Leuven\\2.- Master\\1.3 PEC\\Project\\Examples\\sa005_benchmarks\\PS_NG1000.gds",
+    "source_sha256": "4dce224bc718da1bd3a37d0c6769d50e1620f20eebc88696791d53c16f473e99",
+    "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+    "preconditions": {
+     "T1_no_upper_metal_path": {
+      "ok": true,
+      "shapes": {
+       "Metal4": 0,
+       "Metal5": 0,
+       "TopMetal1": 0,
+       "TopMetal2": 0,
+       "TopVia1": 0,
+       "TopVia2": 0,
+       "Via3": 0,
+       "Via4": 0
+      }
+     },
+     "T2_drain_injection_metal3_only": {
+      "ok": true,
+      "marker": "9000/0",
+      "marker_shapes": 1,
+      "inside_D_pad": true,
+      "overlap_lower_conductors_um2": {
+       "Metal1": 0.0,
+       "Metal2": 0.0
+      }
+     },
+     "T3_via2_and_chord_placement": {
+      "ok": true,
+      "via2_cuts": 6000,
+      "outside_stripes": 0,
+      "under_pads": 0,
+      "in_header_bands": 0,
+      "pad_adjacent_drain_stripe_ok": true,
+      "last_stripe_top_via_um": 76.88,
+      "y_c1_um": 77.295
+     },
+     "T4_topology": {
+      "ok": true,
+      "layouts": [
+       {
+        "layout": "source",
+        "ok": true,
+        "x_c_um": 58.445,
+        "y_c1_um": 77.295,
+        "c1_width_um": 2.77,
+        "c2_width_um": 5.0,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 130.26008
+       },
+       {
+        "layout": "maximal admissible union (stage 2)",
+        "ok": true,
+        "x_c_um": 58.445,
+        "y_c1_um": 77.295,
+        "c1_width_um": 4.4350000000000005,
+        "c2_width_um": 9.0,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 152.97824
+       },
+       {
+        "layout": "PS_NG1000_transfer_PS_NG200_Elow2.gds",
+        "ok": true,
+        "x_c_um": 58.445,
+        "y_c1_um": 77.295,
+        "c1_width_um": 3.575,
+        "c2_width_um": 8.66,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 149.10443999999998
+       },
+       {
+        "layout": "PS_NG1000_transfer_PS_NG200_R2.gds",
+        "ok": true,
+        "x_c_um": 58.445,
+        "y_c1_um": 77.295,
+        "c1_width_um": 3.575,
+        "c2_width_um": 8.16,
+        "c2_intervals": 1,
+        "c2_single_header_chord": true,
+        "via2_in_omega": 0,
+        "via2_on_cuts": 0,
+        "omega_area_um2": 146.82744
+       }
+      ]
+     },
+     "T5_widths_and_rule": {
+      "ok": true,
+      "w_C1_max_um": 4.434999999999996,
+      "w_C2_max_um": 9.0,
+      "w_last_drain_stripe_um": 2.769999999999996,
+      "e_max_um": 1.665,
+      "rule": "JMAXM3",
+      "rule_value_mA_per_um": 2.0,
+      "applies_when": "drawn width > 0.3 um",
+      "same_rule_at_min_and_max": true
+     }
+    },
+    "status": "INFEASIBLE_PROVEN",
+    "capacity_a": 0.02686999999999999,
+    "required_current_lower_bound_a": 0.5999994,
+    "ratio": 22.32971343505769,
+    "chords": {
+     "C1": "lead of the pad-adjacent drain stripe (w <= 4.435 um)",
+     "C2": "drain header at the first source column centre (h <= 9 um)"
+    },
+    "explanation": "|I_D| >= 600 mA exceeds the Metal3 capacity 26.87 mA of the two drain-side sections (JMAXM3, 2.0 mA/um): every Metal3 shape of this family (stage 2) violates the Metal3 EM limit at this current (ratio 22.3)."
+   },
+   "capacity_vs_sa007": {
+    "production_a": 0.02686999999999999,
+    "sa007_a": 0.02686999999999999,
+    "relative": 0.0
+   },
+   "operating_points": {
+    "stage1_I_ref_pos": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.02353999999999999,
+     "ratio": 25.488504672897204,
+     "reason": null
+    },
+    "stage1_I_ref_neg": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.02353999999999999,
+     "ratio": 25.488504672897204,
+     "reason": null
+    },
+    "stage1_I_low_pos": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.02353999999999999,
+     "ratio": 3.1860630841121504,
+     "reason": null
+    },
+    "stage1_I_low_neg": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.02353999999999999,
+     "ratio": 3.1860630841121504,
+     "reason": null
+    },
+    "stage2_I_ref_pos": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.02686999999999999,
+     "ratio": 22.32971343505769,
+     "reason": null
+    },
+    "stage2_I_ref_neg": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.02686999999999999,
+     "ratio": 22.32971343505769,
+     "reason": null
+    },
+    "stage2_I_low_pos": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.02686999999999999,
+     "ratio": 2.7912141793822114,
+     "reason": null
+    },
+    "stage2_I_low_neg": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.02686999999999999,
+     "ratio": 2.7912141793822114,
+     "reason": null
+    },
+    "stage2_exactly_at_capacity": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.02686999999999999,
+     "ratio": 0.999999,
+     "reason": null
+    },
+    "stage2_just_above_with_tolerance": {
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.02686999999999999,
+     "ratio": 1.000000001,
+     "reason": null
+    },
+    "stage2_below": {
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.02686999999999999,
+     "ratio": 0.98999901,
+     "reason": null
+    }
+   },
+   "sa007_classifications": {
+    "I_ref": "INFEASIBLE_PROVEN",
+    "I_low": "INFEASIBLE_PROVEN"
+   },
+   "source_unchanged": true
+  }
+ },
+ "adversarial": {
+  "via2_outside_stripe": {
+   "status": "UNSUPPORTED",
+   "capacity_a": null,
+   "ratio": null,
+   "reason": "precondition(s) T3_via2_and_chord_placement not met on the source geometry"
+  },
+  "metal4_present": {
+   "status": "UNSUPPORTED",
+   "capacity_a": null,
+   "ratio": null,
+   "reason": "precondition(s) T1_no_upper_metal_path not met on the source geometry"
+  },
+  "drain_marker_over_metal2": {
+   "status": "UNSUPPORTED",
+   "capacity_a": null,
+   "ratio": null,
+   "reason": "precondition(s) T2_drain_injection_metal3_only not met on the source geometry"
+  },
+  "via2_in_drain_header": {
+   "status": "UNSUPPORTED",
+   "capacity_a": null,
+   "ratio": null,
+   "reason": "precondition(s) T3_via2_and_chord_placement not met on the source geometry"
+  },
+  "fixed_voltage_drive": {
+   "status": "UNSUPPORTED",
+   "capacity_a": null,
+   "ratio": null,
+   "reason": "the drain current is not prescribed (fixed-voltage drive): KCL on Omega needs a prescribed I_D"
+  },
+  "unknown_metal3_rule": {
+   "status": "UNSUPPORTED",
+   "capacity_a": null,
+   "ratio": null,
+   "reason": "precondition(s) T5_widths_and_rule not met"
+  },
+  "no_metal3_in_technology": {
+   "status": "UNSUPPORTED",
+   "capacity_a": null,
+   "ratio": null,
+   "reason": "the active technology has no Metal3 / Via2 definition"
+  }
+ },
+ "wall_s": 1.1318169999999554
+}

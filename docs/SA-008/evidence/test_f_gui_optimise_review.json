@@ -1,0 +1,119 @@
+{
+ "schema": "peoc.sa008.test_f/1",
+ "part": "optimise_review",
+ "klayout": "KLayout 0.30.12",
+ "steps": [
+  {
+   "step": "optimise_review",
+   "ok": true,
+   "wall_s": 208.34979891777039,
+   "result": {
+    "counts_text": "Proposals 13: new evaluations 8, from cache 0, rejected geometry 4, duplicates 1. Best V_DS/I so far: 3.27939 \u03a9; current incumbent 3.27939 \u03a9. Problem R: EM is reported per candidate but not constrained (no feasibility ranking).",
+    "status_progress": "finished: 8 / 8 new evaluations, 875 s; termination BUDGET_EXHAUSTED",
+    "compare_first": "Showing BASELINE: |K| with the colour range locked for both layouts, same fixed current. Press Compare again to show the optimised layout.",
+    "compare_second": "Showing OPTIMISED: |K| with the colour range locked for both layouts, same fixed current. Press Compare again to show the baseline layout.",
+    "same_locked_range": true,
+    "locked_range": [
+     0.0,
+     17.56423036767585
+    ],
+    "compare": [
+     {
+      "label": "baseline",
+      "R": 3.3414753371836707,
+      "em": "EM_FAIL",
+      "max_util": 2.0435311069503643
+     },
+     {
+      "label": "optimised",
+      "R": 3.279393918591343,
+      "em": "EM_FAIL",
+      "max_util": 1.919279015530016
+     }
+    ],
+    "cancel": {
+     "exit": 0,
+     "status_text": "[!] cancelled by the user (best incumbent kept, if any): local improvement within the budget (not a global optimum) (termination: CANCELLED); exit code 0; source GDS unchanged: True",
+     "termination": "CANCELLED",
+     "incumbent": 15.375010428585856,
+     "counts": "Proposals 5: new evaluations 3, from cache 0, rejected geometry 0, duplicates 2. Best V_DS/I so far: 15.3750 \u03a9; current incumbent 15.3750 \u03a9. Problem R: EM is reported per candidate but not constrained (no feasibility ranking)."
+    }
+   }
+  }
+ ],
+ "checks": {
+  "optimise_review": {
+   "counts_text": "Proposals 13: new evaluations 8, from cache 0, rejected geometry 4, duplicates 1. Best V_DS/I so far: 3.27939 \u03a9; current incumbent 3.27939 \u03a9. Problem R: EM is reported per candidate but not constrained (no feasibility ranking).",
+   "status_progress": "finished: 8 / 8 new evaluations, 875 s; termination BUDGET_EXHAUSTED",
+   "compare_first": "Showing BASELINE: |K| with the colour range locked for both layouts, same fixed current. Press Compare again to show the optimised layout.",
+   "compare_second": "Showing OPTIMISED: |K| with the colour range locked for both layouts, same fixed current. Press Compare again to show the baseline layout.",
+   "same_locked_range": true,
+   "locked_range": [
+    0.0,
+    17.56423036767585
+   ],
+   "compare": [
+    {
+     "label": "baseline",
+     "R": 3.3414753371836707,
+     "em": "EM_FAIL",
+     "max_util": 2.0435311069503643
+    },
+    {
+     "label": "optimised",
+     "R": 3.279393918591343,
+     "em": "EM_FAIL",
+     "max_util": 1.919279015530016
+    }
+   ],
+   "cancel": {
+    "exit": 0,
+    "status_text": "[!] cancelled by the user (best incumbent kept, if any): local improvement within the budget (not a global optimum) (termination: CANCELLED); exit code 0; source GDS unchanged: True",
+    "termination": "CANCELLED",
+    "incumbent": 15.375010428585856,
+    "counts": "Proposals 5: new evaluations 3, from cache 0, rejected geometry 0, duplicates 2. Best V_DS/I so far: 15.3750 \u03a9; current incumbent 15.3750 \u03a9. Problem R: EM is reported per candidate but not constrained (no feasibility ranking)."
+   }
+  }
+ },
+ "errors": [],
+ "screenshots": [
+  {
+   "file": "09_optimiser_finished.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    981,
+    1185
+   ]
+  },
+  {
+   "file": "10_compare_baseline_locked.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    2261,
+    1185
+   ]
+  },
+  {
+   "file": "10b_compare_optimised_locked.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    2261,
+    1185
+   ]
+  },
+  {
+   "file": "11_optimiser_cancelled.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    981,
+    1185
+   ]
+  }
+ ],
+ "sources_unchanged": {
+  "passive": true,
+  "nmos": true,
+  "ng50": true,
+  "ng10": true
+ }
+}

@@ -1,6 +1,6 @@
 {
  "schema": "peoc.sa008.test_b/1",
- "label": "after_wp1",
+ "label": "after",
  "units": {
   "current": "A",
   "length": "um"
@@ -32,7 +32,7 @@
     "estimator": "consistent_flux",
     "cut_status": "COMPLETE",
     "I_consistent_applicable": true,
-    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "reason": "complete cut: every interval ends on the conductor boundary; consistent (KCL) flux selected",
     "flags": [],
     "unresolved": false,
     "conductor_width_um": 1.9999999999979998,
@@ -50,7 +50,8 @@
       ],
       "separating": true
      }
-    ]
+    ],
+    "separating": true
    },
    {
     "name": "full_reversed",
@@ -73,7 +74,7 @@
     "estimator": "consistent_flux",
     "cut_status": "COMPLETE",
     "I_consistent_applicable": true,
-    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "reason": "complete cut: every interval ends on the conductor boundary; consistent (KCL) flux selected",
     "flags": [],
     "unresolved": false,
     "conductor_width_um": 1.9999999999979998,
@@ -91,7 +92,8 @@
       ],
       "separating": true
      }
-    ]
+    ],
+    "separating": true
    },
    {
     "name": "full_oblique",
@@ -114,7 +116,7 @@
     "estimator": "consistent_flux",
     "cut_status": "COMPLETE",
     "I_consistent_applicable": true,
-    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "reason": "complete cut: every interval ends on the conductor boundary; consistent (KCL) flux selected",
     "flags": [],
     "unresolved": false,
     "conductor_width_um": 2.4037008503069224,
@@ -132,7 +134,8 @@
       ],
       "separating": true
      }
-    ]
+    ],
+    "separating": true
    },
    {
     "name": "full_on_mesh_line",
@@ -155,7 +158,7 @@
     "estimator": "consistent_flux",
     "cut_status": "COMPLETE",
     "I_consistent_applicable": true,
-    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "reason": "complete cut: every interval ends on the conductor boundary; consistent (KCL) flux selected",
     "flags": [],
     "unresolved": false,
     "conductor_width_um": 1.9999999999979996,
@@ -173,7 +176,8 @@
       ],
       "separating": true
      }
-    ]
+    ],
+    "separating": true
    },
    {
     "name": "partial_straight",
@@ -214,7 +218,8 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    },
    {
     "name": "partial_oblique",
@@ -255,7 +260,8 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    },
    {
     "name": "partial_one_end_outside",
@@ -296,7 +302,8 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    },
    {
     "name": "through_terminal_patch",
@@ -310,16 +317,16 @@
     ],
     "exact_a": null,
     "expected_status": "UNRESOLVED",
-    "primary_a": 0.0,
+    "primary_a": null,
     "primary_rel_error": null,
     "refused": false,
     "I_line_a": 0.0,
     "I_consistent_a": 0.0,
-    "I_selected_a": 0.0,
-    "estimator": "consistent_flux",
+    "I_selected_a": null,
+    "estimator": null,
     "cut_status": "COMPLETE_UNRESOLVED",
-    "I_consistent_applicable": true,
-    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected. The cut crosses an ideal/equipotential patch: current inside the patch is not resolved (indicative only)",
+    "I_consistent_applicable": false,
+    "reason": "complete cut, but it crosses an ideal/equipotential patch (terminal, via landing or contact group): the patch nodes lie on both sides, so neither estimator is defined; no current is reported (move the ruler off the patch)",
     "flags": [
      "IDEAL_PATCH"
     ],
@@ -339,7 +346,8 @@
       ],
       "separating": true
      }
-    ]
+    ],
+    "separating": true
    }
   ],
   "invalid": {
@@ -373,7 +381,7 @@
     "estimator": "consistent_flux",
     "cut_status": "COMPLETE",
     "I_consistent_applicable": true,
-    "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+    "reason": "complete cut: every interval ends on the conductor boundary; consistent (KCL) flux selected",
     "flags": [],
     "unresolved": false,
     "conductor_width_um": 3.0000000000000004,
@@ -403,22 +411,23 @@
       ],
       "separating": true
      }
-    ]
+    ],
+    "separating": true
    },
    {
     "name": "outer_to_hole",
     "exact_a": 0.0005,
-    "expected_status": "NOT_SEPARATING",
-    "primary_a": 0.0004999275906760947,
-    "primary_rel_error": 0.00014481864781066417,
+    "expected_status": "COMPLETE (not separating)",
+    "primary_a": 0.0005000000000065533,
+    "primary_rel_error": 1.3106486382308269e-11,
     "refused": false,
     "I_line_a": 0.0004999275906760947,
     "I_consistent_a": 0.0005000000000065533,
-    "I_selected_a": 0.0004999275906760947,
-    "estimator": "line_integral",
-    "cut_status": "NOT_SEPARATING",
-    "I_consistent_applicable": false,
-    "reason": "the ends lie on the boundary but the cut does not separate the conductor (e.g. outer edge to a hole): finite-segment line integral of the raw element K selected (mesh dependent; refine to check); the consistent flux is NOT applicable to this cut",
+    "I_selected_a": 0.0005000000000065533,
+    "estimator": "consistent_flux",
+    "cut_status": "COMPLETE",
+    "I_consistent_applicable": true,
+    "reason": "complete cut: every interval ends on the conductor boundary; consistent (KCL) flux selected. The cut does not separate the conductor (a hole or loop lets current bypass it): this is the current through this cross-section, not the total terminal current",
     "flags": [],
     "unresolved": false,
     "conductor_width_um": 1.5000000000000002,
@@ -436,7 +445,8 @@
       ],
       "separating": false
      }
-    ]
+    ],
+    "separating": false
    },
    {
     "name": "partial_in_lower_arm",
@@ -469,7 +479,8 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    }
   ],
   "note": "outer_to_hole reference I/2 by the mirror symmetry about y = 2"
@@ -484,11 +495,11 @@
    "refused": false,
    "I_line_a": 0.0,
    "I_consistent_a": 0.0,
-   "I_selected_a": 0.0,
-   "estimator": "consistent_flux",
+   "I_selected_a": null,
+   "estimator": null,
    "cut_status": "COMPLETE_UNRESOLVED",
-   "I_consistent_applicable": true,
-   "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected. The cut crosses an ideal/equipotential patch: current inside the patch is not resolved (indicative only)",
+   "I_consistent_applicable": false,
+   "reason": "complete cut, but it crosses an ideal/equipotential patch (terminal, via landing or contact group): the patch nodes lie on both sides, so neither estimator is defined; no current is reported (move the ruler off the patch)",
    "flags": [
     "IDEAL_PATCH"
    ],
@@ -508,7 +519,8 @@
      ],
      "separating": true
     }
-   ]
+   ],
+   "separating": true
   },
   "clean_full": {
    "refused": false,
@@ -518,7 +530,7 @@
    "estimator": "consistent_flux",
    "cut_status": "COMPLETE",
    "I_consistent_applicable": true,
-   "reason": "complete cut: every interval ends on the conductor boundary and the cut separates the conductor; consistent (KCL) flux selected",
+   "reason": "complete cut: every interval ends on the conductor boundary; consistent (KCL) flux selected",
    "flags": [],
    "unresolved": false,
    "conductor_width_um": 1.9999999999979998,
@@ -536,7 +548,8 @@
      ],
      "separating": true
     }
-   ]
+   ],
+   "separating": true
   }
  },
  "P3": {
@@ -574,7 +587,8 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    },
    {
     "h_um": 0.1,
@@ -607,7 +621,8 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    },
    {
     "h_um": 0.05,
@@ -640,7 +655,8 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    }
   ]
  },
@@ -657,15 +673,15 @@
    {
     "h_um": 0.4,
     "extraction_status": "OK",
-    "primary_fraction": 0.3399718258171312,
-    "primary_rel_error": 0.03531208296693655,
-    "line_rel_error": 0.03531208296693655,
-    "consistent_rel_error": 0.001708327295960084,
-    "wall_s": 0.32272549999993316,
+    "primary_fraction": 0.34010757891942006,
+    "primary_rel_error": 0.03492687640706044,
+    "line_rel_error": 0.03492687640706044,
+    "consistent_rel_error": 0.0012636726004590039,
+    "wall_s": 2.4593525000000227,
     "refused": false,
-    "I_line_a": 0.0003399718258171312,
-    "I_consistent_a": 0.0003518143398240555,
-    "I_selected_a": 0.0003399718258171312,
+    "I_line_a": 0.0003401075789194201,
+    "I_consistent_a": 0.0003519710434232387,
+    "I_selected_a": 0.0003401075789194201,
     "estimator": "line_integral",
     "cut_status": "PARTIAL",
     "I_consistent_applicable": false,
@@ -687,20 +703,21 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    },
    {
     "h_um": 0.2,
     "extraction_status": "OK",
-    "primary_fraction": 0.35208892279504744,
-    "primary_rel_error": 0.000929183689861733,
-    "line_rel_error": 0.000929183689861733,
-    "consistent_rel_error": 0.01109048612694838,
-    "wall_s": 2.1846894999998767,
+    "primary_fraction": 0.3521899811897357,
+    "primary_rel_error": 0.0006424251855762313,
+    "line_rel_error": 0.0006424251855762313,
+    "consistent_rel_error": 0.011401134518044734,
+    "wall_s": 8.683766699999978,
     "refused": false,
-    "I_line_a": 0.00035208892279504743,
-    "I_consistent_a": 0.00035632485134892396,
-    "I_selected_a": 0.00035208892279504743,
+    "I_line_a": 0.00035218998118973573,
+    "I_consistent_a": 0.00035643432893109686,
+    "I_selected_a": 0.00035218998118973573,
     "estimator": "line_integral",
     "cut_status": "PARTIAL",
     "I_consistent_applicable": false,
@@ -722,20 +739,21 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    },
    {
     "h_um": 0.1,
     "extraction_status": "OK",
-    "primary_fraction": 0.35206122821868396,
-    "primary_rel_error": 0.0010077685052974946,
-    "line_rel_error": 0.0010077685052974946,
-    "consistent_rel_error": 0.02339332584975291,
-    "wall_s": 9.797178499999973,
+    "primary_fraction": 0.3520828643981264,
+    "primary_rel_error": 0.0009463747094183031,
+    "line_rel_error": 0.0009463747094183031,
+    "consistent_rel_error": 0.023454723060948448,
+    "wall_s": 31.08400709999978,
     "refused": false,
-    "I_line_a": 0.000352061228218684,
-    "I_consistent_a": 0.0003606605736166613,
-    "I_selected_a": 0.000352061228218684,
+    "I_line_a": 0.0003520828643981264,
+    "I_consistent_a": 0.00036068221099971713,
+    "I_selected_a": 0.0003520828643981264,
     "estimator": "line_integral",
     "cut_status": "PARTIAL",
     "I_consistent_applicable": false,
@@ -757,10 +775,11 @@
       ],
       "separating": null
      }
-    ]
+    ],
+    "separating": false
    }
   ],
   "note": "SA-008: the annulus terminals fail the footprint gate, so the field is a labelled diagnostic-only solution"
  },
- "wall_s": 13.621825400000034
+ "wall_s": 44.07293870000012
 }

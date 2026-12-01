@@ -246,11 +246,18 @@ class OptimiserPanel(pya.QWidget):
         else:
             txt += 'Problem R: EM is reported per candidate but not constrained (no feasibility ranking).'
         self.counts.setText(txt)
-        lines = ['seq  status                f [ohm]        feasible  violation   accepted']
+        if kind == 'E':
+            lines = ['seq  status                f [ohm]        EM-feasible  violation   accepted']
+        else:
+            lines = ['seq  status                f [ohm]        valid     (Problem R: EM not constrained)']
         for h in rec.get('history') or []:
             s = h.get('score') or {}
-            lines.append(f"{h['seq']:>3}  {str(h.get('status')):<20}  {str(s.get('f'))[:13]:<13}  {str(s.get('feasible')):<8}  "
-                         f"{str(s.get('violation'))[:9]:<9}  {'*' if h.get('accepted') else ''}")
+            if kind == 'E':
+                lines.append(f"{h['seq']:>3}  {str(h.get('status')):<20}  {str(s.get('f'))[:13]:<13}  {str(s.get('feasible')):<11}  "
+                             f"{str(s.get('violation'))[:9]:<9}  {'*' if h.get('accepted') else ''}")
+            else:
+                lines.append(f"{h['seq']:>3}  {str(h.get('status')):<20}  {str(s.get('f'))[:13]:<13}  {str(s.get('valid')):<8}"
+                             f"  {'*' if h.get('accepted') else ''}")
         self.history.setPlainText('\n'.join(lines))
         self.draw_history([h['score']['f'] for h in hist])
 

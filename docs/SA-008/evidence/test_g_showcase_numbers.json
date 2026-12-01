@@ -1,0 +1,39 @@
+{
+ "schema": "peoc.sa008.test_g/1",
+ "source": "docs\\SA-007\\evidence\\tables.md",
+ "frozen": "SA-006 records with SA-007 errata; not regenerated",
+ "ng200": {
+  "elow2_vs_uniform_pct_at_120mA": -5.350415759119986,
+  "elow2_vs_manual_taper_pct_at_120mA": -0.4636957723550883,
+  "mesh_um": 0.075,
+  "em_15mA": {
+   "uniform": "EM_FAIL (1.078)",
+   "taper": "EM_PASS_IN_DECLARED_SCOPE (0.969)",
+   "elow2": "EM_PASS_IN_DECLARED_SCOPE (0.769)"
+  },
+  "em_120mA": "EM_FAIL (6.156)",
+  "capacity_proof": "INFEASIBLE_PROVEN at 120 mA (26.78 mA capacity)"
+ },
+ "ng50": {
+  "automated_r1_vs_manual_taper_pct_at_30mA": 0.051263519190269946,
+  "verdict": "automated result WORSE than the manual taper (negative result, reported)"
+ },
+ "ng1000": {
+  "transfer_elow2_vs_uniform_pct_at_600mA": -14.612607958370539,
+  "transfer_r2_vs_uniform_pct_at_600mA": -13.763395671359536,
+  "mesh_um": 0.15,
+  "refined": false,
+  "em": "EM_FAIL at 600 and 75 mA; INFEASIBLE_PROVEN (26.87 mA capacity)"
+ },
+ "directive_values": {
+  "ng200_vs_uniform": -5.35,
+  "ng200_vs_manual": -0.464,
+  "ng1000_transfer": -14.6
+ },
+ "checks": {
+  "ng200_vs_uniform": true,
+  "ng200_vs_manual": true,
+  "ng1000_transfer": true,
+  "ng50_negative": true
+ }
+}

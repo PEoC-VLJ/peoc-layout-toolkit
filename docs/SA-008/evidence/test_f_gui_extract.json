@@ -1,0 +1,98 @@
+{
+ "schema": "peoc.sa008.test_f/1",
+ "part": "extract",
+ "klayout": "KLayout 0.30.12",
+ "steps": [
+  {
+   "step": "passive",
+   "ok": true,
+   "wall_s": 42.749653816223145,
+   "result": {
+    "R_copy_ohm": 8.171074335595675,
+    "R_modified_ohm": 8.116463608844374,
+    "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "headline_modified": "Passive resistance  R = 8.116 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "footprint": "CONFORMING"
+   }
+  },
+  {
+   "step": "mosfet",
+   "ok": true,
+   "wall_s": 18.719085216522217,
+   "result": {
+    "invalid": {
+     "headline": "[!] INPUT: gate marker layer 9999/0 has no shapes in cell NMOS_NG1_W5_L013: draw a box on 9999/0 over the terminal metal (Edit > Box), or enter the right marker layer",
+     "extraction_cleared": true
+    },
+    "R_DS_on_ohm": 141.53729414174032,
+    "status": "OK",
+    "headline": "MOSFET  R_DS(on) = 141.5 \u03a9  at V_DS 100.0 mV, V_GS 1.2 V, I_D 706.5 \u00b5A (fixed voltage; static V_DS/I_D, not differential)",
+    "kcl": 1.862948760404651e-09,
+    "power_balance": 1.298226632553127e-12,
+    "footprint": "CONFORMING"
+   }
+  }
+ ],
+ "checks": {
+  "passive": {
+   "R_copy_ohm": 8.171074335595675,
+   "R_modified_ohm": 8.116463608844374,
+   "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+   "headline_modified": "Passive resistance  R = 8.116 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+   "footprint": "CONFORMING"
+  },
+  "mosfet": {
+   "invalid": {
+    "headline": "[!] INPUT: gate marker layer 9999/0 has no shapes in cell NMOS_NG1_W5_L013: draw a box on 9999/0 over the terminal metal (Edit > Box), or enter the right marker layer",
+    "extraction_cleared": true
+   },
+   "R_DS_on_ohm": 141.53729414174032,
+   "status": "OK",
+   "headline": "MOSFET  R_DS(on) = 141.5 \u03a9  at V_DS 100.0 mV, V_GS 1.2 V, I_D 706.5 \u00b5A (fixed voltage; static V_DS/I_D, not differential)",
+   "kcl": 1.862948760404651e-09,
+   "power_balance": 1.298226632553127e-12,
+   "footprint": "CONFORMING"
+  }
+ },
+ "errors": [],
+ "screenshots": [
+  {
+   "file": "01_passive_extraction.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    2261,
+    1105
+   ]
+  },
+  {
+   "file": "02_passive_modified_copy.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    981,
+    1105
+   ]
+  },
+  {
+   "file": "03_mosfet_invalid_gate_marker.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    981,
+    1105
+   ]
+  },
+  {
+   "file": "04_mosfet_result.png",
+   "device_pixel_ratio": 2.0,
+   "size": [
+    981,
+    1105
+   ]
+  }
+ ],
+ "sources_unchanged": {
+  "passive": true,
+  "nmos": true,
+  "ng50": true,
+  "ng10": true
+ }
+}
