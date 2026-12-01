@@ -179,3 +179,45 @@ equipotential: 0.6-0.9 % excess per group at h 0.15.
 - Same-mesh agreement with SA-007 (NG1 141.54 Ohm at 1e-6) is therefore checked by re-running the pre-SA-008 code
   (revision b42bd2e). The post-fix change is reported as an intentional correction with its magnitude.
 - Not a relaxed criterion: the post-fix value is not required to equal SA-007; its deviation is reported.
+
+## Addendum A2 (committed before the after-fix evidence runs)
+
+Two findings from the focused regression run of the development code (156 passed, 2 failed; log
+`validation/sa008/pytest_wp12.log`).
+
+**A2.1: completeness rule of a cut (WP1).**
+- **Finding.** The declared rule required every interval to be a non-bridge of the ring graph, so that the cut separates
+  the conductor. The accepted SA-006 test `test_parallel_branches_are_not_one_width` failed with that rule. A cut across
+  one branch of a conductor loop is a valid single-line EM cross-section, but under the rule it became UNKNOWN.
+- **Derivation.** The consistent flux, sum over straddling elements e and left nodes i of (G_e v)_i, reduces (zero row
+  sums; the antisymmetric left-left pairs cancel) to the sum of edge currents between the left and right nodes of the
+  straddling elements. That is the discrete flux across the dual path of the cut.
+  - It is exact whenever every interval ends on the conductor boundary, outer ring or hole.
+  - Separation is not needed.
+  - The partial-cut error arises only at ends inside the metal.
+- **Evidence.** The development run of H1 (outer edge to hole) gave I_consistent = I/2 to 1.3e-11 (mirror symmetry
+  reference); `test_b_cross_section_before.json` shows the same.
+- **Corrected rule.**
+  - COMPLETE = every interval ends on the boundary, plus the coverage check.
+  - `separating` is reported. A non-separating complete cut carries a reason stating that current can bypass it.
+  - The status NOT_SEPARATING is removed.
+- **Unchanged.** Tolerances, the partial-cut rule, EM single-interval requirement and the unresolved-patch rules.
+
+**A2.2: F-C2 root cause (WP2).**
+- **Finding.** `test_e_tapered_smooth_conductor` (SA-004): box markers on a tapered conductor give slanted footprints,
+  which failed the gate (1.29 % / 3.45 % deficit).
+- **Root cause.** `physical_network.patch_nodes` selected terminal nodes with an exact point-in-polygon test. Mesh nodes
+  sampled on a slanted footprint edge (rounded to 12 decimals) can lie about 1e-13 um outside the edge and were dropped
+  from the equipotential. This is the source of every non-Manhattan deficit, including SA-007 P2.
+- **Correction.** Closed membership with a 1e-9 um tolerance (`geometry.conforming._closed_member`). This is not a new
+  mesher.
+- **Development result.** Every footprint case of `fc2_footprint.py` now conforms (worst 1.3e-6): annulus, octagon,
+  rotated square, rectangles, tiny square. The annulus R converges from below toward the analytic value: 0.024021 /
+  0.024198 / 0.024250 Ohm at h 0.4/0.2/0.1, analytic 0.024270 Ohm. Before the fix it was above the polygon bounds
+  (SA-007 F-C2).
+- **Consequences.**
+  - The 0.5 % gate stays as the safety net.
+  - The declared expectation "P2 refused at every level" no longer applies. A2.2 removes the cause instead of only
+    refusing, and the refusal path is still tested (synthetic fixtures in `tests/test_sa008_footprint.py`).
+  - The F-C1 P2 check now uses a release-valid field rather than a diagnostic-only one.
+  - Results change only for non-Manhattan terminal footprints; Manhattan footprints already had exact membership.
