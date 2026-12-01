@@ -12,6 +12,7 @@ These are corrections to SA-008 documents raised in the Scientific Assessor's ac
 | E3 | `RELEASE_NOTES.md`, F-C1 bullets | "Every interval ends on the conductor boundary **and the cut separates the conductor**"; "PARTIAL **or NOT_SEPARATING** cut" | Corrected to the accepted rule (addendum A2, implemented code). COMPLETE: every interval ends on the conductor boundary and coverage equals the chord; separation is not required and is reported as `separating`. PARTIAL: a ruler end inside the metal. The status NOT_SEPARATING does not exist. F-C2 root-cause and contraction-group text completed. | none: documentation only |
 | E4 | `USER_GUIDE.md` s.0 | `powershell ... -File tools\sa008resh_launch.ps1` (a form-feed character had replaced `\f`) | `powershell -ExecutionPolicy Bypass -File tools\sa008\fresh_launch.ps1 -Interactive` | none |
 | E5 | `DEMO_GUIDE.md` | references checked one by one (`evidence/demo_reference_check.json`) | Corrected references are listed in that record. | none |
+| E6 | commit `fa4ce51` (final-delivery work, after the tag) | 11 raw screenshots in that commit were corrupted by a line-ending helper that treated PNG files as text | The helper now skips binary files (`tools/sa008/fix_eol.py`); the screenshots were regenerated from the real GUI in the next commit and verified (PNG signature and IEND chunk). The tagged `sa008-implementation` screenshots were never affected. | none |
 
 Revision distinctions are unchanged:
 - `sa008-implementation` = accepted SA-008 implementation (`38763aa`);
