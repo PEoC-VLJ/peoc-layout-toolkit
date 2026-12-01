@@ -52,7 +52,7 @@ AMBIGUOUS_LAYER.
 **Terminal shape.** Each terminal's meshed equipotential patch is compared with the drawn footprint.
 - **Refusal.** If they differ by more than 0.5 % (symmetric difference), or the pieces are not represented one-to-one, the
   result is `FOOTPRINT_MISMATCH` / `FOOTPRINT_TOPOLOGY`, with no number. The details show the drawn and meshed areas.
-- **Prevention.** Use one axis-aligned box per terminal and do not draw pieces closer than the mesh can resolve. A finer mesh
+- **Prevention.** Prefer one axis-aligned box per terminal (slanted and multi-piece footprints are supported and checked). A finer mesh
   does not always help.
 
 ## 2. Passive probe-to-probe resistance

@@ -17,7 +17,7 @@ rel = lambda p: str(p.relative_to(ROOT)).replace('\\', '/')
 def main():
     files = ['docs/SA-008/REPORT.md', 'docs/SA-008/USER_GUIDE.md', 'docs/SA-008/DEMO_GUIDE.md', 'docs/SA-008/RELEASE_NOTES.md',
              'docs/directives/SA-008.md', 'docs/ai/STATUS.md', 'docs/ai/PITFALLS.md', 'Examples/README.md', 'README.md',
-             'resources/PEoC_Probe_Resistance.lym', 'Examples/library/demo/split_marker_terminal.gds',
+             'resources/PEoC_Probe_Resistance.lym',
              'klayout_power_switch_extractor/resistance/footprint_conformity.py', 'klayout_power_switch_extractor/resistance/presentation.py',
              'klayout_power_switch_extractor/optimisation/capacity_proof.py']
     files += sorted(rel(p) for p in (ROOT / 'docs/SA-008/evidence').iterdir() if p.is_file() and p.stat().st_size < 3_000_000)

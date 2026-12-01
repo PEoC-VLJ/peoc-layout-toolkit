@@ -61,12 +61,13 @@ def _encode(a, b, n):
 MERGE_TOL_UM = 1e-9
 
 
-def triangulate(outer, holes, step, interior=True, refinement_regions=(), budget=None, info=None, groups=None):
+def triangulate(outer, holes, step, interior=True, refinement_regions=(), budget=None, info=None):
     """Conforming triangulation (see module docstring). If boundary recovery fails because two seeds
     are closer than the coordinate key resolution (e.g. a lattice point and a footprint sample
     1e-12 um apart that round to different 12-decimal keys), the domain is meshed again with seeds
     closer than MERGE_TOL_UM merged into one node (boundary vertices are never moved). The retry is
     recorded in `info` (fallback); domains that mesh without it are unchanged (Test B)."""
+    groups = (info or {}).get('refinement_groups')            # SA-008: contraction group per refinement region (optional)
     try:
         out = _triangulate(outer, holes, step, interior, refinement_regions, budget, None, groups=groups)
         if info is not None:

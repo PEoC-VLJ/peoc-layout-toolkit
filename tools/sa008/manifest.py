@@ -41,8 +41,8 @@ def main():
     rt = subprocess.run(['python', 'tools/runtime/verify_psp_runtime.py'], cwd=ROOT, capture_output=True, text=True)
     out = dict(schema='peoc.sa008.manifest/1', head=git('rev-parse', 'HEAD'), branch=git('branch', '--show-current'), start='b42bd2e',
                tags=tags, changed_since_start_in_frozen_or_example_paths=[c for c in changed.splitlines() if c],
-               note_changes='Examples/README.md (catalogue labels + exercises, explicitly revised) and the NEW file '
-                            'Examples/library/demo/split_marker_terminal.gds are intended; no original layout or frozen record changed',
+               note_changes='Examples/README.md (catalogue labels + exercises) is an explicitly revised document; no layout or '
+                            'frozen record changed (a demo fixture added during SA-008 was removed again, addendum A3)',
                python=platform.python_version(), platform=platform.platform(), runtime_verify_returncode=rt.returncode,
                runtime_tail=rt.stdout.strip().splitlines()[-3:], evidence=files,
                source_layouts={str(p.relative_to(ROOT)).replace('\\', '/'): sha(p) for p in sorted((ROOT / 'Examples').rglob('*.gds'))},

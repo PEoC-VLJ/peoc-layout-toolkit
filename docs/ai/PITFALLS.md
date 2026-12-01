@@ -64,7 +64,7 @@
 - cross_section: COMPLETE = every interval ends on the conductor boundary (separation not needed: consistent flux = edge-current sum across the dual path); `separating` False only means a bypass exists. EM additionally needs exactly ONE interval (width rule per line).
 - Terminal/landing patch nodes need CLOSED membership (tolerance 1e-9 um): exact point-in-polygon dropped nodes on slanted footprint edges (root cause of F-C2).
 - Delaunay can make a triangle whose 3 vertices lie on a patch contour but which lies outside the patch (re-entrant corners, thin channels): it is contracted into the equipotential. conforming inserts its centroid; only for vertices in ONE merged patch polygon (otherwise extra refinement changes accepted results, 1.45e-5 on drain_bus_probes).
-- Multi-piece terminals whose pieces are closer than the mesh resolves are bridged (same node): footprint gate -> FOOTPRINT_TOPOLOGY.
+- Patches of ONE contraction group (an electrode's pieces, e.g. the contacts of a k=1 finger group) must be refined between each other: the network passes refinement_groups to the mesher (A3); without it the gaps were bridged (3 regression failures).
 - Via landings overlapping a contact group are contracted into its node: include them as model-merged landings in the intended patch.
 - Python patch scripts on Windows: write with the file's original line endings (tools/sa008/fix_eol.py); never heredoc multi-line Python with nested quotes.
 - KLayout: plain show-in-menu macros in <home>/pymacros were not listed in the menu in our tests; the release macro registers its Tools action itself (autorun). `-rm` start-up scripts run BEFORE user autorun macros. Quit test instances with a deferred close, not app.exit inside a timer callback (heap crash).

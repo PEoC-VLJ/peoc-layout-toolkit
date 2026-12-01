@@ -103,7 +103,7 @@ round-off only.
 | E2 | E1 at h 0.2 and 0.05 µm | total R changes little; raw peak \|K\| changes much more | converged R does not mean converged local peaks |
 | E3 | E1 on a copy with Metal2 sized +0.1 µm per side | R = 8.116 Ω | where the resistance sits; source never modified |
 | E4 | E1 with I_A = 1 mA; Field analysis, ruler across the 0.16 µm Metal1 lead (both ends outside), then a ruler ending mid-width | complete: 1.000 mA, consistent flux, EM utilisation 2.78 (FAIL at this demo current); partial: 0.500 mA, line integral, no EM check | complete vs partial cross-sections |
-| E5 | `library/demo/split_marker_terminal.gds`, passive, h 0.2 µm; then merge the two A boxes into one and extract again | first FOOTPRINT_TOPOLOGY (no number), then a normal result | why the tool refuses unrepresentable terminals |
+| E5 | E1, read the line *Terminal footprints* in the details; then draw probe A as a 45-degree rotated square on a copy and extract | both conforming (worst mismatch about 0 %, limit 0.5 %); R changes with the terminal shape | the terminal patch is checked against the drawn footprint before every solve |
 | E6 | `sa003_nmos/NMOS_NG1_W5_L013.gds`, MOSFET, V_DS 0.1 V, V_GS 1.2 V, h 0.15 µm, mos_tt, 27 °C | R_DS(on) = 141.5 Ω, I_D = 706.5 µA; devices dominate the loss split | metal vs device share of R_DS(on) |
 | E7 | E6 at V_GS 0.8 V and at V_DS 0.05 V | R_DS(on) rises at lower V_GS; changes with V_DS (nonlinear) | R_DS(on) is a bias-dependent static ratio, never rescaled |
 | E8 | `sa005_benchmarks/PS_NG50.gds`, Metal3 optimisation, Validate; switch stage 1/2 and the currents | 30 mA: infeasibility proven (capacity 23.48 mA stage 1, 26.78 mA stage 2); 3.75 mA: not decided | a necessary-condition proof vs sampled EM results |

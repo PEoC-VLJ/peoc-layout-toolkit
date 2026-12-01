@@ -87,8 +87,13 @@ to check").
 (TOPOLOGY) and the excess component. They also cover the refusal path end to end: no `resistance`, no field, and
 diagnostic-only values labelled NOT VALID.
 
-**Real geometry still refused.** A terminal drawn as two boxes 1 nm apart (`Examples/library/demo/split_marker_terminal.gds`):
-the mesh bridges the gap. It is refused as FOOTPRINT_TOPOLOGY in the GUI and in tests.
+**Multi-piece terminals (addendum A3).** During development, a terminal drawn as two boxes 1 nm apart was bridged by the mesh
+and refused (FOOTPRINT_TOPOLOGY). The first full regression then exposed the same mechanism in MOSFET finger groups with
+several contacts (k = 1): 3 failures. The mesh now refines between all patches of one contraction group (A3). After that, the
+split boxes, a 1 nm sliver, a 1 nm dot and a 1 nm pinhole all conform; a needle notch is refused by the mesher
+(GEOMETRY_OR_SOLVER_ERROR).
+- No constructed geometry now triggers the gate. It remains a tested safety net: synthetic shifted/missing/excess fixtures,
+  and an end-to-end forced failure.
 
 **MOSFET (addendum A1).**
 - The gate first refused every MOSFET preparation: finger contact groups at 41-134 %.
@@ -166,7 +171,7 @@ examples.
   - Partial ruler: 500.0 µA line integral, no EM.
   - Region average.
   - Native 2.5D rendered (OpenGL available).
-  - FOOTPRINT_TOPOLOGY refusal with no number.
+  - Footprint conformity line of a two-piece terminal (conforming, 0 %).
 - **Optimiser.**
   - Validation shows the proof.
   - Live 8-evaluation run (875 s, separate process; the GUI stayed responsive).
@@ -190,7 +195,7 @@ examples.
 **Small corrections.**
 - Layer names replace GDS numbers in the loss split.
 - Milestone codes were removed from labels.
-- Split-marker demo fixture added.
+- A split-marker demo fixture was added and later removed (A3: it now conforms).
 
 **Fresh launch (Test H).**
 - Started KLayout with `KLAYOUT_HOME` = a new empty folder.
@@ -239,7 +244,7 @@ examples.
 
 **Numerical.**
 - **Partial cuts.** The line integral is mesh-dependent (3.5 % at h 0.4 on the annulus).
-- **Patch geometry.** Multi-piece terminals whose pieces are closer than the mesh can resolve are refused, not repaired.
+- **Patch geometry.** Unresolvable footprints (e.g. needle notches) are refused by the mesher or the gate, not repaired.
 - **Gate threshold.** The 0.5 % gate is a geometric safeguard, not an error bound on R.
 
 **Interface.**
@@ -266,7 +271,7 @@ examples.
 
 **Other.**
 - The F-C1 P2 check used release-valid fields rather than diagnostic-only ones.
-- A demo fixture was added to `Examples/library/demo/`. No existing example was changed.
+- No example layout was added or changed (the demo fixture added during SA-008 was removed after A3).
 - `Examples/README.md` was revised explicitly (labels, exercises).
 
 ## 9. Release recommendation

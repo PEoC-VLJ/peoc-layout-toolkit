@@ -331,9 +331,8 @@ class MeshGenerator2D:
                 for piece in intersections(hull,voids,domain):
                     pieces.append(piece); plabels.append(labels[k] if labels else None)
             refinement_regions=tuple(pieces); refinement_groups=tuple(plabels) if labels else None
-        tinfo={}
-        nodes,triangles,area=triangulate(outer,all_holes,step,interior_refinement,refinement_regions,budget=budget,info=tinfo,
-                                         groups=refinement_groups if refinement_regions else None)
+        tinfo={'refinement_groups':refinement_groups if refinement_regions else None}   # input via info: signature unchanged
+        nodes,triangles,area=triangulate(outer,all_holes,step,interior_refinement,refinement_regions,budget=budget,info=tinfo)
         meta=dict(provenance or {})
         if tinfo.get('fallback'):meta['mesh_fallback']=tinfo['fallback']
         meta.update(mesh_size_um=step,area_um2=area,contours_verified=True,units="um",

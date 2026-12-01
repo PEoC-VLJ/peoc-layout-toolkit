@@ -1,66 +1,64 @@
 {
  "schema": "peoc.sa008.test_i/1",
- "revision": "d967229fb6737c365b105a62179a1209b36532c4",
+ "revision": "4b00ca95cba2149fe5ebb5258a69a13acb3b7b5c",
  "command": "python -m pytest tests Testing -q -p no:cacheprovider --junitxml=docs/SA-008/evidence/test_i_full_junit.xml",
  "collected": 500,
- "passed": 497,
- "failed": 3,
+ "passed": 499,
+ "failed": 1,
  "error": 0,
  "skipped": 0,
- "wall_s": 2553.0,
+ "wall_s": 2578.0,
  "failed_tests": [
-  "tests.test_sa003_layout::test_realistic_layout_on_resistance",
-  "tests.test_sa004_mos::test_k1_marks_equipotential_region",
-  "tests.test_sa004_mos::test_beol_tc1_temperature_model"
+  "tests.test_sa005_mesher::test_b_network_operator_identical_and_analytic"
  ],
  "skipped_tests": [],
  "sa008_tests": 32,
  "slowest": [
   {
-   "seconds": 422.561,
+   "seconds": 420.897,
    "test": "tests.test_windows_delivery::test_powershell_install_upgrade_uninstall_integrity_and_rollback"
   },
   {
-   "seconds": 303.272,
+   "seconds": 303.399,
    "test": "tests.test_sa003_layout::test_K_convergence_failure_in_workflow"
   },
   {
-   "seconds": 300.05,
+   "seconds": 300.067,
    "test": "tests.test_sa004_mos::test_failed_operating_point_has_no_field"
   },
   {
-   "seconds": 204.242,
+   "seconds": 187.13,
    "test": "tests.test_cache_aware_release::test_install_before_and_after_normal_pytest_cache_generation"
   },
   {
-   "seconds": 148.863,
+   "seconds": 155.102,
    "test": "tests.test_cache_aware_release::test_powershell_cached_release_and_python_policy_parity"
   },
   {
-   "seconds": 118.631,
+   "seconds": 126.834,
    "test": "tests.test_reproducible_delivery::test_deterministic_build_complete_manifest_and_no_legacy_sources"
   },
   {
-   "seconds": 73.224,
+   "seconds": 73.717,
    "test": "tests.test_sa006_mos::test_sa005_taper_metal3_coverage_restored"
   },
   {
-   "seconds": 67.129,
+   "seconds": 67.416,
    "test": "tests.test_sa006_mos::test_candidate_resolved_with_actual_psp_and_conservation"
   },
   {
-   "seconds": 55.677,
+   "seconds": 56.579,
    "test": "tests.test_sa006_mos::test_unreachable_current_and_resource_limit_and_cancellation"
   },
   {
-   "seconds": 42.669,
+   "seconds": 44.39,
    "test": "Testing.unit.test_installer::test_build_dist_packaging"
   }
  ],
  "log_tail": [
-  "FAILED tests/test_sa004_mos.py::test_beol_tc1_temperature_model - AssertionEr...",
-  "3 failed, 497 passed, 8 warnings, 8 subtests passed in 2552.02s (0:42:32)",
-  "WALL 2553"
+  "FAILED tests/test_sa005_mesher.py::test_b_network_operator_identical_and_analytic",
+  "1 failed, 499 passed, 8 warnings, 8 subtests passed in 2576.29s (0:42:56)",
+  "WALL 2578"
  ],
  "baseline_expected": "459 (SA-006) + 9 (SA-007) = 468 before SA-008 tests"
 }
