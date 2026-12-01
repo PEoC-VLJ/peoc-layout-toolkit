@@ -64,6 +64,24 @@ def better(a, b, *, f_rel_tol=1e-6, v_abs_tol=1e-6):
     return a.f < b.f * (1 - f_rel_tol)
 
 
+
+def write_progress(path, rec, attempts=40, wait_s=0.05):
+    """Atomic write of an advisory progress JSON. On Windows a reader (the KLayout panel, file sync) can hold the target
+    open: os.replace then fails with PermissionError. Retry briefly; if it still fails, keep the old file and warn."""
+    import os
+    path = Path(path); tmp = path.with_suffix('.tmp')
+    try:
+        tmp.write_text(json.dumps(rec, indent=1, default=str), encoding='utf8')
+    except OSError as exc:
+        print(f'warning: progress not written ({exc})', flush=True); return False
+    for _ in range(attempts):
+        try:
+            os.replace(tmp, path); return True
+        except PermissionError:
+            time.sleep(wait_s)
+    print(f'warning: progress file {path} busy; update skipped', flush=True)
+    return False
+
 @dataclass(frozen=True)
 class Problem:
     kind: str                         # 'R' (resistance/loss) | 'E' (EM-constrained)
@@ -205,6 +223,7 @@ class PatternSearch:
             self.archive_path.write_text(json.dumps(self.archive, indent=1, default=str), encoding='utf8')
 
     def _progress(self, state, incumbent, level, reason=None):
+        """Advisory progress file for the GUI; a failed write never stops the search (SA-008)."""
         if not self.progress_path:
             return
         rec = dict(name=self.name, state=state, termination=reason, distinct_evaluations=self.distinct, budget=self.budget,
@@ -214,8 +233,7 @@ class PatternSearch:
                    history=[dict(seq=e['seq'], score=e.get('score'), accepted=e.get('accepted'), status=e.get('status'),
                                  cache=e.get('cache'), origin=e.get('origin')) for e in self.archive])
         self.progress_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.progress_path.with_suffix('.tmp')
-        tmp.write_text(json.dumps(rec, indent=1, default=str), encoding='utf8'); tmp.replace(self.progress_path)
+        write_progress(self.progress_path, rec)
 
     def try_point(self, vec, *, origin, level):
         """Materialise + (cached) evaluation. -> (score, entry)."""

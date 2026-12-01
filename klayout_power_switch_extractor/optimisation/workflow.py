@@ -23,7 +23,7 @@ from . import geometry as G
 from . import analytic
 from . import em_scope
 from .evaluate import Evaluator, EvalSettings, Cache
-from .search import MetalSpace, PatternSearch, Problem
+from .search import MetalSpace, PatternSearch, Problem, write_progress
 
 GROUPS = ('near', 'mid', 'far')
 
@@ -94,7 +94,7 @@ def run(cfg):
 
     def state(**kw):
         rec = dict(dict(state='starting', config=cfg, wall_s=time.time() - t0), **kw)
-        progress.write_text(json.dumps(rec, indent=1, default=str), encoding='utf8')
+        write_progress(progress, rec)
 
     try:
         struct = G.recognise(cfg['gds'])
@@ -158,7 +158,9 @@ def run(cfg):
     state(state='finished', termination=result['termination'], classification=result['classification'], result=str(wd / 'result.json'),
           distinct_evaluations=result['distinct_evaluations'], budget=result['budget'],
           incumbent=result.get('incumbent'), best_feasible=result.get('best_feasible'),
-          history=[dict(seq=e['seq'], score=e.get('score'), accepted=e.get('accepted'), status=e.get('status')) for e in search.archive])
+          problem=problem.kind,
+          history=[dict(seq=e['seq'], score=e.get('score'), accepted=e.get('accepted'), status=e.get('status'), cache=e.get('cache'),
+                        origin=e.get('origin')) for e in search.archive])
     return result
 
 

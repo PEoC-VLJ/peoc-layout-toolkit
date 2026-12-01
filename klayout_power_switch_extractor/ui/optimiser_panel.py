@@ -205,10 +205,12 @@ class OptimiserPanel(pya.QWidget):
             res = self.result or {}
             cls = res.get('classification') or (rec or {}).get('classification')
             term = res.get('termination') or (rec or {}).get('termination')
-            ok = self.proc.returncode == 0 and self.result is not None
-            self.status.setText(f"{'[OK] finished' if ok else '[!] stopped / failed'}: {pres.OPT_CLASS_TEXT.get(cls, cls)} "
+            ok = self.proc.returncode == 0 and self.result is not None and term != 'CANCELLED'
+            head = ('[OK] finished' if ok else ('[!] cancelled by the user (best incumbent kept, if any)' if term == 'CANCELLED'
+                                               else '[!] stopped / failed'))
+            self.status.setText(f"{head}: {pres.OPT_CLASS_TEXT.get(cls, cls)} "
                                 f"(termination: {term}); exit code {self.proc.returncode}; source GDS unchanged: {same}"
-                                + ('' if ok else '. The run did not complete: no final result (see workflow.log in the work directory).'))
+                                + ('' if self.result is not None else '. No final result was written (see workflow.log in the work directory).'))
             if res.get('capacity_proof'):
                 self.proof.setText('Capacity proof (from the run):\n' + '\n'.join(f'{k}: ' + pres.proof_text(v) for k, v in res['capacity_proof'].items()))
             if fin.get('gds'):
@@ -219,6 +221,13 @@ class OptimiserPanel(pya.QWidget):
         inc = rec.get('incumbent') or {}
         sc = inc.get('score') or {}
         hs = rec.get('history') or []
+        if hs and not any('cache' in h for h in hs) and self.cfg:      # progress written without cache flags: use the archive
+            ap = Path(self.cfg['workdir']) / 'archive.json'
+            if ap.is_file():
+                try:
+                    hs = json.loads(ap.read_text(encoding='utf8'))
+                except Exception:
+                    pass
         n_cache = sum(1 for h in hs if h.get('cache') == 'HIT'); n_new = sum(1 for h in hs if h.get('cache') == 'MISS')
         n_rej = sum(1 for h in hs if str(h.get('status')).startswith('REJECTED')); n_dup = sum(1 for h in hs if h.get('status') == 'DUPLICATE_GEOMETRY')
         valid = [h['score'] for h in hs if (h.get('score') or {}).get('valid')]
@@ -228,10 +237,15 @@ class OptimiserPanel(pya.QWidget):
         bf = rec.get('best_feasible') or {}
         self.status.setText(f"{rec.get('state')}: {rec.get('distinct_evaluations', 0)} / {rec.get('budget')} new evaluations, "
                             f"{rec.get('wall_s', 0):.0f} s" + (f"; termination {rec.get('termination')}" if rec.get('termination') else ''))
-        self.counts.setText(f"Proposals {len(hs)}: new {n_new}, from cache {n_cache}, rejected geometry {n_rej}, duplicates {n_dup}. "
-                            f"Best V_DS/I so far: {pres.eng(best_r, 'Ω', 6)}; best EM-feasible (in scope): "
-                            f"{pres.eng((bf.get('score') or {}).get('f') or (min(feas) if feas else None), 'Ω', 6)}; "
-                            f"minimum EM violation: {min(viol) if viol else 'n/a'}; current incumbent {pres.eng(sc.get('f'), 'Ω', 6)}")
+        kind = rec.get('problem') or ((self.cfg or {}).get('problem'))
+        txt = (f"Proposals {len(hs)}: new evaluations {n_new}, from cache {n_cache}, rejected geometry {n_rej}, duplicates {n_dup}. "
+               f"Best V_DS/I so far: {pres.eng(best_r, 'Ω', 6)}; current incumbent {pres.eng(sc.get('f'), 'Ω', 6)}. ")
+        if kind == 'E':
+            txt += (f"Best EM-feasible (scoped screening): {pres.eng((bf.get('score') or {}).get('f') or (min(feas) if feas else None), 'Ω', 6)}; "
+                    f"minimum EM violation: {min(viol) if viol else 'n/a'}.")
+        else:
+            txt += 'Problem R: EM is reported per candidate but not constrained (no feasibility ranking).'
+        self.counts.setText(txt)
         lines = ['seq  status                f [ohm]        feasible  violation   accepted']
         for h in rec.get('history') or []:
             s = h.get('score') or {}
@@ -313,7 +327,7 @@ class OptimiserPanel(pya.QWidget):
             raise RuntimeError('no optimised layout yet')
         point = qt_int(self.point, 'currentIndex') if point is None else point
         i_t = self.cfg['currents_a'][point]
-        self.compare_data = []
+        self.compare_data = []; self._cmp_shown = None
         for label, gds in (('baseline', self.cfg['gds']), ('optimised', final)):
             from ..optimisation import provenance
             struct, _cand, desc = provenance.load(gds)
@@ -346,10 +360,27 @@ class OptimiserPanel(pya.QWidget):
                 lines.append(f"{d['label']}: R = {p['R_DS_on_ohm']:.6f} ohm at I = {p['bias']['ID_target_a'] * 1e3:.4g} mA; "
                              f"P_Metal3 = {p['power']['P_metal_by_layer_w'].get('30/0', 0) * 1e3:.4g} mW; scoped EM {s['status']} "
                              f"max {s['max_utilisation']:.3f} {s['max_utilisation_by_layer']}")
-            self.dlg.fields.lock.setChecked(True); self.dlg.fields.locked_scale = None
-            self.show_compare(0)
-            self.history.appendPlainText('\n'.join(lines))
-            self.status.setText('baseline drawn with a locked colour range; select the optimised view and press again to draw it '
-                                'with the SAME range (show_compare(1))')
+            first = not getattr(self, '_cmp_shown', None)
+            if first:                                       # the first draw fixes the locked range for both layouts
+                self.dlg.fields.lock.setChecked(True); self.dlg.fields.locked_scale = None
+                self._cmp_next = 0
+                self.history.appendPlainText('\n'.join(lines))
+            k = self._cmp_next
+            views = self.__dict__.setdefault('_cmp_views', {})
+            if first:
+                views.clear(); views[0] = self.dlg.view
+            if k not in views:                              # open the optimised layout in its own view (read only)
+                mw = pya.Application.instance().main_window()
+                mw.load_layout(str(self.compare_data[k]['gds']), 1)
+                views[k] = pya.LayoutView.current(); views[k].max_hier(); views[k].zoom_fit()
+            mw = pya.Application.instance().main_window()
+            for i in range(mw.views()):
+                if mw.view(i) is views[k] or mw.view(i) == views[k]:
+                    mw.select_view(i)
+            self.show_compare(k, view=views[k])
+            self._cmp_shown = True; self._cmp_next = 1 - k
+            d = self.compare_data[k]
+            self.status.setText(f"Showing {d['label'].upper()}: |K| with the colour range locked for both layouts, same fixed current. "
+                                f"Press Compare again to show the {'optimised' if k == 0 else 'baseline'} layout.")
         except Exception as exc:
             self.status.setText(f'compare failed: {type(exc).__name__}: {exc}')

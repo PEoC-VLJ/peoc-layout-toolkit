@@ -246,7 +246,42 @@ def optimise():
     return out
 
 
+def optimise_review():
+    """Reuse the finished run validation/sa008/demo_ng50: progress text, Compare twice (both layouts, one locked range), cancel."""
+    p = copy_of('ng50', 'PS_NG50_review.gds')
+    v = open_view(p)
+    d = dialog(v); opt = d.optimiser; d.tabs.setCurrentIndex(2); opt.validate()
+    wd = ROOT / 'validation/sa008/demo_ng50'
+    opt.cfg = json.loads((wd / 'config.json').read_text(encoding='utf8'))
+    opt.result = json.loads((wd / 'result.json').read_text(encoding='utf8'))
+    rec = json.loads((wd / 'progress.json').read_text(encoding='utf8'))
+    opt.show_progress(rec); pump(0.5)
+    shot('09_optimiser_finished.png', d)
+    out = dict(counts_text=opt.counts.text, status_progress=opt.status.text)
+    opt.compare(); pump(1.0); s0 = opt.status.text; scale0 = (d.fields.locked_scale.vmin, d.fields.locked_scale.vmax)
+    shot('10_compare_baseline_locked.png', d, mw)
+    opt.compare(); pump(1.0); s1 = opt.status.text; scale1 = (d.fields.locked_scale.vmin, d.fields.locked_scale.vmax)
+    shot('10b_compare_optimised_locked.png', d, mw)
+    out.update(compare_first=s0, compare_second=s1, same_locked_range=scale0 == scale1, locked_range=scale0,
+               compare=[dict(label=c['label'], R=c['point']['R_DS_on_ohm'], em=c['scoped']['status'], max_util=c['scoped']['max_utilisation'])
+                        for c in opt.compare_data])
+    p10 = copy_of('ng10'); v5 = open_view(p10); d.view = v5
+    opt.struct = None; opt.cfg = None; opt.result = None
+    opt.workdir.setText(str(ROOT / 'validation/sa008/demo_cancel_ng10_b')); opt.validate(); opt.budget.setValue(20)
+    opt.start(); pump(60.0); opt.cancel(); t0 = time.time()
+    while opt.proc is not None and opt.proc.poll() is None and time.time() - t0 < 900:
+        pump(2.0)
+    opt.poll(); pump(0.5)
+    shot('11_optimiser_cancelled.png', d)
+    out['cancel'] = dict(exit=opt.proc.returncode, status_text=opt.status.text, termination=(opt.result or {}).get('termination'),
+                         incumbent=((opt.result or {}).get('incumbent') or {}).get('score', {}).get('f'), counts=opt.counts.text)
+    d.close()
+    return out
+
+
 try:
+    if PART == 'optimise_review':
+        step('optimise_review', lambda: log['checks'].setdefault('optimise_review', optimise_review()))
     if PART in ('extract', 'all'):
         step('passive', lambda: log['checks'].setdefault('passive', passive()))
         step('mosfet', lambda: log['checks'].setdefault('mosfet', mosfet()))
