@@ -94,10 +94,16 @@ def triangulate(outer, holes, step, interior=True, refinement_regions=(), budget
 
 def _closed_member(px, py, polys, tol=1e-9):
     """Points (arrays) inside or on the contour of any (hull, voids) polygon."""
+    return _member_index(px, py, polys, tol) >= 0
+
+
+def _member_index(px, py, polys, tol=1e-9):
+    """Index of the first (hull, voids) polygon containing each point (closed, contour tolerance tol); -1 if none."""
     import numpy as np
     from .mesh import points_in_polygon_with_holes
+    idx = np.full(len(px), -1, np.int64)
     out = np.zeros(len(px), bool)
-    for hull, voids in polys:
+    for k, (hull, voids) in enumerate(polys):
         hx = [p[0] for p in hull]; hy = [p[1] for p in hull]
         sel = np.flatnonzero((px >= min(hx) - tol) & (px <= max(hx) + tol) & (py >= min(hy) - tol) & (py <= max(hy) + tol) & ~out)
         if not sel.size:
@@ -110,7 +116,8 @@ def _closed_member(px, py, polys, tol=1e-9):
             dist = np.hypot(a[:, 0] + t * e[:, 0] - qx, a[:, 1] + t * e[:, 1] - qy).min(axis=1)
             hit |= dist <= tol
         out[sel] |= hit
-    return out
+        idx[sel[hit]] = k
+    return idx
 
 
 def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge_tol, merges=None):
@@ -255,11 +262,17 @@ def _triangulate(outer, holes, step, interior, refinement_regions, budget, merge
             # SA-008 (F-C2 class): a triangle whose three vertices lie in/on an ideal-patch union but whose
             # centroid lies outside it (re-entrant corners, thin channels) would be contracted into the
             # equipotential patch. Insert its centroid as a Steiner point and re-triangulate.
-            member=_closed_member(coords[:,0],coords[:,1],feature_polys)
-            allin=member[simp].all(axis=1)
+            # only triangles whose three vertices lie in the SAME merged patch polygon (they would be contracted
+            # into one node); vertices on different, separate patches are never contracted together
+            member=_member_index(coords[:,0],coords[:,1],feature_polys)
+            ms=member[simp]
+            allin=(ms[:,0]>=0)&(ms[:,0]==ms[:,1])&(ms[:,1]==ms[:,2])
             if allin.any():
-                cen=coords[simp[allin]].mean(axis=1)
-                outside=~_closed_member(cen[:,0],cen[:,1],feature_polys,tol=0.0)
+                cen=coords[simp[allin]].mean(axis=1); own=ms[allin,0]
+                outside=np.zeros(len(cen),bool)
+                for k in np.unique(own):
+                    sel=own==k
+                    outside[sel]=~_closed_member(cen[sel,0],cen[sel,1],[feature_polys[int(k)]],tol=0.0)
                 outside&=points_in_polygon_with_holes(cen[:,0],cen[:,1],outer,holes)
                 if outside.any():
                     phase[0]='patch_notch'
