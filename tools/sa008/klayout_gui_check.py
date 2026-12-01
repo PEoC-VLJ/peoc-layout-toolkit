@@ -182,8 +182,9 @@ def fields():
     v3 = open_view(fp)
     d3 = dialog(v3); d3.set_inputs(technology=0, marker_a='9000/0', marker_b='9001/0', mesh_um=0.2)
     d3.run(); pump(0.8)
-    shot('07_footprint_mismatch.png', d3)
-    fm = dict(status=d3.extraction['status'], headline=d3.headline.text, has_result='resistance' in d3.extraction)
+    shot('07_footprint_conformity.png', d3)
+    fm = dict(status=d3.extraction['status'], headline=d3.headline.text, has_result='resistance' in d3.extraction,
+              conformity=[l for l in d3.output.toPlainText().splitlines() if 'Terminal footprints' in l])
     d3.close()
     return dict(locked_scale=scale1, complete_cut=res['complete'], partial_cut=res['partial'], region=reg[:400], d25=d25,
                 footprint_mismatch=fm, ruler_complete=full, ruler_partial=part)
