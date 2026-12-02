@@ -1,13 +1,15 @@
 # Academic delivery: KLayout power-transistor resistance extractor (IHP SG13G2)
 
-**Release identifier.** 0.5.0rc2, release candidate for user acceptance. The stable designation (0.5.0) requires the
+**Release identifier.** 0.5.0rc3, release candidate for user acceptance. The stable designation (0.5.0) requires the
 Scientific Assessor's approval and a successful user acceptance test.
 
 **Git.**
 - Branch `sa008-release`.
-- Delivery tag `v0.5.0rc2` (to resolve it: `git rev-parse v0.5.0rc2`). The earlier `v0.5.0rc1` is kept.
-- rc2 adds the live layout check after the first user acceptance test.
-- Production code last changed in the commit tagged `v0.5.0rc2`.
+- Delivery tag `v0.5.0rc3` (to resolve it: `git rev-parse v0.5.0rc3`). The earlier `v0.5.0rc1` and `v0.5.0rc2` are kept.
+- rc2 added the live layout check after the first user acceptance test.
+- rc3 is the urgent release correction (installation, layout awareness, guided configuration, field display):
+  `docs/SA-008/RELEASE_CORRECTION.md`.
+- Production code last changed in the commit tagged `v0.5.0rc3`.
 - Accepted scientific implementation: tag `sa008-implementation` (`38763aa`).
 - Earlier milestones: `sa007-implementation` (`cfe2f4f`), `sa006-implementation` (`4d60c3b`).
 
@@ -21,18 +23,19 @@ Scientific Assessor's approval and a successful user acceptance test.
 
 | Step | How |
 |---|---|
-| Already done on this PC | `%USERPROFILE%\KLayout\pymacros\PEoC_Probe_Resistance.lym` installed and `PEOC_REPO` set to this folder (verified 2026-12-01: `docs/SA-008/evidence/test_h_user_install.json`) |
-| Install on another PC | copy `resources/PEoC_Probe_Resistance.lym` into `<KLayout home>\pymacros\`; set the user environment variable `PEOC_REPO` to the project folder; restart KLayout |
+| This PC | `%USERPROFILE%\KLayout\pymacros\PEoC_Probe_Resistance.lym` is the rc3 macro (identical to `resources/PEoC_Probe_Resistance.lym`, replaced on 2026-12-02 to fix the import error); `PEOC_REPO` is set to this folder. Only restart KLayout |
+| Install on another PC | 1. Copy `resources/PEoC_Probe_Resistance.lym` into `<KLayout home>\pymacros\` (Windows: `%USERPROFILE%\KLayout\pymacros\`). 2. Set the user variable: `[Environment]::SetEnvironmentVariable('PEOC_REPO', '<project folder>', 'User')` in PowerShell. 3. Restart KLayout. The macro reads `PEOC_REPO` from the process or, on Windows, from the stored user variable, so a KLayout started earlier also finds it |
+| Check | Tools menu shows the entry below; opening it shows *Power-transistor resistance extractor 0.5.0rc3*. If the project folder is not found, a message lists what was checked |
 | Requirements | KLayout 0.30.x; CPython 3.13 with numpy, scipy, klayout (optimiser worker); the pinned ngspice + PSP runtime for MOSFET mode, checked with `python tools/runtime/verify_psp_runtime.py` |
-| Launch | open a layout in KLayout, then **Tools > Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)** |
+| Launch | open a layout in KLayout, then **Tools > Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)**. Keep the dialog open: it follows the layouts you open, switch and close |
 | Uninstall | delete that one `.lym` file and the `PEOC_REPO` variable |
 
 **This extractor is not the legacy dev6 toolkit.** On this PC, older items remain installed and were left unchanged:
 - the older *PEoC Layout Toolkit* (dev6) and several `PEoC_Probes_*` macros in `%USERPROFILE%\KLayout\pymacros`;
 - an old copy of the package in `%USERPROFILE%\KLayout\python\klayout_power_switch_extractor` (31 Oct).
 
-Only the Tools entry named above is this release. It loads the code from the project folder (verified). The ZIP installer
-in `tools/install/` installs the legacy toolkit, not this extractor.
+Only the Tools entry named above is this release. It loads the code from the project folder; the old package copy in
+`KLayout\python` is ignored (since rc3). The ZIP installer in `tools/install/` installs the legacy toolkit, not this extractor.
 
 ## 2. Use it
 
@@ -40,7 +43,8 @@ in `tools/install/` installs the legacy toolkit, not this extractor.
 |---|---|
 | Step-by-step use (extraction, fields, cross-sections, 2.5D, optimisation, troubleshooting) | `docs/SA-008/USER_GUIDE.md` |
 | Demonstration (7 parts, 5–10 min, offline) | `docs/SA-008/DEMO_GUIDE.md` |
-| Your own acceptance test (25 min) | `docs/SA-008/ACCEPTANCE_TEST.md` |
+| Your own acceptance test (20 min, one session) | `docs/SA-008/ACCEPTANCE_TEST.md` |
+| Continuous scripted GUI session (14 steps, screenshots) | `docs/SA-008/session/`, `tools/sa008/gui_session.py` |
 | Presentation figures F1–F6 | `docs/SA-008/figures/` (raw KLayout renders in `figures/raw/`) |
 | GUI screenshots (unedited) | `docs/SA-008/screenshots/raw/` |
 
@@ -98,6 +102,7 @@ in `tools/install/` installs the legacy toolkit, not this extractor.
 |---|---|
 | `docs/SA-008/REPORT.md` | release consolidation: Tests A–J, findings, limitations |
 | `docs/SA-008/ERRATA.md` | corrections after the SA-008 review |
+| `docs/SA-008/RELEASE_CORRECTION.md` | rc3: root causes, corrections, verification, limitations |
 | `docs/SA-008/RELEASE_NOTES.md` | changes, compatibility, rollback |
 | `docs/SA-007/REPORT.md` | independent validation, prior art, Kelvin protocol |
 | `docs/SA-006/REPORT.md` | Metal3 optimisation results (with SA-007 errata) |

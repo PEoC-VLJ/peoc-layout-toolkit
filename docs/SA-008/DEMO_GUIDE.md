@@ -1,6 +1,6 @@
 # Demonstration guide (7–9 minutes)
 
-**Release.** 0.5.0rc2, KLayout power-transistor resistance extractor for IHP SG13G2.
+**Release.** 0.5.0rc3, KLayout power-transistor resistance extractor for IHP SG13G2.
 
 **Requirements.**
 - **Live steps** run in seconds; the slowest is the MOSFET at about 5 s. No internet is needed.
@@ -34,12 +34,11 @@
 
 **Steps.**
 1. Select the `drain_bus_probes.gds` view and open the tool (Tools menu).
-2. **Extraction** tab, Mode *Passive*. The *Layout check* shows that marker A lies over Metal1 and Metal2. Choose:
-   - probe A 9000/0, conductor **Metal2**;
-   - probe B 9001/0, conductor **Metal1**;
-   - mesh **0.1 µm**;
-   - physical current I_A **1 mA**.
-3. Press **Extract**.
+2. **Extraction** tab. The Task box recognises the example and shows its verified settings and expected result. The
+   *Layout check* shows that marker A lies over Metal1 and Metal2 (red and blue outlines in the layout): the tool does
+   not guess.
+3. Press **Load verified settings** (A 9000/0 on **Metal2**, B 9001/0 on **Metal1**, mesh 0.1 µm, I_A 1 mA; all
+   editable), then **Extract**.
 
 **Expected.** Green result line `Passive resistance R = 8.171 Ω`. In the details: terminal footprints *conforming*, KCL
 about 1e-12.
@@ -50,7 +49,8 @@ resistances. It is not a shortest-path estimate.
 ### 2. Change the conductor geometry (1 min, LIVE)
 
 **Steps.** Select the `drain_bus_probes_metal2_plus_0p1um.gds` view (the same layout with Metal2 widened by 0.1 µm per side).
-The dialog follows the view by itself; press **Extract** with the same settings.
+The dialog follows the view by itself, clears the old result and recognises the copy; press **Load verified settings**
+and **Extract**.
 
 **Expected.** `R = 8.116 Ω`, which is 0.67 % lower.
 
@@ -60,13 +60,12 @@ separate file.
 ### 3. Nonlinear MOSFET resistance (1.5 min, LIVE)
 
 **Steps.**
-1. Select the `NMOS_NG1_W5_L013.gds` view. Mode *MOSFET*, with these settings:
-   - drain 9000/0, source 9001/0, both conductors back to *auto*;
-   - gate 9002/0, body 9003/0;
+1. Select the `NMOS_NG1_W5_L013.gds` view and press **Load verified settings**. They are:
+   - Mode *MOSFET*; drain 9000/0, source 9001/0, gate 9002/0, body 9003/0;
    - mesh 0.15 µm;
    - V_DS 0.1 V, V_GS 1.2 V, 27 °C, mos_tt;
    - width segments *contacts*.
-2. Press **Extract** (about 5 s).
+2. Press **Extract** (about 5–15 s).
 3. **Optional.** Change the gate marker to `9999/0` and press **Extract** to show the input check (`[!] INPUT: ... no
    shapes`); then set it back.
 
@@ -80,16 +79,20 @@ unmodified PSP model are coupled to the extracted metal. The result is nonlinear
 
 **Steps.**
 1. Go back to the `drain_bus_probes.gds` view and press **Extract** again (I_A = 1 mA).
-2. Open the **Field analysis** tab:
-   - Display *Sheet current |K|*;
-   - tick **Lock range**;
-   - press **Draw**.
+2. Open the **Field analysis** tab and press **Draw** (defaults):
+   - *Sheet current |K|* on Metal1, the layer with 96 % of the Joule power, shown alone over a dimmed layout;
+   - a numeric colour bar (0 … 6.46 mA/µm);
+   - white arrows of conventional current along the probe-B finger (zoom in and press **Draw** again for detail).
+   Switch the *Layer* box to Metal2 to show the nearly equipotential bus; **Clear (restore layout)** brings back the
+   normal display.
 3. Draw a ruler across a Metal1 lead and press **Cross-section along last ruler**:
    - Ruler with both ends outside the metal: `complete cross-section`, 1.000 mA, consistent flux, EM check.
    - Ruler ending inside the metal: `partial cut`, line integral, *not an EM check*.
 4. Press **Open native 2.5D view** (OpenGL); use the `fit_*` camera presets.
 
 **Say.**
+- Colours and arrows come from the same solution as the resistance (the field id in the legend).
+- Arrows are drawn only where current flows (≥ 2 % of the layer maximum), never on the ideal terminal patches.
 - The ruler result always states its estimator and scope.
 - The 2.5D view extrudes 2-D sheet fields; it is not a 3-D solution.
 

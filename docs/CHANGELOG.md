@@ -1,3 +1,10 @@
+# 0.5.0rc3 — urgent release correction (2026-12-02)
+
+Installation fix (repository found without `__file__`), full layout awareness (edits, analysis views, no layout),
+recognised examples with verified settings, candidate highlighting, and a reworked field display: |K| default,
+single-layer view, numeric colour bar, log scale, genuine current vectors, image export. No numerical change.
+Details: `docs/SA-008/RELEASE_CORRECTION.md`.
+
 # 0.5.0rc2 — live layout check (2026-12-02)
 
 After the first user acceptance test: the dialog follows the current layout, shows per-marker conductor overlaps and guides an ambiguous conductor choice; technology scope note. No numerical change.

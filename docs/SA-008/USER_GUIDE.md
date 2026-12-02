@@ -1,4 +1,4 @@
-# User guide: power-transistor resistance extractor 0.5.0rc2 (IHP SG13G2)
+# User guide: power-transistor resistance extractor 0.5.0rc3 (IHP SG13G2)
 
 This guide supersedes `docs/SA-007/USER_GUIDE.md` for this release. The SA-007 guide is kept unchanged as historical
 evidence.
@@ -19,7 +19,7 @@ evidence.
 | Python environment (solver worker, tests) | CPython 3.13 with `pip install numpy scipy "klayout>=0.30.12,<0.31" pytest` |
 | PSP runtime check | `python tools/runtime/verify_psp_runtime.py` (must end with AVAILABLE; set-up: `docs/runtime/BOOTSTRAP.md`) |
 | KLayout | 0.30.x; the dialog runs in KLayout's embedded Python, the optimiser in the CPython above |
-| Install (one file) | copy `resources/PEoC_Probe_Resistance.lym` to `%USERPROFILE%\KLayout\pymacros\`; set the user variable `PEOC_REPO` to this repository folder; restart KLayout |
+| Install (one file) | copy `resources/PEoC_Probe_Resistance.lym` to `%USERPROFILE%\KLayout\pymacros\`; set the user variable `PEOC_REPO` to this repository folder; restart KLayout. The macro also reads `PEOC_REPO` from the Windows registry, so KLayout started before the variable was set still finds it; an old package copy elsewhere (e.g. `KLayout\python`) is ignored |
 | Uninstall / roll back | delete that `.lym` file (and `PEOC_REPO`); to use an earlier code state, check out its tag (e.g. `sa007-implementation`) in a separate worktree and point `PEOC_REPO` to it |
 | Try without installing | `powershell -ExecutionPolicy Bypass -File tools\sa008\fresh_launch.ps1 -Interactive` (KLayout with an empty, temporary configuration) |
 | Open the tool | KLayout: open a layout, then `Tools > Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)` |
@@ -42,15 +42,26 @@ A terminal is a box on a marker layer drawn over the metal (`Edit > Box`).
 | 9002/0 | gate (MOSFET, marker -> LVS net) |
 | 9003/0 | body (MOSFET, marker -> LVS net) |
 
-**Layout check (live).** The dialog follows the layout of the current KLayout view.
-- **New layout.** When you open another layout or switch views, the *Layout* line updates and results that belonged to
-  the previous layout are cleared.
+**Layout check (live).** The dialog follows the layout of the current KLayout view; keep it open while you work.
+- **New layout.** When you open another layout or switch views or cells, the *Layout* line updates and results that
+  belonged to the previous layout are cleared. With no layout open, the dialog says so and waits.
+- **Edits.** If you change shapes or markers after an extraction (also unsaved edits), the results and the field overlay
+  are cleared with `[!] The layout changed after the extraction ...`.
+- **Analysis views.** The native 2.5D view and the optimiser's Compare open their own layouts. They never replace your
+  source layout; the *Layout* line says *an analysis view is shown; the source layout is unchanged*.
 - **Marker status.** Under the markers, the *Layout check* shows for every marker whether it has shapes and which
   conductors lie under it. It updates while you draw or move markers.
 
-**Choosing the conductor.** If a marker lies over several metals, the check says so in orange and frames that marker's
-*conductor* box. Choose the conductor there; Extract will not run until you do. If the chosen conductor is not under the
-marker, the check says that too.
+**Choosing the conductor.**
+- A marker over exactly one metal: that conductor is selected and reported (*selected*).
+- A marker over several metals: the check says so in orange, frames that marker's *conductor* box and outlines each
+  candidate in the layout in its named colour (e.g. *Metal1 (red outline), Metal2 (blue outline)*). Choose the
+  conductor; the tool never guesses, and **Check inputs** and **Extract** refuse until you do.
+- A chosen conductor that is not under the marker is reported too.
+
+**Recognised examples.** When the opened file is one of the delivered examples (unchanged, identified by its SHA-256),
+the Task box shows its title, the verified settings and the expected result. Nothing is applied until you press
+**Load verified settings**; the loaded settings stay editable and are checked against the markers like any other.
 
 **Check inputs.** Press **Check inputs** before **Extract**. It checks:
 - that every marker layer has shapes in the cell;
@@ -112,20 +123,36 @@ run starts.
 
 ## 4. Fields, cross-sections and native 2.5D
 
-**Display.** In **Field analysis**, choose a display:
-- potential;
-- voltage relative to a terminal;
-- sheet current |K| (mA/µm);
+**Display.** In **Field analysis**, choose a quantity:
+- potential (V);
+- voltage drop relative to a terminal (V);
+- sheet current |K| (mA/µm), the default;
 - thickness-averaged |J| (MA/cm²);
-- Joule power density;
-- EM utilisation (dimensionless).
+- Joule power density (µW/µm²);
+- EM utilisation (dimensionless, limit = 1).
 
-The legend states:
-- the range and unit;
-- clipped elements (magenta frame);
-- model-constrained or unknown regions (grey hatched; these are not zero).
+**Layer.** The *Layer* box lists each conductor with its share of the Joule power. By default, the layer with the most
+power is shown alone: the original layout layers are hidden and the markers drawn as outlines. *All layers* stacks them
+(an upper metal covers a lower one). **Clear (restore layout)** removes the overlay and restores the layer display.
 
-**Lock range.** **Lock range** keeps one colour scale for comparing layouts or operating points.
+**Range.** Automatic (raw maximum of the shown layer), a user range, or **Lock range** (one colour scale for comparing
+layouts or operating points). **Log scale** is available for unsigned quantities; exactly zero is then shown in light
+grey, not as a small value.
+
+**Legend.** Under the map, and in **Export image with legend...**:
+- quantity, unit and layer, with a numeric colour bar;
+- the range, its mode and linear or log scale;
+- the operating point;
+- for the shown layer: elements above or below range (magenta frame), and model-constrained or unknown regions (grey
+  hatched; these are not zero);
+- the field id: maps, vectors and the extracted value come from the same solution.
+
+**Current vectors** (on by default, one layer at a time):
+- white arrows in the direction of conventional current (electrons flow the opposite way);
+- sampled on a regular grid (automatic spacing = 1/40 of the view; press **Draw** again after zooming);
+- drawn only inside resolved metal, never on ideal terminal or via patches, and not where |K| < 2 % of the layer maximum;
+- the length is linear in |K|, with full spacing equal to |K| / 0.85 at the 95th percentile; stronger arrows are capped
+  at full length, and the legend gives their count and the layer maximum.
 
 **Cross-section along last ruler.** Draw a ruler (ruler tool).
 - **Both ends outside the metal: complete cross-section.**

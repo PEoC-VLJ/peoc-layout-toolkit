@@ -1,0 +1,203 @@
+{
+ "schema": "peoc.gui_session/1",
+ "steps": [
+  {
+   "n": 1,
+   "title": "Open the passive example; tool opened from Tools menu",
+   "ok": true,
+   "wall_s": 0.5,
+   "result": {
+    "title": "Power-transistor resistance extractor 0.5.0rc3",
+    "source": "drain_bus_probes.gds - cell TOP",
+    "example": "<b>Recognised example:</b> Passive drain-bus example (probe A on the Metal2 bus, probe B on one Metal1 finger)<br>Verified settings: passive; A 9000/0 on Metal2, B 9001/0 on Metal1; mesh 0.1 \u00b5m; I_A 1.0 mA<br>Expected: R = 8.171 Ohm",
+    "example_shown": true,
+    "shot": "01_dialog_recognised_example.png"
+   }
+  },
+  {
+   "n": 2,
+   "title": "Load the verified configuration (no memorised conductors)",
+   "ok": true,
+   "wall_s": 1.5,
+   "result": {
+    "status_before": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[!] A marker 9000/0: lies over Metal1 (red outline), Metal2 (blue outline). Choose the layer the terminal contacts in the conductor box of A (the tool never guesses: the result depends on it).<br>[OK] B marker 9001/0: on Metal1</span>",
+    "headline": "[OK] Verified settings loaded for Passive drain-bus example (probe A on the Metal2 bus, probe B on one Metal1 finger). Press Extract. Expected R = 8.171 Ohm.",
+    "status_after": "<span style=\"color:#2e7d32\"><b>Layout check:</b><br>[OK] A marker 9000/0: on Metal2<br>[OK] B marker 9001/0: on Metal1</span>",
+    "layer_a": "Metal2 (10/0)",
+    "layer_b": "Metal1 (8/0)",
+    "shot": "02_verified_settings_loaded.png"
+   }
+  },
+  {
+   "n": 3,
+   "title": "Extract (~8.171 ohm)",
+   "ok": true,
+   "wall_s": 7.3,
+   "result": {
+    "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "R": 8.171074335595675
+   }
+  },
+  {
+   "n": 4,
+   "title": "Clean quantitative current-density map",
+   "ok": true,
+   "wall_s": 2.2,
+   "result": {
+    "quantity": "Sheet current density |K| [mA/\u00b5m]",
+    "layer": "Metal1 (8/0)  -  96 % of the Joule power",
+    "image": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session/04_K_map_metal1.png",
+    "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: Metal1\nDisplay range: 0 to 6.458 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 8.171 mV, I_A = 1.000 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 4939; floating: 0.\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 38fc1c85e9f2a46f).",
+    "shot": "04_field_tab.png"
+   }
+  },
+  {
+   "n": 5,
+   "title": "Genuine current-flow vectors",
+   "ok": true,
+   "wall_s": 3.2,
+   "result": {
+    "image": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session/05_K_vectors_zoom.png",
+    "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: Metal1\nDisplay range: 0 to 6.458 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 8.171 mV, I_A = 1.000 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 4939; floating: 0.\nArrows (24): conventional current direction on Metal1 (electrons flow the opposite way); length proportional to |K|, full spacing (0.15 \u00b5m) = 7.35 mA/\u00b5m (reference = 95th percentile 6.25 mA/\u00b5m; 2 arrows above it capped at 0.85 x spacing; layer maximum 6.46 mA/\u00b5m); no arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 38fc1c85e9f2a46f).",
+    "arrows": 24,
+    "image_full": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session/05b_K_vectors_full.png"
+   }
+  },
+  {
+   "n": 6,
+   "title": "Inspect individual metal layers; restore the layout display",
+   "ok": true,
+   "wall_s": 5.3,
+   "result": {
+    "Metal2": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session/06_layer_Metal2.png",
+    "Metal1": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session/06_layer_Metal1.png",
+    "all": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session/06_layer_all.png",
+    "restored_view": "<klayout.pyacore.LayoutView object at 0x0000028e41247490>"
+   }
+  },
+  {
+   "n": 7,
+   "title": "Open the modified passive layout; extract (~8.116 ohm)",
+   "ok": true,
+   "wall_s": 14.0,
+   "result": {
+    "source": "drain_bus_probes_metal2_plus_0p1um.gds - cell TOP",
+    "headline": "Layout drain_bus_probes_metal2_plus_0p1um.gds - cell TOP selected. Previous results belonged to another layout and were cleared. Set the terminals and press Extract.",
+    "example": "<b>Recognised example:</b> Passive drain-bus example, Metal2 widened by 0.1 um per side<br>Verified settings: passive; A 9000/0 on Metal2, B 9001/0 on Metal1; mesh 0.1 \u00b5m; I_A 1.0 mA<br>Expected: R = 8.116 Ohm",
+    "extraction_cleared": true,
+    "R": 8.116463608844374,
+    "headline_after": "Passive resistance  R = 8.116 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "shot": "07_modified_layout.png"
+   }
+  },
+  {
+   "n": 9,
+   "title": "Modify geometry: stale result invalidated",
+   "ok": true,
+   "wall_s": 3.0,
+   "result": {
+    "headline": "[!] The layout changed after the extraction (shapes, markers or unsaved edits): results and overlays were cleared. Press Extract again.",
+    "extraction_cleared": true,
+    "overlay_cleared": true,
+    "shot": "09_stale_result_invalidated.png"
+   }
+  },
+  {
+   "n": 10,
+   "title": "Switch to the NMOS example",
+   "ok": true,
+   "wall_s": 24.8,
+   "result": {
+    "source": "NMOS_NG1_W5_L013.gds - cell NMOS_NG1_W5_L013",
+    "example": "<b>Recognised example:</b> NMOS, 1 finger, W 5 um, L 0.13 um<br>Verified settings: MOSFET; drain 9000/0, source 9001/0, gate 9002/0, body 9003/0; V_DS 0.1 V, V_GS 1.2 V, 27.0 \u00b0C, mos_tt; mesh 0.15 \u00b5m<br>Expected: R_DS(on) = 141.5 Ohm, I_D = 706.5 uA",
+    "R": 141.53729414174032,
+    "headline": "MOSFET  R_DS(on) = 141.5 \u03a9  at V_DS 100.0 mV, V_GS 1.2 V, I_D 706.5 \u00b5A (fixed voltage; static V_DS/I_D, not differential)",
+    "shot": "10_nmos_result.png"
+   }
+  },
+  {
+   "n": 11,
+   "title": "NMOS field results with vectors",
+   "ok": true,
+   "wall_s": 1.8,
+   "result": {
+    "layer": "Metal2 (10/0)  -  76 % of the Joule power",
+    "image": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session/11_nmos_K_vectors.png",
+    "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: Metal2\nDisplay range: 0 to 0.4924 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: MOSFET at V_DS 100.0 mV, V_GS 1.200 V, V_BS 0 V, mos_tt, 27.0 \u00b0C\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 13192; floating: 0.\nArrows (85): conventional current direction on Metal2 (electrons flow the opposite way); length proportional to |K|, full spacing (0.797 \u00b5m) = 0.361 mA/\u00b5m (reference = 95th percentile 0.307 mA/\u00b5m; 5 arrows above it capped at 0.85 x spacing; layer maximum 0.492 mA/\u00b5m); no arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 37613593ab2318a1)."
+   }
+  },
+  {
+   "n": 12,
+   "title": "Native 2.5D (analysis view must not replace the source)",
+   "ok": true,
+   "wall_s": 8.3,
+   "result": {
+    "message": "Native 2.5D view opened from C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/validation/sa008/session/d25/field_analysis.lyd25 (19 binned layers; elevations DERIVED planar stack; unresolved elevations: none). Display only: not a volumetric solution.",
+    "rendered": true,
+    "shot": "12_native_2p5d.png",
+    "source_before": "NMOS_NG1_W5_L013.gds - cell NMOS_NG1_W5_L013",
+    "source_after": "NMOS_NG1_W5_L013.gds - cell NMOS_NG1_W5_L013   (an analysis view is shown; the source layout is unchanged)",
+    "results_kept": true
+   }
+  },
+  {
+   "n": 13,
+   "title": "Switch to a supported optimisation example",
+   "ok": true,
+   "wall_s": 3.9,
+   "result": {
+    "source": "PS_NG50.gds - cell PS_NG50",
+    "valid": "[OK] SUPPORTED: PS_NG50, WA = 31.0 \u00b5m, 10 comb stripes, 1 rows, Metal3 per net 328.295 \u00b5m\u00b2 (frozen); 50 fingers assumed (10 per unit cell) for the default currents 0.6 / 0.075 mA per finger",
+    "proof": "Capacity proof (stage 1, Metal3, drain side):\nI_ref: EM infeasibility PROVEN at 30.00 mA (Metal3, drain side): capacity 23.48 mA, ratio 1.28. Every shape of the family fails Metal3 EM; the search can still minimise R or the violation.\nI_low: At 3.750 mA: capacity bound 23.48 mA not exceeded (ratio 0.16); feasibility is decided only by evaluated candidates.",
+    "shot": "13_optimiser_validated.png"
+   }
+  },
+  {
+   "n": 14,
+   "title": "Baseline vs optimised with the same colour scale",
+   "ok": true,
+   "wall_s": 344.9,
+   "result": {
+    "same_scale": true,
+    "scale": [
+     0.0,
+     17.56423036767585
+    ],
+    "R": [
+     3.3414753371836707,
+     3.279393918591343
+    ],
+    "source_after": "PS_NG50.gds - cell PS_NG50   (an analysis view is shown; the source layout is unchanged)",
+    "images": [
+     "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session/14_compare_baseline.png",
+     "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session/14_compare_optimised.png"
+    ],
+    "precomputed": "search result of validation/sa008/demo_ng50 (8 evaluations); compare solved live"
+   }
+  },
+  {
+   "n": 15,
+   "title": "Close layouts; safe state; reopen",
+   "ok": true,
+   "wall_s": 8.2,
+   "result": {
+    "no_layout_headline": "No layout open: open a layout in KLayout (File > Open).",
+    "no_layout_source": "No layout view is open",
+    "extraction_cleared": true,
+    "optimiser_status": "Comparison closed (layout changed). Press Compare baseline / optimised again.",
+    "compare_cleared": true,
+    "reopened_source": "drain_bus_probes.gds - cell TOP",
+    "recognised": true,
+    "shot": "15_after_close_and_reopen.png"
+   }
+  }
+ ],
+ "errors": [],
+ "sources_unchanged": {
+  "passive": true,
+  "modified": true,
+  "nmos": true,
+  "ng50": true
+ },
+ "single_dialog_instance": true
+}

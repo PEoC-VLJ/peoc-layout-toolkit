@@ -1,4 +1,25 @@
-# Release notes: 0.5.0rc2 (release candidate, SA-008)
+# Release notes: 0.5.0rc3 (release candidate, SA-008)
+
+## 0.5.0rc3 (2026-12-02, urgent release correction: user experience and visualisation)
+Root cause, verification and limitations: `docs/SA-008/RELEASE_CORRECTION.md`.
+- **Installation.** The Tools macro finds the project through `PEOC_REPO` (process or Windows registry), never through
+  `__file__`, and ignores an old package copy. This fixes *Cannot import the extractor from .../salt/gf180mcu/pymacros*.
+  **Replace the installed `.lym` file** with `resources/PEoC_Probe_Resistance.lym`.
+- **Layout awareness.** Opened, closed and switched layouts and cells; geometry and marker edits clear stale results and
+  overlays; analysis views (2.5D, Compare) never replace the source; safe state with no layout.
+- **Guided configuration.** Delivered examples are recognised (SHA-256) and offer **Load verified settings** (editable,
+  re-checked). For other layouts, a unique conductor under a marker is selected and reported; ambiguous candidates are
+  outlined in the layout.
+- **Field display.**
+  - The default is |K| on the layer with the most Joule power, shown alone over a dimmed layout, with a numeric colour
+    bar and a structured legend (counts for the shown layer).
+  - Log scale with a distinct zero.
+  - Genuine current vectors.
+  - Export image with legend.
+  - µm units in the 2.5D legend.
+- **Technology note.** The dialog title no longer carries a fixed technology; the Task box states what the selected
+  profile supports.
+- **Unchanged.** No numerical, solver or model change (8.171 / 8.116 / 141.5 Ω reproduced).
 
 ## 0.5.0rc2 (2026-12-02, after the first user acceptance test)
 - **Live layout check.** The dialog follows the current KLayout layout and view. It clears results that belonged to
@@ -7,6 +28,7 @@
   where to choose. Previously the result was a bare AMBIGUOUS_LAYER.
 - **Technology scope.** A visible note states that IHP SG13G2 is the only verified technology.
 - **Unchanged.** No numerical or model change; the installed macro file is unchanged.
+- **Superseded in rc3.** The fixed "IHP SG13G2" label in the title (now the selected profile's scope note).
 
 ## 0.5.0rc1
 

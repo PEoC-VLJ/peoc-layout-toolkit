@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -12,7 +12,7 @@ Last updated: 2026-12-01
 | SA-005 scalable extraction, NG10..NG1000 benchmarks | accepted with scientific restrictions | 03261e2, `sa005-implementation` |
 | SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions (assessor, 2026-11-29) | 4d60c3b, `sa006-implementation` |
 | SA-007 independent validation, positioning, handover | accepted with scientific restrictions (assessor, 2026-11-29): C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
-| SA-008 release consolidation, 0.5.0rc1 | accepted; final delivery prepared (user acceptance pending) | 38763aa `sa008-implementation`; delivery `v0.5.0rc1` |
+| SA-008 release consolidation, 0.5.0rc1 | accepted; stable 0.5.0 NOT approved (urgent release correction -> rc3) | 38763aa `sa008-implementation`; delivery `v0.5.0rc3` (rc1, rc2 kept) |
 
 Last full acceptance run: 500 passed, 0 failed, 0 skipped (SA-008, dcfbc00, PSP required, 42.7 min).
 
@@ -25,10 +25,12 @@ Last full acceptance run: 500 passed, 0 failed, 0 skipped (SA-008, dcfbc00, PSP 
 - F-C1: cut classified, estimator selected (complete -> KCL flux, partial -> line integral); EM only on complete single cuts.
 - F-C2: root cause fixed (closed patch membership); 0.5 % conformity gate; notch-triangle mesh fix; MOS changes <= 4e-7.
 - Drain-side proof in production (26.78/26.78/26.87 mA, SA-007 reproduced). GUI verified in real KLayout; 6 GUI defects fixed.
-- Install: copy resources/PEoC_Probe_Resistance.lym to <KLayout home>/pymacros + PEOC_REPO. Guides docs/SA-008/.
+- Install: copy resources/PEoC_Probe_Resistance.lym to <KLayout home>/pymacros + PEOC_REPO (process or registry). Guides docs/SA-008/.
+- rc3 correction (docs/SA-008/RELEASE_CORRECTION.md): macro import fix, layout watcher, example registry, |K| default,
+  single-layer view, vectors, log scale; scripted 14-step GUI session docs/SA-008/session/ (not mouse-driven).
 
 ## Next
-- User acceptance test docs/SA-008/ACCEPTANCE_TEST.md, then assessor approval of 0.5.0. Entry point docs/DELIVERY.md. No SA-009/push.
+- Deadline Fri 2026-12-04: user acceptance test docs/SA-008/ACCEPTANCE_TEST.md (rc3), then assessor approval of 0.5.0. Entry point docs/DELIVERY.md. No SA-009/push.
 
 ## Open items
 - PSP reference plane (RSW1 vs contact/diffusion) unresolved; needs Kelvin structures (SA-007 REPORT s.4).
