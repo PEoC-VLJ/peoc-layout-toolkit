@@ -1,0 +1,221 @@
+{
+ "schema": "peoc.gui_session/2",
+ "milestone": "SA-009",
+ "mouse_driven": false,
+ "steps": [
+  {
+   "n": 1,
+   "title": "Open SG13G2 example, tool from the Tools menu: profile list and capability summary",
+   "ok": true,
+   "wall_s": 0.9,
+   "result": {
+    "title": "Power-transistor resistance extractor 0.5.0rc5",
+    "profiles": [
+     "IHP SG13G2 - SG13G2 Process Specification Rev. 1.2, target (nominal) [verified]",
+     "IHP SG13G2 - SG13G2 Process Specification Rev. 1.2, min bound [verified]",
+     "IHP SG13G2 - SG13G2 Process Specification Rev. 1.2, max bound [verified]",
+     "GF180MCU 1P6M, MetalTop 9 kA, MIM option B (passive BEOL), nominal (TYP) [verified]",
+     "GF180MCU 1P6M, MetalTop 9 kA, MIM option B (passive BEOL), max bound [verified]"
+    ],
+    "selected": "sg13g2:target",
+    "capabilities": "Profile ihp_sg13g2_spec_rev1p2 (verified (canonical); target values; digest 9bdf3d26525d). Silicon validation: not established. The numerical solvers are technology independent; the parameters and models are not. Supported: passive R: yes; sheet current K: yes; volume current J: yes; native 2.5D: yes; EM: yes; MOSFET: yes; optimisation: yes.",
+    "shot": "01_dialog_profiles.png",
+    "window": "01_window.png"
+   }
+  },
+  {
+   "n": 2,
+   "title": "SG13G2 baseline in the GUI (background worker)",
+   "ok": true,
+   "wall_s": 10.8,
+   "result": {
+    "background": true,
+    "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "R": 8.171074335595675,
+    "digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a",
+    "shot": "02_sg13g2_result.png"
+   }
+  },
+  {
+   "n": 3,
+   "title": "Switch to GF180MCU: GF180 fixture, verified profile, background extraction",
+   "ok": true,
+   "wall_s": 10.6,
+   "result": {
+    "background": true,
+    "headline": "Passive resistance  R = 5.173 \u03a9   (probe A to B, mesh 0.052 \u00b5m, gf180mcu_1p6m_tm9k_mimB nominal)",
+    "profile": "gf180mcu_1p6m_tm9k_mimB:nominal",
+    "input_problems": [],
+    "layout_check": "<span style=\"color:#2e7d32\"><b>Layout check:</b><br>[OK] A marker 9000/0: on Metal1<br>[OK] B marker 9001/0: on Metal2 (only conductor under the marker, selected)<br>[i] A: Metal2 is not under marker 9000/0 in this layout; conductor set back to auto<br>[i] B: Metal1 is not under marker 9001/0 in this layout; conductor set back to auto</span>",
+    "capabilities": "Profile gf180mcu_1p6m_tm9k_mimB (verified (canonical); nominal values; digest 025b3acfade0). Silicon validation: not established. The numerical solvers are technology independent; the parameters and models are not. Supported: passive R: yes; sheet current K: yes; volume current J: yes; native 2.5D: no; EM: no; MOSFET: no; optimisation: no. native 2p5d: the profile gives no elevation; em screening: the profile defines no EM rules; nonlinear device: no implemented and verified device-model binding for this profile; optimisation: no implemented and verified design-space family for this profile.",
+    "R": 5.173131716956684,
+    "R_headless_same_mesh": 5.173131716956684,
+    "identical_to_headless": true,
+    "rel_diff_to_independent_reference": -0.0001825143178147283,
+    "em": "NOT_AVAILABLE",
+    "shot": "03_gf180_result.png"
+   }
+  },
+  {
+   "n": 4,
+   "title": "GF180 fields drawn; EM, 2.5D, MOSFET and optimisation shown as not available",
+   "ok": true,
+   "wall_s": 4.0,
+   "result": {
+    "k_legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: Metal2\nDisplay range: 0 to 2.534 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 5.173 mV, I_A = 1.000 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavai",
+    "k_markers": 8145,
+    "arrows": 93,
+    "k_image": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-009/session/04_gf180_K.png",
+    "em_legend": "EM utilisation not applicable: NOT_AVAILABLE Technology profile gf180mcu_1p6m_tm9k_mimB defines no EM rules: EM screening is NOT_AVAILABLE (never PASS). Contact EM: NOT_MODELLED.",
+    "d25": "Native 2.5D view NOT_AVAILABLE for profile gf180mcu_1p6m_tm9k_mimB: the profile gives no elevation. The 2-D field maps are unaffected.",
+    "mos_input_check": [
+     "MOSFET mode is not available for profile gf180mcu_1p6m_tm9k_mimB: no implemented and verified device-model binding for this profile. Use passive mode, or select IHP SG13G2 for sg13_lv_nmos"
+    ],
+    "optimiser": "[!] NOT_AVAILABLE for profile gf180mcu_1p6m_tm9k_mimB: no implemented and verified design-space family for this profile. Metal3 optimisation exists only for the IHP SG13G2 PS_NG family.",
+    "shot": "04_gf180_unavailable.png"
+   }
+  },
+  {
+   "n": 5,
+   "title": "Import an incomplete profile (template): refused with reasons, nothing changed",
+   "ok": true,
+   "wall_s": 0.9,
+   "result": {
+    "returned": null,
+    "headline": "[!] PROFILE REFUSED: passive_profile_template.json (7 problem(s)); details below. Nothing was changed.",
+    "details": "Profile refused (no solve was started; the previous selection is kept):\n - conductor M1: gds must be \"layer/datatype\" with integers 0..65535 (got 'REPLACE layer/datatype')\n - conductor M1: sheet_resistance.nominal must be a finite positive number (got None)\n - conductor M1: thickness must be {\"unit\": um|nm, \"value\": > 0} or absent\n - conductor M2: gds must be \"layer/datatype\" with integers 0..65535 (got 'REPLACE layer/datatype')\n - conductor M2: sheet_resistance.nominal must be a finite positive number (got None)\n - cut V1: gds must be \"layer/datatype\" (got 'REPLACE layer/datatype')\n - cut V1:",
+    "selection_unchanged": true,
+    "shot": "05_invalid_profile_refused.png"
+   }
+  },
+  {
+   "n": 6,
+   "title": "Import the user profile, analyse the unrecognised layout (no preset), fields, save settings",
+   "ok": true,
+   "wall_s": 12.1,
+   "result": {
+    "background": true,
+    "headline": "Passive resistance  R = 1.963 \u03a9   (probe A to B, mesh 0.104 \u00b5m, synthetic_two_metal_sa009 nominal)",
+    "imported": {
+     "name": "Synthetic two-metal test stack (SA-009 generality test; NOT a technology)",
+     "state": "SYNTHETIC",
+     "value_sets": [
+      "nominal",
+      "max"
+     ]
+    },
+    "R": 1.9628631870888495,
+    "recognised_example": false,
+    "capabilities": "Profile synthetic_two_metal_sa009 (SYNTHETIC test values; nominal values; digest 0eb64f8f09b9). Silicon validation: not established. The numerical solvers are technology independent; the parameters and models are not. Supported: passive R: yes; sheet current K: yes; volume current J: partial; native 2.5D: no; EM: no; MOSFET: no; optimisation: no. volume current: thickness missing for some layers; native 2p5d: the profile gives no elevation; em screening: the profile defines no EM rules; nonlinear device: no implemented and verified device-model binding for this profile; optimisation: no implemented and verified design-space family for this profile.",
+    "layout_check": "<span style=\"color:#2e7d32\"><b>Layout check:</b><br>[OK] A marker 9000/0: on LowerMetal<br>[OK] B marker 9001/0: on UpperMetal (only conductor under the marker, selected)<br>[i] B: LowerMetal is not under marker 9001/0 in this layout; conductor set back to auto</span>",
+    "fields_layers": [
+     "LowerMetal (211/0)  -  88 % of the Joule power",
+     "UpperMetal (213/0)  -  12 % of the Joule power",
+     "All layers (stacked: upper metal covers lower)"
+    ],
+    "image": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-009/session/06_user_profile_K.png",
+    "J_by_layer": {
+     "LowerMetal (211/0)  -  88 % of": [
+      true,
+      "Quantity: Thickness-averaged current density |J| [MA/cm\u00b2]   Layer: LowerMetal\nDisplay range: 0 to 0.5728 MA/cm\u00b2 (automatic, linear, 12 colour bins)\nOperating po"
+     ],
+     "UpperMetal (213/0)  -  12 % of": [
+      true,
+      "Quantity: Thickness-averaged current density |J| [MA/cm\u00b2]   Layer: UpperMetal\nDisplay range: 0 to 1 MA/cm\u00b2 (automatic, linear, 12 colour bins)\nOperating point: "
+     ],
+     "All layers (stacked: upper met": [
+      true,
+      "Quantity: Thickness-averaged current density |J| [MA/cm\u00b2]   Layer: all layers (stacked)\nDisplay range: 0 to 0.5728 MA/cm\u00b2 (automatic, linear, 12 colour bins)\nOp"
+     ]
+    },
+    "settings": "Analysis settings saved to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/validation/sa009/session/synthetic_settings.json (settings only; no result).",
+    "shot": "06_user_profile_result.png",
+    "window": "06_window_user_profile.png"
+   }
+  },
+  {
+   "n": 7,
+   "title": "Geometry edit inside a bounding box invalidates; undo and Extract again",
+   "ok": true,
+   "wall_s": 7.6,
+   "result": {
+    "R_before": 1.9628631870888495,
+    "cleared": true,
+    "headline_after_edit": "[!] The layout changed after the extraction (shapes, markers or unsaved edits): results and overlays were cleared. Press Extract again.",
+    "background": true,
+    "headline": "Passive resistance  R = 1.963 \u03a9   (probe A to B, mesh 0.104 \u00b5m, synthetic_two_metal_sa009 nominal)",
+    "R_after_undo_and_extract": 1.9628631870888495,
+    "draw_after": true,
+    "shot": "07_after_edit_undo_extract.png"
+   }
+  },
+  {
+   "n": 8,
+   "title": "Cancel a running job and restart it",
+   "ok": true,
+   "wall_s": 27.7,
+   "result": {
+    "running": true,
+    "cancel_headline": "[!] Extraction cancelled by the user. No result; press Extract to run again.",
+    "job_gone": true,
+    "background": true,
+    "headline": "Passive resistance  R = 1.965 \u03a9   (probe A to B, mesh 0.026 \u00b5m, synthetic_two_metal_sa009 nominal)",
+    "R_restart": 1.9651152310134434
+   }
+  },
+  {
+   "n": 9,
+   "title": "Switch source to the SG13G2 layout: wrong profile refused, settings warn, SG13G2 again",
+   "ok": true,
+   "wall_s": 16.9,
+   "result": {
+    "source": "drain_bus_probes.gds - cell TOP",
+    "cleared": true,
+    "profile_still": "user:0eb64f8f09b9:nominal",
+    "layout_check_wrong_profile": "<span style=\"color:#ef6c00\"><b>Layout check:</b><br>[!] A marker 9000/0: over no conductor - move it over the metal<br>[!] B marker 9001/0: over no conductor - move it over the metal<br>[i] A: LowerMetal is not under marker 9000/0 in this layout; conductor set back to auto<br>[i] B: UpperMetal is no",
+    "wrong_profile_run": {
+     "background": true,
+     "headline": "[!] EMPTY_INTERSECTION  A marker does not overlap the selected conductor: draw the marker box over the metal."
+    },
+    "load_settings_other_layout": "[!] Settings applied to a DIFFERENT layout than they were saved for (two_metal_synthetic_layers.gds, cell UNRECOGNISED_TWO_METAL): check the markers and conductors, then press Extract.",
+    "profile_after_load": "user:0eb64f8f09b9:nominal",
+    "background": true,
+    "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "R_sg13g2": 8.171074335595675,
+    "shot": "09_source_switch.png"
+   }
+  },
+  {
+   "n": 10,
+   "title": "Draw / Clear restores the layout display; export image and JSON",
+   "ok": true,
+   "wall_s": 2.5,
+   "result": {
+    "restored": true,
+    "differences": [],
+    "export_after_clear": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-009/session/10_export_after_clear.png",
+    "json_written": true
+   }
+  },
+  {
+   "n": 11,
+   "title": "Close all layouts and reopen",
+   "ok": true,
+   "wall_s": 6.8,
+   "result": {
+    "no_layout": "No layout open: open a layout in KLayout (File > Open).",
+    "cleared": true,
+    "reopened": "series_m1_v1_m2.gds - cell TOP",
+    "profile": "sg13g2:target",
+    "shot": "11_reopen.png"
+   }
+  }
+ ],
+ "errors": [],
+ "sources_unchanged": {
+  "sg13": true,
+  "gf": true,
+  "syn": true,
+  "profile_syn": true
+ }
+}
