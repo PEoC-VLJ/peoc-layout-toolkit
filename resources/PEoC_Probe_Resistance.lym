@@ -17,32 +17,67 @@
  <dsl-interpreter-name/>
  <text># Registers Tools > "Power-transistor resistance extractor ..." (autorun). Triggering it opens the extraction dialog
 # (passive resistance, MOSFET R_DS(on), field analysis, Metal3 optimisation) for the layout in the current view.
-# Install: copy this file to &lt;KLayout home&gt;\pymacros and set PEOC_REPO to the repository folder (docs/SA-008/USER_GUIDE.md).
-# Running it from the repository (resources/) also works without PEOC_REPO.
+# Install: copy this file to &lt;KLayout home&gt;\pymacros and set the user environment variable PEOC_REPO to the
+# repository folder (docs/DELIVERY.md).
+#
+# The repository is found WITHOUT __file__ (KLayout macros share one Python namespace, so __file__ can belong to
+# another package's macro): PEOC_REPO of this process, else the stored Windows user variable (registry, also valid when
+# KLayout was started before the variable was set). The folder must contain the extractor. A stale copy of the package
+# imported from elsewhere (e.g. an old installation in KLayout\python) is removed from memory before the import.
 import os, sys
 from pathlib import Path
 import pya
 
-TITLE = "Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)"
+_PEOC_TITLE = "Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)"
+_PEOC_PKG = "klayout_power_switch_extractor"
+
+
+def _peoc_candidates():
+    out = []
+    v = os.environ.get("PEOC_REPO")
+    if v:
+        out.append(("process environment PEOC_REPO", v))
+    if sys.platform.startswith("win"):
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+                out.append(("Windows user variable PEOC_REPO", winreg.QueryValueEx(k, "PEOC_REPO")[0]))
+        except OSError:
+            pass
+    return out
 
 
 def _peoc_repo():
-    here = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
-    if (here.parent / "pyproject.toml").is_file():
-        return here.parent
-    return Path(os.environ.get("PEOC_REPO", here))
+    tried = []
+    for source, path in _peoc_candidates():
+        p = Path(os.path.expandvars(path)).expanduser()
+        if (p / _PEOC_PKG / "ui" / "probe_tool.py").is_file():
+            return p, tried
+        tried.append(f"{source} = {p} (no {_PEOC_PKG}/ui/probe_tool.py there)")
+    return None, tried
 
 
 def _peoc_open(*_):
-    repo = str(_peoc_repo())
-    if repo not in sys.path:
-        sys.path.insert(0, repo)
+    repo, tried = _peoc_repo()
+    if repo is None:
+        pya.MessageBox.warning("Power-transistor resistance extractor",
+                               "The project folder was not found. Set the Windows user environment variable PEOC_REPO to the "
+                               "project folder (the one containing klayout_power_switch_extractor) and restart KLayout."
+                               + ("\n\nChecked:\n" + "\n".join(tried) if tried else "\n\nPEOC_REPO is not set."),
+                               pya.MessageBox.Ok)
+        return
+    r = str(repo)
+    if r in sys.path:
+        sys.path.remove(r)
+    sys.path.insert(0, r)
+    loaded = sys.modules.get(_PEOC_PKG)
+    if loaded is not None and not str(Path(getattr(loaded, "__file__", "") or "").resolve()).lower().startswith(str(repo.resolve()).lower()):
+        for name in [m for m in sys.modules if m == _PEOC_PKG or m.startswith(_PEOC_PKG + ".")]:
+            del sys.modules[name]                       # a stale copy (e.g. an old installation) was imported before
     try:
         from klayout_power_switch_extractor.ui.probe_tool import show_dialog
     except Exception as exc:
-        pya.MessageBox.warning("Power-transistor resistance extractor",
-                               f"Cannot import the extractor from {repo}: {exc}. Set PEOC_REPO to the repository folder.",
-                               pya.MessageBox.Ok)
+        pya.MessageBox.warning("Power-transistor resistance extractor", f"Cannot import the extractor from {r}: {exc}", pya.MessageBox.Ok)
         return
     global _peoc_probe_dialog
     _peoc_probe_dialog = show_dialog()
@@ -53,7 +88,7 @@ if _mw is not None:
     _menu = _mw.menu()
     if not _menu.is_valid("tools_menu.peoc_extractor"):
         _peoc_action = pya.Action()
-        _peoc_action.title = TITLE
+        _peoc_action.title = _PEOC_TITLE
         _peoc_action.on_triggered(_peoc_open)
         _menu.insert_item("tools_menu.end", "peoc_extractor", _peoc_action)
 </text>

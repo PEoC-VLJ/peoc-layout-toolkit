@@ -1,0 +1,366 @@
+{
+ "schema": "peoc.example_registry/1",
+ "note": "    python tools/sa008/make_example_registry.py -> Examples/library/configs/example_registry.json",
+ "examples": [
+  {
+   "file": "Examples/sa002_demo/drain_bus_probes.gds",
+   "sha256": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+   "title": "Passive drain-bus example (probe A on the Metal2 bus, probe B on one Metal1 finger)",
+   "settings": {
+    "mode": "passive",
+    "marker_a": "9000/0",
+    "layer_a": "Metal2",
+    "marker_b": "9001/0",
+    "layer_b": "Metal1",
+    "mesh_um": 0.1,
+    "current_ma": 1.0
+   },
+   "expected": "R = 8.171 Ohm"
+  },
+  {
+   "file": "Examples/library/demo/drain_bus_probes_metal2_plus_0p1um.gds",
+   "sha256": "aee6440cc94ee3ef78951fd541399d69c56ff090fcab03655a2fa3fe702dda68",
+   "title": "Passive drain-bus example, Metal2 widened by 0.1 um per side",
+   "settings": {
+    "mode": "passive",
+    "marker_a": "9000/0",
+    "layer_a": "Metal2",
+    "marker_b": "9001/0",
+    "layer_b": "Metal1",
+    "mesh_um": 0.1,
+    "current_ma": 1.0
+   },
+   "expected": "R = 8.116 Ohm"
+  },
+  {
+   "file": "Examples/sa003_nmos/NMOS_NG1_W5_L013.gds",
+   "sha256": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+   "title": "NMOS, 1 finger, W 5 um, L 0.13 um",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": "R_DS(on) = 141.5 Ohm, I_D = 706.5 uA"
+  },
+  {
+   "file": "Examples/sa003_nmos/NMOS_NG10_W5_L013.gds",
+   "sha256": "0c4e6f3f9a81a3a58ca86b3a1473644abb90b4ffe115d1081ac3251c6826b28b",
+   "title": "NMOS, 10 fingers, W 5 um, L 0.13 um",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa005_benchmarks/PS_NG10.gds",
+   "sha256": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097",
+   "title": "Power switch PS_NG10 (Metal3 optimisation supported)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa005_benchmarks/PS_NG50.gds",
+   "sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+   "title": "Power switch PS_NG50 (Metal3 optimisation supported)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa005_benchmarks/PS_NG200.gds",
+   "sha256": "4a202506113d9b62236938776d57750e76bb9534e88a7bab46300b3dfca70a07",
+   "title": "Power switch PS_NG200 (Metal3 optimisation supported; large: minutes)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG1000_transfer_PS_NG200_Elow2.gds",
+   "sha256": "3117b03c67e9b03c4f6a80427b6f23e1785cfd896ca20fd658ac735872f5121b",
+   "title": "Optimised Metal3 design PS_NG1000_transfer_PS_NG200_Elow2 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG1000_transfer_PS_NG200_R2.gds",
+   "sha256": "20422520b8eed7a09b88788df5728e9e3ab9c70cf59e572dd68aa51b61d560ef",
+   "title": "Optimised Metal3 design PS_NG1000_transfer_PS_NG200_R2 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG200_Elow2.gds",
+   "sha256": "334e7b3af759f2c576c85a37e08db8bfd0ec5e1c2b3e704c022ab8f732b42885",
+   "title": "Optimised Metal3 design PS_NG200_Elow2 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG200_Eref2.gds",
+   "sha256": "27f3fb58eca3e66e34eab66382290c115dd6adc986789a1639470389e9881077",
+   "title": "Optimised Metal3 design PS_NG200_Eref2 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG200_R1.gds",
+   "sha256": "a806f1b8e3da09070749fd79aabe9fa8cfa1ff04d6be4dd6640e8dd9acee1ec2",
+   "title": "Optimised Metal3 design PS_NG200_R1 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG200_R2.gds",
+   "sha256": "694abacf75f427d9ecb78f8ff2b0d2aeb540c9ec8d055c67592f82bd642121f0",
+   "title": "Optimised Metal3 design PS_NG200_R2 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG50_Elow2.gds",
+   "sha256": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
+   "title": "Optimised Metal3 design PS_NG50_Elow2 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG50_Eref2.gds",
+   "sha256": "9a6379959309dd5495efb65a4e0ad2108d99a76373f1cf6b7e33e53932ee131d",
+   "title": "Optimised Metal3 design PS_NG50_Eref2 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG50_R1.gds",
+   "sha256": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
+   "title": "Optimised Metal3 design PS_NG50_R1 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  },
+  {
+   "file": "Examples/sa006_results/PS_NG50_R2.gds",
+   "sha256": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
+   "title": "Optimised Metal3 design PS_NG50_R2 (SA-006 result; provenance .json beside it)",
+   "settings": {
+    "mode": "mosfet",
+    "marker_a": "9000/0",
+    "layer_a": null,
+    "marker_b": "9001/0",
+    "layer_b": null,
+    "gate": "9002/0",
+    "body": "9003/0",
+    "vds": 0.1,
+    "vgs": 1.2,
+    "vbs": 0.0,
+    "temperature": 27.0,
+    "corner": "mos_tt",
+    "segments": "contacts",
+    "mesh_um": 0.15
+   },
+   "expected": null
+  }
+ ]
+}

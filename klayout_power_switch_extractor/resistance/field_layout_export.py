@@ -26,6 +26,11 @@ METAL_BASE, VIA_BASE = 1000, 3000
 UNRESOLVED_OFF, CLIPPED_OFF, OVER_LIMIT_OFF = 90, 91, 92
 
 
+
+def _u(unit):
+    """Display unit text (legend labels of the 2.5D layers)."""
+    return {'mA/um': 'mA/\u00b5m', 'MA/cm2': 'MA/cm\u00b2', 'uW/um2': '\u00b5W/\u00b5m\u00b2'}.get(unit, unit)
+
 def _stack_index(stack):
     metals = list(stack.conductors.values())
     return {c.gds: i for i, c in enumerate(metals)}, metals
@@ -73,10 +78,10 @@ def write_analysis_layout(fs, mode, gds_path, *, scale=None, nbins=12, reference
             label, rgb = 'model-constrained / unknown', UNRESOLVED_RGB
             lo = hi = None
         elif off == CLIPPED_OFF:
-            label, rgb, lo, hi = f'clipped > {sc.vmax:.4g} {sc.unit}', CLIP_FRAME_RGB, sc.vmax, None
+            label, rgb, lo, hi = f'clipped > {sc.vmax:.4g} {_u(sc.unit)}', CLIP_FRAME_RGB, sc.vmax, None
         else:
             e = sc.edges; lo, hi = float(e[off]), float(e[off + 1])
-            label, rgb = f'[{lo:.4g}, {hi:.4g}) {sc.unit}', sc.bin_colours()[off]
+            label, rgb = f'[{lo:.4g}, {hi:.4g}) {_u(sc.unit)}', sc.bin_colours()[off]
         layers.append(dict(gds=f'{num}/0', metal=m.name, metal_gds=m.gds, bin=None if off >= UNRESOLVED_OFF else int(off),
                            kind='unresolved' if off == UNRESOLVED_OFF else ('clipped' if off == CLIPPED_OFF else 'bin'),
                            lo=lo, hi=hi, rgb=f'#{rgb:06x}', label=f'{m.name} {label}', mesh_area_um2=area_in[(mi, off)],

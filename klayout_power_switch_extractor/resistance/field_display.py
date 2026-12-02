@@ -185,30 +185,33 @@ def display_records(fs, mode, scale=None, *, reference=None, em_report=None, nbi
     sc = scale or auto_scale(vals, mode, nbins=nbins)
     recs, counts = [], dict(ok=0, unresolved=0, unknown=0, floating=0, clipped_high=0, clipped_low=0, zero=0)
     area = dict(clipped_high=0.0, total=0.0)
+    by_layer = {}                                       # the same counts per conductor / via layer (a single-layer legend)
     cols = sc.bin_colours()
     for e, v, s in vals:
         b, lo, hi = sc.bin_of(np.nan_to_num(v))
         for t in range(len(v)):
             st = s[t]
             counts[st] += 1
+            by_layer.setdefault(e['layer'], {k: 0 for k in counts})[st] += 1
             area['total'] += float(e['area'][t])
             if st != 'ok' or not math.isfinite(v[t]):
                 recs.append(dict(xy=e['xy'][t], layer=e['layer'], value=None, status=st, rgb=UNRESOLVED_RGB, hatched=True, clipped=None))
                 continue
             if sc.log and v[t] <= 0:                    # log scale: exactly zero is shown distinctly, never as 'small'
-                counts['zero'] += 1
+                counts['zero'] += 1; by_layer[e['layer']]['zero'] += 1
                 recs.append(dict(xy=e['xy'][t], layer=e['layer'], value=float(v[t]), status='ok', rgb=ZERO_RGB, hatched=False,
                                  clipped='zero', bin=-1))
                 continue
             clip = 'high' if hi[t] else ('low' if lo[t] else None)
             if clip:
                 counts['clipped_' + clip] += 1
+                by_layer[e['layer']]['clipped_' + clip] += 1
                 if clip == 'high':
                     area['clipped_high'] += float(e['area'][t])
             rgb = CLIP_FRAME_RGB if (clip == 'high' and mode == 'em_utilisation') else cols[int(b[t])]
             recs.append(dict(xy=e['xy'][t], layer=e['layer'], value=float(v[t]), status='ok', rgb=rgb, hatched=False,
                              clipped=clip, bin=int(b[t])))
-    return dict(mode=mode, meta=dict(MODES[mode]), legend=sc.legend(), scale=sc, records=recs, counts=counts, area_um2=area,
+    return dict(mode=mode, meta=dict(MODES[mode]), legend=sc.legend(), scale=sc, records=recs, counts=counts, counts_by_layer=by_layer, area_um2=area,
                 field_id=fs.field_id, excitation=fs.excitation, reference=reference)
 
 
@@ -330,12 +333,17 @@ def layer_summary(fs):
 VECTOR_THRESHOLD_REL = 0.02        # no arrow where |K| < 2 % of the layer maximum (direction not meaningful there)
 
 
-def current_vectors(fs, layer, *, pitch_um, rel_threshold=VECTOR_THRESHOLD_REL, length_fraction=0.85, box=None):
+def current_vectors(fs, layer, *, pitch_um, rel_threshold=VECTOR_THRESHOLD_REL, length_fraction=0.85, box=None,
+                    length_ref='max'):
     """Sheet-current vectors K (conventional current, A/um) of ONE conductor layer, sampled on a regular grid of pitch
     `pitch_um` (mesh independent). A sample is drawn only if it lies inside a meshed triangle of that layer that is a
     resolved field element (not an ideal / equipotential / floating patch) and |K| >= rel_threshold * max|K| of the layer.
     Arrow length = length_fraction * pitch * |K| / max|K| (linear in |K|); the direction is the element K vector.
-    Returns dict(arrows=[dict(x, y, dx, dy, K_a_per_um)], kmax_a_per_um, threshold_a_per_um, pitch_um, skipped=dict(...))."""
+    length_ref='max': the reference |K| for full arrow length is the layer maximum (strictly linear).
+    length_ref='p95': the reference is the 95th percentile of the drawn samples; arrows above it are drawn at full length
+    and marked capped=True (linear below the reference, the cap is reported). The threshold always refers to max|K|.
+    Returns dict(arrows=[dict(x, y, dx, dy, K_a_per_um, capped)], kmax_a_per_um, kref_a_per_um, n_capped, threshold_a_per_um,
+    pitch_um, skipped=dict(...))."""
     kmax = 0.0; samples = []; skipped = dict(ideal_or_equipotential=0, below_threshold=0)
     for e in fs.elements():
         if e['layer'] != layer:
@@ -375,11 +383,21 @@ def current_vectors(fs, layer, *, pitch_um, rel_threshold=VECTOR_THRESHOLD_REL, 
                 samples.append((float(px), float(py), float(e['K'][t][0]), float(e['K'][t][1]), float(e['Kmag'][t])))
     thr = rel_threshold * kmax
     arrows = []
-    scale = length_fraction * pitch_um / kmax if kmax > 0 else 0.0      # um of arrow per (A/um) of K
-    for x, y, kx, ky, km in samples:
-        if km <= 0 or km < thr:
-            skipped['below_threshold'] += 1; continue
-        arrows.append(dict(x=x, y=y, dx=kx * scale, dy=ky * scale, K_a_per_um=km))
-    return dict(layer=layer, arrows=arrows, kmax_a_per_um=kmax, threshold_a_per_um=thr, pitch_um=pitch_um,
-                length_rule=f'arrow length = {length_fraction:g} x pitch x |K| / max|K| (linear)', skipped=skipped,
+    drawn = [s for s in samples if s[4] > 0 and s[4] >= thr]
+    skipped['below_threshold'] += len(samples) - len(drawn)
+    kref = kmax
+    if length_ref == 'p95' and drawn:
+        kref = float(np.percentile([s[4] for s in drawn], 95.0)) or kmax
+    elif length_ref != 'max' and length_ref != 'p95':
+        raise ValueError(f'length_ref must be max or p95, not {length_ref!r}')
+    scale = length_fraction * pitch_um / kref if kref > 0 else 0.0      # um of arrow per (A/um) of K
+    n_capped = 0
+    for x, y, kx, ky, km in drawn:
+        f = scale if km <= kref else scale * kref / km
+        n_capped += km > kref
+        arrows.append(dict(x=x, y=y, dx=kx * f, dy=ky * f, K_a_per_um=km, capped=bool(km > kref)))
+    rule = (f'arrow length = {length_fraction:g} x pitch x |K| / max|K| (linear)' if length_ref == 'max' else
+            f'arrow length = {length_fraction:g} x pitch x |K| / p95|K| (linear), capped at {length_fraction:g} x pitch above p95')
+    return dict(layer=layer, arrows=arrows, kmax_a_per_um=kmax, kref_a_per_um=kref, n_capped=int(n_capped), length_ref=length_ref,
+                threshold_a_per_um=thr, pitch_um=pitch_um, length_rule=rule, skipped=skipped,
                 direction='conventional current (positive charge flow, + to -); electrons flow in the opposite direction')

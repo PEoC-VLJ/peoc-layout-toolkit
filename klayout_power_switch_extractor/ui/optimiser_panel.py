@@ -378,6 +378,8 @@ class OptimiserPanel(pya.QWidget):
                 views.clear(); views[0] = self.dlg.view
             if k not in views:                              # open the optimised layout in its own view (read only)
                 mw = pya.Application.instance().main_window()
+                if hasattr(self.dlg, 'register_analysis_path'):
+                    self.dlg.register_analysis_path(self.compare_data[k]['gds'])   # never becomes the source layout
                 mw.load_layout(str(self.compare_data[k]['gds']), 1)
                 views[k] = pya.LayoutView.current(); views[k].max_hier(); views[k].zoom_fit()
             mw = pya.Application.instance().main_window()
@@ -385,8 +387,7 @@ class OptimiserPanel(pya.QWidget):
                 if mw.view(i) is views[k] or mw.view(i) == views[k]:
                     mw.select_view(i)
             self.show_compare(k, view=views[k])
-            if hasattr(self.dlg, 'sync_layout_watch'):
-                self.dlg.sync_layout_watch()             # the dialog switched views itself: keep the drawn comparison
+            self.dlg.view = views[0]                     # the dialog keeps working on the source layout
             self._cmp_shown = True; self._cmp_next = 1 - k
             d = self.compare_data[k]
             self.status.setText(f"Showing {d['label'].upper()}: |K| with the colour range locked for both layouts, same fixed current. "

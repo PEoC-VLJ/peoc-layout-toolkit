@@ -55,6 +55,18 @@ def test_width_transition_current_crowding(tmp_path):
     for x in (2.0, 8.0):                                              # conservation through both sections
         cs = fs.cross_section(L1, (x, -0.5), (x, 4.5))
         assert cs['cut_status'] == 'COMPLETE' and cs['I_selected_a'] == pytest.approx(I0, rel=1e-9)
+    # display reference p95: linear below the reference, capped (and flagged) above it; K values and directions unchanged
+    q = fd.current_vectors(fs, L1, pitch_um=0.25, length_ref='p95')
+    assert q['kref_a_per_um'] <= q['kmax_a_per_um'] and len(q['arrows']) == len(v['arrows'])
+    full = 0.85 * 0.25
+    for a, b in zip(q['arrows'], v['arrows']):
+        assert a['K_a_per_um'] == b['K_a_per_um'] and a['dx'] * b['dx'] + a['dy'] * b['dy'] > 0
+        L = np.hypot(a['dx'], a['dy'])
+        assert L == pytest.approx(full * min(a['K_a_per_um'], q['kref_a_per_um']) / q['kref_a_per_um'], rel=1e-9)
+        assert a['capped'] == (a['K_a_per_um'] > q['kref_a_per_um'])
+    assert q['n_capped'] == sum(a['capped'] for a in q['arrows'])
+    with pytest.raises(ValueError):
+        fd.current_vectors(fs, L1, pitch_um=0.25, length_ref='median')
 
 
 def test_unloaded_branch_carries_no_arrows(tmp_path):
@@ -98,6 +110,12 @@ def test_passive_demo_only_the_probe_b_finger_carries_metal1_current():
     assert all(yb0 - 0.2 <= a['y'] <= yb1 + 0.2 for a in v['arrows'])   # every Metal1 arrow lies on the probe-B finger row
     summary = fd.layer_summary(fs)
     assert summary[L1]['kmax_a_per_um'] == pytest.approx(6.46e-3, rel=0.01)
+    # a single-layer legend counts only that layer: per-layer counts add up to the totals
+    rec = fd.display_records(fs, 'sheet_current', fd.ColourScale(0.0, 3.0, False, 12, 'mA/um', fixed=True))   # 0..3 mA/um
+    for k, n in rec['counts'].items():
+        assert sum(c[k] for c in rec['counts_by_layer'].values()) == n
+    assert set(rec['counts_by_layer']) >= {L1, L2}
+    assert 0 < rec['counts_by_layer'][L1]['clipped_high'] <= rec['counts']['clipped_high']     # Metal1 peaks 6.46 mA/um > 3
 
 
 def test_log_scale_marks_zero_separately(tmp_path):

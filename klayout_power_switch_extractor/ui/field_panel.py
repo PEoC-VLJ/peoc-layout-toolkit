@@ -21,10 +21,12 @@ from ..resistance.presentation import format_cross_section
 from .qtcompat import qt_get, qt_int, qt_str
 
 # index order keeps the SA-002/SA-003 meaning of 0..2 (none, potential, sheet current)
-DISPLAY_MODES = [('none', None), ('Potential [V]', 'potential'), ('Sheet current |K| [mA/um]', 'sheet_current'),
-                 ('Voltage relative to reference terminal [mV]', 'voltage_drop'),
-                 ('Thickness-averaged current density |J| [MA/cm2]', 'volume_current'),
-                 ('Joule power density q [uW/um2]', 'power_density'), ('EM utilisation (screening) [-]', 'em_utilisation')]
+DISPLAY_MODES = [('none', None), ('Electric potential [V]', 'potential'), ('Sheet current density |K| [mA/\u00b5m]', 'sheet_current'),
+                 ('Voltage drop relative to a terminal [mV]', 'voltage_drop'),
+                 ('Volume current density |J| [MA/cm\u00b2] (thickness-averaged)', 'volume_current'),
+                 ('Joule power density [\u00b5W/\u00b5m\u00b2]', 'power_density'), ('EM utilisation (screening) [-]', 'em_utilisation')]
+ALL_LAYERS = 'All layers (stacked: upper metal covers lower)'
+UNIT_TEXT = {'mA/um': 'mA/\u00b5m', 'MA/cm2': 'MA/cm\u00b2', 'uW/um2': '\u00b5W/\u00b5m\u00b2', 'V': 'V', 'mV': 'mV', '-': '-'}
 
 
 class FieldPanel(pya.QWidget):
@@ -38,40 +40,50 @@ class FieldPanel(pya.QWidget):
         self.mode = pya.QComboBox()
         for label, _ in DISPLAY_MODES:
             self.mode.addItem(label)
-        self.mode.setCurrentIndex(1)
-        grid.addWidget(pya.QLabel('Display'), r, 0); grid.addWidget(self.mode, r, 1, 1, 3); r += 1
+        self.mode.setCurrentIndex(2)                 # sheet current density by default (the quantity of interest)
+        grid.addWidget(pya.QLabel('Quantity'), r, 0); grid.addWidget(self.mode, r, 1, 1, 3); r += 1
+        self.layer = pya.QComboBox()
+        grid.addWidget(pya.QLabel('Layer'), r, 0); grid.addWidget(self.layer, r, 1, 1, 3); r += 1
         self.reference = pya.QComboBox()
         grid.addWidget(pya.QLabel('Reference terminal'), r, 0); grid.addWidget(self.reference, r, 1)
         self.nbins = pya.QSpinBox(); self.nbins.setRange(4, 64); self.nbins.setValue(12)
         grid.addWidget(pya.QLabel('Colour bins'), r, 2); grid.addWidget(self.nbins, r, 3); r += 1
         self.auto = pya.QCheckBox('Automatic range'); self.auto.setChecked(True)
-        self.lock = pya.QCheckBox('Lock range (fixed scale for comparing simulations)')
-        grid.addWidget(self.auto, r, 0, 1, 2); grid.addWidget(self.lock, r, 2, 1, 2); r += 1
+        self.lock = pya.QCheckBox('Lock range (same scale for comparisons)')
+        self.log = pya.QCheckBox('Logarithmic')
+        grid.addWidget(self.auto, r, 0); grid.addWidget(self.log, r, 1); grid.addWidget(self.lock, r, 2, 1, 2); r += 1
         self.vmin = pya.QDoubleSpinBox(); self.vmax = pya.QDoubleSpinBox()
         for s in (self.vmin, self.vmax):
             s.setDecimals(6); s.setRange(-1e9, 1e9)
         self.vmax.setValue(1.0)
         grid.addWidget(pya.QLabel('Min'), r, 0); grid.addWidget(self.vmin, r, 1); grid.addWidget(pya.QLabel('Max'), r, 2); grid.addWidget(self.vmax, r, 3); r += 1
-        self.arrows = pya.QCheckBox('Sheet-current arrows, pitch'); self.pitch = pya.QDoubleSpinBox()
-        self.pitch.setDecimals(3); self.pitch.setRange(0.02, 50.0); self.pitch.setValue(0.5); self.pitch.setSuffix(' µm')
-        self.show_vias = pya.QCheckBox('Via cuts coloured by utilisation'); self.show_vias.setChecked(True)
-        grid.addWidget(self.arrows, r, 0); grid.addWidget(self.pitch, r, 1); grid.addWidget(self.show_vias, r, 2, 1, 2); r += 1
-        self.bar = pya.QLabel(); self.bar.setMinimumHeight(22)
+        self.arrows = pya.QCheckBox('Current direction arrows'); self.arrows.setChecked(True)
+        self.pitch = pya.QDoubleSpinBox()
+        self.pitch.setDecimals(3); self.pitch.setRange(0.02, 50.0); self.pitch.setValue(0.5); self.pitch.setSuffix(' \u00b5m')
+        self.pitch_auto = pya.QCheckBox('auto spacing'); self.pitch_auto.setChecked(True)
+        self.show_vias = pya.QCheckBox('Vias by utilisation'); self.show_vias.setChecked(True)
+        grid.addWidget(self.arrows, r, 0); grid.addWidget(self.pitch, r, 1); grid.addWidget(self.pitch_auto, r, 2); grid.addWidget(self.show_vias, r, 3); r += 1
+        self.analysis_view = pya.QCheckBox('Analysis view: hide the layout fill (only outlines of the shown layer and the markers)')
+        self.analysis_view.setChecked(True); self.analysis_view.toggled = lambda *_: self._layout_layers()
+        grid.addWidget(self.analysis_view, r, 0, 1, 4); r += 1
+        self._saved_layers = None
+        self.bar = pya.QLabel(); self.bar.setMinimumHeight(56)
         self.legend = pya.QLabel('No field yet: run Extract (passive: set a physical current I_A > 0 for absolute fields and EM screening).'); self.legend.setWordWrap(True)
         grid.addWidget(self.bar, r, 0, 1, 4); r += 1
         grid.addWidget(self.legend, r, 0, 1, 4); r += 1
-        draw = pya.QPushButton('Draw'); draw.clicked = lambda *_: self.draw()
-        clear = pya.QPushButton('Clear'); clear.clicked = lambda *_: self.clear()
-        grid.addWidget(draw, r, 0); grid.addWidget(clear, r, 1)
+        draw = self.draw_btn = pya.QPushButton('Draw'); draw.clicked = lambda *_: self.draw()
+        clear = pya.QPushButton('Clear (restore layout)'); clear.clicked = lambda *_: self.clear(restore=True)
+        exp = pya.QPushButton('Export image with legend...'); exp.clicked = lambda *_: self.dlg.report(self.export_image())
         d25 = pya.QPushButton('Open native 2.5D view'); d25.clicked = lambda *_: self.dlg.report(self.open_d25())
-        grid.addWidget(d25, r, 2, 1, 2); r += 1
+        for k, w in enumerate((draw, clear, exp, d25)):
+            grid.addWidget(w, r, k)
+        r += 1
         # inspection
-        self.layer = pya.QComboBox()
-        self.region = pya.QLineEdit(''); self.region.setPlaceholderText('x0, y0, x1, y1 in µm (or use Region from last ruler)')
-        grid.addWidget(pya.QLabel('Inspect layer'), r, 0); grid.addWidget(self.layer, r, 1); grid.addWidget(self.region, r, 2, 1, 2); r += 1
-        self.only_layer = pya.QCheckBox('Draw only the inspect layer (otherwise upper metals cover lower ones)')
+        self.region = pya.QLineEdit(''); self.region.setPlaceholderText('x0, y0, x1, y1 in \u00b5m (or use Region from last ruler)')
+        grid.addWidget(pya.QLabel('Region'), r, 0); grid.addWidget(self.region, r, 1, 1, 3); r += 1
+        self.only_layer = pya.QCheckBox('Draw only the selected layer'); self.only_layer.setChecked(True); self.only_layer.setVisible(False)
         self.d25_view_box = pya.QCheckBox('2.5D: only the visible view area'); self.d25_view_box.setChecked(True)
-        grid.addWidget(self.only_layer, r, 0, 1, 2); grid.addWidget(self.d25_view_box, r, 2, 1, 2); r += 1
+        grid.addWidget(self.d25_view_box, r, 0, 1, 4); r += 1
         b1 = pya.QPushButton('Region average'); b1.clicked = lambda *_: self.dlg.report(self.inspect_region())
         b2 = pya.QPushButton('Region from last ruler'); b2.clicked = lambda *_: self.dlg.report(self.inspect_region(from_ruler=True))
         b3 = pya.QPushButton('Cross-section along last ruler'); b3.clicked = lambda *_: self.dlg.report(self.section_from_ruler())
@@ -92,16 +104,21 @@ class FieldPanel(pya.QWidget):
 
     # ------------------------------------------------------------------ data
     def set_field(self, fs, em_report=None, bottlenecks=None, context=None):
-        self.clear()
+        self.clear(restore=True)
         self.fs, self.em, self.bottlenecks, self.context = fs, em_report, bottlenecks, context or {}
         self.reference.clear()
         for t in (fs.terminals if fs else {}):
             self.reference.addItem(t)
         self.layer.clear()
         if fs:
-            for gds in sorted({e['layer'] for e in fs.elements()}):
+            summ = fd.layer_summary(fs)
+            order = sorted(summ)
+            for gds in order:
                 c = fs.stack.conductor_by_gds(gds)
-                self.layer.addItem(f'{c.name if c else gds} ({gds})')
+                self.layer.addItem(f"{c.name if c else gds} ({gds})  -  {100 * summ[gds]['power_share']:.0f} % of the Joule power")
+            self.layer.addItem(ALL_LAYERS)
+            best = max(order, key=lambda g: summ[g]['power_w'])
+            self.layer.setCurrentIndex(order.index(best))
         self.vias.clear()
         self._via_rows = []
         if fs:
@@ -116,7 +133,16 @@ class FieldPanel(pya.QWidget):
 
     def _layer_gds(self):
         t = qt_str(self.layer, 'currentText')
-        return t[t.rfind('(') + 1:-1] if '(' in t else None
+        if not t or t == ALL_LAYERS or '(' not in t:
+            return None
+        return t[t.find('(') + 1:t.find(')')]
+
+    def _layer_name(self):
+        g = self._layer_gds()
+        if g is None:
+            return 'all layers (stacked)'
+        c = self.fs.stack.conductor_by_gds(g) if self.fs else None
+        return c.name if c else g
 
     def _mode(self):
         return DISPLAY_MODES[qt_int(self.mode, 'currentIndex')][1]
@@ -127,10 +153,47 @@ class FieldPanel(pya.QWidget):
         return self.state.check(**self.dlg.current_context())
 
     # ------------------------------------------------------------------ drawing
-    def clear(self):
+    def clear(self, restore=False):
         for m in self.markers:
             m._destroy()
         self.markers = []
+        if restore:
+            self._restore_layers()
+
+    # ---- analysis view: hide the layout fill, keep outlines of the shown layer and the terminal markers; restorable
+    def _layout_layers(self, shown=None):
+        view = self.dlg.view
+        if view is None:
+            return
+        if not qt_get(self.analysis_view, 'isChecked', True) or shown is None and self._saved_layers is None:
+            self._restore_layers(); return
+        if self._saved_layers is None:
+            saved = []
+            it = view.begin_layers()
+            while not it.at_end():
+                lp = it.current(); saved.append((lp.visible, lp.dither_pattern, lp.width, lp.transparent)); it.next()
+            self._saved_layers = (view, saved)
+        keep = {shown} if shown else set()
+        it = view.begin_layers()
+        while not it.at_end():
+            lp = it.current(); ld = f'{lp.source_layer}/{lp.source_datatype}'
+            if ld in keep or lp.source_layer in (9000, 9001, 9002, 9003):
+                lp.visible = True; lp.dither_pattern = 1; lp.width = 1      # hollow outline
+            else:
+                lp.visible = False
+            view.set_layer_properties(it, lp); it.next()
+
+    def _restore_layers(self):
+        if self._saved_layers is None:
+            return
+        view, saved = self._saved_layers; self._saved_layers = None
+        try:
+            it = view.begin_layers(); k = 0
+            while not it.at_end() and k < len(saved):
+                lp = it.current(); lp.visible, lp.dither_pattern, lp.width, lp.transparent = saved[k]
+                view.set_layer_properties(it, lp); it.next(); k += 1
+        except Exception:
+            pass                                     # the view was closed: nothing to restore
 
     def draw(self):
         self.clear()
@@ -149,21 +212,34 @@ class FieldPanel(pya.QWidget):
         ref = qt_str(self.reference, 'currentText') or None
         scale = None
         nb = qt_int(self.nbins, 'value', 12)
+        use_log = bool(qt_get(self.log, 'isChecked', False))
+        if use_log and (fd.MODES[mode]['signed'] or mode == 'em_utilisation'):
+            use_log = False; self.log.setChecked(False)
         if qt_get(self.lock, 'isChecked', False) and self.locked_scale is not None and self.locked_scale.unit == fd.MODES[mode]['unit']:
             scale = self.locked_scale
+        elif use_log and qt_get(self.auto, 'isChecked', True):
+            only_ = self._layer_gds()
+            vals = [x for x in fd.element_values(self.fs, mode, reference=ref, em_report=self.em) if only_ is None or x[0]['layer'] == only_]
+            scale = fd.auto_scale_log(vals, mode, nbins=nb)
         elif not qt_get(self.auto, 'isChecked', True):
             lo, hi = float(qt_get(self.vmin, 'value', 0.0)), float(qt_get(self.vmax, 'value', 1.0))
-            scale = fd.ColourScale(lo, hi, fd.MODES[mode]['signed'] and lo < 0 < hi, nb, fd.MODES[mode]['unit'], fixed=True)
+            scale = fd.ColourScale(lo, hi, fd.MODES[mode]['signed'] and lo < 0 < hi, nb, fd.MODES[mode]['unit'], fixed=True,
+                                   log=use_log and lo > 0)
+        elif self._layer_gds() is not None:          # automatic range of the SHOWN layer only (not hidden layers)
+            vals = [x for x in fd.element_values(self.fs, mode, reference=ref, em_report=self.em) if x[0]['layer'] == self._layer_gds()]
+            scale = fd.auto_scale(vals, mode, nbins=nb)
         try:
             rec = fd.display_records(self.fs, mode, scale, reference=ref, em_report=self.em, nbins=nb)
         except ValueError as exc:
             self.legend.setText(f'Display refused: {exc}'); return None
         sc = rec['scale']
         if qt_get(self.lock, 'isChecked', False):
-            self.locked_scale = fd.ColourScale(sc.vmin, sc.vmax, sc.signed, sc.nbins, sc.unit, fixed=True)
+            self.locked_scale = fd.ColourScale(sc.vmin, sc.vmax, sc.signed, sc.nbins, sc.unit, fixed=True, log=sc.log)
         self.vmin.setValue(sc.vmin); self.vmax.setValue(sc.vmax)
         view = self.dlg.view
-        only = self._layer_gds() if qt_get(self.only_layer, 'isChecked', False) else None
+        self._draw_view = view                       # the view that holds this overlay (export / arrows use it)
+        only = self._layer_gds()
+        self._layout_layers(shown=only or '__none__')
         for x in rec['records']:
             if only and x['layer'] != only:
                 continue
@@ -179,34 +255,55 @@ class FieldPanel(pya.QWidget):
             self.markers.append(m)
         if qt_get(self.show_vias, 'isChecked', True):
             self._draw_vias()
-        if qt_get(self.arrows, 'isChecked', False):
-            self._draw_arrows(float(qt_get(self.pitch, 'value', 0.5)))
-        self._bar(sc)
-        c = rec['counts']
+        arrows_txt = ''
+        if qt_get(self.arrows, 'isChecked', False) and mode in ('sheet_current', 'volume_current', 'power_density', 'potential', 'voltage_drop'):
+            if only is None:
+                arrows_txt = 'Arrows: choose one layer to show current direction (not drawn for stacked layers).'
+            else:
+                arrows_txt = self._draw_arrows(only)
+        c = rec['counts'] if not only else rec['counts_by_layer'].get(only, {k: 0 for k in rec['counts']})   # shown layer only
+        self._bar(sc, f"{fd.MODES[mode]['label']} [{UNIT_TEXT.get(sc.unit, sc.unit)}] - {self._layer_name()}")
         exc = self.fs.excitation
-        op = (f"VDS {exc.get('VDS_v')} V, VGS {exc.get('VGS_v')} V, VBS {exc.get('VBS_v')} V, {exc.get('corner')}, {exc.get('temperature_c')} C"
-              if exc.get('kind') == 'operating_point' else
-              (f"{exc.get('kind')}: V_AB = {exc.get('V_AB_v')} V" + (f", I_A = {exc.get('I_A_a')} A" if exc.get('I_A_a') else '')))
-        self.legend.setText(f"{fd.MODES[mode]['label']}: {sc.vmin:.4g} .. {sc.vmax:.4g} {sc.unit} ({sc.cmap}, {sc.nbins} bins"
-                            f"{', FIXED' if sc.fixed else ', automatic'})\n"
-                            f"Operating point: {op}   field {self.fs.field_id}\n"
-                            + (f"OVER THE PUBLISHED LIMIT (utilisation > 1, magenta fill): {c['clipped_high']} elements; " if mode == 'em_utilisation' else '')
-                            + f"Clipped above max: {c['clipped_high']} elements (magenta frame); below min: {c['clipped_low']}; "
-                            f"model-constrained/unknown (grey hatched): {c['unresolved'] + c['unknown']}; floating: {c['floating']}\n"
-                            f"Representation: {fd.MODES[mode]['raw']}"
-                            + ('' if self.fs.physical else '\nNOT A PHYSICAL EXCITATION: 1 V normalisation (absolute currents / EM need V or I).'))
+        from ..resistance.presentation import eng
+        op = (f"MOSFET at V_DS {eng(exc.get('VDS_v'), 'V')}, V_GS {eng(exc.get('VGS_v'), 'V')}, V_BS {eng(exc.get('VBS_v'), 'V')}, {exc.get('corner')}, "
+              f"{exc.get('temperature_c')} \u00b0C" if exc.get('kind') == 'operating_point' else
+              (f"passive, {'fixed current' if exc.get('kind') == 'current' else exc.get('kind')}: "
+               f"V_AB = {eng(exc.get('V_AB_v'), 'V')}" + (f", I_A = {eng(exc.get('I_A_a'), 'A')}" if exc.get('I_A_a') else '')))
+        u = UNIT_TEXT.get(sc.unit, sc.unit)
+        rng = 'locked' if sc.fixed and qt_get(self.lock, 'isChecked', False) else ('user range' if sc.fixed else 'automatic')
+        self.legend.setText(
+            f"Quantity: {fd.MODES[mode]['label']} [{u}]   Layer: {self._layer_name()}\n"
+            f"Display range: {sc.vmin:.4g} to {sc.vmax:.4g} {u} ({rng}, {'logarithmic' if sc.log else 'linear'}, {sc.nbins} colour bins)\n"
+            f"Operating point: {op}\n"
+            + (f"Above the published limit (utilisation > 1, magenta): {c['clipped_high']} elements. " if mode == 'em_utilisation' else
+               f"Above range (magenta frame): {c['clipped_high']} elements; below range: {c['clipped_low']}. ")
+            + (f"Exactly zero (light grey): {c['zero']}. " if sc.log else 'Zero = darkest colour. ')
+            + f"Model-constrained or unavailable (grey hatched: ideal terminal / via patches): {c['unresolved'] + c['unknown']}; "
+              f"floating: {c['floating']}.\n"
+            + (arrows_txt + '\n' if arrows_txt else '')
+            + f"Values: {fd.MODES[mode]['raw']}; same solution as the extracted resistance (field {self.fs.field_id})."
+            + ('' if self.fs.physical else '\nNOT A PHYSICAL EXCITATION: 1 V normalisation (absolute currents / EM need V or I).'))
         self.last_display = rec
         return rec
 
-    def _bar(self, sc):
-        w, h = 360, 18
-        img = pya.QImage(w, h, pya.QImage.Format_RGB32)
-        cols = sc.bin_colours()
-        for x in range(w):
-            c = cols[min(int(x / w * sc.nbins), sc.nbins - 1)] | 0xff000000
-            for y in range(h):
-                img.setPixel(x, y, c)
-        self.bar.setPixmap(pya.QPixmap.fromImage(img))
+    def _bar(self, sc, title=''):
+        """Numerical colour bar: bins, labelled edges (every few bins), unit and quantity."""
+        w, h, x0, bh = 560, 56, 10, 16
+        img = pya.QImage(w, h, pya.QImage.Format_RGB32); img.fill(0xffffffff)
+        cols = sc.bin_colours(); bw = (w - 2 * x0) / sc.nbins
+        pa = pya.QPainter(img)
+        f = pa.font; f.setPointSize(8); pa.setFont(f)
+        pa.drawText(x0, 12, title)
+        for k, c in enumerate(cols):
+            pa.fillRect(int(x0 + k * bw), 16, int(bw) + 1, bh, pya.QColor(c | 0xff000000))
+        pa.setPen(pya.QPen(pya.QColor(60, 60, 60)))
+        pa.drawRect(x0, 16, int(sc.nbins * bw), bh)
+        edges = sc.edges; step = max(1, sc.nbins // 6)
+        for k in range(0, sc.nbins + 1, step):
+            x = int(x0 + k * bw); pa.drawLine(x, 16 + bh, x, 16 + bh + 4)
+            pa.drawText(max(0, x - 22), 16 + bh + 16, f'{edges[k]:.3g}')
+        pa.end()
+        self.bar.setPixmap(pya.QPixmap.fromImage(img)); self._bar_image = img
 
     def _draw_vias(self):
         rows = self._via_rows
@@ -225,18 +322,36 @@ class FieldPanel(pya.QWidget):
             m.color = c; m.frame_color = 0x000000; m.line_width = 2; m.dither_pattern = 0
             self.markers.append(m)
 
-    def _draw_arrows(self, pitch):
-        for a in fd.sample_arrows(self.fs, pitch_um=pitch):
+    def _draw_arrows(self, layer):
+        """Current-direction arrows of ONE layer from the computed element K vectors (field_display.current_vectors)."""
+        b = self._draw_view.box(); box = (b.left, b.bottom, b.right, b.top)
+        if qt_get(self.pitch_auto, 'isChecked', True):
+            pitch = max((b.right - b.left), (b.top - b.bottom)) / 40.0
+            self.pitch.setValue(pitch)
+        else:
+            pitch = float(qt_get(self.pitch, 'value', 0.5))
+        vec = fd.current_vectors(self.fs, layer, pitch_um=pitch, box=box, length_ref='p95')
+        if len(vec['arrows']) > 4000:
+            return f"Arrows: {len(vec['arrows'])} samples at {pitch:.3g} \u00b5m spacing are too dense; zoom in or increase the spacing."
+        for a in vec['arrows']:
             x, y, dx, dy = a['x'], a['y'], a['dx'], a['dy']
-            m = pya.Marker(self.dlg.view); m.set(pya.DEdge(x - dx / 2, y - dy / 2, x + dx / 2, y + dy / 2))
-            m.color = 0xffffff; m.frame_color = 0x000000; m.line_width = 2
+            L = math.hypot(dx, dy)
+            if L <= 0:
+                continue
+            ux, uy = dx / L, dy / L; nx, ny = -uy, ux                 # unit direction and normal
+            hl = 0.38 * L; hw = 0.22 * L; sw = 0.07 * L                  # head length / half width, shaft half width
+            tx, ty = x - dx / 2, y - dy / 2; px, py = x + dx / 2, y + dy / 2; bx, by = px - hl * ux, py - hl * uy
+            pts = [(tx + sw * nx, ty + sw * ny), (bx + sw * nx, by + sw * ny), (bx + hw * nx, by + hw * ny), (px, py),
+                   (bx - hw * nx, by - hw * ny), (bx - sw * nx, by - sw * ny), (tx - sw * nx, ty - sw * ny)]
+            m = pya.Marker(self.dlg.view); m.set(pya.DPolygon([pya.DPoint(*q) for q in pts]))
+            m.color = 0xffffff; m.frame_color = 0x000000; m.dither_pattern = 0; m.line_width = 1; m.vertex_size = 0
             self.markers.append(m)
-            L = math.hypot(dx, dy); ux, uy = dx / L, dy / L; s = 0.3 * L
-            tip = (x + dx / 2, y + dy / 2)
-            head = pya.DPolygon([pya.DPoint(*tip), pya.DPoint(tip[0] - s * ux + 0.5 * s * uy, tip[1] - s * uy - 0.5 * s * ux),
-                                 pya.DPoint(tip[0] - s * ux - 0.5 * s * uy, tip[1] - s * uy + 0.5 * s * ux)])
-            h = pya.Marker(self.dlg.view); h.set(head); h.color = 0xffffff; h.frame_color = 0x000000; h.dither_pattern = 0
-            self.markers.append(h)
+        self.last_vectors = vec
+        return (f"Arrows ({len(vec['arrows'])}): conventional current direction on {self._layer_name()} (electrons flow the opposite way); "
+                f"length proportional to |K|, full spacing ({pitch:.3g} \u00b5m) = {vec['kref_a_per_um'] * 1e3 / 0.85:.3g} mA/\u00b5m "
+                f"(reference = 95th percentile {vec['kref_a_per_um'] * 1e3:.3g} mA/\u00b5m; {vec['n_capped']} arrows above it capped at "
+                f"0.85 x spacing; layer maximum {vec['kmax_a_per_um'] * 1e3:.3g} mA/\u00b5m); "
+                f"no arrow where |K| < {100 * fd.VECTOR_THRESHOLD_REL:.0f} % of the layer maximum or in ideal patches.")
 
     # ------------------------------------------------------------------ inspection
     def _ruler(self):
@@ -277,6 +392,8 @@ class FieldPanel(pya.QWidget):
             except ValueError as exc:
                 return f'Region average not computed: {exc}.'
         lay = self._layer_gds()
+        if lay is None:
+            return 'Choose one layer (Layer box) for a region average.'
         r = self.fs.region_average(lay, [(min(x0, x1), min(y0, y1)), (max(x0, x1), min(y0, y1)), (max(x0, x1), max(y0, y1)), (min(x0, x1), max(y0, y1))])
         m = pya.Marker(self.dlg.view); m.set(pya.DBox(x0, y0, x1, y1)); m.color = 0xffffff; m.frame_color = 0xff0000; m.line_width = 2
         m.dither_pattern = 1; self.markers.append(m)
@@ -297,6 +414,8 @@ class FieldPanel(pya.QWidget):
         if a is None:
             return 'No ruler in the view: draw one (ruler tool) across the conductor; both ends outside the metal for a complete cross-section.'
         lay = self._layer_gds()
+        if lay is None:
+            return 'Choose one layer (Layer box) for a cross-section.'
         try:
             cs = self.fs.cross_section(lay, (a.p1.x, a.p1.y), (a.p2.x, a.p2.y))
         except ValueError as exc:
@@ -311,6 +430,8 @@ class FieldPanel(pya.QWidget):
             x0, y0 = self._box()[:2]
         except ValueError as exc:
             return f'Point not inspected: {exc}; the first two numbers are the point.'
+        if self._layer_gds() is None:
+            return 'Choose one layer (Layer box) to inspect a point.'
         r = fd.inspect_point(self.fs, self._layer_gds(), x0, y0)
         return json.dumps(r, indent=1) if r else f'({x0}, {y0}) is not on a meshed {self._layer_gds()} element'
 
@@ -348,6 +469,30 @@ class FieldPanel(pya.QWidget):
             return f'EM screening and bottleneck report written to {path}'
         return None
 
+    def export_image(self, path=None, width=1600, height=1000):
+        """The layout view with the drawn overlay plus the colour bar and legend text, as one PNG (for reports)."""
+        if not self.markers:
+            return 'Nothing drawn yet: press Draw first.'
+        path = path or pya.QFileDialog.getSaveFileName(self, 'Export image with legend', 'field_map.png', 'PNG (*.png)')
+        if not path:
+            return None
+        tmp = Path(tempfile.mkdtemp(prefix='peoc_img_')) / 'view.png'
+        (getattr(self, '_draw_view', None) or self.dlg.view).save_image(str(tmp), width, height)
+        view_img = pya.QImage(str(tmp))
+        legend = qt_str(self.legend, 'text')
+        lines = legend.split('\n'); lh = 18
+        out = pya.QImage(width, height + 70 + lh * len(lines) + 10, pya.QImage.Format_RGB32); out.fill(0xffffffff)
+        pa = pya.QPainter(out)
+        pa.drawImage(0, 0, view_img)
+        bar = getattr(self, '_bar_image', None)
+        if bar is not None:
+            pa.drawImage(10, height + 6, bar)
+        f = pa.font; f.setPointSize(9); pa.setFont(f)
+        for k, line in enumerate(lines):
+            pa.drawText(10, height + 70 + lh * (k + 1), line)
+        pa.end(); out.save(str(path))
+        return f'Image with colour bar and legend written to {path}'
+
     def open_d25(self, outdir=None, *, camera_button=None):
         """Analysis layout (temporary, separate file) + official z() script, run in a new view."""
         g = self._guard()
@@ -367,8 +512,10 @@ class FieldPanel(pya.QWidget):
         mapping = write_analysis_layout(self.fs, mode, out / 'field_analysis.gds', scale=scale, nbins=qt_int(self.nbins, 'value', 12), clip_box=box,
                                         reference=ref, em_report=self.em if self.em and self.em.get('vias') else None,
                                         lyd25_path=out / 'field_analysis.lyd25', mapping_path=out / 'field_analysis_mapping.json',
-                                        title=f"PEoC SA-004 {fd.MODES[mode]['label']} (field {self.fs.field_id})")
+                                        title=f"{fd.MODES[mode]['label']} (field {self.fs.field_id})")
         mw = pya.Application.instance().main_window()
+        if hasattr(self.dlg, 'register_analysis_path'):
+            self.dlg.register_analysis_path(out / 'field_analysis.gds')     # an analysis view never replaces the source layout
         mw.load_layout(str(out / 'field_analysis.gds'), 1)
         try:
             pya.Macro(str(out / 'field_analysis.lyd25')).run()
