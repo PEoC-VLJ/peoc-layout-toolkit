@@ -615,6 +615,11 @@ class FieldPanel(pya.QWidget):
         g = self._guard()
         if g:
             return g
+        from ..profiles.technology import capability_report
+        cap = capability_report(self.fs.stack)['capabilities']['native_2p5d']
+        if cap['status'] == 'NOT_AVAILABLE':          # SA-009: no elevations in the profile -> no 2.5D view (never invented)
+            return (f"Native 2.5D view NOT_AVAILABLE for profile {self.fs.stack.profile_id}: {cap['reason']}. The 2-D field maps are "
+                    'unaffected.')
         from ..resistance.field_layout_export import write_analysis_layout
         mode = self._mode() or 'sheet_current'
         out = Path(outdir or tempfile.mkdtemp(prefix='peoc_d25_'))

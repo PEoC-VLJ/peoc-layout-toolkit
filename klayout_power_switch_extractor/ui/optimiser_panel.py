@@ -111,6 +111,14 @@ class OptimiserPanel(pya.QWidget):
         p = self.refresh_source()
         if not p:
             self.valid.setText('UNSUPPORTED: the current view has no layout file'); self.struct = None; return None
+        stack = getattr(self.dlg, '_stack', None)
+        if stack is not None:                          # SA-009: optimisation is gated by the profile capability
+            from ..profiles.technology import capability_report
+            cap = capability_report(stack)['capabilities']['optimisation']
+            if cap['status'] != 'AVAILABLE':
+                self.valid.setText(f"[!] NOT_AVAILABLE for profile {stack.profile_id}: {cap['reason']}. Metal3 optimisation exists only "
+                                   'for the IHP SG13G2 PS_NG family.')
+                self.struct = None; self.proof.setText('Capacity proof: not applicable (profile)'); return None
         try:
             s = G.recognise(p)
         except G.UnsupportedLayout as exc:

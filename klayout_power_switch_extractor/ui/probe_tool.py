@@ -17,7 +17,8 @@ import math
 
 import pya
 
-from ..profiles.canonical import load_canonical, illustrative_stack
+from ..profiles.registry import Registry, make_stack as registry_make_stack
+from ..profiles.technology import ProfileError, capability_report, capability_text
 from ..resistance.probe_extraction import extract_probe_resistance, ProbeSpec, to_json
 from ..resistance.mos_extraction import MosOnResistanceExtraction, MosSetup, NetBinding, SUPPORTED_CORNERS
 from .qtcompat import qt_get, qt_int, qt_str
@@ -36,36 +37,13 @@ MARKER_HELP = ('Terminals are marker boxes on their own layers (defaults: 9000/0
                'If the box overlaps several metals, choose the conductor explicitly. Prefer axis-aligned boxes: other shapes may be '
                'refused by the footprint check.')
 
-PROFILE_KEYS = ['sg13g2:target', 'sg13g2:min', 'sg13g2:max', 'gf180:illustrative']     # the profiles offered (selection only)
-VALUE_SET_TEXT = dict(target='target (nominal)', min='min bound', max='max bound')
+# SA-009: the technology selector is built from the profile registry (built-in verified profiles + imported user
+# profiles). The former illustrative GF180 entry (Metal1 value derived from a resistivity) is no longer offered.
+TECHNOLOGIES = [(label, spec['key']) for label, spec in Registry().entries()]      # built-ins (labels from the profiles)
 
 
-def technology_label(key):
-    """Selector text built from the PROFILE itself (technology name, source document, revision, value set), not from GUI text."""
-    family, value_set = key.split(':')
-    if family == 'sg13g2':
-        from ..profiles.canonical import SG13G2_PROFILE
-        raw = json.loads(Path(SG13G2_PROFILE).read_text(encoding='utf8'))
-        src = raw.get('source', {})
-        return f"{raw.get('technology', raw['profile_id'])} - {src.get('document', 'profile')} Rev. {src.get('revision', '?')}, {VALUE_SET_TEXT.get(value_set, value_set)}"
-    return 'GF180MCU - ILLUSTRATIVE values (unverified legacy profile; workflow test only)'
-
-
-TECHNOLOGIES = [(technology_label(k), k) for k in PROFILE_KEYS]
-
-
-def gf180_illustrative():
-    """No verified GF180 specification table is available in this project. The
-    Metal1 sheet value is derived from the unverified legacy profile
-    (3.5e-8 ohm m / 0.57 um) and is illustrative only."""
-    return illustrative_stack('gf180mcu_illustrative', {'Metal1': ('34/0', 3.5e-8 / 0.57e-6)}, {},
-                              semiconductor={'COMP': '22/0', 'Poly2': '30/0'}, semiconductor_cuts={'Contact': '33/0'},
-                              note='GF180 Metal1 only; value from the unverified legacy profile, no spec table')
-
-
-def make_stack(key):
-    family, value_set = key.split(':')
-    return load_canonical(value_set=value_set) if family == 'sg13g2' else gf180_illustrative()
+def make_stack(spec):
+    return registry_make_stack(spec)
 
 
 def _colour(t):
@@ -93,17 +71,21 @@ class ProbeResistanceDialog(pya.QDialog):
         self.mode.addItem('MOSFET on-resistance R_DS(on) (bias-dependent, PSP)')
         self.mode.currentIndexChanged = lambda *_: self._mode_changed()
         form.addRow('Mode', self.mode)
+        self.registry = Registry(); self._tech_specs = []
         self.tech = pya.QComboBox()
-        for label, _ in TECHNOLOGIES:
-            self.tech.addItem(label)
+        self._refill_tech()
         self.tech.currentIndexChanged = lambda *_: self._fill_layers()
-        form.addRow('Technology', self.tech)
+        tech_row = pya.QHBoxLayout(); tech_row.addWidget(self.tech, 1)
+        self.import_btn = pya.QPushButton('Import profile...'); self.import_btn.clicked = lambda *_: self.import_profile()
+        self.import_btn.setToolTip('Load a passive technology profile (JSON, schema peoc.technology/2). It is validated before use and '
+                                   'always marked USER-DEFINED, unverified. Template: klayout_power_switch_extractor/profiles/templates.')
+        tech_row.addWidget(self.import_btn)
+        form.addRow('Technology', tech_row)
         self.example_label = pya.QLabel(''); self.example_label.setWordWrap(True); self.example_label.setTextFormat(pya.Qt.RichText)
         self.example_btn = pya.QPushButton('Load verified settings'); self.example_btn.clicked = lambda *_: self.load_example()
         self.example_label.setVisible(False); self.example_btn.setVisible(False)
         form.addRow(self.example_btn, self.example_label)
-        tech_note = self.tech_note = pya.QLabel('Verified technology: IHP SG13G2 (Process Specification Rev. 1.2 values, official LVS and PSP '
-                               'model). Other entries are illustrative workflow tests without verified values.')
+        tech_note = self.tech_note = pya.QLabel('Select a technology profile.')
         tech_note.setWordWrap(True); tech_note.setStyleSheet('color: #52514e')
         self.tech_toggle = self._toggle('What this technology profile supports', tech_note)
         form.addRow('', self.tech_toggle); form.addRow('', tech_note)
@@ -309,21 +291,50 @@ class ProbeResistanceDialog(pya.QDialog):
         return (tuple(out), bool(cv.is_dirty()))
 
     def technology_summary(self, stack):
-        """What the selected technology profile actually supports (no inference from GDS layer numbers)."""
-        canonical = stack.classification == 'CANONICAL'
-        em_layers = [n for n, c in stack.conductors.items() if getattr(c, 'em_limits', None)]
-        em_cuts = [n for n, c in stack.cuts.items() if getattr(c, 'em_limits', None)]
-        head = (f"Profile {stack.profile_id} ({stack.classification}, {stack.value_set} values). "
-                "The numerical solvers are technology independent; the parameters and models are not.")
-        if canonical and stack.profile_id.startswith('ihp_sg13g2'):
-            caps = (f"Supported here: passive resistance on {len(stack.conductors)} metal layers and {len(stack.cuts)} via layers; "
-                    "MOSFET R_DS(on) for sg13_lv_nmos (official IHP LVS + PSP model); "
-                    f"EM screening with published limits ({len(em_layers)} metals, {len(em_cuts)} vias); "
-                    "Metal3 optimisation for the PS_NG power-switch family only.")
-        else:
-            caps = ("ILLUSTRATIVE profile: unverified values, workflow test only. No MOSFET model, no published EM limits, "
-                    "no optimisation; results are not physical.")
-        return head + ' ' + caps
+        """What the selected profile supports, derived from its data (SA-009 capability contract; never from GDS numbers)."""
+        rep = capability_report(stack)
+        state = dict(CANONICAL='verified (canonical)', CANONICAL_VERIFIED='verified (canonical)',
+                     USER_DEFINED_UNVERIFIED='USER-DEFINED, unverified: the values are the profile author\'s responsibility',
+                     ILLUSTRATIVE='ILLUSTRATIVE: workflow test only', SYNTHETIC='SYNTHETIC test values').get(stack.classification, stack.classification)
+        return (f"Profile {stack.profile_id} ({state}; {stack.value_set} values; digest {str(rep['digest'])[:12]}). "
+                f"Silicon validation: not established. The numerical solvers are technology independent; the parameters and models are not. "
+                f"Supported: {capability_text(rep)}")
+
+    def _refill_tech(self, select_key=None):
+        """Selector entries from the registry; keeps the current selection when possible."""
+        entries = self.registry.entries()
+        old = self._tech_specs[qt_int(self.tech, 'currentIndex')]['key'] if self._tech_specs and qt_int(self.tech, 'currentIndex') >= 0 else None
+        self._tech_specs = [spec for _, spec in entries]
+        self.tech.blockSignals(True); self.tech.clear()
+        for label, _ in entries:
+            self.tech.addItem(label)
+        keys = [s['key'] for s in self._tech_specs]
+        want = select_key or old
+        self.tech.setCurrentIndex(keys.index(want) if want in keys else 0)
+        self.tech.blockSignals(False)
+
+    def _tech_spec(self):
+        i = qt_int(self.tech, 'currentIndex')
+        return self._tech_specs[i if 0 <= i < len(self._tech_specs) else 0]
+
+    def import_profile(self, path=None):
+        """Import a user-defined passive profile (data only; validated before it can be selected)."""
+        path = path or pya.QFileDialog.getOpenFileName(self, 'Import technology profile (JSON, peoc.technology/2)', '', 'JSON (*.json)')
+        if not path:
+            return None
+        try:
+            entry, warnings = self.registry.import_file(path)
+        except ProfileError as exc:
+            self._set_head(f'[!] PROFILE REFUSED: {Path(str(path)).name} ({len(exc.errors)} problem(s)); details below. Nothing was changed.')
+            self.output.setPlainText('Profile refused (no solve was started; the previous selection is kept):\n'
+                                     + '\n'.join(f' - {e}' for e in exc.errors))
+            return None
+        self._refill_tech(select_key=f"user:{entry['digest'][:12]}:{entry['value_sets'][0]}")
+        self._fill_layers()
+        self._set_head(f"[OK] Profile imported: {entry['name']} (USER-DEFINED, unverified; value sets {', '.join(entry['value_sets'])}).")
+        self.output.setPlainText('Imported profile ' + entry['path'] + '\nDigest ' + entry['digest'] + '\n'
+                                 + self.technology_summary(self._stack) + ('\nWarnings:\n' + '\n'.join(f' - {w}' for w in warnings) if warnings else ''))
+        return entry
 
     def register_analysis_path(self, path):
         """A layout opened by the tool itself (2.5D analysis layout, optimised candidate in Compare): showing it must
@@ -636,7 +647,12 @@ class ProbeResistanceDialog(pya.QDialog):
             self.update_marker_status()
 
     def _fill_layers(self):
-        stack = make_stack(TECHNOLOGIES[qt_int(self.tech, 'currentIndex')][1])
+        try:
+            stack = make_stack(self._tech_spec())
+        except ProfileError as exc:                   # e.g. an imported file changed on disk: refuse, fall back to the first entry
+            self._set_head(f'[!] PROFILE REFUSED: {exc}')
+            self.tech.blockSignals(True); self.tech.setCurrentIndex(0); self.tech.blockSignals(False)
+            stack = make_stack(self._tech_spec())
         for combo in (self.layer_a, self.layer_b):
             combo.clear(); combo.addItem('auto (only if unambiguous)')
             for name, c in stack.conductors.items():
@@ -786,6 +802,19 @@ class ProbeResistanceDialog(pya.QDialog):
             if r.get('combo') is not None and r['shapes'] and r['chosen'] is None and len(r['overlaps']) > 1:
                 probs.append(f"{r['label']} marker {r['marker']} lies over {', '.join(r['overlaps'])}: choose its conductor "
                              f"in the 'conductor' box below the marker")
+        stack = getattr(self, '_stack', None)
+        if stack is not None:                          # SA-009: markers must not be process layers of the selected profile
+            process = {c.gds: n for n, c in stack.conductors.items()}
+            process.update({k.gds: n for n, k in stack.cuts.items()})
+            for name, text in markers:
+                if text in process:
+                    probs.append(f'{name} marker {text} is the process layer {process[text]} of profile {stack.profile_id}: use a '
+                                 'separate marker layer for terminals')
+            if self._mos():
+                cap = capability_report(stack)['capabilities']['nonlinear_device']
+                if cap['status'] != 'AVAILABLE':
+                    probs.append(f"MOSFET mode is not available for profile {stack.profile_id}: {cap['reason']}. Use passive mode, "
+                                 'or select IHP SG13G2 for sg13_lv_nmos')
         if self._mos():
             path = cv.filename()
             if not path or not Path(path).is_file():
@@ -845,8 +874,9 @@ class ProbeResistanceDialog(pya.QDialog):
         import tempfile
         cv = self._cellview()
         path = cv.filename()
-        tech_key = TECHNOLOGIES[qt_int(self.tech, 'currentIndex')][1]
-        job = dict(mode='mosfet' if self._mos() else 'passive', cell=cv.cell.name, tech_key=tech_key,
+        spec = dict(self._tech_spec())
+        tech_key = spec['key']
+        job = dict(mode='mosfet' if self._mos() else 'passive', cell=cv.cell.name, tech_key=tech_key, profile=spec,
                    probe_a=[qt_str(self.marker_a).strip(), self._layer(self.layer_a)],
                    probe_b=[qt_str(self.marker_b).strip(), self._layer(self.layer_b)],
                    mesh_um=float(qt_get(self.mesh, 'value', 0.2)), method='direct' if qt_int(self.solver, 'currentIndex') == 0 else 'pcg',
@@ -1089,7 +1119,7 @@ class ProbeResistanceDialog(pya.QDialog):
     # -------------------------------------------------------------- SA-004 context / reporting
     def inputs_key(self):
         """Every extraction input visible in the dialog; an overlay drawn for other inputs is stale."""
-        vals = [qt_int(self.mode, 'currentIndex'), qt_int(self.tech, 'currentIndex'), qt_str(self.marker_a), qt_str(self.marker_b),
+        vals = [qt_int(self.mode, 'currentIndex'), self._tech_spec()['key'], self._tech_spec()['digest'], qt_str(self.marker_a), qt_str(self.marker_b),
                 qt_int(self.layer_a, 'currentIndex'), qt_int(self.layer_b, 'currentIndex'), qt_get(self.mesh, 'value', 0),
                 qt_get(self.current, 'value', 0), qt_int(self.solver, 'currentIndex'), bool(qt_get(self.common, 'isChecked', False))]
         if self._mos():
