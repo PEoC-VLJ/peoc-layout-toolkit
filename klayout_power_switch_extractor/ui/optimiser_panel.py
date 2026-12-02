@@ -325,26 +325,59 @@ class OptimiserPanel(pya.QWidget):
         return str(d)
 
     # ------------------------------------------------------------------ before / after
-    def compute_compare(self, point=None):
-        """Solve baseline and optimised layout at the same fixed current (in process)."""
-        from ..optimisation import evaluate as E, geometry as G, em_scope
-        from ..resistance import em_screening
+    def _compare_job(self, point=None):
         final = self.final_gds()
         if not final:
             raise RuntimeError('no optimised layout yet')
         point = qt_int(self.point, 'currentIndex') if point is None else point
-        i_t = self.cfg['currents_a'][point]
+        return dict(mode='compare', baseline=self.cfg['gds'], final=final, current_a=self.cfg['currents_a'][point],
+                    h_um=self.cfg['h_um'], workdir=self.cfg['workdir'])
+
+    def compute_compare(self, point=None):
+        """Solve baseline and optimised layout at the same fixed current (in process; scripts and tests)."""
+        from .extraction_job import compare_layouts
+        j = self._compare_job(point)
         self.compare_data = []; self._cmp_shown = None
-        for label, gds in (('baseline', self.cfg['gds']), ('optimised', final)):
-            from ..optimisation import provenance
-            struct, _cand, desc = provenance.load(gds)
-            ev = E.Evaluator(struct, E.EvalSettings(currents_a=(i_t,), h_um=self.cfg['h_um']), Path(self.cfg['workdir']) / 'compare', keep=True)
-            x = ev._extraction(Path(gds), f'cmp_{label}', ev.settings)
-            x.prepare()
-            c = x.solve_fixed_current(i_t, 1.2, 0.0, keep_fields=True)
-            fs = c['_field']
-            scoped = em_scope.evaluate(fs, struct, desc, ev.stack, net_current_a=i_t)
-            self.compare_data.append(dict(label=label, gds=gds, fs=fs, em=em_screening.screen(fs), scoped=scoped, point=c))
+        self.compare_data = compare_layouts(j['baseline'], j['final'], j['current_a'], j['h_um'], j['workdir'])
+        return self.compare_data
+
+    def start_compare_job(self, point=None):
+        """rc4: the two solves (minutes for PS_NG50) run in a separate KLayout batch process; the window stays usable."""
+        from .extraction_job import BackgroundExtraction
+        if getattr(self, 'cmp_job', None) is not None:
+            return
+        self.compare_data = []; self._cmp_shown = None
+        self.cmp_job = BackgroundExtraction(self._compare_job(point))
+        self.cmp_btn.setEnabled(False)
+        self._cmp_timer = getattr(self, '_cmp_timer', None) or pya.QTimer(self)
+        self._cmp_timer.setInterval(500); self._cmp_timer.timeout = lambda *_: self.poll_compare_job(); self._cmp_timer.start()
+        self.poll_compare_job()
+
+    def poll_compare_job(self):
+        j = getattr(self, 'cmp_job', None)
+        if j is None:
+            return
+        res = j.poll()
+        if res is None:
+            self.status.setText(f'Computing the comparison in the background ({j.elapsed():.0f} s): {j.stage()}. KLayout stays usable.')
+            return
+        self._cmp_timer.stop(); self.cmp_job = None; self.cmp_btn.setEnabled(True)
+        st, payload = res
+        if st != 'done':
+            self.status.setText('compare failed in the background (details in the history)'); self.history.appendPlainText(str(payload)[-2000:])
+            return
+        self.compare_data = payload['compare_data']
+        self.compare()                                       # draws the baseline with the locked range
+
+    def wait_for_compare(self, timeout_s=1200):
+        """Scripted use: process events until the background comparison has finished."""
+        import time as _t
+        end = _t.time() + timeout_s
+        while getattr(self, 'cmp_job', None) is not None and _t.time() < end:
+            pya.Application.instance().process_events(); _t.sleep(0.05)
+            j = getattr(self, 'cmp_job', None)
+            if j is not None and j.proc.poll() is not None:
+                self.poll_compare_job()
         return self.compare_data
 
     def show_compare(self, k, mode_index=2, view=None):
@@ -355,11 +388,17 @@ class OptimiserPanel(pya.QWidget):
         ctx = self.dlg._snapshot_context()
         self.dlg.fields.set_field(d['fs'], d['em'], None, ctx)
         self.dlg.fields.mode.setCurrentIndex(mode_index)
-        return self.dlg.fields.draw()
+        self.dlg.fields._explicit_view = view is not None   # do not switch back to the source tab for this draw
+        try:
+            return self.dlg.fields.draw()
+        finally:
+            self.dlg.fields._explicit_view = False
 
     def compare(self):
         try:
             if not self.compare_data:
+                if getattr(self.dlg, 'background', False):
+                    self.start_compare_job(); return
                 self.compute_compare()
             lines = []
             for d in self.compare_data:
@@ -369,7 +408,7 @@ class OptimiserPanel(pya.QWidget):
                              f"max {s['max_utilisation']:.3f} {s['max_utilisation_by_layer']}")
             first = not getattr(self, '_cmp_shown', None)
             if first:                                       # the first draw fixes the locked range for both layouts
-                self.dlg.fields.lock.setChecked(True); self.dlg.fields.locked_scale = None
+                self.dlg.fields.lock.setChecked(True); self.dlg.fields.locked_scale = None; self.dlg.fields.locked_kref = None
                 self._cmp_next = 0
                 self.history.appendPlainText('\n'.join(lines))
             k = self._cmp_next

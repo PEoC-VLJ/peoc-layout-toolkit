@@ -27,6 +27,10 @@ UNRESOLVED_OFF, CLIPPED_OFF, OVER_LIMIT_OFF = 90, 91, 92
 
 
 
+_SYM = {'sheet_current': '|K|', 'volume_current': '|J|', 'power_density': 'p', 'potential': 'V', 'voltage_drop': 'dV',
+        'em_utilisation': 'EM util.'}
+
+
 def _u(unit):
     """Display unit text (legend labels of the 2.5D layers)."""
     return {'mA/um': 'mA/\u00b5m', 'MA/cm2': 'MA/cm\u00b2', 'uW/um2': '\u00b5W/\u00b5m\u00b2'}.get(unit, unit)
@@ -75,13 +79,13 @@ def write_analysis_layout(fs, mode, gds_path, *, scale=None, nbins=12, reference
         top.shapes(li).insert(merged)
         m = metals[mi]
         if off == UNRESOLVED_OFF:
-            label, rgb = 'model-constrained / unknown', UNRESOLVED_RGB
+            label, rgb = 'ideal patch (terminal / via landing, no field)', UNRESOLVED_RGB
             lo = hi = None
         elif off == CLIPPED_OFF:
             label, rgb, lo, hi = f'clipped > {sc.vmax:.4g} {_u(sc.unit)}', CLIP_FRAME_RGB, sc.vmax, None
         else:
             e = sc.edges; lo, hi = float(e[off]), float(e[off + 1])
-            label, rgb = f'[{lo:.4g}, {hi:.4g}) {_u(sc.unit)}', sc.bin_colours()[off]
+            label, rgb = f'{_SYM.get(mode, "")} [{lo:.3g}, {hi:.3g}) {_u(sc.unit)}'.strip(), sc.bin_colours()[off]
         layers.append(dict(gds=f'{num}/0', metal=m.name, metal_gds=m.gds, bin=None if off >= UNRESOLVED_OFF else int(off),
                            kind='unresolved' if off == UNRESOLVED_OFF else ('clipped' if off == CLIPPED_OFF else 'bin'),
                            lo=lo, hi=hi, rgb=f'#{rgb:06x}', label=f'{m.name} {label}', mesh_area_um2=area_in[(mi, off)],
@@ -124,7 +128,7 @@ def write_analysis_layout(fs, mode, gds_path, *, scale=None, nbins=12, reference
             label, rgb, lo, hi = 'no limit (UNKNOWN)', UNRESOLVED_RGB, None, None
         else:
             e = vscale.edges; lo, hi = float(e[off]), float(e[off + 1])
-            label, rgb = f'[{lo:.3g}, {hi:.3g}) {"utilisation" if em_report else "mA"}', vscale.bin_colours()[off]
+            label, rgb = (f'lumped, EM utilisation [{lo:.3g}, {hi:.3g})' if em_report else f'lumped, |I| [{lo:.3g}, {hi:.3g}) mA'), vscale.bin_colours()[off]
         layers.append(dict(gds=f'{num}/0', metal=cut.name, metal_gds=cut.gds, bin=None if off >= UNRESOLVED_OFF else int(off),
                            kind='via', lo=lo, hi=hi, rgb=f'#{rgb:06x}', label=f'{cut.name} {label}', n_cuts=len(vs), elevation_um=z,
                            cut_ids=[v['cut_id'] for v in vs]))

@@ -1,4 +1,26 @@
-# Release notes: 0.5.0rc3 (release candidate, SA-008)
+# Release notes: 0.5.0rc4 (release candidate, SA-008)
+
+## 0.5.0rc4 (2026-12-02, corrections after the rc3 user acceptance test)
+Root causes, verification and limitations: `docs/SA-008/RELEASE_CORRECTION.md`, section 6. Installed macro unchanged:
+restart KLayout only.
+- **Responsive extraction.** **Extract** runs in a separate KLayout batch process (same code and Python). The window stays
+  usable; the result line shows the stage and elapsed time; **Cancel run** stops it; one run at a time; a result is
+  discarded if the layout, its geometry or the settings changed meanwhile. The bottleneck report (Export EM only) follows
+  the result in the same process.
+- **One dialog.** Closing and reopening from Tools returns the same dialog with its settings and result. An
+  *Operating point* line states the excitation (physical / NORMALISED / MOSFET bias) and whether the shown result belongs
+  to the current settings. Loading the verified settings again keeps a valid result.
+- **Field view.** Draw switches to the source layout's tab (not the 2.5D analysis layout); Clear restores the layer
+  display; export after Clear redraws first; the image export no longer crashes KLayout.
+- **Vectors.** Element-aware sampling (one arrow per cell, inside the metal), so narrow conductors keep arrows at full
+  view; re-sampled after zoom and pan without a new solve; reference arrow and scale in the legend and image; shared scale
+  in Compare.
+- **Compact dialog.** About 40 % of the screen, on the right; scope note, marker help, advanced solver options and details
+  collapsible.
+- **MOSFET details.** LOSS SPLIT as a table (Ω and % of R_DS(on), per metal layer, gate/body term, identity residual).
+- **Other.** Conductor choices that do not fit a newly opened layout are set back to auto with a note; technology labels
+  and EM-limit naming come from the profiles; marker help refers to the Layers panel and the toolbar Box tool.
+- **Unchanged.** No numerical, solver or model change (8.171 / 8.116 / 141.5 / 3.341 Ω reproduced).
 
 ## 0.5.0rc3 (2026-12-02, urgent release correction: user experience and visualisation)
 Root cause, verification and limitations: `docs/SA-008/RELEASE_CORRECTION.md`.

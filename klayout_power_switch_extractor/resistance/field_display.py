@@ -333,18 +333,55 @@ def layer_summary(fs):
 VECTOR_THRESHOLD_REL = 0.02        # no arrow where |K| < 2 % of the layer maximum (direction not meaningful there)
 
 
+def _point_in_triangles(tri, pts, cell=None):
+    """Boolean per point: inside (or on) any triangle of tri (n, 3, 2). Candidates from a KD-tree of the triangle
+    centroids within the largest centroid-to-vertex distance (exact barycentric test on those)."""
+    from scipy.spatial import cKDTree
+    pts = np.asarray(pts, float).reshape(-1, 2)
+    out = np.zeros(len(pts), bool)
+    if not len(tri) or not len(pts):
+        return out
+    cen = tri.mean(axis=1)
+    rad = float(np.sqrt(((tri - cen[:, None, :]) ** 2).sum(axis=2)).max()) * (1 + 1e-9)
+    tree = cKDTree(cen)
+    a, b, c = tri[:, 0, :], tri[:, 1, :], tri[:, 2, :]
+    d = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+    for k, cand in enumerate(tree.query_ball_point(pts, rad)):
+        if not cand:
+            continue
+        cand = np.asarray(cand); px, py = pts[k]
+        dd = d[cand]
+        l1 = ((b[cand, 0] - px) * (c[cand, 1] - py) - (b[cand, 1] - py) * (c[cand, 0] - px)) / dd
+        l2 = ((c[cand, 0] - px) * (a[cand, 1] - py) - (c[cand, 1] - py) * (a[cand, 0] - px)) / dd
+        out[k] = bool(np.any((l1 >= -1e-9) & (l2 >= -1e-9) & (1 - l1 - l2 >= -1e-9)))
+    return out
+
+
 def current_vectors(fs, layer, *, pitch_um, rel_threshold=VECTOR_THRESHOLD_REL, length_fraction=0.85, box=None,
-                    length_ref='max'):
-    """Sheet-current vectors K (conventional current, A/um) of ONE conductor layer, sampled on a regular grid of pitch
-    `pitch_um` (mesh independent). A sample is drawn only if it lies inside a meshed triangle of that layer that is a
-    resolved field element (not an ideal / equipotential / floating patch) and |K| >= rel_threshold * max|K| of the layer.
-    Arrow length = length_fraction * pitch * |K| / max|K| (linear in |K|); the direction is the element K vector.
-    length_ref='max': the reference |K| for full arrow length is the layer maximum (strictly linear).
-    length_ref='p95': the reference is the 95th percentile of the drawn samples; arrows above it are drawn at full length
-    and marked capped=True (linear below the reference, the cap is reported). The threshold always refers to max|K|.
-    Returns dict(arrows=[dict(x, y, dx, dy, K_a_per_um, capped)], kmax_a_per_um, kref_a_per_um, n_capped, threshold_a_per_um,
-    pitch_um, skipped=dict(...))."""
-    kmax = 0.0; samples = []; skipped = dict(ideal_or_equipotential=0, below_threshold=0)
+                    length_ref='max', sampling='grid', keep_inside=False):
+    """Sheet-current vectors K (conventional current, A/um) of ONE conductor layer.
+
+    sampling='grid': regular grid of pitch `pitch_um`; a sample is drawn only if it lies inside a meshed triangle of that
+      layer that is a resolved field element (not an ideal / equipotential / floating patch). Narrow conductors can fall
+      between grid points when the pitch exceeds their width.
+    sampling='cells' (element aware): the layer's resolved elements are grouped by the grid cell (size pitch_um) that holds
+      their centroid. Per cell the arrow is the AREA-WEIGHTED MEAN K of those elements (a coarse-grained value of the
+      computed field, never extrapolated), anchored at the centroid of the element closest to the cells' area-weighted
+      centre, so it lies inside resolved metal. Every cell that contains current-carrying metal is represented, however
+      narrow the conductor.
+    In both modes no arrow is drawn where |K| < rel_threshold * max|K| of the layer (max over resolved elements).
+    length_ref='max': full arrow length (length_fraction * pitch) at the layer maximum (strictly linear).
+    length_ref='p95': full length at the 95th percentile of the drawn arrows; stronger ones are capped and marked capped=True.
+    length_ref=<float A/um>: a fixed reference (shared scale for comparisons); stronger arrows capped.
+    keep_inside=True: an arrow whose tail or tip leaves the layer's metal is shortened (halved up to 4 times) and marked
+      shortened=True; if it still leaves the metal it is dropped (counted in skipped['outside']).
+    Returns dict(arrows=[dict(x, y, dx, dy, K_a_per_um, capped, shortened)], kmax_a_per_um, kref_a_per_um, n_capped,
+    n_shortened, threshold_a_per_um, pitch_um, sampling, length_rule, skipped=dict(...))."""
+    if sampling not in ('grid', 'cells'):
+        raise ValueError(f'sampling must be grid or cells, not {sampling!r}')
+    kmax = 0.0; samples = []; skipped = dict(ideal_or_equipotential=0, below_threshold=0, outside=0)
+    tris = []
+    cells = {}
     for e in fs.elements():
         if e['layer'] != layer:
             continue
@@ -352,6 +389,18 @@ def current_vectors(fs, layer, *, pitch_um, rel_threshold=VECTOR_THRESHOLD_REL, 
         if ok.any():
             kmax = max(kmax, float(e['Kmag'][ok].max()))
         xy = e['xy']
+        tris.append(xy)
+        if sampling == 'cells':
+            cen = e['centroid']; area = e['area']; K = e['K']
+            sel = np.ones(len(cen), bool)
+            if box is not None:
+                sel = (cen[:, 0] >= box[0]) & (cen[:, 0] <= box[2]) & (cen[:, 1] >= box[1]) & (cen[:, 1] <= box[3])
+            skipped['ideal_or_equipotential'] += int(np.count_nonzero(sel & ~ok))
+            sel &= ok
+            for t in np.flatnonzero(sel):
+                key = (int(math.floor(cen[t, 0] / pitch_um)), int(math.floor(cen[t, 1] / pitch_um)))
+                cells.setdefault(key, []).append((float(area[t]), float(K[t][0]), float(K[t][1]), float(cen[t, 0]), float(cen[t, 1])))
+            continue
         x0, y0 = xy[:, :, 0].min(), xy[:, :, 1].min(); x1, y1 = xy[:, :, 0].max(), xy[:, :, 1].max()
         if box is not None:
             x0, y0, x1, y1 = max(x0, box[0]), max(y0, box[1]), min(x1, box[2]), min(y1, box[3])
@@ -381,23 +430,65 @@ def current_vectors(fs, layer, *, pitch_um, rel_threshold=VECTOR_THRESHOLD_REL, 
                 if not ok[t]:
                     skipped['ideal_or_equipotential'] += 1; continue
                 samples.append((float(px), float(py), float(e['K'][t][0]), float(e['K'][t][1]), float(e['Kmag'][t])))
+    if sampling == 'cells':
+        for key, rows in cells.items():
+            r = np.asarray(rows); w = r[:, 0]; W = float(w.sum())
+            if W <= 0:
+                continue
+            kx = float((w * r[:, 1]).sum() / W); ky = float((w * r[:, 2]).sum() / W)
+            cx = float((w * r[:, 3]).sum() / W); cy = float((w * r[:, 4]).sum() / W)
+            j = int(np.argmin((r[:, 3] - cx) ** 2 + (r[:, 4] - cy) ** 2))       # anchor: an element centroid (inside metal)
+            samples.append((float(r[j, 3]), float(r[j, 4]), kx, ky, math.hypot(kx, ky)))
     thr = rel_threshold * kmax
     arrows = []
     drawn = [s for s in samples if s[4] > 0 and s[4] >= thr]
     skipped['below_threshold'] += len(samples) - len(drawn)
-    kref = kmax
-    if length_ref == 'p95' and drawn:
-        kref = float(np.percentile([s[4] for s in drawn], 95.0)) or kmax
-    elif length_ref != 'max' and length_ref != 'p95':
-        raise ValueError(f'length_ref must be max or p95, not {length_ref!r}')
+    if isinstance(length_ref, (int, float)) and not isinstance(length_ref, bool):
+        if not length_ref > 0:
+            raise ValueError('a numeric length_ref must be > 0 (A/um)')
+        kref = float(length_ref); ref_name = f'fixed {kref * 1e3:.4g} mA/um'
+    elif length_ref == 'p95':
+        kref = (float(np.percentile([s[4] for s in drawn], 95.0)) if drawn else kmax) or kmax; ref_name = 'p95|K|'
+    elif length_ref == 'max':
+        kref = kmax; ref_name = 'max|K|'
+    else:
+        raise ValueError(f'length_ref must be max, p95 or a number, not {length_ref!r}')
     scale = length_fraction * pitch_um / kref if kref > 0 else 0.0      # um of arrow per (A/um) of K
-    n_capped = 0
-    for x, y, kx, ky, km in drawn:
-        f = scale if km <= kref else scale * kref / km
-        n_capped += km > kref
-        arrows.append(dict(x=x, y=y, dx=kx * f, dy=ky * f, K_a_per_um=km, capped=bool(km > kref)))
-    rule = (f'arrow length = {length_fraction:g} x pitch x |K| / max|K| (linear)' if length_ref == 'max' else
-            f'arrow length = {length_fraction:g} x pitch x |K| / p95|K| (linear), capped at {length_fraction:g} x pitch above p95')
-    return dict(layer=layer, arrows=arrows, kmax_a_per_um=kmax, kref_a_per_um=kref, n_capped=int(n_capped), length_ref=length_ref,
-                threshold_a_per_um=thr, pitch_um=pitch_um, length_rule=rule, skipped=skipped,
+    tri = np.concatenate(tris) if (keep_inside and tris) else None
+    if tri is not None and box is not None:                # only metal near the view takes part in the inside test
+        m = pitch_um
+        cx = tri[:, :, 0]; cy = tri[:, :, 1]
+        sel = (cx.max(axis=1) >= box[0] - m) & (cx.min(axis=1) <= box[2] + m) & (cy.max(axis=1) >= box[1] - m) & (cy.min(axis=1) <= box[3] + m)
+        tri = tri[sel]
+    n_capped = n_short = 0
+    f = np.array([scale if s[4] <= kref else scale * kref / s[4] for s in drawn], float)
+    short = np.zeros(len(drawn), bool); keep = np.ones(len(drawn), bool)
+    if tri is not None and len(drawn):
+        X = np.array([s[0] for s in drawn]); Y = np.array([s[1] for s in drawn])
+        KX = np.array([s[2] for s in drawn]); KY = np.array([s[3] for s in drawn])
+        todo = np.arange(len(drawn))
+        for it in range(5):                                   # all arrows at once; halve the ones that leave the metal
+            if not len(todo):
+                break
+            dx, dy = KX[todo] * f[todo] / 2, KY[todo] * f[todo] / 2
+            ins = _point_in_triangles(tri, np.concatenate([np.c_[X[todo] - dx, Y[todo] - dy], np.c_[X[todo] + dx, Y[todo] + dy]]))
+            ok = ins[:len(todo)] & ins[len(todo):]
+            bad = todo[~ok]
+            if it == 4:
+                keep[bad] = False
+            else:
+                f[bad] *= 0.5; short[bad] = True
+            todo = bad
+        skipped['outside'] += int((~keep).sum())
+    for k, (x, y, kx, ky, km) in enumerate(drawn):
+        if not keep[k]:
+            continue
+        capped = bool(km > kref)
+        n_capped += capped; n_short += bool(short[k])
+        arrows.append(dict(x=x, y=y, dx=kx * f[k], dy=ky * f[k], K_a_per_um=km, capped=capped, shortened=bool(short[k])))
+    rule = (f'arrow length = {length_fraction:g} x pitch x |K| / {ref_name} (linear)'
+            + ('' if length_ref == 'max' else f', capped at {length_fraction:g} x pitch above the reference')
+            + ('; arrows that would leave the metal are shortened (flagged)' if keep_inside else ''))
+    return dict(layer=layer, arrows=arrows, kmax_a_per_um=kmax, kref_a_per_um=kref, n_capped=int(n_capped), n_shortened=int(n_short),
+                length_ref=length_ref, sampling=sampling, threshold_a_per_um=thr, pitch_um=pitch_um, length_rule=rule, skipped=skipped,
                 direction='conventional current (positive charge flow, + to -); electrons flow in the opposite direction')

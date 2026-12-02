@@ -31,16 +31,27 @@ REGISTRY = Path(__file__).resolve().parents[2] / 'Examples' / 'library' / 'confi
 CANDIDATE_COLOURS = [(0xd03b3b, 'red'), (0x2a78d6, 'blue'), (0x0ca30c, 'green'), (0xeb6834, 'orange'), (0x6250d6, 'violet')]
 
 MARKER_HELP = ('Terminals are marker boxes on their own layers (defaults: 9000/0 = probe A / drain, 9001/0 = probe B / source, '
-               '9002/0 = gate, 9003/0 = body). Draw a box on the marker layer over the metal of the terminal (Edit > Box). '
+               '9002/0 = gate, 9003/0 = body). Draw a box on the marker layer over the metal of the terminal (select the marker layer '
+               'in the Layers panel, then the Box tool in the toolbar). '
                'If the box overlaps several metals, choose the conductor explicitly. Prefer axis-aligned boxes: other shapes may be '
                'refused by the footprint check.')
 
-TECHNOLOGIES = [
-    ('IHP SG13G2 - spec Rev. 1.2, target (nominal)', 'sg13g2:target'),
-    ('IHP SG13G2 - spec Rev. 1.2, min bound', 'sg13g2:min'),
-    ('IHP SG13G2 - spec Rev. 1.2, max bound', 'sg13g2:max'),
-    ('GF180MCU - ILLUSTRATIVE values (workflow test only)', 'gf180:illustrative'),
-]
+PROFILE_KEYS = ['sg13g2:target', 'sg13g2:min', 'sg13g2:max', 'gf180:illustrative']     # the profiles offered (selection only)
+VALUE_SET_TEXT = dict(target='target (nominal)', min='min bound', max='max bound')
+
+
+def technology_label(key):
+    """Selector text built from the PROFILE itself (technology name, source document, revision, value set), not from GUI text."""
+    family, value_set = key.split(':')
+    if family == 'sg13g2':
+        from ..profiles.canonical import SG13G2_PROFILE
+        raw = json.loads(Path(SG13G2_PROFILE).read_text(encoding='utf8'))
+        src = raw.get('source', {})
+        return f"{raw.get('technology', raw['profile_id'])} - {src.get('document', 'profile')} Rev. {src.get('revision', '?')}, {VALUE_SET_TEXT.get(value_set, value_set)}"
+    return 'GF180MCU - ILLUSTRATIVE values (unverified legacy profile; workflow test only)'
+
+
+TECHNOLOGIES = [(technology_label(k), k) for k in PROFILE_KEYS]
 
 
 def gf180_illustrative():
@@ -93,7 +104,9 @@ class ProbeResistanceDialog(pya.QDialog):
         form.addRow(self.example_btn, self.example_label)
         tech_note = self.tech_note = pya.QLabel('Verified technology: IHP SG13G2 (Process Specification Rev. 1.2 values, official LVS and PSP '
                                'model). Other entries are illustrative workflow tests without verified values.')
-        tech_note.setWordWrap(True); tech_note.setStyleSheet('color: #52514e'); form.addRow('', tech_note)
+        tech_note.setWordWrap(True); tech_note.setStyleSheet('color: #52514e')
+        self.tech_toggle = self._toggle('What this technology profile supports', tech_note)
+        form.addRow('', self.tech_toggle); form.addRow('', tech_note)
         self.marker_a = pya.QLineEdit('9000/0'); self.marker_b = pya.QLineEdit('9001/0')
         self.layer_a = pya.QComboBox(); self.layer_b = pya.QComboBox()
         self.label_a = pya.QLabel('Probe A marker (V = 1 V)'); self.label_b = pya.QLabel('Probe B marker (V = 0 V)')
@@ -101,15 +114,21 @@ class ProbeResistanceDialog(pya.QDialog):
         tform.addRow(self.label_b, self.marker_b); tform.addRow('    conductor', self.layer_b)
         self.layout_status = pya.QLabel(''); self.layout_status.setWordWrap(True)
         self.layout_status.setTextFormat(pya.Qt.RichText); tform.addRow(self.layout_status)
-        hint = self.marker_hint = pya.QLabel(MARKER_HELP); hint.setWordWrap(True); hint.setStyleSheet('color: #52514e'); tform.addRow(hint)
+        hint = self.marker_hint = pya.QLabel(MARKER_HELP); hint.setWordWrap(True); hint.setStyleSheet('color: #52514e')
+        self.hint_toggle = self._toggle('How to place terminal markers', hint)
+        tform.addRow(self.hint_toggle); tform.addRow(hint)
         self.mesh = pya.QDoubleSpinBox(); self.mesh.setDecimals(3); self.mesh.setRange(0.005, 10.0); self.mesh.setValue(0.2)
         self.mesh.setSuffix(' \u00b5m'); nform.addRow('Mesh size h', self.mesh)
         self.solver = pya.QComboBox(); self.solver.addItem('direct (sparse LU)'); self.solver.addItem('pcg (Jacobi CG)')
-        nform.addRow('Linear solver', self.solver)
         self.common = pya.QCheckBox('Allow one probe to join several islands (intentional common terminal)')
-        nform.addRow('', self.common)
         self.current = pya.QDoubleSpinBox(); self.current.setDecimals(3); self.current.setRange(0.0, 1e4); self.current.setValue(0.0)
-        self.current.setSuffix(' mA'); nform.addRow('Physical current I_A for fields (0 = none)', self.current)
+        self.current.setSuffix(' mA')
+        self.current.setSpecialValueText('0 = normalised (1 V, not physical)')
+        nform.addRow('Physical current I_A (passive fields, EM)', self.current)
+        adv = pya.QWidget(); af = pya.QFormLayout(adv); af.setContentsMargins(0, 0, 0, 0)
+        af.addRow('Linear solver', self.solver); af.addRow('', self.common)
+        self.adv_toggle = self._toggle('Advanced solver options', adv)
+        nform.addRow(self.adv_toggle); nform.addRow(adv)
         # ---- MOSFET mode controls
         self.mos_box = pya.QGroupBox('MOSFET operating point (official LVS devices + PSP 103.6; gate and body are ideal bias nodes)')
         mf = pya.QFormLayout(self.mos_box)
@@ -141,13 +160,17 @@ class ProbeResistanceDialog(pya.QDialog):
         self._set_head('No result yet: set the terminals and press Extract.')
         self.headline.setTextInteractionFlags(pya.Qt.TextSelectableByMouse)
         run = self.extract_btn = pya.QPushButton('Extract'); run.clicked = self.run; run.setDefault(True)
+        self.cancel_btn = pya.QPushButton('Cancel run'); self.cancel_btn.clicked = lambda *_: self.cancel_job('cancelled by the user')
+        self.cancel_btn.setEnabled(False)
+        self.job = None; self.background = True       # Extract runs in a separate KLayout batch process (window stays responsive)
+        self._job_timer = pya.QTimer(self); self._job_timer.setInterval(300); self._job_timer.timeout = lambda *_: self.poll_job()
         check = pya.QPushButton('Check inputs'); check.clicked = lambda *_: self.show_check()
         export = pya.QPushButton('Export JSON...'); export.clicked = self.export
         clear = pya.QPushButton('Clear overlay'); clear.clicked = self.clear_overlay
         about = pya.QPushButton('Model scope / help'); about.clicked = lambda *_: self.show_scope()
         close = pya.QPushButton('Close'); close.clicked = self.close
         buttons = pya.QHBoxLayout()
-        for b in (run, check, export, clear, about, close):
+        for b in (run, self.cancel_btn, check, export, clear, about, close):
             buttons.addWidget(b)
         self.tabs = pya.QTabWidget()
         page = self._page = pya.QWidget(self); pl = pya.QVBoxLayout(page)
@@ -171,7 +194,10 @@ class ProbeResistanceDialog(pya.QDialog):
             self._optimiser_error = f'{type(exc).__name__}: {exc}'
         self.run_context = None
         results = self._results = pya.QWidget(self); rl = pya.QVBoxLayout(results); rl.setContentsMargins(0, 0, 0, 0)
-        rl.addLayout(buttons); rl.addWidget(self.headline); rl.addWidget(self.output)
+        self.op_line = pya.QLabel(''); self.op_line.setWordWrap(True); self.op_line.setTextFormat(pya.Qt.RichText)
+        self.details_toggle = self._toggle('Details (numerical checks, loss split, EM, diagnostics)', self.output, expanded=True)
+        rl.addLayout(buttons); rl.addWidget(self.headline); rl.addWidget(self.op_line); rl.addWidget(self.details_toggle)
+        rl.addWidget(self.output)
         self.splitter = pya.QSplitter(pya.Qt.Vertical, self)
         self.splitter.addWidget(self.tabs); self.splitter.addWidget(results)
         self.splitter.setStretchFactor(0, 3); self.splitter.setStretchFactor(1, 2); self.splitter.setChildrenCollapsible(False)
@@ -204,14 +230,50 @@ class ProbeResistanceDialog(pya.QDialog):
                                     f'background: {bg}; border-left: 6px solid {fg}')
         self.headline.setText(t)
 
+    def _toggle(self, title, widget, expanded=False):
+        """A flat 'disclosure' button that shows / hides `widget` (keeps the dialog compact)."""
+        b = pya.QToolButton(); b.setCheckable(True); b.setChecked(expanded); b.setAutoRaise(True)
+        b.setToolButtonStyle(pya.Qt.ToolButtonTextBesideIcon)
+        b.setArrowType(pya.Qt.DownArrow if expanded else pya.Qt.RightArrow); b.setText(title)
+        widget.setVisible(expanded)
+
+        def flip(on):
+            widget.setVisible(on); b.setArrowType(pya.Qt.DownArrow if on else pya.Qt.RightArrow)
+        b.toggled = flip
+        self._keep = getattr(self, '_keep', []) + [b, widget]
+        return b
+
+    def operating_point_text(self):
+        """The operating point of the CURRENT inputs, and whether the shown result belongs to it."""
+        if self._mos():
+            txt = (f"MOSFET at V_DS {qt_get(self.vds, 'value', 0):.4g} V, V_GS {qt_get(self.vgs, 'value', 0):.4g} V, "
+                   f"V_BS {qt_get(self.vbs, 'value', 0):.4g} V, {qt_get(self.temp, 'value', 27):.4g} \u00b0C, "
+                   f"{list(SUPPORTED_CORNERS)[qt_int(self.corner, 'currentIndex')]} (physical bias; nonlinear, never rescaled)")
+            colour = '#2e7d32'
+        elif float(qt_get(self.current, 'value', 0.0)) > 0:
+            txt = (f"passive, physical current I_A = {float(qt_get(self.current, 'value', 0.0)):.4g} mA from A to B "
+                   "(fields and EM in physical units; R does not depend on it)")
+            colour = '#2e7d32'
+        else:
+            txt = ("passive, NORMALISED: 1 V between A and B. R is exact; the field values are not a physical operating point and "
+                   "EM is not applicable. Set I_A > 0 for physical fields.")
+            colour = '#ef6c00'
+        rc = getattr(self, 'run_context', None) or {}
+        if self.extraction is not None and rc.get('inputs_key') is not None:
+            txt += (' &nbsp;<i>(the result shown uses these settings)</i>' if rc['inputs_key'] == self.inputs_key() else
+                    ' &nbsp;<b>[!] differs from the result shown: press Extract</b>')
+            if rc['inputs_key'] != self.inputs_key():
+                colour = '#ef6c00'
+        return f'<span style="color:{colour}"><b>Operating point:</b> {txt}</span>'
+
     def fit_to_screen(self):
         """Initial size within the available area of the screen holding the KLayout window (Windows scaling aware)."""
         try:
             scr = pya.QApplication.desktop().availableGeometry(self.parentWidget() or self)
             W, H, X, Y = qt_get(scr, 'width'), qt_get(scr, 'height'), qt_get(scr, 'x'), qt_get(scr, 'y')
-            w, h = int(min(1040, 0.66 * W)), int(0.92 * H)
-            self.resize(w, h); self.move(int(X + W - w - 12), int(Y + 8))
-            self.splitter.setSizes([int(0.6 * h), int(0.4 * h)])
+            w, h = int(min(900, max(620, 0.40 * W))), int(0.92 * H)     # leave most of the screen to the layout
+            self.resize(w, h); self.move(int(X + W - w - 8), int(Y + 8))
+            self.splitter.setSizes([int(0.62 * h), int(0.38 * h)])
             return (w, h, W, H)
         except Exception:
             return None
@@ -311,15 +373,24 @@ class ProbeResistanceDialog(pya.QDialog):
     def watch_layout(self):
         if not qt_get(self, 'isVisible', True):
             return
+        try:
+            t = self.operating_point_text()
+            if t != getattr(self, '_op_text', None):
+                self._op_text = t; self.op_line.setText(t)
+        except Exception:
+            pass
         key = self._current_layout_key()
         if self._is_analysis(key):                     # an analysis view is shown: the source layout and its results stay
             self.source.setText(self._source_text() + '   (an analysis view is shown; the source layout is unchanged)')
             return
         if key != self._layout_key:
+            if self.job is not None:
+                self.cancel_job('cancelled: another layout or cell was selected while it was running')
             self._layout_key = key
             self.view = pya.LayoutView.current()
             self.source.setText(self._source_text())
             self._clear_highlights()
+            self._reset_incompatible_conductors()
             had = self.extraction is not None or self.fields.fs is not None
             if key is None:
                 self._clear_results('No layout open: open a layout in KLayout (File > Open).'
@@ -347,6 +418,17 @@ class ProbeResistanceDialog(pya.QDialog):
         if sig != self._sig:
             self._sig = sig
             self.update_marker_status()
+
+    def _reset_incompatible_conductors(self):
+        """Keep compatible settings across layouts; a conductor choice that does not lie under the marker in the new layout
+        goes back to 'auto' (and is reported), instead of silently carrying a wrong choice over."""
+        self._reset_notes = []
+        for r in (self.marker_report() or []):
+            c = r.get('combo')
+            if c is not None and r.get('chosen') and r['shapes'] and r['chosen'] not in r['overlaps']:
+                c.blockSignals(True); c.setCurrentIndex(0); c.blockSignals(False)
+                self._reset_notes.append(f"[i] {r['label']}: {r['chosen']} is not under marker {r['marker']} in this layout; "
+                                         f"conductor set back to auto")
 
     # ---- recognised examples: verified settings offered, never applied silently
     def _registry(self):
@@ -388,6 +470,7 @@ class ProbeResistanceDialog(pya.QDialog):
         e = getattr(self, '_example', None)
         if not e:
             return None
+        before = self.inputs_key()
         st = e['settings']
         if st['mode'] == 'passive':
             self.mode.setCurrentIndex(0); self._mode_changed()
@@ -404,7 +487,11 @@ class ProbeResistanceDialog(pya.QDialog):
         if bad:
             self._set_head('[!] The verified settings do not match this layout: ' + '; '.join(f"{r['label']} {r['marker']}" for r in bad)
                            + '. Check the markers.')
+        elif self.extraction is not None and self.inputs_key() == before:
+            self._set_head(f"[OK] The verified settings of {e['title']} are already in use: the result below belongs to them.")
         else:
+            if self.extraction is not None:
+                self._clear_results('')             # the shown result used other settings: never leave it under new settings
             self._set_head(f"[OK] Verified settings loaded for {e['title']}. Press Extract."
                            + (f" Expected {e['expected']}." if e.get('expected') else ''))
         return not bad
@@ -486,6 +573,7 @@ class ProbeResistanceDialog(pya.QDialog):
                 lines.append(f"[OK] {r['label']} marker {r['marker']}: on {r['chosen']} (only conductor under the marker, selected)")
             else:
                 lines.append(f"[OK] {r['label']} marker {r['marker']}: on {r['chosen']}")
+        lines += getattr(self, '_reset_notes', [])
         colour = '#2e7d32' if ok_all else '#ef6c00'
         self.layout_status.setText(f'<span style="color:{colour}"><b>Layout check:</b><br>' + '<br>'.join(lines) + '</span>')
         self._markers_ok = ok_all
@@ -611,7 +699,7 @@ class ProbeResistanceDialog(pya.QDialog):
         self.extraction = dict(schema='peoc.mos_gui_result/1', mode='MOSFET_ON_RESISTANCE', status=point['status'],
                                prepare=x.prepared, point=point, fields=point.get('fields'),
                                layout=dict(path=path, sha256=key[1], note='GDS read only'))
-        head, text = pres.mos_summary(x.prepared, point)
+        head, text = pres.mos_summary(x.prepared, point, names={c.gds: n for n, c in self._stack.conductors.items()})
         self._set_head(head)
         fs = point.get('_field')
         if fs is not None:
@@ -687,7 +775,7 @@ class ProbeResistanceDialog(pya.QDialog):
             li = ly.find_layer(l, d)
             if li is None or cv.cell.begin_shapes_rec(li).at_end():
                 probs.append(f'{name} marker layer {text} has no shapes in cell {cv.cell.name}: draw a box on {text} over the '
-                             'terminal metal (Edit > Box), or enter the right marker layer')
+                             'terminal metal (Layers panel: select the layer; toolbar: Box), or enter the right marker layer')
         for r in (self.marker_report() or []):
             if r.get('combo') is not None and r['shapes'] and r['chosen'] is None and len(r['overlaps']) > 1:
                 probs.append(f"{r['label']} marker {r['marker']} lies over {', '.join(r['overlaps'])}: choose its conductor "
@@ -733,6 +821,10 @@ class ProbeResistanceDialog(pya.QDialog):
             self.output.setPlainText('Not started. Input check:\n' + '\n'.join(f' - {p}' for p in probs) + '\n\n' + MARKER_HELP)
             self.extraction = None; self.fields.set_field(None)
             return
+        if self.job is not None:
+            self._set_head('[!] An extraction is already running: wait for it or press Cancel run.'); return
+        if self.background:
+            return self.start_job()
         self._busy(True, 'Running the MOSFET extraction (LVS + PSP; a few seconds for small layouts) ...' if self._mos()
                    else 'Running the passive extraction ...')
         try:
@@ -740,6 +832,168 @@ class ProbeResistanceDialog(pya.QDialog):
         finally:
             self._busy(False)
         self._extract_geom = self._geometry_signature() if self.extraction is not None else None
+
+    # -------------------------------------------------------------- background extraction (separate KLayout process)
+    def _job_spec(self):
+        import tempfile
+        cv = self._cellview()
+        path = cv.filename()
+        tech_key = TECHNOLOGIES[qt_int(self.tech, 'currentIndex')][1]
+        job = dict(mode='mosfet' if self._mos() else 'passive', cell=cv.cell.name, tech_key=tech_key,
+                   probe_a=[qt_str(self.marker_a).strip(), self._layer(self.layer_a)],
+                   probe_b=[qt_str(self.marker_b).strip(), self._layer(self.layer_b)],
+                   mesh_um=float(qt_get(self.mesh, 'value', 0.2)), method='direct' if qt_int(self.solver, 'currentIndex') == 0 else 'pcg',
+                   common=bool(qt_get(self.common, 'isChecked', False)), source_path=path or None,
+                   source_sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest() if path and Path(path).is_file() else None,
+                   in_memory_edits=bool(cv.is_dirty()))
+        if self._mos():
+            job['gds'] = path                        # official LVS reads the saved file (check_inputs: saved, no unsaved edits)
+            job['mos'] = dict(gate=[qt_int(self.gate_mode, 'currentIndex'), qt_str(self.gate_ref).strip()],
+                              body=[qt_int(self.body_mode, 'currentIndex'), qt_str(self.body_ref).strip()],
+                              corner=list(SUPPORTED_CORNERS)[qt_int(self.corner, 'currentIndex')],
+                              temperature_c=float(qt_get(self.temp, 'value', 27.0)), segments=int(qt_get(self.segments, 'value', 0)),
+                              vds=float(qt_get(self.vds, 'value', 0.05)), vgs=float(qt_get(self.vgs, 'value', 1.0)),
+                              vbs=float(qt_get(self.vbs, 'value', 0.0)))
+        else:
+            current_ma = float(qt_get(self.current, 'value', 0.0))
+            job['excitation'] = {'current_a': current_ma * 1e-3} if current_ma > 0 else None
+            tmp = Path(tempfile.mkdtemp(prefix='peoc_src_')) / 'layout_copy.gds'
+            cv.layout().write(str(tmp))              # a copy of the layout in the view (unsaved edits included); source untouched
+            job['gds'] = str(tmp)
+        return job
+
+    def start_job(self):
+        from .extraction_job import BackgroundExtraction
+        self._stop_bn_job()                          # one background process at a time: a leftover bottleneck report is dropped
+        try:
+            spec = self._job_spec()
+            self.job = BackgroundExtraction(spec)
+        except Exception as exc:
+            self.job = None
+            self._set_head(f'[!] ERROR: the background extraction could not start: {type(exc).__name__}: {str(exc)[:200]}'); return
+        self.job_context = dict(layout_key=self._current_layout_key(), geom=self._geometry_signature(), inputs=self.inputs_key(),
+                                snapshot=self._snapshot_context(), spec=spec)
+        self.extraction = None; self.fields.set_field(None)
+        self.output.setPlainText('')
+        self.extract_btn.setEnabled(False); self.cancel_btn.setEnabled(True)
+        self._job_timer.start(); self.poll_job()
+
+    def _end_job(self):
+        self._job_timer.stop()
+        self.extract_btn.setEnabled(True); self.cancel_btn.setEnabled(False)
+        try:
+            src = self.job.job.get('gds') if self.job else None
+            if src and self.job.job.get('mode') == 'passive' and Path(src).name == 'layout_copy.gds':
+                import shutil
+                shutil.rmtree(Path(src).parent, ignore_errors=True)
+        except Exception:
+            pass
+        self.job = None
+
+    def _stop_bn_job(self):
+        j = getattr(self, 'bn_job', None)
+        self.bn_job = None
+        if j is not None:
+            j.cancel()
+
+    def poll_bn_job(self):
+        """Phase 2 of a background run: the bottleneck report arrives after the result (only Export EM uses it)."""
+        j = getattr(self, 'bn_job', None)
+        if j is None:
+            return
+        res = j.poll_bottlenecks()
+        if res is None:
+            return
+        self.bn_job = None
+        status, out = res
+        fs = self.fields.fs
+        if status == 'done' and out.get('bottlenecks') is not None and fs is not None and out.get('field_id') == fs.field_id:
+            self.fields.bottlenecks = out['bottlenecks']
+            if self.extraction is not None:
+                self.extraction['bottlenecks'] = out['bottlenecks']
+            self.report(f"Bottleneck report ready ({out.get('wall_s', 0):.0f} s, background; used by Export EM).")
+        elif status != 'done':
+            self.report('Bottleneck report failed in the background (Export EM writes the EM screening without it):\n' + str(out)[-1500:])
+        if self.job is None and getattr(self, 'bn_job', None) is None:
+            self._job_timer.stop()
+
+    def cancel_job(self, why):
+        if self.job is None:
+            return
+        self.job.cancel(); self._end_job()
+        self._set_head(f'[!] Extraction {why}. No result; press Extract to run again.')
+
+    def poll_job(self):
+        if self.job is None:
+            self.poll_bn_job()
+            return
+        import time as _t
+        t0 = _t.time()
+        res = self.job.poll()
+        t_load = _t.time() - t0
+        kind = 'MOSFET' if self.job.job['mode'] == 'mosfet' else 'passive'
+        if res is None:
+            self._set_head(f'Running the {kind} extraction in the background ({self.job.elapsed():.0f} s): {self.job.stage()}. '
+                           'KLayout stays usable; Cancel run stops it.')
+            return
+        status, payload = res
+        ctx = self.job_context
+        job = self.job
+        self._end_job()
+        t0 = _t.time()
+        if status != 'done':
+            self._set_head('[!] ERROR: the extraction failed (details below).')
+            self.output.setPlainText('ERROR in the background extraction:\n' + str(payload)); return
+        if self._current_layout_key() != ctx['layout_key'] or self._geometry_signature() != ctx['geom']:
+            self._set_head('[!] The layout changed while the extraction was running: the result belongs to the old geometry and was '
+                           'discarded. Press Extract again.'); return
+        if self.inputs_key() != ctx['inputs']:
+            self._set_head('[!] Settings were changed while the extraction was running: the result was discarded. Press Extract again.')
+            return
+        t_check = _t.time() - t0
+        if payload.get('bottlenecks_pending'):
+            self.bn_job = job; self._job_timer.start()      # the same worker continues with the bottleneck report
+        self.apply_payload(payload, ctx)
+        self.apply_timing.update(load_result=t_load, staleness_check=t_check)
+
+    def apply_payload(self, payload, ctx):
+        r = payload['extraction']; spec = ctx['spec']
+        if spec['mode'] == 'passive':
+            r['layout'].update(path=spec['source_path'], sha256=spec['source_sha256'], in_memory_edits=spec['in_memory_edits'],
+                               note='Geometry read from the layout in the KLayout view (copied to a temporary file for the background '
+                                    'process); file on disk not modified.')
+            fs = r.get('_field')
+        else:
+            fs = r['point'].get('_field')
+        import time as _t
+        T = self.apply_timing = {}; t = _t.time()      # GUI-thread cost of applying a result (diagnostics, session evidence)
+        self.extraction = r
+        self._set_head(payload['head'])
+        text = payload['text']
+        if fs is not None:
+            self.fields.set_field(fs, payload['em'], payload['bottlenecks'], ctx['snapshot']); T['set_field'] = _t.time() - t; t = _t.time()
+            text += '\n' + self.field_summary(fs, payload['em']); T['field_summary'] = _t.time() - t; t = _t.time()
+        else:
+            self.fields.set_field(None)
+        text += f"\nBackground process: {payload.get('wall_s', 0):.1f} s (separate KLayout batch process; same code and environment)."
+        self.output.setPlainText(text)
+        self._extract_geom = ctx['geom']
+        n_tri = sum(len(e['Kmag']) for e in fs.elements()) if fs is not None else 0
+        if n_tri > 30000:                                            # large field: say why the window pauses for a few seconds
+            self._set_head(payload['head'] + f'   (drawing the field map: {n_tri} triangles, a few seconds ...)')
+            pya.Application.instance().process_events()
+        self.draw_overlay(); T['draw_overlay'] = _t.time() - t
+        self._set_head(payload['head'])
+
+    def wait_for_job(self, timeout_s=1200):
+        """Scripted use (tests, the GUI session): process events until the running job has finished."""
+        import time as _t
+        end = _t.time() + timeout_s
+        while self.job is not None and _t.time() < end:
+            pya.Application.instance().process_events(); _t.sleep(0.05)
+            if self.job is not None and self.job.proc.poll() is not None:
+                self.poll_job()
+        return self.extraction
 
     def _run(self):
         if self._mos():
@@ -873,7 +1127,7 @@ class ProbeResistanceDialog(pya.QDialog):
             j = r['J_a_per_um2']
             lines.append(f"  {r['layer_name']}: raw max |K| {r['K_a_per_um'] * 1e3:.4g} mA/um" + (f" (|J| {j * 100:.4g} MA/cm2)" if j else '')
                          + f" at ({r['centroid_um'][0]:.3f}, {r['centroid_um'][1]:.3f}) {r['flags'] or ''}")
-        lines.append('EM SCREENING (published SG13G2 limits at the reference conditions 105 °C / 11 years / DC; '
+        lines.append(f'EM SCREENING (published limits of profile {fs.stack.profile_id} at the reference conditions 105 °C / 11 years / DC; '
                      'a screening, not a lifetime prediction)')
         lines.append(f"  overall: {em['status']} {em.get('counts', '')}")
         if em.get('arrays'):
@@ -907,9 +1161,22 @@ class ProbeResistanceDialog(pya.QDialog):
         self._mos_cache = None
 
 
+_DIALOG = None
+
+
 def show_dialog():
+    """One extractor per KLayout session: the Tools entry brings the existing dialog back (settings, results and running jobs
+    kept) instead of creating a new one with default settings."""
+    global _DIALOG
     mw = pya.Application.instance().main_window()
-    dialog = ProbeResistanceDialog(mw, pya.LayoutView.current())
-    dialog.fit_to_screen()
-    dialog.show()
+    dialog = _DIALOG
+    try:
+        alive = dialog is not None and not dialog._destroyed()
+    except Exception:
+        alive = False
+    if not alive:
+        dialog = _DIALOG = ProbeResistanceDialog(mw, pya.LayoutView.current())
+        dialog.fit_to_screen()
+    dialog.show(); dialog.raise_(); dialog.activateWindow()
+    dialog.watch_layout()
     return dialog

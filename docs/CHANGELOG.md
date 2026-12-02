@@ -1,3 +1,11 @@
+# 0.5.0rc4 — rc3 user acceptance failure corrections (2026-12-02)
+
+Extraction in a separate KLayout batch process (responsive window, stage and time, Cancel run, stale results discarded;
+PS_NG50 no longer "Not Responding"); one dialog per session with an operating-point line; Draw always on the source
+layout; element-aware current arrows that follow the zoom; fixed image export (crash); compact, collapsible dialog;
+LOSS SPLIT table; profile-derived technology labels; corrected acceptance instructions. No numerical change.
+Details: `docs/SA-008/RELEASE_CORRECTION.md`, section 6.
+
 # 0.5.0rc3 — urgent release correction (2026-12-02)
 
 Installation fix (repository found without `__file__`), full layout awareness (edits, analysis views, no layout),

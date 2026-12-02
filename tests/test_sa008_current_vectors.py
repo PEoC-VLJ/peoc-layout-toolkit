@@ -128,3 +128,39 @@ def test_log_scale_marks_zero_separately(tmp_path):
     assert rec['counts']['zero'] + rec['counts']['clipped_low'] > 0       # the dead stub is not drawn as a small value
     with pytest.raises(ValueError):
         fd.auto_scale_log(fd.element_values(fs, 'potential'), 'potential')
+
+
+# ---- rc4: element-aware sampling (narrow conductors at full-layout zoom), shared scale, arrows kept inside the metal
+def test_cells_sampling_uniform_field_and_fixed_reference(tmp_path):
+    p = write_gds(tmp_path / 'n.gds', {M1: [(0, 0, 10, 0.3)], PA: [(-0.5, -0.5, 0.5, 0.8)], PB: [(9.5, -0.5, 10.5, 0.8)]})
+    _, fs = solve(p, h=0.1)
+    grid = fd.current_vectors(fs, L1, pitch_um=1.0)                    # grid points at y = 0.5 miss the 0.3 um wide strip
+    assert not grid['arrows']
+    v = fd.current_vectors(fs, L1, pitch_um=1.0, sampling='cells', length_ref=2 * I0 / 0.3, keep_inside=True)
+    arr = interior(v, 1.0, 9.0)
+    assert len(arr) >= 7                                               # one per 1 um cell along the strip
+    for a in arr:
+        assert 0.0 <= a['y'] <= 0.3 and a['dx'] > 0
+        assert a['K_a_per_um'] == pytest.approx(I0 / 0.3, rel=1e-6)      # area-weighted mean of a uniform field = I / W
+        assert np.hypot(a['dx'], a['dy']) == pytest.approx(0.85 * 1.0 * 0.5, rel=1e-9)   # fixed reference: half of full length
+        assert not a['capped'] and not a['shortened']
+    assert v['kref_a_per_um'] == pytest.approx(2 * I0 / 0.3) and v['sampling'] == 'cells'
+    with pytest.raises(ValueError):
+        fd.current_vectors(fs, L1, pitch_um=1.0, sampling='cells', length_ref=0.0)
+    with pytest.raises(ValueError):
+        fd.current_vectors(fs, L1, pitch_um=1.0, sampling='streamlines')
+
+
+def test_cells_sampling_passive_demo_full_view_has_finger_arrows_inside_metal():
+    src = ROOT / 'Examples/sa002_demo/drain_bus_probes.gds'
+    _, fs = solve(src, a=ProbeSpec('9000/0', 'Metal2'), b=ProbeSpec('9001/0', 'Metal1'), h=0.1)
+    grid = fd.current_vectors(fs, L1, pitch_um=0.83)                   # the user's full-view spacing: no grid point on the finger
+    v = fd.current_vectors(fs, L1, pitch_um=0.83, sampling='cells', length_ref='p95', keep_inside=True)
+    assert len(v['arrows']) > len(grid['arrows']) and len(v['arrows']) >= 5
+    e = [x for x in fs.elements() if x['layer'] == L1]
+    tri = np.concatenate([x['xy'] for x in e])
+    for a in v['arrows']:
+        ends = [(a['x'] - a['dx'] / 2, a['y'] - a['dy'] / 2), (a['x'] + a['dx'] / 2, a['y'] + a['dy'] / 2), (a['x'], a['y'])]
+        assert fd._point_in_triangles(tri, ends, 0.83).all()             # anchor, tail and tip inside Metal1
+        assert a['K_a_per_um'] >= v['threshold_a_per_um']
+    assert v['skipped']['ideal_or_equipotential'] > 0                   # the probe patches are excluded, not drawn

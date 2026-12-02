@@ -1,4 +1,7 @@
-# Urgent release correction: 0.5.0rc3 (user experience and scientific visualisation)
+# Urgent release correction: 0.5.0rc3 and 0.5.0rc4 (user experience and scientific visualisation)
+
+**rc4.** Section 6 covers the corrections after the rc3 user acceptance failure (tag `v0.5.0rc4`). Sections 1–5 are the
+rc3 record and are kept unchanged.
 
 **Status.** Release candidate 0.5.0rc3 (tag `v0.5.0rc3`). It is not a stable release: 0.5.0 still needs the
 Scientific Assessor's approval and the user acceptance test (`ACCEPTANCE_TEST.md`).
@@ -135,3 +138,102 @@ stored 8-evaluation search (`validation/sa008/demo_ng50`); the comparison itself
   layouts are guided only through marker detection.
 - **Not verified.** Neither mouse-driven nor by a person other than the developer. High-DPI checked at 175 % only.
 - **Physics.** Unchanged; all scientific limitations of `REPORT.md` and `ERRATA.md` apply.
+
+## 6. 0.5.0rc4: corrections after the rc3 user acceptance failure
+
+**Status.** Release candidate 0.5.0rc4 (tag `v0.5.0rc4`). Stable 0.5.0 is not declared. The baseline is reproduced
+unchanged (passive 8.17107 Ω; NMOS NG1 141.537 Ω; PS_NG50 3.34072 Ω). Equations, FEM, PSP and the evidence are
+untouched. The installed Tools macro is unchanged, so restarting KLayout is enough.
+
+### 6.1 Root causes (user screenshots and the PS_NG50 freeze)
+
+| Observation | Root cause | Correction |
+|---|---|---|
+| PS_NG50 *Not Responding* | The extraction (about 75 s) plus the bottleneck report (133 s, measured) ran in the GUI thread. A Python thread cannot help: KLayout's embedded Python keeps the interpreter lock while its Qt event loop is idle (0.16 M vs 45 M loop iterations in 4 s, measured). | **Extract** runs `klayout_app -b` as a separate process with the same Python and package; the result comes back by pickle (field id identical). It shows the stage and elapsed time, has **Cancel run**, runs one job at a time, and discards stale results. The bottleneck report follows the result in the same process. **Compare** also runs there. |
+| Overlay drawn but invisible (screenshot 5) | The front tab was `field_analysis.gds` (the 2.5D analysis layout). Draw went to the hidden source tab. | Draw first brings the source layout's tab to the front. |
+| h 0.2 / 1 V normalised after reopening (screenshots 6–7) | Each Tools call created a new dialog with default settings (I_A = 0, i.e. normalised). | One dialog per session (closing hides it). The *Operating point* line says physical / NORMALISED / bias and whether the result belongs to the settings. |
+| "Load verified settings" headline over a valid result (screenshot 4) | The headline always asked for Extract. | If the inputs are unchanged, the result is kept and the headline says so. |
+| NMOS conductor Metal2 carried over (screenshot 11) | Conductor choices persisted across layouts. | They are reset to auto with an `[i]` note when the conductor is not under the marker. |
+| 0 arrows at full view (screenshot 3) | The fixed grid (pitch 0.83 µm) missed the 0.8 µm finger. | Element-aware cells: one area-weighted mean per cell, placed on an element inside the metal. Re-sampled after zoom (400 ms debounce, no re-solve). Reference arrow and scale shown. |
+| Image export killed KLayout (found in the rc4 session) | `QPen(QColor, 2)` raised a TypeError. The QPainter was left active and the next Qt event crashed (access violation, located with faulthandler). | Valid constructor; `pa.end()` in a `finally` block. |
+| Optimised Compare image not drawn (found in the rc4 session) | The new source-tab activation also redirected Compare's deliberate draw on the optimised view. | Compare's draw is exempt. |
+| A9 used `Edit > Box` | Wrong instruction. | Layers panel + toolbar **Box** (or `Edit > Mode > Box`). `Edit > Layer > New Layer` and `Edit > Mode > Box` were checked in the installed KLayout's menu. |
+
+### 6.2 Architecture audit (directive section 2)
+
+| Category | Where | Restriction (documented) |
+|---|---|---|
+| Generic extraction | `probe_extraction`, `sparse_fem`, field analysis, EM screening: no benchmark or file-name logic | Any layout with two marker boxes over conductors of the selected profile |
+| Profile-dependent parameters | `profiles/canonical` (SG13G2 Rev. 1.2 target/min/max); technology labels and EM-limit naming now read from the profile | GF180 is an illustrative, unverified workflow profile |
+| Device-model-dependent | `mos_extraction` (official LVS + PSP) | `sg13_lv_nmos` only (`SUPPORTED_MODELS`); no PMOS |
+| Recognition / presets | `probe_tool` only (SHA-256 registry, **Load verified settings**) | Optional: unrecognised layouts use marker detection |
+| Restricted optimisation | `optimisation/` | PS_NG comb/header family, Metal3 only |
+
+**Unrecognised layout.** The session draws a new L-shaped bus (not in the registry): a Metal1 lead 0.8 µm wide, a 3 × 2
+Via1 array and a Metal2 strap, with A on Metal1 only and B on Metal2 only.
+- Both conductors are selected automatically. R = 5.020 Ω; 50 arrows on Metal1.
+- Plausibility (hand estimate from the profile, not a validation): 2.1 Ω (Metal1) + 0.63 Ω (Metal2) + 1.5 Ω (6 cuts at
+  9 Ω, uniform sharing) ≈ 4.3 Ω. The FEM value is higher, as expected with current crowding in the via array.
+
+### 6.3 Verification: continuous GUI session (`tools/sa008/gui_session_rc4.py`)
+
+One KLayout session with the user's configuration, driven through the dialog's own widgets and the installed Tools
+entry. Evidence: `docs/SA-008/session_rc4/session.json` (schema `peoc.gui_session/2`) and the PNG files beside it.
+**The session is scripted, not mouse-driven** (`mouse_driven: false`). The Box-tool invalidation is exercised by
+inserting a shape through the API, which raises the same layout-change signal as a mouse-drawn box. The user's acceptance
+test (`ACCEPTANCE_TEST.md`) is the manual check.
+
+"Max GUI gap" is the longest interval between 100 ms timer ticks in the GUI while the job ran (event-loop
+responsiveness).
+
+| Step | Measured | Verdict |
+|---|---|---|
+| 1 Compact dialog | 672 × 921 px on a 1680 × 979 screen, on the right; operating-point line present (`01_*.png`) | PASS |
+| 2 Close / reopen | same dialog instance, settings kept | PASS |
+| 3 Passive extract (background) | R = 8.171074 Ω; 4.5 s; max GUI gap 0.38 s; bottleneck report delivered 4.7 s after the result (same field id) | PASS |
+| 4 Load verified settings again | result kept, consistent headline | PASS |
+| 5 Full-view arrows | 70 arrows on the 0.8 µm Metal1 finger (cells 0.272 µm) (`05_*.png`) | PASS |
+| 6 Zoom without Draw | 70 → 54 arrows (cells 0.15 µm), back to 70 after zoom-fit; no re-solve | PASS |
+| 7 Draw / layer / tab switching ×2, Clear | each draw on the chosen layer, same field id; layer display restored exactly (0 differences) | PASS |
+| 8 2.5D, then Draw from the analysis tab | 2.5D opened; front tab back to the source; Draw from `field_analysis.gds` switched to the source | PASS |
+| 9 Export after Clear | redrawn and written (`09_export_after_clear.png`) | PASS |
+| 10 Unrecognised layout | not recognised; conductors auto-selected; R = 5.020 Ω; 50 arrows | PASS |
+| 11 Modified example | R = 8.116464 Ω; max GUI gap 0.45 s | PASS |
+| 12 Geometry edit after extraction | results and overlay cleared, with a message (API edit, see above) | PASS |
+| 13 NMOS | R_DS(on) = 141.537 Ω; LOSS SPLIT table with Metal1 / Metal2 rows; vectors; 2.5D | PASS |
+| 14 PS_NG50 Cancel, then full run | cancel: worker process gone. Run: R_DS(on) = 3.34072 Ω in 52.5 s; max GUI gap 6.0 s = field-map draw (5.8 s) when the result arrives | PASS (5 s draw pause remains) |
+| 15 Validate layout | SUPPORTED: PS_NG50 | PASS |
+| 16 Compare (background) | 3.34148 → 3.27939 Ω in 173 s; max GUI gap 6.1 s (the draw); shared colour range 0–17.56 mA/µm and shared arrow scale | PASS |
+| 17 Close all, reopen | "No layout open"; results cleared; reopened file recognised | PASS |
+| Sources | SHA-256 of the four original GDS unchanged | PASS |
+
+### 6.4 Tests
+
+- `tests/test_rc4_extraction_job.py` (4): the worker equals the in-process extraction (R and field id); the worker writes
+  the result and the status; a failure is reported, not raised; the deferred bottleneck report equals the in-process
+  report; a normalised run has none pending.
+- `tests/test_sa008_current_vectors.py` (+2): cell sampling on a uniform field with a fixed reference; full view of the
+  passive demo with arrows on the finger and inside the metal.
+- `tests/test_sa008_gui_logic.py`: the LOSS SPLIT assertion follows the new table (presentation only).
+- Targeted regression (11 files: delivery, GUI logic, MOS GUI states, UI, vectors, fields, SA-008 proofs, rc4 worker):
+  **92 passed, 1 failed.** The failure is `test_windows_delivery`: the installer test refuses while a KLayout window is open,
+  and the user's own KLayout was running. It must be re-run with KLayout closed before the user acceptance test.
+- After the last worker change (parent-process check): `test_rc4_extraction_job.py` 4 passed. The session step 3 records
+  the deferred bottleneck report reaching the dialog after the result, with the same field id.
+- The full 500-test regression was not re-run for rc4: the changes are confined to the UI, the worker, the display and
+  the presentation. The extraction calls are the same functions with the same arguments.
+
+### 6.5 Limitations (rc4)
+
+- **Remaining pause.** Drawing a large field map runs in the GUI thread (one marker per element). PS_NG50 takes about 6 s;
+  the result line says so.
+- **Orphan worker.** If KLayout is closed during a run, the worker finishes the current extraction (it cannot be
+  interrupted inside a solve) and then exits; it skips the bottleneck report when the KLayout window is gone.
+- **Not mouse-driven.** Scripted session only. High-DPI is not re-checked for rc4 (rc3: 175 %).
+- **2.5D camera.** The initial framing is still KLayout's default (not addressed in rc4). The legend names the layers,
+  bins, ideal patches and lumped vias, and states that it is a thin-sheet, not a volumetric, representation.
+- **Vectors.** Cell means of element-constant K; capped and shortened arrows are counted, never extrapolated. Still none
+  on "All layers".
+- **Bottleneck report.** Ready about 2 minutes after the PS_NG50 result. An earlier Export EM writes the EM screening
+  with `bottlenecks.status = PENDING`.
+- **Physics.** Unchanged; the limitations of `REPORT.md` and `ERRATA.md` apply.

@@ -1,0 +1,398 @@
+{
+ "schema": "peoc.gui_session/2",
+ "mouse_driven": false,
+ "steps": [
+  {
+   "n": 1,
+   "title": "Open passive example, tool from Tools menu (compact dialog)",
+   "ok": true,
+   "wall_s": 0.9,
+   "result": {
+    "title": "Power-transistor resistance extractor 0.5.0rc4",
+    "size": [
+     672,
+     921
+    ],
+    "screen": [
+     1680,
+     979
+    ],
+    "source": "drain_bus_probes.gds - cell TOP",
+    "recognised": true,
+    "op_line": "<span style=\"color:#ef6c00\"><b>Operating point:</b> passive, NORMALISED: 1 V between A and B. R is exact; the field values are not a physical operating point and EM is not applicable. Set I_A > 0 for physical fields.</span>",
+    "shot": "01_dialog_compact.png",
+    "window": "01_window.png"
+   }
+  },
+  {
+   "n": 2,
+   "title": "Close and reopen from the Tools menu: same dialog, settings kept",
+   "ok": true,
+   "wall_s": 2.0,
+   "result": {
+    "single_instance": true,
+    "mesh_kept": true
+   }
+  },
+  {
+   "n": 3,
+   "title": "Load verified settings, Extract in the background (passive 8.171 ohm)",
+   "ok": true,
+   "wall_s": 11.2,
+   "result": {
+    "background": true,
+    "worker_pid": 47208,
+    "wall_s": 4.5,
+    "max_event_loop_gap_s": 0.384,
+    "ticks": 38,
+    "stage_messages": [
+     "Running the passive extraction in the background (1 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (2 s): meshing, assembling and solving the passive network. KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (2 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (3 s): field post-processing and EM screening. KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (4 s): field post-processing and EM screening. KLayout stays usable; Cancel run stops it."
+    ],
+    "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "apply_timing_s": {
+     "set_field": 0.0,
+     "field_summary": 0.0,
+     "draw_overlay": 0.29,
+     "load_result": 0.03,
+     "staleness_check": 0.0
+    },
+    "R": 8.171074335595675,
+    "op_line": "<span style=\"color:#2e7d32\"><b>Operating point:</b> passive, physical current I_A = 1 mA from A to B (fields and EM in physical units; R does not depend on it)</span>",
+    "shot": "03_passive_result.png",
+    "bottleneck_report_delivered": true,
+    "bottleneck_report_after_result_s": 4.7
+   }
+  },
+  {
+   "n": 4,
+   "title": "Load verified settings again: no contradictory headline",
+   "ok": true,
+   "wall_s": 0.5,
+   "result": {
+    "headline": "[OK] The verified settings of Passive drain-bus example (probe A on the Metal2 bus, probe B on one Metal1 finger) are already in use: the result below belongs to them.",
+    "result_kept": true
+   }
+  },
+  {
+   "n": 5,
+   "title": "Full-layout view: element-aware arrows on the narrow finger",
+   "ok": true,
+   "wall_s": 2.2,
+   "result": {
+    "layer": "Metal1 (8/0)  -  96 % of the Joule power",
+    "arrows_full_view": 70,
+    "sampling": "cells",
+    "pitch_um": 0.27195,
+    "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: Metal1\nDisplay range: 0 to 6.458 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 8.171 mV, I_A = 1.000 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 4939; floating: 0.\nArrows (70, follow the zoom): conventional current on Metal1 (electrons flow the opposite way). One arrow per 0.272 \u00b5m cell = area-weighted mean K of the resolved elements in that cell, placed on an element inside the metal. Scale independent (95th percentile of this view): an arrow 0.85 x 0.272 \u00b5m long = 6.25 mA/\u00b5m, linear below; 4 stronger arrows capped, 0 shortened to stay inside the metal (layer maximum 6.46 mA/\u00b5m). No arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 38fc1c85e9f2a46f).",
+    "current_view": "drain_bus_probes.gds",
+    "image": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session_rc4/05_full_view_K_vectors.png",
+    "window": "05_window_full_view.png"
+   }
+  },
+  {
+   "n": 6,
+   "title": "Zoom without pressing Draw: arrows re-sampled (debounced), solution unchanged",
+   "ok": true,
+   "wall_s": 3.1,
+   "result": {
+    "arrows_before": 70,
+    "arrows_after_zoom_without_draw": 54,
+    "pitch_after": 0.15,
+    "image": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session_rc4/06_zoom_arrows_follow.png",
+    "arrows_after_zoom_fit": 70
+   }
+  },
+  {
+   "n": 7,
+   "title": "Repeated Draw / layer switching / tab switching / Clear restores the original layer display",
+   "ok": true,
+   "wall_s": 6.3,
+   "result": {
+    "draws": [
+     {
+      "layer": "Metal2",
+      "markers": 8296,
+      "arrows": 181,
+      "field": "38fc1c85e9f2a46f"
+     },
+     {
+      "layer": "Metal1",
+      "markers": 9938,
+      "arrows": 70,
+      "field": "38fc1c85e9f2a46f"
+     },
+     {
+      "layer": "All",
+      "markers": 18200,
+      "arrows": 0,
+      "field": "38fc1c85e9f2a46f"
+     },
+     {
+      "layer": "Metal2",
+      "markers": 8296,
+      "arrows": 181,
+      "field": "38fc1c85e9f2a46f"
+     },
+     {
+      "layer": "Metal1",
+      "markers": 9938,
+      "arrows": 70,
+      "field": "38fc1c85e9f2a46f"
+     },
+     {
+      "layer": "All",
+      "markers": 18200,
+      "arrows": 0,
+      "field": "38fc1c85e9f2a46f"
+     }
+    ],
+    "layers_restored_exactly": true,
+    "layer_differences": [],
+    "shot": "07_after_clear_restored.png"
+   }
+  },
+  {
+   "n": 8,
+   "title": "Native 2.5D, then Draw while the analysis tab is in front",
+   "ok": true,
+   "wall_s": 8.9,
+   "result": {
+    "message": "Native 2.5D view opened (19 layers in its list). How to read it: each metal is the thin-sheet 2-D field of the solution extruded through its thickness, one colour per |value| bin (same bins as the colour bar); grey = ideal terminal or via landing patch (equipotential by model, no field); 'ViaN' entries = lumped vias coloured by EM utilisation. Elevations: DERIVED planar stack of the profile (unresolved: none). A display of the same solution, not a volumetric electromagnetic or device simulation. Files: C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/validation/sa008/session_rc4/d25_passive.",
+    "front_view_after_2p5d": "drain_bus_probes.gds",
+    "shot": "08_native_2p5d_passive.png",
+    "front_view_before_draw": "field_analysis.gds",
+    "front_view_after_draw": "drain_bus_probes.gds",
+    "markers": 8296,
+    "window": "08_draw_from_analysis_tab.png",
+    "source_line": "drain_bus_probes.gds - cell TOP   (an analysis view is shown; the source layout is unchanged)"
+   }
+  },
+  {
+   "n": 9,
+   "title": "Export image after Clear (draws the field first)",
+   "ok": true,
+   "wall_s": 0.6,
+   "result": {
+    "message": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session_rc4/09_export_after_clear.png",
+    "exists": true
+   }
+  },
+  {
+   "n": 10,
+   "title": "Unrecognised, independently drawn layout: normal workflow (auto conductors)",
+   "ok": true,
+   "wall_s": 8.5,
+   "result": {
+    "recognised": false,
+    "layout_check": "<span style=\"color:#2e7d32\"><b>Layout check:</b><br>[OK] A marker 9000/0: on Metal1<br>[OK] B marker 9001/0: on Metal2 (only conductor under the marker, selected)<br>[i] A: Metal2 is not under marker 9000/0 in this layout; conductor set back to auto<br>[i] B: Metal1 is not under marker 9001/0 in this layout; conductor set back to auto</span>",
+    "background": true,
+    "worker_pid": 11480,
+    "wall_s": 3.4,
+    "max_event_loop_gap_s": 0.145,
+    "ticks": 31,
+    "stage_messages": [
+     "Running the passive extraction in the background (1 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (2 s): meshing, assembling and solving the passive network. KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (2 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (3 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it."
+    ],
+    "headline": "Passive resistance  R = 5.020 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "apply_timing_s": {
+     "set_field": 0.0,
+     "field_summary": 0.0,
+     "draw_overlay": 0.09,
+     "load_result": 0.01,
+     "staleness_check": 0.0
+    },
+    "R": 5.019635381255681,
+    "shot": "10_unrecognised_layout.png",
+    "image": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session_rc4/10_unrecognised_K_vectors.png",
+    "arrows": 50
+   }
+  },
+  {
+   "n": 11,
+   "title": "Modified passive layout (8.116 ohm)",
+   "ok": true,
+   "wall_s": 8.7,
+   "result": {
+    "background": true,
+    "worker_pid": 15872,
+    "wall_s": 5.5,
+    "max_event_loop_gap_s": 0.451,
+    "ticks": 47,
+    "stage_messages": [
+     "Running the passive extraction in the background (1 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (2 s): meshing, assembling and solving the passive network. KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (2 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (3 s): field post-processing and EM screening. KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (3 s): meshing, assembling and solving the passive network. KLayout stays usable; Cancel run stops it.",
+     "Running the passive extraction in the background (4 s): field post-processing and EM screening. KLayout stays usable; Cancel run stops it."
+    ],
+    "headline": "Passive resistance  R = 8.116 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "apply_timing_s": {
+     "set_field": 0.0,
+     "field_summary": 0.01,
+     "draw_overlay": 0.4,
+     "load_result": 0.02,
+     "staleness_check": 0.0
+    },
+    "R": 8.116463608844374
+   }
+  },
+  {
+   "n": 12,
+   "title": "Geometry change invalidates the result",
+   "ok": true,
+   "wall_s": 2.5,
+   "result": {
+    "headline": "[!] The layout changed after the extraction (shapes, markers or unsaved edits): results and overlays were cleared. Press Extract again.",
+    "cleared": true,
+    "note": "shape inserted through the API (same layout change signal as the Box tool); not a mouse-drawn box"
+   }
+  },
+  {
+   "n": 13,
+   "title": "NMOS extraction (background), vectors, native 2.5D",
+   "ok": true,
+   "wall_s": 18.6,
+   "result": {
+    "layout_check_before": "<span style=\"color:#2e7d32\"><b>Layout check:</b><br>[OK] A marker 9000/0: on Metal2<br>[OK] B marker 9001/0: on Metal2 (only conductor under the marker, selected)<br>[i] B: Metal1 is not under marker 9001/0 in this layout; conductor set back to auto</span>",
+    "background": true,
+    "worker_pid": 34804,
+    "wall_s": 7.3,
+    "max_event_loop_gap_s": 0.441,
+    "ticks": 64,
+    "stage_messages": [
+     "Running the MOSFET extraction in the background (1 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it.",
+     "Running the MOSFET extraction in the background (2 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it.",
+     "Running the MOSFET extraction in the background (2 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it.",
+     "Running the MOSFET extraction in the background (3 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it.",
+     "Running the MOSFET extraction in the background (4 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it.",
+     "Running the MOSFET extraction in the background (5 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it."
+    ],
+    "headline": "MOSFET  R_DS(on) = 141.5 \u03a9  at V_DS 100.0 mV, V_GS 1.2 V, I_D 706.5 \u00b5A (fixed voltage; static V_DS/I_D, not differential)",
+    "apply_timing_s": {
+     "set_field": 0.0,
+     "field_summary": 0.0,
+     "draw_overlay": 0.33,
+     "load_result": 0.0,
+     "staleness_check": 0.0
+    },
+    "R": 141.53729414174032,
+    "details_shot": "13_nmos_result.png",
+    "loss_split": [
+     "  devices (PSP: channel and intrinsic)        137.1 \u03a9   96.84 %",
+     "  vias (lumped)                               3.601 \u03a9    2.54 %",
+     "  metals (sheet FEM)                         0.8705 \u03a9    0.62 %",
+     "    Metal1                                   0.2101 \u03a9    0.15 %",
+     "    Metal2                                   0.6605 \u03a9    0.47 %",
+     "  R_DS(on)                                    141.5 \u03a9  100.00 %   (identity residual 1.8e-10 \u03a9)"
+    ],
+    "image": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session_rc4/13_nmos_K_vectors.png",
+    "d25": "Native 2.5D view opened (19 layers in its list). How to read it: each metal is the thin-sheet 2-D field of the solution extruded through its thickness, one colo",
+    "front_view_after_2p5d": "NMOS_NG1_W5_L013.gds"
+   }
+  },
+  {
+   "n": 14,
+   "title": "PS_NG50: Extract stays responsive; Cancel; full run",
+   "ok": true,
+   "wall_s": 65.2,
+   "result": {
+    "layout_check_after_switch": "<span style=\"color:#2e7d32\"><b>Layout check:</b><br>[OK] Drain marker 9000/0: on Metal3 (only conductor under the marker, selected)<br>[OK] Source marker 9001/0: on Metal3 (only conductor under the marker, selected)<br>[OK] Gate marker 9002/0: 1 shape(s)<br>[OK] Body marker 9003/0: 1 shape(s)<br>[i] Drain: Metal2 is not under marker 9000/0 in this layout; conductor set back to auto<br>[i] Source: Metal2 is not under marker 9001/0 in this layout; conductor set back to auto</span>",
+    "running_headline": "Running the MOSFET extraction in the background (6 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it.",
+    "running": true,
+    "cancel_headline": "[!] Extraction cancelled by the user. No result; press Extract to run again.",
+    "cancelled_job_gone": true,
+    "worker_process_still_running": false,
+    "run": {
+     "background": true,
+     "worker_pid": 16800,
+     "wall_s": 52.5,
+     "max_event_loop_gap_s": 6.014,
+     "ticks": 425,
+     "stage_messages": [
+      "Running the MOSFET extraction in the background (1 s): starting the worker (KLayout batch process). KLayout stays usable; Cancel run stops it.",
+      "Running the MOSFET extraction in the background (10 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it.",
+      "Running the MOSFET extraction in the background (11 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it.",
+      "Running the MOSFET extraction in the background (12 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it.",
+      "Running the MOSFET extraction in the background (13 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it.",
+      "Running the MOSFET extraction in the background (14 s): official LVS, device recognition, mesh and network reduction (the longest stage for large layouts). KLayout stays usable; Cancel run stops it."
+     ],
+     "headline": "MOSFET  R_DS(on) = 3.341 \u03a9  at V_DS 100.0 mV, V_GS 1.2 V, I_D 29.93 mA (fixed voltage; static V_DS/I_D, not differential)",
+     "apply_timing_s": {
+      "set_field": 0.01,
+      "field_summary": 0.03,
+      "draw_overlay": 5.8,
+      "load_result": 0.15,
+      "staleness_check": 0.0
+     }
+    },
+    "R": 3.3407199655945794,
+    "shot": "14_ps_ng50_result.png",
+    "window": "14_window_ps_ng50.png"
+   }
+  },
+  {
+   "n": 15,
+   "title": "Metal3 optimisation: Validate layout",
+   "ok": true,
+   "wall_s": 1.3,
+   "result": {
+    "valid": "[OK] SUPPORTED: PS_NG50, WA = 31.0 \u00b5m, 10 comb stripes, 1 rows, Metal3 per net 328.295 \u00b5m\u00b2 (frozen); 50 fingers assumed (10 per unit cell) for the default currents 0.6 / 0.075 mA per finger",
+    "shot": "15_optimiser_validated.png"
+   }
+  },
+  {
+   "n": 16,
+   "title": "Baseline vs optimised: shared colour and arrow scale",
+   "ok": true,
+   "wall_s": 180.3,
+   "result": {
+    "background": true,
+    "status_while_running": "Computing the comparison in the background (1 s): starting the worker (KLayout batch process). KLayout stays usable.",
+    "wall_s": 172.8,
+    "max_event_loop_gap_s": 6.071,
+    "same_colour_and_arrow_scale": true,
+    "scale": [
+     0.0,
+     17.56423036767585,
+     0.00476835247819721
+    ],
+    "R": [
+     3.3414753371836707,
+     3.279393918591343
+    ],
+    "images": [
+     "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session_rc4/16_compare_baseline.png",
+     "Image with colour bar and legend written to C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/docs/SA-008/session_rc4/16_compare_optimised.png"
+    ]
+   }
+  },
+  {
+   "n": 17,
+   "title": "Close all layouts, reopen",
+   "ok": true,
+   "wall_s": 9.2,
+   "result": {
+    "no_layout_headline": "No layout open: open a layout in KLayout (File > Open).",
+    "cleared": true,
+    "reopened": "drain_bus_probes.gds - cell TOP",
+    "recognised": true,
+    "shot": "17_reopen.png"
+   }
+  }
+ ],
+ "errors": [],
+ "sources_unchanged": {
+  "passive": true,
+  "modified": true,
+  "nmos": true,
+  "ng50": true
+ }
+}

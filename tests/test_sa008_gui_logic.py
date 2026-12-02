@@ -33,7 +33,8 @@ def test_mos_headline_states_bias_and_static_ratio():
                                       fingers=[dict(model='sg13_lv_nmos')], gate=dict(net_name='G'), body=dict(net_name='sub!'),
                                       model_boundary=dict(production='p', excluded='e')), r)
     assert 'R_DS(on) = 141.5 Ω' in head and 'V_GS 1.2 V' in head and 'static V_DS/I_D, not differential' in head
-    assert 'Metal1 0.21' in det and 'gate/body term' in det
+    import re                                                  # rc4: LOSS SPLIT is a table (label, ohm, % of R_DS(on))
+    assert re.search(r'Metal1\s+0\.21 \u03a9\s+0\.15 %', det) and 'gate/body term' in det and re.search(r'R_DS\(on\)\s+141\.5 \u03a9\s+100\.00 %', det)
 
 
 def test_proof_text_distinguishes_statuses():

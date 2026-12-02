@@ -1,4 +1,4 @@
-# User guide: power-transistor resistance extractor 0.5.0rc3 (IHP SG13G2)
+# User guide: power-transistor resistance extractor 0.5.0rc4 (IHP SG13G2)
 
 This guide supersedes `docs/SA-007/USER_GUIDE.md` for this release. The SA-007 guide is kept unchanged as historical
 evidence.
@@ -24,8 +24,19 @@ evidence.
 | Try without installing | `powershell -ExecutionPolicy Bypass -File tools\sa008\fresh_launch.ps1 -Interactive` (KLayout with an empty, temporary configuration) |
 | Open the tool | KLayout: open a layout, then `Tools > Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)` |
 
+- **One dialog per KLayout session.** Closing it only hides it; the Tools entry brings the same dialog back with its
+  settings and results. It opens on the right, about 40 % of the screen wide, so the layout stays usable.
 - **Three tabs:** **Extraction**, **Field analysis**, **Metal3 optimisation**.
-- **Result line.** The bold line under the buttons is the result.
+- **Result line.** The bold line under the buttons is the result. Under it, **Operating point** states the excitation of
+  the current settings (physical current, normalised 1 V, or MOSFET bias) and whether the shown result belongs to them.
+- **Background runs.** **Extract** runs in a separate KLayout process (same code and Python): KLayout stays usable, the
+  result line shows the stage and elapsed time, **Cancel run** stops it. A result is discarded if the layout, its geometry
+  or the settings changed while it was running. The bottleneck report (used only by **Export EM**) is computed after the
+  result in the same process; the details say *Bottleneck report ready* when it is there (PS_NG50: about 2 minutes).
+- **Large layouts.** When a large result arrives, drawing the field map pauses the window for a few seconds (PS_NG50:
+  about 6 s); the result line says so.
+- **Collapsed sections.** *What this technology profile supports*, *How to place terminal markers*, *Advanced solver
+  options* and *Details* open with their arrow buttons.
 - **Details.** The text box below it holds the details, diagnostics and conservation checks.
 
 **Never work on an original.** Use `File > Save As` with a new name. The tool reads layouts and never writes the source;
@@ -33,7 +44,9 @@ exports go only to a path you choose.
 
 ## 1. Terminals (markers)
 
-A terminal is a box on a marker layer drawn over the metal (`Edit > Box`).
+A terminal is a box on a marker layer drawn over the metal: select the marker layer (e.g. `9000/0`) in the **Layers**
+panel, choose **Box** in the toolbar (or `Edit > Mode > Box`), and drag the box over the terminal metal. If the marker layer does not exist yet, add
+it with `Edit > Layer > New Layer`.
 
 | Marker layer | Role |
 |---|---|
@@ -149,10 +162,15 @@ grey, not as a small value.
 
 **Current vectors** (on by default, one layer at a time):
 - white arrows in the direction of conventional current (electrons flow the opposite way);
-- sampled on a regular grid (automatic spacing = 1/40 of the view; press **Draw** again after zooming);
-- drawn only inside resolved metal, never on ideal terminal or via patches, and not where |K| < 2 % of the layer maximum;
-- the length is linear in |K|, with full spacing equal to |K| / 0.85 at the 95th percentile; stronger arrows are capped
-  at full length, and the legend gives their count and the layer maximum.
+- element aware: the view is divided into cells (automatic size = 1/40 of the view); each cell that contains resolved
+  metal of the layer gets ONE arrow = the area-weighted mean K of the elements in it, placed on an element inside the metal.
+  Narrow conductors therefore keep their arrows at full-layout zoom;
+- they follow the zoom: about half a second after zooming or panning they are re-sampled (the solution is not recomputed);
+- never on ideal terminal or via patches, not where |K| < 2 % of the layer maximum; an arrow that would leave the metal
+  is shortened (counted in the legend);
+- scale: an arrow 0.85 × cell size long equals the reference |K| given in the legend and drawn in exported images
+  (independent: 95th percentile of the view; with **Lock range**: SHARED and fixed, e.g. for baseline vs optimised);
+  linear below the reference, stronger arrows capped (counted).
 
 **Cross-section along last ruler.** Draw a ruler (ruler tool).
 - **Both ends outside the metal: complete cross-section.**
@@ -212,7 +230,8 @@ grey, not as a small value.
 
 **Export final GDS...** writes the candidate and its provenance `.json` to a new path only.
 
-**Compare baseline / optimised** solves both at the same fixed current and draws them with the same locked range.
+**Compare baseline / optimised** solves both at the same fixed current (in the background process, about 3 minutes for
+PS_NG50; the status line shows the stage) and draws them with the same locked range and arrow scale.
 
 **Command line:**
 `python -m klayout_power_switch_extractor.optimisation.workflow Examples/library/configs/optimiser_PS_NG50_stage1_R.json`.
@@ -246,6 +265,10 @@ grey, not as a small value.
 | Cross-section `AMBIGUOUS_CUT`, `NO_METAL`, `ZERO_LENGTH` | ruler crosses two conductors / no metal / zero length | redraw the ruler across one conductor |
 | Cross-section `COMPLETE_UNRESOLVED` / `PARTIAL_UNRESOLVED` | ruler crosses a terminal or via landing patch | move the ruler off the patch |
 | `STALE overlay refused` | layout or inputs changed after the run | press Extract again |
+| *Operating point: ... NORMALISED* (orange) | passive run with I_A = 0: 1 V between the probes | R is exact; set I_A > 0 for physical fields and EM |
+| `[!] The layout changed while the extraction was running ...` / `Settings were changed ...` | the background result belonged to another state | press Extract again |
+| `[i] ...: X is not under marker ... conductor set back to auto` | a conductor chosen for another layout does not fit this one | check the Layout check; choose a conductor if it asks |
+| The main window shows `field_analysis.gds` | the 2.5D analysis layout's tab was clicked | press Draw (it switches back to the source layout) or click your layout's tab |
 | Optimiser `UNSUPPORTED_LAYOUT` | not the PS_NG comb/header family (or a generated candidate) | general extraction still works; open the source layout to optimise |
 | Optimiser *stopped / failed* | the worker process ended without a result | see `workflow.log` in the work directory; check the Python path in the tab |
 

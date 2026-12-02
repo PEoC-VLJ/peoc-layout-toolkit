@@ -152,8 +152,10 @@ def passive_summary(r):
     return head, '\n'.join(L)
 
 
-def mos_summary(prep, r):
-    """(headline, details) of a MOSFET R_DS(on) point."""
+def mos_summary(prep, r, names=None):
+    """(headline, details) of a MOSFET R_DS(on) point. names: GDS layer -> conductor name of the selected profile
+    (falls back to the SG13G2 display names)."""
+    names = names or LAYER_NAMES
     st = r.get('status') or prep.get('status')
     b = r.get('bias', {}) or {}
     drive = 'fixed current' if r.get('control') == 'fixed_current' else 'fixed voltage'
@@ -172,11 +174,17 @@ def mos_summary(prep, r):
               f"  I_D = {eng(e['D'], 'A')}, I_S = {eng(e['S'], 'A')}, I_G = {e['G']:.2e} A, I_B = {e['B']:.2e} A (into the network)"]
         eq = r['energy_equivalent_resistance_ohm']
         comp = eq['components']
-        L.append('LOSS SPLIT')
-        L.append('  P_k / I_D² [Ω]: ' + ', '.join(f'{k} {v:.4g}' for k, v in comp.items() if not k.startswith('metal_')))
-        L.append('  per metal layer: ' + ', '.join(f'{LAYER_NAMES.get(k[6:], k[6:])} {v:.4g}' for k, v in comp.items() if k.startswith('metal_')))
-        L.append(f"  identity: R_DS(on) = metals + vias + devices - (V_G I_G + V_B I_B) / I_D²; gate/body term "
-                 f"{eq['gate_body_term_ohm']:.2e} Ω, residual {eq['identity_residual_ohm']:.1e} Ω")
+        L.append('LOSS SPLIT (energy-equivalent resistance P_k / I_D²; the parts sum to R_DS(on) with the gate/body term)')
+        tot = r['R_DS_on_ohm'] or 1.0
+        rows = dict(devices='devices (PSP: channel and intrinsic)', vias='vias (lumped)', metals='metals (sheet FEM)')
+        for k, v in sorted(((k, v) for k, v in comp.items() if not k.startswith('metal_')), key=lambda kv: -abs(kv[1])):
+            L.append(f"  {rows.get(k, k):<38} {v:10.4g} Ω  {100 * v / tot:6.2f} %")
+            if k == 'metals':
+                for mk, mv in comp.items():
+                    if mk.startswith('metal_'):
+                        L.append(f"    {names.get(mk[6:], mk[6:]):<36} {mv:10.4g} Ω  {100 * mv / tot:6.2f} %")
+        L.append(f"  {'gate/body term -(V_G I_G + V_B I_B)/I_D²':<38} {-eq['gate_body_term_ohm']:10.2e} Ω")
+        L.append(f"  {'R_DS(on)':<38} {r['R_DS_on_ohm']:10.4g} Ω  100.00 %   (identity residual {eq['identity_residual_ohm']:.1e} Ω)")
         s = r['finger_current_statistics']
         L.append(f"  Finger I_D: min {eng(s['min_a'], 'A')}, max {eng(s['max_a'], 'A')}, spread {s['spread_relative'] * 100:.3g} %")
         L += ['NUMERICAL CHECKS (discretisation and solver; not physical accuracy)',
