@@ -1,7 +1,8 @@
 # Urgent release correction: 0.5.0rc3 and 0.5.0rc4 (user experience and scientific visualisation)
 
-**rc4.** Section 6 covers the corrections after the rc3 user acceptance failure (tag `v0.5.0rc4`). Sections 1–5 are the
-rc3 record and are kept unchanged.
+**rc4 / rc5.** Section 6 covers the corrections after the rc3 user acceptance failure (tag `v0.5.0rc4`). Section 7
+covers the Scientific Assessor's review of rc4 (tag `v0.5.0rc5`). Sections 1–5 are the rc3 record and are kept
+unchanged.
 
 **Status.** Release candidate 0.5.0rc3 (tag `v0.5.0rc3`). It is not a stable release: 0.5.0 still needs the
 Scientific Assessor's approval and the user acceptance test (`ACCEPTANCE_TEST.md`).
@@ -179,6 +180,8 @@ Via1 array and a Metal2 strap, with A on Metal1 only and B on Metal2 only.
 
 One KLayout session with the user's configuration, driven through the dialog's own widgets and the installed Tools
 entry. Evidence: `docs/SA-008/session_rc4/session.json` (schema `peoc.gui_session/2`) and the PNG files beside it.
+The values below are those of the final run on the rc5 code (dialog title *0.5.0rc5*); the session was re-run after
+every code change.
 **The session is scripted, not mouse-driven** (`mouse_driven: false`). The Box-tool invalidation is exercised by
 inserting a shape through the API, which raises the same layout-change signal as a mouse-drawn box. The user's acceptance
 test (`ACCEPTANCE_TEST.md`) is the manual check.
@@ -190,7 +193,7 @@ responsiveness).
 |---|---|---|
 | 1 Compact dialog | 672 × 921 px on a 1680 × 979 screen, on the right; operating-point line present (`01_*.png`) | PASS |
 | 2 Close / reopen | same dialog instance, settings kept | PASS |
-| 3 Passive extract (background) | R = 8.171074 Ω; 4.5 s; max GUI gap 0.38 s; bottleneck report delivered 4.7 s after the result (same field id) | PASS |
+| 3 Passive extract (background) | R = 8.171074 Ω; 4.5 s; max GUI gap 0.48 s; bottleneck report delivered 3.7 s after the result (same field id) | PASS |
 | 4 Load verified settings again | result kept, consistent headline | PASS |
 | 5 Full-view arrows | 70 arrows on the 0.8 µm Metal1 finger (cells 0.272 µm) (`05_*.png`) | PASS |
 | 6 Zoom without Draw | 70 → 54 arrows (cells 0.15 µm), back to 70 after zoom-fit; no re-solve | PASS |
@@ -198,12 +201,12 @@ responsiveness).
 | 8 2.5D, then Draw from the analysis tab | 2.5D opened; front tab back to the source; Draw from `field_analysis.gds` switched to the source | PASS |
 | 9 Export after Clear | redrawn and written (`09_export_after_clear.png`) | PASS |
 | 10 Unrecognised layout | not recognised; conductors auto-selected; R = 5.020 Ω; 50 arrows | PASS |
-| 11 Modified example | R = 8.116464 Ω; max GUI gap 0.45 s | PASS |
+| 11 Modified example | R = 8.116464 Ω; max GUI gap 0.49 s | PASS |
 | 12 Geometry edit after extraction | results and overlay cleared, with a message (API edit, see above) | PASS |
 | 13 NMOS | R_DS(on) = 141.537 Ω; LOSS SPLIT table with Metal1 / Metal2 rows; vectors; 2.5D | PASS |
-| 14 PS_NG50 Cancel, then full run | cancel: worker process gone. Run: R_DS(on) = 3.34072 Ω in 52.5 s; max GUI gap 6.0 s = field-map draw (5.8 s) when the result arrives | PASS (5 s draw pause remains) |
+| 14 PS_NG50 Cancel, then full run | cancel: worker process gone. Run: R_DS(on) = 3.34072 Ω in 48.3 s; max GUI gap 5.3 s = field-map draw (5.1 s) when the result arrives | PASS (5 s draw pause remains) |
 | 15 Validate layout | SUPPORTED: PS_NG50 | PASS |
-| 16 Compare (background) | 3.34148 → 3.27939 Ω in 173 s; max GUI gap 6.1 s (the draw); shared colour range 0–17.56 mA/µm and shared arrow scale | PASS |
+| 16 Compare (background) | 3.34148 → 3.27939 Ω in 144 s; max GUI gap 5.5 s (the draw); shared colour range 0–17.56 mA/µm and shared arrow scale | PASS |
 | 17 Close all, reopen | "No layout open"; results cleared; reopened file recognised | PASS |
 | Sources | SHA-256 of the four original GDS unchanged | PASS |
 
@@ -225,7 +228,7 @@ responsiveness).
 
 ### 6.5 Limitations (rc4)
 
-- **Remaining pause.** Drawing a large field map runs in the GUI thread (one marker per element). PS_NG50 takes about 6 s;
+- **Remaining pause.** Drawing a large field map runs in the GUI thread (one marker per element). PS_NG50 takes about 5 s;
   the result line says so.
 - **Orphan worker.** If KLayout is closed during a run, the worker finishes the current extraction (it cannot be
   interrupted inside a solve) and then exits; it skips the bottleneck report when the KLayout window is gone.
@@ -237,3 +240,122 @@ responsiveness).
 - **Bottleneck report.** Ready about 2 minutes after the PS_NG50 result. An earlier Export EM writes the EM screening
   with `bottlenecks.status = PENDING`.
 - **Physics.** Unchanged; the limitations of `REPORT.md` and `ERRATA.md` apply.
+
+## 7. 0.5.0rc5: Scientific Assessor review of rc4 (evidence and final corrections)
+
+**Status.** 0.5.0rc5 (tag `v0.5.0rc5`; `v0.5.0rc4` is kept unchanged). This is a correction release, not a new feature
+release. The code changed after the rc4 tag (7.1), so the build under test needs its own identifier. The numbers are
+unchanged: 8.171074 / 8.116464 / 141.537 / 3.34072 Ω.
+
+### 7.1 Corrections
+
+- **ACCEPTANCE_TEST A10–A11.** After the Box edit invalidates the result, the user now undoes the edit, presses Extract
+  again (8.116 Ω) and only then draws fields and opens 2.5D (A11).
+- **Defect found while verifying that path: an overlay was refused after an undo.**
+  - Cause: an overlay was declared stale whenever the layout had unsaved edits. After an undo, KLayout keeps the layout
+    marked as edited, so Draw after a valid new extraction showed *STALE overlay refused: layout has unsaved edits*.
+  - Fix (`probe_tool.current_context`): unsaved edits make an overlay stale only if the geometry differs from the
+    geometry the result was computed from. MOSFET results are unaffected, because MOSFET extraction refuses unsaved
+    layouts.
+  - The geometry fingerprint now also contains each layer's shape count. A second shape added inside an existing bounding
+    box is therefore detected (`stability.json`, A10 check).
+- **Defect found by the EM equivalence run: stale view reference after reopening the same file.**
+  - Symptom (intermittent, 2 of 12 runs): Extract answered *[!] INPUT: Object has been destroyed already in
+    LayoutViewBase.active_cellview*.
+  - Cause: the dialog identifies a layout by (view index, cellview, file, cell). If the same file is closed and reopened
+    at the same view index between two watcher ticks, the key is unchanged and the dialog keeps the destroyed view.
+  - Fix (`probe_tool.watch_layout`, `run`): a destroyed view counts as a layout change, and Extract re-checks the current
+    view first.
+  - Deterministic check (stability, reopen with no event processing, ×5): 5 / 5 extracted with the fix; 0 / 5 without it
+    (control run with the fix removed: `validation/sa008/stability/stability_control_without_fix.json`, git-ignored).
+- **USER_GUIDE wording.**
+  - Widening Metal2 lowers its resistance per unit length (R_sheet / width); the material sheet resistance is unchanged.
+  - "R is exact" is replaced, in the guide and in the dialog's operating-point line, by: R does not depend on the
+    excitation (linear passive model); its accuracy is limited by the mesh discretisation and the profile values.
+
+### 7.2 Worker versus in-process EM equivalence (`session_rc4/em_equivalence.json.gz`, `tools/sa008/em_equivalence_rc4.py`)
+
+One KLayout session; the same dialog extracts each case twice on the same layout and settings:
+1. in process (`background = False`, the rc3 code path in the GUI thread);
+2. in the rc4 background worker.
+
+Compared item by item: R, field id, overall EM status, status counts, every cross-section (layer, net, end points,
+status, utilisation), every via (cut id, net, status, utilisation), every via array, contacts, and the bottleneck
+rankings. The JSON contains both full classification lists.
+
+| Case | R (both paths) | EM status | Classifications compared | Max \|Δ utilisation\| | Identical |
+|---|---|---|---|---|---|
+| Passive, I_A = 1 mA | 8.171074 Ω | FAIL (446 PASS, 82 FAIL, 3 UNRESOLVED) | 497 sections, 34 vias, 6 arrays | 0.0 | yes (incl. bottlenecks) |
+| Passive, normalised (I_A = 0) | 8.171074 Ω | NOT_APPLICABLE (both) | none (no physical excitation) | — | yes |
+| Passive modified, I_A = 1 mA | 8.116464 Ω | FAIL (906 / 82 / 3) | 952 sections, 39 vias, 11 arrays | 0.0 | yes |
+| NMOS NG1 | 141.5373 Ω | FAIL (174 / 4 / 52) | 220 sections, 10 vias, 2 arrays | 0.0 | yes |
+| PS_NG50 | 3.340720 Ω | FAIL (1652 / 799 / 1618) | 3494 sections, 575 vias, 65 arrays | 0.0 | yes |
+
+Same field id in every case. **PASS: the worker reproduces the in-process EM screening exactly.** The EM statuses are
+existing scientific results of the published-limit screening, not a change.
+
+**The earlier EM-status discrepancy (rc3 user screenshots 6–7).**
+- The user saw EM NOT_APPLICABLE and much larger current densities in a second run of the same layout.
+- That run used I_A = 0, i.e. a normalised 1 V between the probes. Reopening the dialog had reset the excitation to its
+  default, and the mesh to h 0.2.
+- 1 V across 8.17 Ω drives about 122 mA, so |K| is about 122 times the 1 mA values. A normalised excitation is not a
+  physical operating point, so EM is NOT_APPLICABLE by design.
+- The cause was the excitation, not the execution path: rc3 had no worker, and the table's normalised case gives
+  NOT_APPLICABLE on both paths.
+- rc4 removed the reset (one dialog per session) and states the excitation in the *Operating point* line.
+
+### 7.3 Stability after the QPainter correction (`session_rc4/stability.json`, `tools/sa008/stability_rc4.py`)
+
+One scripted KLayout session (not mouse-driven). faulthandler was enabled; `finished: true` means KLayout survived every
+check.
+
+| Check | Result | Verdict |
+|---|---|---|
+| Export ×12: drawn, right after Clear, after layer changes | 12 PNG files written | PASS |
+| Zoom / pan ×20, in bursts and settled, export every 5th | arrows re-placed only after settling (400 ms debounce): 0 / 128 / 115 arrows depending on whether current-carrying metal is in view; 181 after zoom-fit; no crash | PASS |
+| Layout switching ×8 (two layouts) with Draw and Export each time | the dialog follows the front layout and clears results that belong to the other one; Draw and Export answer *run Extract first*; no crash | PASS |
+| View closure: 2.5D window + analysis view ×3; source view closed with overlay and arrows; all views closed | Draw, Export and Clear after closing return messages; *No layout open* with no views; no crash | PASS |
+| A10 path: Box edit → invalidated → undo → Extract → Draw → 2.5D; second edit inside the bounding box | invalidated both times; 8.116464 Ω after each undo + Extract; Draw and 2.5D work | PASS (after the 7.1 fix) |
+| Same file closed and reopened with no event processing, Extract at once (×5) | 5 / 5 extracted (8.171074 Ω); control without the fix 0 / 5 | PASS (after the 7.1 fix) |
+| Sources | SHA-256 unchanged | PASS |
+
+**Which crash was fixed.**
+- The export crash reproduced in rc4 development was introduced by rc4 code: the reference arrow added to the image
+  export used `QPen(QColor, 2)`.
+- That code is absent from rc1, rc2 and rc3 (checked in the tagged sources), so it cannot explain any crash a user saw
+  with rc1–rc3.
+- The user problems on record are the PS_NG50 *Not Responding* freeze (a blocking 75–200 s extraction, corrected by the
+  worker, 7.2 and 6.1) and the display issues of section 6.1.
+- No equivalence between the reproduced crash and the user's reports is claimed. If the user saw a separate KLayout
+  crash, it is not reproduced here and stays open until reported with its steps.
+
+### 7.4 Windows delivery test
+
+`tests/test_windows_delivery.py` was re-run with every KLayout window closed (the earlier refusal was caused by an open
+KLayout window): PASS, as part of the final targeted regression on the rc5 code: **93 passed, 0 failed, 0 skipped**
+(11 files: Windows and reproducible delivery, rc4 worker, GUI logic, MOS GUI states, UI, vectors, fields, SA-008
+capacity proof, cross-section, footprint; `targeted_regression_junit.xml`). The full 500-test regression was not re-run
+for rc5; the changes are confined to the dialog state handling and the documentation.
+
+### 7.5 Review records
+
+| Item | Path |
+|---|---|
+| Continuous GUI session on the rc5 code (17 steps) | `docs/SA-008/session_rc4/session.json` and its `*.png` screenshots |
+| EM equivalence (both full classification lists per case; gzip) | `docs/SA-008/session_rc4/em_equivalence.json.gz` |
+| Stability | `docs/SA-008/session_rc4/stability.json` |
+| Final targeted regression | `docs/SA-008/session_rc4/targeted_regression_junit.xml` |
+| Changed files rc3 → rc5 | `docs/SA-008/session_rc4/changed_files_rc3_to_rc5.txt` (`git diff --stat v0.5.0rc3 v0.5.0rc5`) |
+
+The folder keeps its rc4 name; it is the evidence of the rc4/rc5 correction cycle. Section 6.3 gives the values of the
+final run.
+
+### 7.6 Limitations (rc5)
+
+- **Edit detection.** Adding or deleting a shape, or a change of a layer's bounding box, invalidates a result. A move or
+  resize entirely inside a layer's bounding box, made while the layout already has unsaved edits, is not detected. Save
+  or press Extract again after such edits.
+- **Scripted evidence.** The session, stability and equivalence runs drive the dialog's widgets from a script. No
+  mouse-driven or independent manual verification is claimed; that is the user's acceptance test.
+- **Crash reports.** Only the export crash introduced during rc4 development was reproduced and fixed. No other crash
+  has been reproduced.

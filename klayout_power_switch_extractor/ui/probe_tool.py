@@ -255,8 +255,9 @@ class ProbeResistanceDialog(pya.QDialog):
                    "(fields and EM in physical units; R does not depend on it)")
             colour = '#2e7d32'
         else:
-            txt = ("passive, NORMALISED: 1 V between A and B. R is exact; the field values are not a physical operating point and "
-                   "EM is not applicable. Set I_A > 0 for physical fields.")
+            txt = ("passive, NORMALISED: 1 V between A and B. R does not depend on the excitation (linear model; accuracy set by "
+                   "the mesh and the profile values); the field values are not a physical operating point and EM is not "
+                   "applicable. Set I_A > 0 for physical fields.")
             colour = '#ef6c00'
         rc = getattr(self, 'run_context', None) or {}
         if self.extraction is not None and rc.get('inputs_key') is not None:
@@ -347,7 +348,8 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def _geometry_signature(self):
         """Cheap fingerprint of what an extraction depends on: unsaved edits, file time, bounding boxes of every
-        conductor, cut and marker layer of the cell (changes when shapes are added, removed or moved)."""
+        conductor, cut and marker layer of the cell and their shape counts in that cell (changes when shapes are added or
+        removed, or moved beyond the layer's bounding box; a move or resize inside it is not detected)."""
         try:
             cv = self.view.active_cellview(); ly = cv.layout(); cell = cv.cell
             path = cv.filename()
@@ -357,7 +359,7 @@ class ProbeResistanceDialog(pya.QDialog):
             for t in layers:
                 try:
                     l, d = (int(x) for x in t.split('/')); li = ly.find_layer(l, d)
-                    boxes.append(None if li is None else str(cell.dbbox_per_layer(li)))
+                    boxes.append(None if li is None else (str(cell.dbbox_per_layer(li)), cell.shapes(li).size()))   # bbox + shape count
                 except ValueError:
                     boxes.append(None)
             mt = os.path.getmtime(path) if path and os.path.isfile(path) else None
@@ -383,7 +385,11 @@ class ProbeResistanceDialog(pya.QDialog):
         if self._is_analysis(key):                     # an analysis view is shown: the source layout and its results stay
             self.source.setText(self._source_text() + '   (an analysis view is shown; the source layout is unchanged)')
             return
-        if key != self._layout_key:
+        try:                                           # the same file reopened at the same view index between two ticks
+            gone = self.view is not None and self.view._destroyed()     # gives the same key: the old view object is dead
+        except Exception:
+            gone = True
+        if key != self._layout_key or gone:
             if self.job is not None:
                 self.cancel_job('cancelled: another layout or cell was selected while it was running')
             self._layout_key = key
@@ -815,6 +821,7 @@ class ProbeResistanceDialog(pya.QDialog):
 
     # -------------------------------------------------------------- actions
     def run(self):
+        self.watch_layout()                            # bind the current view first (a click can come before the next tick)
         probs = self.check_inputs()
         if probs:
             self._set_head('[!] INPUT: ' + probs[0])
@@ -1107,6 +1114,8 @@ class ProbeResistanceDialog(pya.QDialog):
             dirty = bool(self._cellview().is_dirty())
         except Exception:
             dirty = False
+        if dirty and getattr(self, '_extract_geom', None) is not None and self._geometry_signature() == self._extract_geom:
+            dirty = False        # the result was computed from exactly this in-memory geometry (e.g. edit, undo, Extract again)
         fs = self.fields.fs
         return dict(field_id=fs.field_id if fs else None, gds_sha256=self._gds_sha(), inputs_key=self.inputs_key(), layout_dirty=dirty)
 

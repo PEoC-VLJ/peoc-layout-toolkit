@@ -1,3 +1,11 @@
+# 0.5.0rc5 — Scientific Assessor review of rc4 (2026-12-02)
+
+Acceptance-test A10/A11 corrected (undo and extract again before fields / 2.5D); overlay no longer refused after an undo
+when the geometry equals the extracted geometry (shape counts added to change detection); stale view reference after
+closing and reopening the same file fixed; USER_GUIDE wording (resistance
+per unit length; excitation independence instead of "R is exact"). Evidence: worker vs in-process EM equivalence,
+stability checks, Windows delivery test. No numerical change. Details: `docs/SA-008/RELEASE_CORRECTION.md`, section 7.
+
 # 0.5.0rc4 — rc3 user acceptance failure corrections (2026-12-02)
 
 Extraction in a separate KLayout batch process (responsive window, stage and time, Cancel run, stale results discarded;

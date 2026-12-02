@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-02 (rc4)
+Last updated: 2026-12-02 (rc5)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -12,7 +12,7 @@ Last updated: 2026-12-02 (rc4)
 | SA-005 scalable extraction, NG10..NG1000 benchmarks | accepted with scientific restrictions | 03261e2, `sa005-implementation` |
 | SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions (assessor, 2026-11-29) | 4d60c3b, `sa006-implementation` |
 | SA-007 independent validation, positioning, handover | accepted with scientific restrictions (assessor, 2026-11-29): C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
-| SA-008 release consolidation, 0.5.0rc1 | accepted; stable 0.5.0 NOT approved (rc3 user test failed -> rc4) | 38763aa `sa008-implementation`; delivery `v0.5.0rc4` (rc1-rc3 kept) |
+| SA-008 release consolidation, 0.5.0rc1 | accepted; stable 0.5.0 NOT approved (rc4 approved for user test; review fixes -> rc5) | 38763aa `sa008-implementation`; delivery `v0.5.0rc5` (rc1-rc4 kept) |
 
 Last full acceptance run: 500 passed, 0 failed, 0 skipped (SA-008, dcfbc00, PSP required, 42.7 min).
 
@@ -25,12 +25,12 @@ Last full acceptance run: 500 passed, 0 failed, 0 skipped (SA-008, dcfbc00, PSP 
 - F-C2: root cause fixed (closed patch membership); 0.5 % conformity gate; notch-triangle mesh fix; MOS changes <= 4e-7.
 - Drain-side proof in production (26.78/26.78/26.87 mA, SA-007 reproduced). GUI verified in real KLayout; 6 GUI defects fixed.
 - Install: copy resources/PEoC_Probe_Resistance.lym to <KLayout home>/pymacros + PEOC_REPO (process or registry). Guides docs/SA-008/.
-- rc3 (RELEASE_CORRECTION.md s.1-5): macro import fix, layout watcher, example registry, |K| default, session docs/SA-008/session/.
-- rc4 (s.6): Extract/Compare in a `klayout_app -b` worker (ui/extraction_job.py; the GIL blocks threads), single dialog,
-  source-tab Draw, zoom-following arrows, export crash fixed; scripted 17-step session docs/SA-008/session_rc4/ all PASS.
+- rc3/rc4 (RELEASE_CORRECTION.md s.1-6): import fix, layout watcher, registry; Extract/Compare in a `klayout_app -b` worker
+  (GIL blocks threads), single dialog, source-tab Draw, zoom arrows; scripted sessions docs/SA-008/session*/ (not mouse).
+- rc5 (s.7, assessor review): A10/A11, wording, overlay after undo, stale view after reopen; EM worker==in-process (5 cases).
 ## Next
-- Deadline Fri 2026-12-04: user acceptance test docs/SA-008/ACCEPTANCE_TEST.md (rc4), then assessor approval of 0.5.0. Entry point docs/DELIVERY.md. No SA-009/push.
-  Re-run tests/test_windows_delivery.py with KLayout closed (the rc4 run was refused: KLayout was open).
+- Deadline Fri 2026-12-04: user acceptance test docs/SA-008/ACCEPTANCE_TEST.md (rc5), then assessor approval of 0.5.0. Entry point docs/DELIVERY.md. No SA-009/push.
+  Development frozen: only a genuine release-blocking defect from the user test reopens it (assessor, 2026-12-02).
 
 ## Open items
 - PSP reference plane (RSW1 vs contact/diffusion) unresolved; needs Kelvin structures (SA-007 REPORT s.4).

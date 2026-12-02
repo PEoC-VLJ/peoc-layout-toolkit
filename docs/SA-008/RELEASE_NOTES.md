@@ -1,4 +1,16 @@
-# Release notes: 0.5.0rc4 (release candidate, SA-008)
+# Release notes: 0.5.0rc5 (release candidate, SA-008)
+
+## 0.5.0rc5 (2026-12-02, Scientific Assessor review of rc4)
+Evidence and details: `docs/SA-008/RELEASE_CORRECTION.md`, section 7. No new feature; installed macro unchanged.
+- **Acceptance test A10–A11.** After the edit invalidates the result: undo, Extract again, then draw fields and open 2.5D.
+- **Overlay after undo.** Draw was refused (*layout has unsaved edits*) after an undo and a new extraction. An overlay is
+  now stale only if the geometry differs from the extracted geometry. Shape counts were added to the change detection.
+- **Reopened file.** Extract could report *Object has been destroyed already* after a file was closed and reopened at
+  the same view index; the dialog now rebinds to the current view.
+- **Wording.** Resistance per unit length (not sheet resistance) decreases when a conductor is widened. "R is exact" is
+  replaced by the excitation-independence and accuracy statement.
+- **Evidence.** Worker vs in-process EM equivalence (identical in 5 cases), stability checks, Windows delivery test with
+  KLayout closed, targeted regression 93 passed.
 
 ## 0.5.0rc4 (2026-12-02, corrections after the rc3 user acceptance test)
 Root causes, verification and limitations: `docs/SA-008/RELEASE_CORRECTION.md`, section 6. Installed macro unchanged:

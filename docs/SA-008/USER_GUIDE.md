@@ -1,4 +1,4 @@
-# User guide: power-transistor resistance extractor 0.5.0rc4 (IHP SG13G2)
+# User guide: power-transistor resistance extractor 0.5.0rc5 (IHP SG13G2)
 
 This guide supersedes `docs/SA-007/USER_GUIDE.md` for this release. The SA-007 guide is kept unchanged as historical
 evidence.
@@ -34,7 +34,7 @@ evidence.
   or the settings changed while it was running. The bottleneck report (used only by **Export EM**) is computed after the
   result in the same process; the details say *Bottleneck report ready* when it is there (PS_NG50: about 2 minutes).
 - **Large layouts.** When a large result arrives, drawing the field map pauses the window for a few seconds (PS_NG50:
-  about 6 s); the result line says so.
+  about 5 s); the result line says so.
 - **Collapsed sections.** *What this technology profile supports*, *How to place terminal markers*, *Advanced solver
   options* and *Details* open with their arrow buttons.
 - **Details.** The text box below it holds the details, diagnostics and conservation checks.
@@ -107,7 +107,8 @@ the Task box shows its title, the verified settings and the expected result. Not
 2. Save and extract again.
 3. Expected: R = 8.116 Ω.
 
-The wider bus has a lower sheet resistance per length. The source file stays byte-identical.
+The wider bus has a lower resistance per unit length (R per length = R_sheet / width); the material sheet resistance
+of Metal2 is unchanged. The source file stays byte-identical.
 
 ## 3. MOSFET R_DS(on)
 
@@ -265,7 +266,7 @@ PS_NG50; the status line shows the stage) and draws them with the same locked ra
 | Cross-section `AMBIGUOUS_CUT`, `NO_METAL`, `ZERO_LENGTH` | ruler crosses two conductors / no metal / zero length | redraw the ruler across one conductor |
 | Cross-section `COMPLETE_UNRESOLVED` / `PARTIAL_UNRESOLVED` | ruler crosses a terminal or via landing patch | move the ruler off the patch |
 | `STALE overlay refused` | layout or inputs changed after the run | press Extract again |
-| *Operating point: ... NORMALISED* (orange) | passive run with I_A = 0: 1 V between the probes | R is exact; set I_A > 0 for physical fields and EM |
+| *Operating point: ... NORMALISED* (orange) | passive run with I_A = 0: 1 V between the probes | R does not depend on the excitation (linear passive model); its accuracy is limited by the mesh discretisation and the profile values, not by the normalisation. Set I_A > 0 for physical fields and EM |
 | `[!] The layout changed while the extraction was running ...` / `Settings were changed ...` | the background result belonged to another state | press Extract again |
 | `[i] ...: X is not under marker ... conductor set back to auto` | a conductor chosen for another layout does not fit this one | check the Layout check; choose a conductor if it asks |
 | The main window shows `field_analysis.gds` | the 2.5D analysis layout's tab was clicked | press Draw (it switches back to the source layout) or click your layout's tab |

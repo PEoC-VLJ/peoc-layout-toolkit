@@ -1,6 +1,6 @@
 # Demonstration guide (7–9 minutes)
 
-**Release.** 0.5.0rc4, KLayout power-transistor resistance extractor for IHP SG13G2.
+**Release.** 0.5.0rc5, KLayout power-transistor resistance extractor for IHP SG13G2.
 
 **Requirements.**
 - **Live steps** run in seconds; the slowest is the MOSFET at about 5 s. No internet is needed.

@@ -1,17 +1,19 @@
 # Academic delivery: KLayout power-transistor resistance extractor (IHP SG13G2)
 
-**Release identifier.** 0.5.0rc4, release candidate for user acceptance. The stable designation (0.5.0) requires the
+**Release identifier.** 0.5.0rc5, release candidate for user acceptance. The stable designation (0.5.0) requires the
 Scientific Assessor's approval and a successful user acceptance test.
 
 **Git.**
 - Branch `sa008-release`.
-- Delivery tag `v0.5.0rc4` (to resolve it: `git rev-parse v0.5.0rc4`). The earlier `v0.5.0rc1` to `v0.5.0rc3` are kept.
+- Delivery tag `v0.5.0rc5` (to resolve it: `git rev-parse v0.5.0rc5`). The earlier `v0.5.0rc1` to `v0.5.0rc4` are kept.
 - rc2 added the live layout check after the first user acceptance test.
 - rc3 is the urgent release correction (installation, layout awareness, guided configuration, field display):
   `docs/SA-008/RELEASE_CORRECTION.md`.
 - rc4 corrects the rc3 user acceptance failures (background extraction, field-view state, vectors at full view,
   compact dialog, instructions): `docs/SA-008/RELEASE_CORRECTION.md`, section 6.
-- Production code last changed in the commit tagged `v0.5.0rc4`.
+- rc5 contains the Scientific Assessor's rc4 review corrections (acceptance-test A10/A11, wording, overlay after undo) and
+  the requested evidence: `docs/SA-008/RELEASE_CORRECTION.md`, section 7.
+- Production code last changed in the commit tagged `v0.5.0rc5`.
 - Accepted scientific implementation: tag `sa008-implementation` (`38763aa`).
 - Earlier milestones: `sa007-implementation` (`cfe2f4f`), `sa006-implementation` (`4d60c3b`).
 
@@ -25,9 +27,9 @@ Scientific Assessor's approval and a successful user acceptance test.
 
 | Step | How |
 |---|---|
-| This PC | `%USERPROFILE%\KLayout\pymacros\PEoC_Probe_Resistance.lym` is the rc3 macro, unchanged in rc4 (identical to `resources/PEoC_Probe_Resistance.lym`, replaced on 2026-12-02 to fix the import error); `PEOC_REPO` is set to this folder. Only restart KLayout |
+| This PC | `%USERPROFILE%\KLayout\pymacros\PEoC_Probe_Resistance.lym` is the rc3 macro, unchanged in rc4 and rc5 (identical to `resources/PEoC_Probe_Resistance.lym`, replaced on 2026-12-02 to fix the import error); `PEOC_REPO` is set to this folder. Only restart KLayout |
 | Install on another PC | 1. Copy `resources/PEoC_Probe_Resistance.lym` into `<KLayout home>\pymacros\` (Windows: `%USERPROFILE%\KLayout\pymacros\`). 2. Set the user variable: `[Environment]::SetEnvironmentVariable('PEOC_REPO', '<project folder>', 'User')` in PowerShell. 3. Restart KLayout. The macro reads `PEOC_REPO` from the process or, on Windows, from the stored user variable, so a KLayout started earlier also finds it |
-| Check | Tools menu shows the entry below; opening it shows *Power-transistor resistance extractor 0.5.0rc4*. If the project folder is not found, a message lists what was checked |
+| Check | Tools menu shows the entry below; opening it shows *Power-transistor resistance extractor 0.5.0rc5*. If the project folder is not found, a message lists what was checked |
 | Requirements | KLayout 0.30.x; CPython 3.13 with numpy, scipy, klayout (optimiser worker); the pinned ngspice + PSP runtime for MOSFET mode, checked with `python tools/runtime/verify_psp_runtime.py` |
 | Launch | open a layout in KLayout, then **Tools > Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)**. Keep the dialog open: it follows the layouts you open, switch and close |
 | Uninstall | delete that one `.lym` file and the `PEOC_REPO` variable |
@@ -104,7 +106,7 @@ Only the Tools entry named above is this release. It loads the code from the pro
 |---|---|
 | `docs/SA-008/REPORT.md` | release consolidation: Tests A–J, findings, limitations |
 | `docs/SA-008/ERRATA.md` | corrections after the SA-008 review |
-| `docs/SA-008/RELEASE_CORRECTION.md` | rc3 and rc4 (section 6): root causes, corrections, verification, limitations |
+| `docs/SA-008/RELEASE_CORRECTION.md` | rc3, rc4 (section 6) and rc5 (section 7): root causes, corrections, verification, limitations |
 | `docs/SA-008/RELEASE_NOTES.md` | changes, compatibility, rollback |
 | `docs/SA-007/REPORT.md` | independent validation, prior art, Kelvin protocol |
 | `docs/SA-006/REPORT.md` | Metal3 optimisation results (with SA-007 errata) |

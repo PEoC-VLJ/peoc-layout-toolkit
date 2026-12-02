@@ -1,0 +1,433 @@
+{
+ "schema": "peoc.stability/1",
+ "scripted": true,
+ "mouse_driven": false,
+ "checks": [
+  {
+   "name": "setup: passive extract",
+   "ok": true,
+   "wall_s": 9.1,
+   "result": {
+    "R": 8.171074335595675
+   }
+  },
+  {
+   "name": "repeated export x12 (drawn, after Clear, after layer change)",
+   "ok": true,
+   "wall_s": 6.7,
+   "result": {
+    "n": 12,
+    "all_written": true,
+    "exports": [
+     {
+      "k": 0,
+      "ok": true,
+      "bytes": 49632,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 1,
+      "ok": true,
+      "bytes": 49632,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 2,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 3,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 4,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 5,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 6,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 7,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 8,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 9,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 10,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     },
+     {
+      "k": 11,
+      "ok": true,
+      "bytes": 41316,
+      "msg": "Image with colour bar and legend written to C:/Users/jduro/OneDrive - "
+     }
+    ]
+   }
+  },
+  {
+   "name": "repeated zoom / pan x20 with debounced arrow refresh and exports",
+   "ok": true,
+   "wall_s": 8.2,
+   "result": {
+    "initial": {
+     "layer": "Metal2 (10/0)  -  4 % of the Joule power",
+     "arrows": 181
+    },
+    "n_zoom": 20,
+    "arrow_counts": [
+     0,
+     0,
+     0,
+     0,
+     128,
+     128,
+     128,
+     128,
+     115,
+     115,
+     115,
+     115,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "view_boxes_um": [
+     [
+      -6.8,
+      -2.5,
+      -5.2,
+      -1.4
+     ],
+     [
+      -6.6,
+      -0.9,
+      1.2,
+      4.5
+     ],
+     [
+      -2.0,
+      -3.7,
+      3.1,
+      -0.2
+     ],
+     [
+      2.6,
+      0.9,
+      5.1,
+      2.7
+     ],
+     [
+      -8.1,
+      -4.9,
+      0.5,
+      1.0
+     ],
+     [
+      -3.5,
+      -0.3,
+      2.5,
+      3.9
+     ],
+     [
+      1.0,
+      -3.1,
+      4.4,
+      -0.8
+     ],
+     [
+      -9.6,
+      -1.5,
+      -0.2,
+      5.1
+     ],
+     [
+      -5.1,
+      -4.3,
+      1.8,
+      0.4
+     ],
+     [
+      -0.5,
+      0.3,
+      3.8,
+      3.3
+     ],
+     [
+      -6.8,
+      -2.5,
+      -5.2,
+      -1.4
+     ],
+     [
+      -6.6,
+      -0.9,
+      1.2,
+      4.5
+     ],
+     [
+      -2.0,
+      -3.7,
+      3.1,
+      -0.2
+     ],
+     [
+      2.6,
+      0.9,
+      5.1,
+      2.7
+     ],
+     [
+      -8.1,
+      -4.9,
+      0.5,
+      1.0
+     ],
+     [
+      -3.5,
+      -0.3,
+      2.5,
+      3.9
+     ],
+     [
+      1.0,
+      -3.1,
+      4.4,
+      -0.8
+     ],
+     [
+      -9.6,
+      -1.5,
+      -0.2,
+      5.1
+     ],
+     [
+      -5.1,
+      -4.3,
+      1.8,
+      0.4
+     ],
+     [
+      -0.5,
+      0.3,
+      3.8,
+      3.3
+     ]
+    ],
+    "settled_after": [
+     0,
+     4,
+     8,
+     12,
+     16
+    ],
+    "arrows_after_zoom_fit": 181,
+    "field": "38fc1c85e9f2a46f"
+   }
+  },
+  {
+   "name": "layout switching x8 with Draw and Export on each",
+   "ok": true,
+   "wall_s": 13.4,
+   "result": {
+    "switches": [
+     {
+      "k": 0,
+      "front": "drain_bus_probes_metal2_plus_0p1um.gds",
+      "source": "drain_bus_probes_metal2_plus_0p1um.gds - cell TOP",
+      "has_result": false,
+      "draw": false,
+      "export": "No field to export: run Extract first."
+     },
+     {
+      "k": 1,
+      "front": "drain_bus_probes.gds",
+      "source": "drain_bus_probes.gds - cell TOP",
+      "has_result": false,
+      "draw": false,
+      "export": "No field to export: run Extract first."
+     },
+     {
+      "k": 2,
+      "front": "drain_bus_probes_metal2_plus_0p1um.gds",
+      "source": "drain_bus_probes_metal2_plus_0p1um.gds - cell TOP",
+      "has_result": false,
+      "draw": false,
+      "export": "No field to export: run Extract first."
+     },
+     {
+      "k": 3,
+      "front": "drain_bus_probes.gds",
+      "source": "drain_bus_probes.gds - cell TOP",
+      "has_result": false,
+      "draw": false,
+      "export": "No field to export: run Extract first."
+     },
+     {
+      "k": 4,
+      "front": "drain_bus_probes_metal2_plus_0p1um.gds",
+      "source": "drain_bus_probes_metal2_plus_0p1um.gds - cell TOP",
+      "has_result": false,
+      "draw": false,
+      "export": "No field to export: run Extract first."
+     },
+     {
+      "k": 5,
+      "front": "drain_bus_probes.gds",
+      "source": "drain_bus_probes.gds - cell TOP",
+      "has_result": false,
+      "draw": false,
+      "export": "No field to export: run Extract first."
+     },
+     {
+      "k": 6,
+      "front": "drain_bus_probes_metal2_plus_0p1um.gds",
+      "source": "drain_bus_probes_metal2_plus_0p1um.gds - cell TOP",
+      "has_result": false,
+      "draw": false,
+      "export": "No field to export: run Extract first."
+     },
+     {
+      "k": 7,
+      "front": "drain_bus_probes.gds",
+      "source": "drain_bus_probes.gds - cell TOP",
+      "has_result": false,
+      "draw": false,
+      "export": "No field to export: run Extract first."
+     }
+    ]
+   }
+  },
+  {
+   "name": "view closure: 2.5D window + analysis view x3, source view with overlay, all views",
+   "ok": true,
+   "wall_s": 48.3,
+   "result": {
+    "d25_cycle_0": {
+     "opened": true,
+     "draw_after": false,
+     "export_after": "No field to export: run Extract first."
+    },
+    "d25_cycle_1": {
+     "opened": true,
+     "draw_after": true,
+     "export_after": "Image with colour bar and legend written to C:/Users/jduro/O"
+    },
+    "d25_cycle_2": {
+     "opened": true,
+     "draw_after": true,
+     "export_after": "Image with colour bar and legend written to C:/Users/jduro/O"
+    },
+    "after_source_view_closed": {
+     "headline": "Layout drain_bus_probes.gds - cell TOP selected. Previous results belonged to another layo",
+     "draw": "None",
+     "export": "No field to export: run Extract first.",
+     "clear": "None",
+     "views_left": 1
+    },
+    "no_layout": {
+     "headline": "No layout open: open a layout in KLayout (File > Open).",
+     "draw": "None",
+     "export": "No field to export: run Extract first."
+    }
+   }
+  },
+  {
+   "name": "A10 path: Box edit invalidates, undo, Extract again, Draw, 2.5D",
+   "ok": true,
+   "wall_s": 51.4,
+   "result": {
+    "second_edit_inside_bbox": {
+     "headline": "[!] The layout changed after the extraction (shapes, markers or unsaved edits): results and overlays",
+     "result_cleared": true
+    },
+    "R_after_second_undo": 8.116463608844374,
+    "draw_after_second_reextract": true,
+    "d25_close_note": null,
+    "R_before": 8.116463608844374,
+    "invalidated_headline": "[!] The layout changed after the extraction (shapes, markers or unsaved edits): results and overlays",
+    "headline_after_undo": "[!] The layout changed after the extraction (shapes, markers or unsaved edits): results and overlays",
+    "R_after_undo_and_extract": 8.116463608844374,
+    "draw_after_reextract": true,
+    "d25_opened": true,
+    "op_line_after": "oes not depend on it) &nbsp;<i>(the result shown uses these settings)</i></span>"
+   }
+  },
+  {
+   "name": "reopen the same file with no event processing, Extract at once (x5)",
+   "ok": true,
+   "wall_s": 20.9,
+   "result": {
+    "runs": [
+     {
+      "k": 0,
+      "R": 8.171074335595675,
+      "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 targe"
+     },
+     {
+      "k": 1,
+      "R": 8.171074335595675,
+      "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 targe"
+     },
+     {
+      "k": 2,
+      "R": 8.171074335595675,
+      "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 targe"
+     },
+     {
+      "k": 3,
+      "R": 8.171074335595675,
+      "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 targe"
+     },
+     {
+      "k": 4,
+      "R": 8.171074335595675,
+      "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 targe"
+     }
+    ],
+    "all_extracted": true
+   }
+  }
+ ],
+ "errors": [],
+ "finished": true,
+ "version": "Power-transistor resistance extractor 0.5.0rc5",
+ "sources_unchanged": {
+  "passive": true,
+  "modified": true
+ }
+}
