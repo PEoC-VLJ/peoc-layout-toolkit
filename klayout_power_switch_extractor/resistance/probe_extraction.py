@@ -167,6 +167,12 @@ def _connectivity(lay, layers, bridges):
 
 
 def _bind(lay, stack, spec, name):
+    process = {c.gds: n for n, c in stack.conductors.items()}
+    process.update({k.gds: n for n, k in stack.cuts.items()})
+    process.update({g: n for n, g in {**stack.semiconductor, **stack.semiconductor_cuts}.items()})
+    if spec.marker in process:                     # SA-009: a terminal marker must not be a process layer of the profile
+        raise ProbeConfigurationError('MARKER_COLLISION', f'Probe {name}: marker layer {spec.marker} is the process layer '
+                                      f'{process[spec.marker]} of profile {stack.profile_id}; draw the terminal on a separate marker layer')
     marker = lay.region(spec.marker)
     if marker.is_empty():
         raise ProbeConfigurationError('MISSING_MARKER', f'Probe {name}: no shapes on marker layer {spec.marker}')
@@ -226,8 +232,11 @@ def extract_probe_resistance(layout_input, stack, probe_a=ProbeSpec(DEFAULT_PROB
                                     conductors={n: dict(gds=c.gds, sheet_resistance_ohm_sq=c.sheet_resistance_ohm_sq, thickness_um=c.thickness_um, source=c.source) for n, c in stack.conductors.items()},
                                     cuts={n: dict(gds=k.gds, lower=k.lower, upper=k.upper, resistance_ohm=k.resistance_ohm, source=k.source) for n, k in stack.cuts.items()},
                                     provenance={k: v for k, v in stack.provenance.items()})
-        if stack.classification != 'CANONICAL':
+        if stack.classification == 'ILLUSTRATIVE':
             result['warnings'].append(f'ILLUSTRATIVE technology values ({stack.provenance.get("note")}); result is a geometry/workflow test, not a physical extraction.')
+        elif stack.classification not in ('CANONICAL', 'CANONICAL_VERIFIED'):    # SA-009: label by the actual validation state
+            result['warnings'].append(f'{stack.classification} technology profile {stack.profile_id}: values are not verified by this project; '
+                                      'the result is only as good as the profile.')
         result['configuration'] = dict(probe_a=asdict(probe_a), probe_b=asdict(probe_b), mesh_size_um=mesh_size_um, method=method,
                                        allow_common_terminal=allow_common_terminal, normalisation=dict(V_A=1.0, V_B=0.0),
                                        excitation=excitation)

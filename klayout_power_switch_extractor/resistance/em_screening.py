@@ -158,6 +158,9 @@ def via_arrays(vias, fs, *, gap_um=0.5):
     return arrays
 
 
+NOT_AVAILABLE_PROFILE = 'NOT_AVAILABLE'
+
+
 def screen(fs, *, sections=None, pitch_um=0.1, gap_um=0.5, contact_groups=None):
     """Full EM screening report of one FieldSolution."""
     from .field_analysis import identify_sections
@@ -168,6 +171,13 @@ def screen(fs, *, sections=None, pitch_um=0.1, gap_um=0.5, contact_groups=None):
                                     source='SG13G2 Process Specification Rev. 1.2 s.2.15, A.v'),
                   temperature_note=('The simulation temperature (electrical solution) and the EM reference temperature (105 C) '
                                     'are distinct. Limits are applied unchanged; no derating is published or applied.'))
+    if (st.provenance or {}).get('schema') == 'peoc.technology/2' and not any(getattr(c, 'em_limits', ()) for c in st.conductors.values()) and not any(getattr(k, 'em_limits', ()) for k in st.cuts.values()):
+        # SA-009: a profile without EM rules is not screened at all (never PASS, never the SG13G2 reference conditions)
+        report.update(status=NOT_AVAILABLE_PROFILE, classification=f'No EM rules in technology profile {st.profile_id}: EM screening NOT_AVAILABLE.',
+                      em_reference=None, temperature_note=None, sections=[], vias=[], arrays=[],
+                      diagnostics=[f'Technology profile {st.profile_id} defines no EM rules: EM screening is NOT_AVAILABLE (never PASS). '
+                                   'Contact EM: NOT_MODELLED.'])
+        return report
     if fs.zero_excitation:
         report.update(status='ZERO_EXCITATION', sections=[], vias=[], arrays=[],
                       diagnostics=['All potentials are zero: no current, EM screening not applicable (never PASS).'])
