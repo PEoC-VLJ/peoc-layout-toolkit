@@ -1,0 +1,225 @@
+{
+ "schema": "peoc.technology/2",
+ "profile_id": "gf180mcu_1p6m_tm9k_mimB",
+ "name": "GF180MCU 1P6M, MetalTop 9 kA, MIM option B (passive BEOL)",
+ "technology": "GF180MCU",
+ "stack_variant": "1P6M, TM9K, MIM Option B (Design Manual 2.10, option 16; 6LM metal levels per 2.8: Metal1..Via5, MetalTop)",
+ "validation_state": "CANONICAL_VERIFIED",
+ "silicon_validation": "NOT_ESTABLISHED",
+ "source": {
+  "description": "GlobalFoundries GF180MCU open PDK documentation tables (Electrical Parameters Specification 5.1/5.2, Interconnect Specification 2.1, Design Manual 4.1), stored byte-exactly in third_party/gf180mcu_docs_excerpt",
+  "repository": "https://github.com/google/gf180mcu-pdk",
+  "commit": "de3240d7529a6970437ac3344820aaae7839f215",
+  "license": "Apache-2.0",
+  "manifest": "third_party/gf180mcu_docs_excerpt/SOURCES.json"
+ },
+ "reference_conditions": {
+  "temperature_C": null,
+  "note": "The sheet- and contact-resistance tables state no temperature or measurement condition for the interconnect rows; the temperature is recorded as unknown (no TC model)."
+ },
+ "value_sets_note": "nominal = TYP; max = MAX; min is NOT available because the via table publishes no MIN ('--').",
+ "conductors": [
+  {
+   "name": "Metal1",
+   "gds": "34/0",
+   "level": 1,
+   "sheet_resistance": {
+    "unit": "mohm/sq",
+    "nominal": 90,
+    "min": 76,
+    "max": 104,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification1.csv row 'Metal 1' (MIN/TYP/MAX; TYP = nominal)"
+   },
+   "thickness": {
+    "unit": "um",
+    "value": 0.55,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/layout/inter_specs/tables_clear/3_General_conductor.csv row 'M1', thickness for typical cap (cross-check: Design Manual 8.0 antenna table gives 0.54 um)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Metal1' (drawn, datatype 0)"
+  },
+  {
+   "name": "Metal2",
+   "gds": "36/0",
+   "level": 2,
+   "sheet_resistance": {
+    "unit": "mohm/sq",
+    "nominal": 90,
+    "min": 76,
+    "max": 104,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification1.csv row 'Metal 2' (MIN/TYP/MAX; TYP = nominal)"
+   },
+   "thickness": {
+    "unit": "um",
+    "value": 0.55,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/layout/inter_specs/tables_clear/3_General_conductor.csv row 'M2', thickness for typical cap (cross-check: Design Manual 8.0 antenna table gives 0.54 um)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Metal2' (drawn, datatype 0)"
+  },
+  {
+   "name": "Metal3",
+   "gds": "42/0",
+   "level": 3,
+   "sheet_resistance": {
+    "unit": "mohm/sq",
+    "nominal": 90,
+    "min": 76,
+    "max": 104,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification1.csv row 'Metal 3' (MIN/TYP/MAX; TYP = nominal)"
+   },
+   "thickness": {
+    "unit": "um",
+    "value": 0.55,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/layout/inter_specs/tables_clear/3_General_conductor.csv row 'M3', thickness for typical cap (cross-check: Design Manual 8.0 antenna table gives 0.54 um)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Metal3' (drawn, datatype 0)"
+  },
+  {
+   "name": "Metal4",
+   "gds": "46/0",
+   "level": 4,
+   "sheet_resistance": {
+    "unit": "mohm/sq",
+    "nominal": 90,
+    "min": 76,
+    "max": 104,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification1.csv row 'Metal 4' (MIN/TYP/MAX; TYP = nominal)"
+   },
+   "thickness": {
+    "unit": "um",
+    "value": 0.55,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/layout/inter_specs/tables_clear/3_General_conductor.csv row 'M4', thickness for typical cap (cross-check: Design Manual 8.0 antenna table gives 0.54 um)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Metal4' (drawn, datatype 0)"
+  },
+  {
+   "name": "Metal5",
+   "gds": "81/0",
+   "level": 5,
+   "sheet_resistance": {
+    "unit": "mohm/sq",
+    "nominal": 90,
+    "min": 76,
+    "max": 104,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification1.csv row 'Metal 5' (MIN/TYP/MAX; TYP = nominal)"
+   },
+   "thickness": {
+    "unit": "um",
+    "value": 0.55,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/layout/inter_specs/tables_clear/3_General_conductor.csv row 'M5', thickness for typical cap (cross-check: Design Manual 8.0 antenna table gives 0.54 um)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Metal5' (drawn, datatype 0)"
+  },
+  {
+   "name": "MetalTop",
+   "gds": "53/0",
+   "level": 6,
+   "sheet_resistance": {
+    "unit": "mohm/sq",
+    "nominal": 40,
+    "min": 31,
+    "max": 49,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification1.csv row 'Top metal (9kA)' (MIN/TYP/MAX; TYP = nominal)"
+   },
+   "thickness": {
+    "unit": "um",
+    "value": 1.0025,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/layout/inter_specs/tables_clear/3_General_conductor.csv row 'TM (9KA)', thickness for typical cap (cross-check: Design Manual 8.0 antenna table gives 0.99 um)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'MetalTop' (drawn, datatype 0)"
+  }
+ ],
+ "cuts": [
+  {
+   "name": "Via1",
+   "gds": "35/0",
+   "lower": "Metal1",
+   "upper": "Metal2",
+   "resistance_per_cut": {
+    "unit": "ohm/via",
+    "nominal": 4.5,
+    "min": null,
+    "max": 15,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification2.csv row 'Via 1', 0.26 x 0.26 cut (MIN not published)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Via1'"
+  },
+  {
+   "name": "Via2",
+   "gds": "38/0",
+   "lower": "Metal2",
+   "upper": "Metal3",
+   "resistance_per_cut": {
+    "unit": "ohm/via",
+    "nominal": 4.5,
+    "min": null,
+    "max": 15,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification2.csv row 'Via 2', 0.26 x 0.26 cut (MIN not published)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Via2'"
+  },
+  {
+   "name": "Via3",
+   "gds": "40/0",
+   "lower": "Metal3",
+   "upper": "Metal4",
+   "resistance_per_cut": {
+    "unit": "ohm/via",
+    "nominal": 4.5,
+    "min": null,
+    "max": 15,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification2.csv row 'Via 3', 0.26 x 0.26 cut (MIN not published)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Via3'"
+  },
+  {
+   "name": "Via4",
+   "gds": "41/0",
+   "lower": "Metal4",
+   "upper": "Metal5",
+   "resistance_per_cut": {
+    "unit": "ohm/via",
+    "nominal": 4.5,
+    "min": null,
+    "max": 15,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification2.csv row 'Via 4', 0.26 x 0.26 cut (MIN not published)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Via4'"
+  },
+  {
+   "name": "Via5",
+   "gds": "82/0",
+   "lower": "Metal5",
+   "upper": "MetalTop",
+   "resistance_per_cut": {
+    "unit": "ohm/via",
+    "nominal": 4.5,
+    "min": null,
+    "max": 15,
+    "ref": "third_party/gf180mcu_docs_excerpt/docs/analog/spice/elec_specs/tables_clear/5_General_Specification2.csv row 'Via 5 (Top Via)', 0.26 x 0.26 cut (MIN not published)"
+   },
+   "gds_ref": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv row 'Via5'"
+  }
+ ],
+ "recorded_only": {
+  "semiconductor": {
+   "COMP": "22/0",
+   "Poly2": "30/0"
+  },
+  "contacts": {
+   "Contact": "33/0"
+  },
+  "note": "Recorded for connectivity diagnostics only; no semiconductor or contact current in the passive model."
+ },
+ "em": null,
+ "em_rules_recorded": {
+  "status": "NOT_APPLIED in SA-009",
+  "source": "third_party/gf180mcu_docs_excerpt/docs/physical_verification/design_manual/tables_clear/54_Electro-migration1_150.csv and 54_Electro-migration2_151.csv",
+  "summary": "Design Manual 14.2: per drawn width (metal) and per via, at 85/110/125 C junction, unidirectional and bi-directional, T0.1 > 100 kh at 85 C. Not applied: EM screening is NOT_AVAILABLE for this profile."
+ },
+ "notes": [
+  "Only datatype 0 (drawn) conductors are modelled; dummy fill (datatype 4), slots (datatype 3) and labels (datatype 10) are not part of the conductor geometry. A layout using metal slots is therefore not represented correctly.",
+  "MIM capacitor layers are not modelled.",
+  "Via resistance applies to the standard 0.26 x 0.26 um cut; other cut sizes are not covered by the source.",
+  "Values are specification values (TYP and MAX), not measurements; silicon validation NOT_ESTABLISHED."
+ ]
+}
