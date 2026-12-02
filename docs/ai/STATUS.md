@@ -30,8 +30,8 @@ Last full acceptance run: 500 passed, 0 failed, 0 skipped (SA-008, dcfbc00, PSP 
 - rc5 (s.7, assessor review): A10/A11, wording, overlay after undo, stale view after reopen; EM worker==in-process (5 cases).
 ## Next
 - Deadline Fri 2026-12-04: user acceptance test docs/SA-008/ACCEPTANCE_TEST.md (rc5), then assessor approval of 0.5.0. Entry point docs/DELIVERY.md. No SA-009/push.
-  Development frozen: only a genuine release-blocking defect from the user test reopens it (assessor, 2026-12-02).
-
+  Development frozen (assessor). Publication prep: Apache-2.0 LICENSE/NOTICE/CITATION.cff, third_party/THIRD_PARTY_NOTICES.md;
+  open: provenance of Examples/1.gds, inverter.gds; private repo first; backup C:/Users/jduro/peoc_backup/*.bundle.
 ## Open items
 - PSP reference plane (RSW1 vs contact/diffusion) unresolved; needs Kelvin structures (SA-007 REPORT s.4).
 - Metal1 contact segmentation NOT DEMONSTRATED; needs a contact/diffusion model (separate directive).

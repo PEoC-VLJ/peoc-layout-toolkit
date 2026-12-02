@@ -8,7 +8,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def test_repository_root_has_only_standard_metadata():
     if not (ROOT/'src').is_dir():pytest.skip('Flat installation archive, not repository layout')
-    assert {p.name for p in ROOT.iterdir() if p.is_file()}=={'README.md','pyproject.toml','.gitignore'}
+    # Publication metadata (Apache-2.0 LICENSE, NOTICE, CITATION.cff) is the only addition to the minimal root.
+    assert {p.name for p in ROOT.iterdir() if p.is_file()}=={'README.md','pyproject.toml','.gitignore','LICENSE','NOTICE','CITATION.cff'}
 
 def test_repository_macro_resolves_ui_and_explicit_home(tmp_path,monkeypatch):
     if not (ROOT/'resources').is_dir():pytest.skip('Repository resource path test')

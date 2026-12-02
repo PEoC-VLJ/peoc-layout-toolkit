@@ -1,6 +1,12 @@
 {
  "purpose": "Official IHP SG13G2 PCells (nmos, ptap1, pmos) for SA-003 Test J; run unmodified by tools/sa003/pcell_runtime.py",
- "license": "Apache-2.0 (each component)",
+ "license": "MIXED: Apache-2.0 and GPL-3.0 (per component and per file below; corrected 2026-12-02, earlier text 'Apache-2.0 (each component)' was wrong)",
+ "license_by_component": {
+  "libs.tech/klayout/python/sg13g2_pycell_lib": "Apache-2.0 (file headers), EXCEPT 11 files under callbacks/ that carry GPL-3.0 headers: bondpad_cb.tcl, callback.py, cap_cb.tcl, diode_cb.tcl, inductor_cb.tcl, isolbox_cb.tcl, mos_cb.tcl, moscap_cb.tcl, parameters.tcl, res_cb.tcl, util.tcl",
+  "libs.tech/klayout/tech/sg13g2.lyp, sg13g2.lyt": "Apache-2.0 (IHP-Open-PDK repository licence)",
+  "libs.tech/klayout/python/pycell4klayout-api": "GPL-3.0 (LICENSE file and every file header)",
+  "libs.tech/klayout/python/pypreprocessor": "MIT (LICENSE file)"
+ },
  "components": {
   "libs.tech/klayout/python/sg13g2_pycell_lib": {
    "origin": "IHP-GmbH/IHP-Open-PDK archive IHP-Open-PDK-main.zip (zip comment = commit 5e6d592e4002946a4616f798c357f0f3c06cf3b6)",
@@ -15,14 +21,16 @@
    "commit": "21c055516645d2f8f00335d81e92084e88b3c7b0",
    "pinned_by": "submodule pointer of IHP-Open-PDK at 5e6d592 (GitHub contents API)",
    "archive_sha256": "666fdd05c292c09ec1cf915c630818d16bfbcadbce46328eb7e9aa8d7b985263",
-   "subset": "source/python/cni + LICENSE"
+   "subset": "source/python/cni + LICENSE",
+   "license": "GPL-3.0"
   },
   "libs.tech/klayout/python/pypreprocessor": {
    "origin": "https://github.com/IHP-GmbH/pypreprocessor",
    "commit": "cf1ff9bad0fb5338cf1c5b990b2b816b1ea01a64",
    "pinned_by": "submodule pointer of IHP-Open-PDK at 5e6d592",
    "archive_sha256": "4825e27cc571b905ce378a87b8b4dc5e805da7bac2292b6b8605fb9b8ab802fd",
-   "subset": "pypreprocessor package + LICENSE"
+   "subset": "pypreprocessor package + LICENSE",
+   "license": "MIT"
   }
  },
  "modifications": "none",
