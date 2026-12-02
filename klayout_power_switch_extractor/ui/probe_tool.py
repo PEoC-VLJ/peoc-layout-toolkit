@@ -81,6 +81,15 @@ class ProbeResistanceDialog(pya.QDialog):
                                    'always marked USER-DEFINED, unverified. Template: klayout_power_switch_extractor/profiles/templates.')
         tech_row.addWidget(self.import_btn)
         form.addRow('Technology', tech_row)
+        cfg_row = pya.QHBoxLayout()
+        self.save_cfg_btn = pya.QPushButton('Save settings...'); self.save_cfg_btn.clicked = lambda *_: self.report(self.save_config())
+        self.load_cfg_btn = pya.QPushButton('Load settings...'); self.load_cfg_btn.clicked = lambda *_: self.load_config()
+        for w in (self.save_cfg_btn, self.load_cfg_btn):
+            w.setToolTip('Analysis settings (layout identity, profile and digest, markers, conductors, mode, bias/current, mesh, solver, '
+                         'field display) as JSON. Settings, not results: press Extract after loading.')
+            cfg_row.addWidget(w)
+        cfg_row.addStretch(1)
+        form.addRow('Analysis settings', cfg_row)
         self.example_label = pya.QLabel(''); self.example_label.setWordWrap(True); self.example_label.setTextFormat(pya.Qt.RichText)
         self.example_btn = pya.QPushButton('Load verified settings'); self.example_btn.clicked = lambda *_: self.load_example()
         self.example_label.setVisible(False); self.example_btn.setVisible(False)
@@ -317,6 +326,109 @@ class ProbeResistanceDialog(pya.QDialog):
         i = qt_int(self.tech, 'currentIndex')
         return self._tech_specs[i if 0 <= i < len(self._tech_specs) else 0]
 
+    # ------------------------------------------------------------------ saved analysis configuration (SA-009 WP4)
+    CONFIG_SCHEMA = 'peoc.analysis_config/1'
+
+    def config_dict(self):
+        spec = self._tech_spec(); f = self.fields
+        try:
+            cv = self._cellview(); src = dict(path=cv.filename() or None, sha256=self._gds_sha(), cell=cv.cell.name, unsaved_edits=bool(cv.is_dirty()))
+        except Exception:
+            src = None
+        return dict(schema=self.CONFIG_SCHEMA, release=__version__,
+                    note='Saved analysis SETTINGS, not a numerical result: press Extract after loading.',
+                    source=src,
+                    profile=dict(key=spec['key'], digest=spec['digest'], path=spec['path'], value_set=spec['value_set'],
+                                 profile_id=self._stack.profile_id, validation_state=self._stack.classification),
+                    mode='mosfet' if self._mos() else 'passive',
+                    markers=dict(a=qt_str(self.marker_a), b=qt_str(self.marker_b), gate=qt_str(self.gate_ref), body=qt_str(self.body_ref)),
+                    conductors=dict(a=self._layer(self.layer_a), b=self._layer(self.layer_b)),
+                    mesh_um=float(qt_get(self.mesh, 'value', 0.2)), solver=qt_int(self.solver, 'currentIndex'),
+                    common_terminal=bool(qt_get(self.common, 'isChecked', False)), current_ma=float(qt_get(self.current, 'value', 0.0)),
+                    mos=dict(gate_mode=qt_int(self.gate_mode, 'currentIndex'), body_mode=qt_int(self.body_mode, 'currentIndex'),
+                             vds=float(qt_get(self.vds, 'value', 0)), vgs=float(qt_get(self.vgs, 'value', 0)), vbs=float(qt_get(self.vbs, 'value', 0)),
+                             temperature_c=float(qt_get(self.temp, 'value', 27)), corner=qt_int(self.corner, 'currentIndex'),
+                             segments=int(qt_get(self.segments, 'value', 0))),
+                    fields=dict(mode=qt_int(f.mode, 'currentIndex'), layer=qt_str(f.layer, 'currentText'), auto=bool(qt_get(f.auto, 'isChecked', True)),
+                                lock=bool(qt_get(f.lock, 'isChecked', False)), log=bool(qt_get(f.log, 'isChecked', False)),
+                                vmin=float(qt_get(f.vmin, 'value', 0)), vmax=float(qt_get(f.vmax, 'value', 1)), nbins=qt_int(f.nbins, 'value', 12),
+                                arrows=bool(qt_get(f.arrows, 'isChecked', True))))
+
+    def save_config(self, path=None):
+        path = path or pya.QFileDialog.getSaveFileName(self, 'Save analysis settings', 'analysis_settings.json', 'JSON (*.json)')
+        if not path:
+            return None
+        Path(path).write_text(json.dumps(self.config_dict(), indent=1), encoding='utf8')
+        return f'Analysis settings saved to {path} (settings only; no result).'
+
+    def load_config(self, path=None):
+        """Apply saved settings. Refused if its profile is not available with the same digest; applied with a visible warning if
+        the layout differs from the one it was saved for; unknown conductors go back to auto (reported). Never silent."""
+        path = path or pya.QFileDialog.getOpenFileName(self, 'Load analysis settings', '', 'JSON (*.json)')
+        if not path:
+            return None
+        try:
+            cfg = json.loads(Path(path).read_text(encoding='utf8'))
+            assert cfg.get('schema') == self.CONFIG_SCHEMA
+        except Exception:
+            self._set_head(f'[!] SETTINGS REFUSED: {Path(str(path)).name} is not an analysis-settings file ({self.CONFIG_SCHEMA}).'); return None
+        notes = []
+        if self._cellview_or_none() is None:
+            self._set_head('[!] SETTINGS REFUSED: open the layout first (settings are applied to the layout in the view).'); return None
+        pr = cfg['profile']
+        keys = [s for s in self._tech_specs if s['digest'] == pr['digest'] and s['value_set'] == pr['value_set']]
+        if not keys and pr.get('path') and Path(pr['path']).is_file():
+            try:
+                entry, _ = self.registry.import_file(pr['path'])
+                if entry['digest'] == pr['digest']:
+                    self._refill_tech(); keys = [s for s in self._tech_specs if s['digest'] == pr['digest'] and s['value_set'] == pr['value_set']]
+                    notes.append(f"profile {pr['profile_id']} imported again from {pr['path']}")
+            except ProfileError:
+                pass
+        if not keys:
+            self._set_head(f"[!] SETTINGS REFUSED: profile {pr['profile_id']} ({pr['value_set']}, digest {pr['digest'][:12]}) is not available "
+                           'with identical content. Import that profile file first; nothing was changed.')
+            return None
+        self.tech.setCurrentIndex(self._tech_specs.index(keys[0])); self._fill_layers()
+        self.mode.setCurrentIndex(1 if cfg['mode'] == 'mosfet' else 0)
+        self.marker_a.setText(cfg['markers']['a']); self.marker_b.setText(cfg['markers']['b'])
+        self.gate_ref.setText(cfg['markers']['gate']); self.body_ref.setText(cfg['markers']['body'])
+        names = list(self._stack.conductors)
+        for side, combo in (('a', self.layer_a), ('b', self.layer_b)):
+            want = cfg['conductors'][side]
+            if want is None:
+                combo.setCurrentIndex(0)
+            elif want in names:
+                combo.setCurrentIndex(names.index(want) + 1)
+            else:
+                combo.setCurrentIndex(0); notes.append(f'conductor {want} of probe {side.upper()} is not in the profile: set to auto')
+        self.mesh.setValue(cfg['mesh_um']); self.solver.setCurrentIndex(cfg['solver']); self.common.setChecked(cfg['common_terminal'])
+        self.current.setValue(cfg['current_ma'])
+        m = cfg['mos']
+        self.gate_mode.setCurrentIndex(m['gate_mode']); self.body_mode.setCurrentIndex(m['body_mode'])
+        self.vds.setValue(m['vds']); self.vgs.setValue(m['vgs']); self.vbs.setValue(m['vbs']); self.temp.setValue(m['temperature_c'])
+        self.corner.setCurrentIndex(m['corner']); self.segments.setValue(m['segments'])
+        f, fc = self.fields, cfg['fields']
+        f.mode.setCurrentIndex(fc['mode']); f.auto.setChecked(fc['auto']); f.lock.setChecked(fc['lock']); f.log.setChecked(fc['log'])
+        f.vmin.setValue(fc['vmin']); f.vmax.setValue(fc['vmax']); f.nbins.setValue(fc['nbins']); f.arrows.setChecked(fc['arrows'])
+        src, cur = cfg.get('source') or {}, dict(sha256=self._gds_sha(), cell=self._cellview().cell.name)
+        if src and (src.get('sha256') != cur['sha256'] or src.get('cell') != cur['cell']):
+            head = (f"[!] Settings applied to a DIFFERENT layout than they were saved for ({Path(src.get('path') or '?').name}, cell "
+                    f"{src.get('cell')}): check the markers and conductors, then press Extract.")
+        else:
+            head = '[OK] Settings loaded for this layout (settings only; press Extract for a result).'
+        if cfg.get('release') != __version__:
+            notes.append(f"saved with release {cfg.get('release')}, this is {__version__}")
+        self._set_head(head)
+        self.output.setPlainText(f'Analysis settings loaded from {path}.' + ('\nNotes:\n' + '\n'.join(f' - {n}' for n in notes) if notes else ''))
+        return head
+
+    def _cellview_or_none(self):
+        try:
+            return self._cellview()
+        except Exception:
+            return None
+
     def import_profile(self, path=None):
         """Import a user-defined passive profile (data only; validated before it can be selected)."""
         path = path or pya.QFileDialog.getOpenFileName(self, 'Import technology profile (JSON, peoc.technology/2)', '', 'JSON (*.json)')
@@ -378,8 +490,31 @@ class ProbeResistanceDialog(pya.QDialog):
         except Exception:
             return None
 
+    def _geometry_snapshot(self):
+        """Full hash of the solve-relevant geometry (geometry_snapshot); None if unavailable."""
+        from .geometry_snapshot import snapshot, relevant_layers
+        try:
+            cv = self.view.active_cellview()
+            markers = [qt_str(e) for e in (self.marker_a, self.marker_b, self.gate_ref, self.body_ref)]
+            return snapshot(cv.layout(), cv.cell, relevant_layers(self._stack, markers))
+        except Exception:
+            return None
+
+    def _snapshot_changed(self):
+        """True if a result exists, the layout has unsaved edits and its geometry differs from the extracted geometry."""
+        ref = getattr(self, '_extract_snap', None)
+        if self.extraction is None or ref is None:
+            return False
+        try:
+            if not self._cellview().is_dirty():
+                return False                           # no edits since the file was read: the file hash covers it
+        except Exception:
+            return False
+        cur = self._geometry_snapshot()
+        return cur is not None and cur != ref
+
     def _clear_results(self, message):
-        self.extraction = None; self._extract_geom = None
+        self.extraction = None; self._extract_geom = None; self._extract_snap = None
         self.fields.set_field(None); self.output.clear()
         self._set_head(message)
 
@@ -430,6 +565,9 @@ class ProbeResistanceDialog(pya.QDialog):
             g = self._geometry_signature()
             if g is not None and g != self._extract_geom:
                 self._clear_results('[!] The layout changed after the extraction (shapes, markers or unsaved edits): results and '
+                                    'overlays were cleared. Press Extract again.')
+            elif self._snapshot_changed():           # SA-009: edits inside a bounding box (only checked while edits exist)
+                self._clear_results('[!] The layout geometry changed after the extraction (full geometry snapshot): results and '
                                     'overlays were cleared. Press Extract again.')
         sig = self._marker_signature()
         if sig != self._sig:
@@ -868,6 +1006,7 @@ class ProbeResistanceDialog(pya.QDialog):
         finally:
             self._busy(False)
         self._extract_geom = self._geometry_signature() if self.extraction is not None else None
+        self._extract_snap = self._geometry_snapshot() if self.extraction is not None else None
 
     # -------------------------------------------------------------- background extraction (separate KLayout process)
     def _job_spec(self):
@@ -908,7 +1047,8 @@ class ProbeResistanceDialog(pya.QDialog):
         except Exception as exc:
             self.job = None
             self._set_head(f'[!] ERROR: the background extraction could not start: {type(exc).__name__}: {str(exc)[:200]}'); return
-        self.job_context = dict(layout_key=self._current_layout_key(), geom=self._geometry_signature(), inputs=self.inputs_key(),
+        self.job_context = dict(layout_key=self._current_layout_key(), geom=self._geometry_signature(), snap=self._geometry_snapshot(),
+                                inputs=self.inputs_key(),
                                 snapshot=self._snapshot_context(), spec=spec)
         self.extraction = None; self.fields.set_field(None)
         self.output.setPlainText('')
@@ -981,7 +1121,8 @@ class ProbeResistanceDialog(pya.QDialog):
         if status != 'done':
             self._set_head('[!] ERROR: the extraction failed (details below).')
             self.output.setPlainText('ERROR in the background extraction:\n' + str(payload)); return
-        if self._current_layout_key() != ctx['layout_key'] or self._geometry_signature() != ctx['geom']:
+        if (self._current_layout_key() != ctx['layout_key'] or self._geometry_signature() != ctx['geom']
+                or (ctx.get('snap') is not None and self._geometry_snapshot() != ctx['snap'])):
             self._set_head('[!] The layout changed while the extraction was running: the result belongs to the old geometry and was '
                            'discarded. Press Extract again.'); return
         if self.inputs_key() != ctx['inputs']:
@@ -1014,7 +1155,7 @@ class ProbeResistanceDialog(pya.QDialog):
             self.fields.set_field(None)
         text += f"\nBackground process: {payload.get('wall_s', 0):.1f} s (separate KLayout batch process; same code and environment)."
         self.output.setPlainText(text)
-        self._extract_geom = ctx['geom']
+        self._extract_geom = ctx['geom']; self._extract_snap = ctx.get('snap')
         n_tri = sum(len(e['Kmag']) for e in fs.elements()) if fs is not None else 0
         if n_tri > 30000:                                            # large field: say why the window pauses for a few seconds
             self._set_head(payload['head'] + f'   (drawing the field map: {n_tri} triangles, a few seconds ...)')
@@ -1144,7 +1285,8 @@ class ProbeResistanceDialog(pya.QDialog):
             dirty = bool(self._cellview().is_dirty())
         except Exception:
             dirty = False
-        if dirty and getattr(self, '_extract_geom', None) is not None and self._geometry_signature() == self._extract_geom:
+        if dirty and getattr(self, '_extract_geom', None) is not None and self._geometry_signature() == self._extract_geom \
+                and not self._snapshot_changed():
             dirty = False        # the result was computed from exactly this in-memory geometry (e.g. edit, undo, Extract again)
         fs = self.fields.fs
         return dict(field_id=fs.field_id if fs else None, gds_sha256=self._gds_sha(), inputs_key=self.inputs_key(), layout_dirty=dirty)
