@@ -167,12 +167,14 @@ def _connectivity(lay, layers, bridges):
 
 
 def _bind(lay, stack, spec, name):
-    process = {c.gds: n for n, c in stack.conductors.items()}
-    process.update({k.gds: n for n, k in stack.cuts.items()})
-    process.update({g: n for n, g in {**stack.semiconductor, **stack.semiconductor_cuts}.items()})
-    if spec.marker in process:                     # SA-009: a terminal marker must not be a process layer of the profile
-        raise ProbeConfigurationError('MARKER_COLLISION', f'Probe {name}: marker layer {spec.marker} is the process layer '
-                                      f'{process[spec.marker]} of profile {stack.profile_id}; draw the terminal on a separate marker layer')
+    from ..profiles.technology import process_roles, layer_id
+    roles = process_roles(stack)                   # SA-009-C1: integer (layer, datatype) identity, not the spelling
+    pair = layer_id(spec.marker)
+    if pair is None:
+        raise ProbeConfigurationError('INVALID_MARKER', f'Probe {name}: marker {spec.marker!r} is not a layer/datatype pair such as 9000/0')
+    if pair in roles:
+        raise ProbeConfigurationError('MARKER_COLLISION', f'Probe {name}: marker layer {spec.marker} ({pair[0]}/{pair[1]}) is the process layer '
+                                      f'{roles[pair]} of profile {stack.profile_id}; draw the terminal on a separate marker layer')
     marker = lay.region(spec.marker)
     if marker.is_empty():
         raise ProbeConfigurationError('MISSING_MARKER', f'Probe {name}: no shapes on marker layer {spec.marker}')

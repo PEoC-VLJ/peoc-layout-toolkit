@@ -436,10 +436,11 @@ class ProbeResistanceDialog(pya.QDialog):
             return None
         try:
             entry, warnings = self.registry.import_file(path)
-        except ProfileError as exc:
-            self._set_head(f'[!] PROFILE REFUSED: {Path(str(path)).name} ({len(exc.errors)} problem(s)); details below. Nothing was changed.')
+        except Exception as exc:                       # SA-009-C1: every failure is a refusal, never an unhandled error
+            errs = getattr(exc, 'errors', None) or [f'{type(exc).__name__}: {exc}']
+            self._set_head(f'[!] PROFILE REFUSED: {Path(str(path)).name} ({len(errs)} problem(s)); details below. Nothing was changed.')
             self.output.setPlainText('Profile refused (no solve was started; the previous selection is kept):\n'
-                                     + '\n'.join(f' - {e}' for e in exc.errors))
+                                     + '\n'.join(f' - {e}' for e in errs))
             return None
         self._refill_tech(select_key=f"user:{entry['digest'][:12]}:{entry['value_sets'][0]}")
         self._fill_layers()
@@ -577,6 +578,8 @@ class ProbeResistanceDialog(pya.QDialog):
     def _reset_incompatible_conductors(self):
         """Keep compatible settings across layouts; a conductor choice that does not lie under the marker in the new layout
         goes back to 'auto' (and is reported), instead of silently carrying a wrong choice over."""
+        if getattr(self, '_stack', None) is None:
+            return None
         self._reset_notes = []
         for r in (self.marker_report() or []):
             c = r.get('combo')
@@ -653,6 +656,8 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def marker_report(self):
         """Per terminal marker: shapes present and conductors under it (exact boolean, limited to the marker box)."""
+        if getattr(self, '_stack', None) is None:
+            return None
         try:
             cv = self.view.active_cellview(); ly = cv.layout(); cell = cv.cell
         except Exception:
@@ -785,12 +790,27 @@ class ProbeResistanceDialog(pya.QDialog):
             self.update_marker_status()
 
     def _fill_layers(self):
+        spec = self._tech_spec()
         try:
-            stack = make_stack(self._tech_spec())
-        except ProfileError as exc:                   # e.g. an imported file changed on disk: refuse, fall back to the first entry
-            self._set_head(f'[!] PROFILE REFUSED: {exc}')
-            self.tech.blockSignals(True); self.tech.setCurrentIndex(0); self.tech.blockSignals(False)
-            stack = make_stack(self._tech_spec())
+            stack = make_stack(spec)
+        except Exception as exc:                      # SA-009-C1: never substitute another technology
+            errs = getattr(exc, 'errors', None) or [f'{type(exc).__name__}: {exc}']
+            msg = f"[!] PROFILE REFUSED ({spec['key']}): {'; '.join(errs)[:300]}."
+            keys = [s['key'] for s in self._tech_specs]
+            prev = getattr(self, '_good_key', None)
+            if prev in keys and prev != spec['key'] and getattr(self, '_stack', None) is not None:
+                self.tech.blockSignals(True); self.tech.setCurrentIndex(keys.index(prev)); self.tech.blockSignals(False)
+                self._set_head(msg + ' The previous valid selection is kept; no other technology was substituted.')
+                return
+            self._stack = None
+            for combo in (self.layer_a, self.layer_b):
+                combo.clear(); combo.addItem('auto (only if unambiguous)')
+            if hasattr(self, 'extraction'):
+                self._clear_results(msg + ' No valid technology profile is selected: Extract is blocked until you select one.')
+            if hasattr(self, 'tech_note'):
+                self.tech_note.setText('No valid technology profile selected.')
+            return
+        self._good_key = spec['key']
         for combo in (self.layer_a, self.layer_b):
             combo.clear(); combo.addItem('auto (only if unambiguous)')
             for name, c in stack.conductors.items():
@@ -803,7 +823,9 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def _layer(self, combo):
         i = qt_int(combo, 'currentIndex')
-        return None if i == 0 else list(self._stack.conductors)[i - 1]
+        if i <= 0 or getattr(self, '_stack', None) is None:
+            return None
+        return list(self._stack.conductors)[i - 1]
 
     def set_inputs(self, *, technology=0, marker_a=None, marker_b=None, layer_a=None, layer_b=None, mesh_um=None,
                    current_ma=None, overlay=None, allow_common=None):
@@ -941,13 +963,16 @@ class ProbeResistanceDialog(pya.QDialog):
                 probs.append(f"{r['label']} marker {r['marker']} lies over {', '.join(r['overlaps'])}: choose its conductor "
                              f"in the 'conductor' box below the marker")
         stack = getattr(self, '_stack', None)
+        if stack is None:
+            probs.insert(0, 'no valid technology profile is selected (the last selection was refused): select or import a valid profile')
         if stack is not None:                          # SA-009: markers must not be process layers of the selected profile
-            process = {c.gds: n for n, c in stack.conductors.items()}
-            process.update({k.gds: n for n, k in stack.cuts.items()})
+            from ..profiles.technology import process_roles, layer_id
+            roles = process_roles(stack)               # SA-009-C1: compare integer (layer, datatype), all roles
             for name, text in markers:
-                if text in process:
-                    probs.append(f'{name} marker {text} is the process layer {process[text]} of profile {stack.profile_id}: use a '
-                                 'separate marker layer for terminals')
+                pair = layer_id(text)
+                if pair is not None and pair in roles:
+                    probs.append(f'{name} marker {text} is layer {pair[0]}/{pair[1]} = {roles[pair]} of profile {stack.profile_id}: '
+                                 'use a separate marker layer for terminals')
             if self._mos():
                 cap = capability_report(stack)['capabilities']['nonlinear_device']
                 if cap['status'] != 'AVAILABLE':
@@ -1013,7 +1038,10 @@ class ProbeResistanceDialog(pya.QDialog):
         import tempfile
         cv = self._cellview()
         path = cv.filename()
-        spec = dict(self._tech_spec())
+        from ..profiles.registry import freeze_spec
+        spec = freeze_spec(self._tech_spec())         # SA-009-C1: exact profile bytes read once, digest verified; the worker uses them
+        if self._stack is None or self._stack.provenance.get('profile_digest') != spec['digest']:
+            raise ProfileError([f"the selected profile {spec['key']} no longer matches the stack shown in the dialog: select it again"])
         tech_key = spec['key']
         job = dict(mode='mosfet' if self._mos() else 'passive', cell=cv.cell.name, tech_key=tech_key, profile=spec,
                    probe_a=[qt_str(self.marker_a).strip(), self._layer(self.layer_a)],

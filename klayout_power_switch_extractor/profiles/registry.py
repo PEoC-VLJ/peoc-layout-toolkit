@@ -13,7 +13,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from .canonical import load_canonical, SG13G2_PROFILE
-from .technology import load_profile, read_profile, validate, digest, ProfileError, SCHEMA
+from .technology import load_profile, read_profile, validate, digest, ProfileError, SCHEMA, parse_profile_bytes, build_stack
 
 VERIFIED_DIR = Path(__file__).parent / 'verified'
 VALUE_SET_TEXT = dict(target='target (nominal)', nominal='nominal (TYP)', min='min bound', max='max bound')
@@ -58,13 +58,13 @@ class Registry:
 
     def import_file(self, path):
         """Validate a user profile file. Returns (entry dict, warnings). Raises ProfileError with every problem."""
-        raw, _ = read_profile(path)
+        raw, data = read_profile(path)                      # one read; the build below uses these exact bytes
         errors, warnings = validate(raw)
         if errors:
             raise ProfileError(errors, Path(path).name)
         dg = digest(raw)
         vs = [v for v in ('nominal', 'min', 'max') if _complete(raw, v)]
-        stack = load_profile(path, vs[0])                   # full build check (raises on any problem)
+        stack = build_stack(raw, data, str(path), vs[0])     # full build check (raises on any problem)
         entry = dict(family=raw['profile_id'], path=str(Path(path).resolve()), digest=dg, name=raw['name'], value_sets=vs,
                      validation_state=stack.classification)
         self.user = [u for u in self.user if u['digest'] != dg] + [entry]
@@ -76,24 +76,48 @@ def _complete(raw, vs):
         all(k['resistance_per_cut'].get(vs) is not None for k in raw.get('cuts', []))
 
 
+def _spec_bytes(spec):
+    """The exact profile bytes of a spec: the embedded content of a frozen job spec, else ONE read of the file."""
+    if spec.get('content') is not None:
+        return spec['content'].encode('utf8')
+    return Path(spec['path']).read_bytes()
+
+
+def _digest_of(spec, data):
+    return hashlib.sha256(data).hexdigest() if spec['kind'] == 'v1' else digest(parse_profile_bytes(data, Path(spec['path']).name))
+
+
+def freeze_spec(spec):
+    """Spec + the exact profile text, read once and verified against the selected digest (SA-009-C1). The background
+    worker builds the stack from this embedded text only, so it cannot pick up a file changed after selection."""
+    data = Path(spec['path']).read_bytes()
+    dg = _digest_of(spec, data)
+    if spec.get('digest') and dg != spec['digest']:
+        raise ProfileError([f"profile file changed since it was selected (digest {dg[:12]} != {spec['digest'][:12]}); select or import it again"])
+    return dict(spec, digest=dg, content=data.decode('utf8'))
+
+
 def make_stack(spec):
-    """TechnologyStack for a spec (dict, or a legacy key string 'sg13g2:target'); verifies the digest."""
+    """TechnologyStack for a spec (dict, or a legacy key string 'sg13g2:target'). Reads the bytes once, verifies the
+    digest of exactly those bytes and builds from them (no second read)."""
     if isinstance(spec, str):
         family, vs = spec.split(':')[0], spec.split(':')[-1]
         if family != 'sg13g2':
             raise ProfileError([f'profile key {spec!r} needs a full profile specification (path and digest)'])
-        spec = dict(key=spec, kind='v1', path=str(SG13G2_PROFILE), value_set=vs, digest=_v1_digest(SG13G2_PROFILE), builtin=True)
+        spec = dict(key=spec, kind='v1', path=str(SG13G2_PROFILE), value_set=vs, digest=None, builtin=True)
+    data = _spec_bytes(spec)
     if spec['kind'] == 'v1':
-        dg = _v1_digest(spec['path'])
+        dg = hashlib.sha256(data).hexdigest()
         if spec.get('digest') and dg != spec['digest']:
             raise ProfileError([f"profile file changed since it was selected (digest {dg[:12]} != {spec['digest'][:12]})"])
-        st = load_canonical(spec['path'], value_set=spec['value_set'])
+        st = load_canonical(spec['path'], value_set=spec['value_set'], data=data)
         return replace(st, provenance=dict(st.provenance, profile_digest=dg, validation_state='CANONICAL_VERIFIED'))
-    raw, _ = read_profile(spec['path'])
+    raw = parse_profile_bytes(data, Path(spec['path']).name)
     dg = digest(raw)
     if spec.get('digest') and dg != spec['digest']:
         raise ProfileError([f"profile file changed since it was selected (digest {dg[:12]} != {spec['digest'][:12]}); import it again"])
-    return load_profile(spec['path'], spec['value_set'], builtin=bool(spec.get('builtin')) and Path(spec['path']).parent == VERIFIED_DIR)
+    builtin = bool(spec.get('builtin')) and Path(spec['path']).resolve().parent == VERIFIED_DIR.resolve()
+    return build_stack(raw, data, spec['path'], spec['value_set'], builtin=builtin)
 
 
-__all__ = ['Registry', 'make_stack', 'BUILTIN', 'SCHEMA', 'ProfileError']
+__all__ = ['Registry', 'make_stack', 'freeze_spec', 'BUILTIN', 'SCHEMA', 'ProfileError']
