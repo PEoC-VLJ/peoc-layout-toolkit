@@ -125,6 +125,16 @@ class FieldPanel(pya.QWidget):
             self.layer.addItem(ALL_LAYERS)
             best = max(order, key=lambda g: summ[g]['power_w'])
             self.layer.setCurrentIndex(order.index(best))
+            want = getattr(self, 'pending_layer', None)            # SA-009-C1: stable layer identity from saved settings
+            if want is not None:
+                self.pending_layer = None
+                if want == 'ALL':
+                    self.layer.setCurrentIndex(len(order))
+                elif want in order:
+                    self.layer.setCurrentIndex(order.index(want))
+                elif hasattr(self.dlg, 'report'):
+                    self.dlg.report(f'Saved field layer {want} is not present in this result (no current in that layer); '
+                                    'the layer with the most Joule power is shown instead.')
         self.vias.clear()
         self._via_rows = []
         if fs:
@@ -544,9 +554,27 @@ class FieldPanel(pya.QWidget):
         return 'Via: ' + json.dumps({k: v.get(k) for k in keys}, indent=1, default=str)
 
     # ------------------------------------------------------------------ export / 2.5D
+    def _export_guard(self, action):
+        """SA-009-C1: fresh validity check immediately before an export (independent of the watcher). A field shown by the
+        optimiser's Compare is a separate, labelled analysis of files on disk and is not the current extraction."""
+        opt = getattr(self.dlg, 'optimiser', None)
+        if opt is not None and any(d.get('fs') is self.fs for d in (getattr(opt, 'compare_data', None) or [])):
+            return None
+        g = self.dlg.verify_current(action) if hasattr(self.dlg, 'verify_current') else None
+        if g:
+            self.clear(); return g
+        if self.markers:
+            st, why = self._valid()
+            if st != 'VALID':
+                self.clear(); return f'{action} refused: overlay {st} ({"; ".join(why)}). Run the extraction again.'
+        return None
+
     def export_raw(self, path=None):
         if self.fs is None:
             return 'No field'
+        g = self._export_guard('Export raw fields')
+        if g:
+            return g
         path = path or pya.QFileDialog.getSaveFileName(self, 'Export raw fields', 'fields_raw.json', 'JSON (*.json)')
         if path:
             self.fs.export_raw(path)
@@ -556,6 +584,9 @@ class FieldPanel(pya.QWidget):
     def export_em(self, path=None):
         if self.fs is None:
             return 'No field'
+        g = self._export_guard('Export EM screening')
+        if g:
+            return g
         path = path or pya.QFileDialog.getSaveFileName(self, 'Export EM screening', 'em_screening.json', 'JSON (*.json)')
         if path:
             from ..resistance.field_analysis import _clean
@@ -572,6 +603,10 @@ class FieldPanel(pya.QWidget):
 
     def export_image(self, path=None, width=1600, height=1000):
         """The layout view with the drawn overlay plus the colour bar and legend text, as one PNG (for reports)."""
+        if self.fs is not None:
+            g = self._export_guard('Export image')
+            if g:
+                return g
         if not self.markers:
             if self.fs is None:
                 return 'No field to export: run Extract first.'

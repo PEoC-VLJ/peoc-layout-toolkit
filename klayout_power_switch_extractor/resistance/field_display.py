@@ -265,8 +265,10 @@ class OverlayState:
     mode: str
     created: float = field(default=0.0)
 
-    def check(self, *, field_id, gds_sha256, inputs_key, layout_dirty=False):
+    def check(self, *, field_id, gds_sha256, inputs_key, layout_dirty=False, geometry_changed=False):
         reasons = []
+        if geometry_changed:
+            reasons.append('layout geometry changed or could not be verified since the extraction')
         if field_id != self.field_id:
             reasons.append('field changed (new solution)')
         if gds_sha256 != self.gds_sha256:
