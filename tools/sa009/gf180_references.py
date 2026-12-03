@@ -49,7 +49,10 @@ def write(name, metals, cuts, a, b):
     for lo, up, rect, cut in cuts:
         top.shapes(ly.layer(*gds_of(cut))).insert(db.DBox(*rect))
     top.shapes(ly.layer(9000, 0)).insert(db.DBox(*a[1])); top.shapes(ly.layer(9001, 0)).insert(db.DBox(*b[1]))
-    p = FIX / f'{name}.gds'; ly.write(str(p)); return p
+    p = FIX / f'{name}.gds'
+    if not p.is_file():                  # SA-009-C1: never rewrite an existing original fixture (GDS headers carry a timestamp)
+        ly.write(str(p))
+    return p
 
 
 def fem(path, a, b, h):

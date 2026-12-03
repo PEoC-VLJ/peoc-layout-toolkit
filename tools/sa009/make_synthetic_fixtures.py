@@ -24,7 +24,10 @@ def write(name, lower, cut, upper):
     for r in CUTS:
         top.shapes(ly.layer(*cut)).insert(db.DBox(*r))
     top.shapes(ly.layer(9000, 0)).insert(db.DBox(*A)); top.shapes(ly.layer(9001, 0)).insert(db.DBox(*B))
-    p = OUT / name; ly.write(str(p)); return p
+    p = OUT / name
+    if not p.is_file():                  # SA-009-C1: never rewrite an existing original fixture
+        ly.write(str(p))
+    return p
 
 
 if __name__ == '__main__':

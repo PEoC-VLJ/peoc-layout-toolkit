@@ -40,7 +40,8 @@ def layout(path, layer, boxes, a, b):
     for bx in boxes:
         top.shapes(L).insert(db.DBox(*bx))
     top.shapes(ly.layer(9000, 0)).insert(db.DBox(*a)); top.shapes(ly.layer(9001, 0)).insert(db.DBox(*b))
-    ly.write(str(path))
+    if not Path(path).is_file():         # SA-009-C1: never rewrite an existing original fixture
+        ly.write(str(path))
     return path
 
 
