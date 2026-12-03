@@ -554,6 +554,13 @@ class FieldPanel(pya.QWidget):
         return 'Via: ' + json.dumps({k: v.get(k) for k in keys}, indent=1, default=str)
 
     # ------------------------------------------------------------------ export / 2.5D
+    def _recheck_after_dialog(self, action, fs_before):
+        """rc6: the modal file dialog runs an event loop (watcher ticks, edits, a finished job, Compare). Check again after it
+        returns: the field must be the same object, and the same guard (Compare scope included) must still pass."""
+        if self.fs is not fs_before:
+            return f'{action} refused: the displayed field changed while the file dialog was open. Nothing was written.'
+        return self._export_guard(action) if self.fs is not None else None
+
     def _export_guard(self, action):
         """SA-009-C1: fresh validity check immediately before an export (independent of the watcher). A field shown by the
         optimiser's Compare is a separate, labelled analysis of files on disk and is not the current extraction."""
@@ -575,7 +582,12 @@ class FieldPanel(pya.QWidget):
         g = self._export_guard('Export raw fields')
         if g:
             return g
-        path = path or pya.QFileDialog.getSaveFileName(self, 'Export raw fields', 'fields_raw.json', 'JSON (*.json)')
+        if not path:
+            fs0 = self.fs
+            path = pya.QFileDialog.getSaveFileName(self, 'Export raw fields', 'fields_raw.json', 'JSON (*.json)')
+            g = self._recheck_after_dialog('Export raw fields', fs0) if path else None
+            if g:
+                return g
         if path:
             self.fs.export_raw(path)
             return f'Raw element fields and vias written to {path}'
@@ -587,7 +599,12 @@ class FieldPanel(pya.QWidget):
         g = self._export_guard('Export EM screening')
         if g:
             return g
-        path = path or pya.QFileDialog.getSaveFileName(self, 'Export EM screening', 'em_screening.json', 'JSON (*.json)')
+        if not path:
+            fs0 = self.fs
+            path = pya.QFileDialog.getSaveFileName(self, 'Export EM screening', 'em_screening.json', 'JSON (*.json)')
+            g = self._recheck_after_dialog('Export EM screening', fs0) if path else None
+            if g:
+                return g
         if path:
             from ..resistance.field_analysis import _clean
             pending = getattr(self.dlg, 'bn_job', None) is not None and self.bottlenecks is None
@@ -612,9 +629,14 @@ class FieldPanel(pya.QWidget):
                 return 'No field to export: run Extract first.'
             if self.draw() is None:
                 return 'Nothing to export: the field could not be drawn (see the legend).'
-        path = path or pya.QFileDialog.getSaveFileName(self, 'Export image with legend', 'field_map.png', 'PNG (*.png)')
         if not path:
-            return None
+            fs0 = self.fs
+            path = pya.QFileDialog.getSaveFileName(self, 'Export image with legend', 'field_map.png', 'PNG (*.png)')
+            if not path:
+                return None
+            g = self._recheck_after_dialog('Export image', fs0) if (fs0 is not None or self.fs is not None) else None
+            if g:
+                return g
         tmp = Path(tempfile.mkdtemp(prefix='peoc_img_')) / 'view.png'
         (getattr(self, '_draw_view', None) or self.dlg.view).save_image(str(tmp), width, height)
         view_img = pya.QImage(str(tmp))

@@ -370,6 +370,7 @@ class ProbeResistanceDialog(pya.QDialog):
     def _config_problems(self, cfg):
         """SA-009-C1: complete structural, range and capability validation BEFORE anything is applied. Returns (problems, plan)."""
         from ..profiles.technology import layer_id, capability_report
+        from . import settings_validation as SV
         P = []
 
         def obj(x, key):
@@ -378,54 +379,29 @@ class ProbeResistanceDialog(pya.QDialog):
                 P.append(f'{key}: must be an object'); return {}
             return v
 
-        def num(x, key, widget, what):
-            v = x.get(key)
-            if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v or v in (float('inf'), float('-inf')):
-                P.append(f'{what}: must be a finite number (got {v!r})'); return None
-            lo, hi = float(widget.minimum), float(widget.maximum)
-            if not lo <= float(v) <= hi:
-                P.append(f'{what}: {v} outside the allowed range {lo:g}..{hi:g} (not clamped)'); return None
-            return float(v)
+        def num(x, key, widget, what):              # rc6: huge JSON integers (10**400) are refused, never OverflowError
+            return SV.check_number(P, x.get(key), widget.minimum, widget.maximum, what)
 
         def idx(x, key, combo, what):
-            v = x.get(key)
-            if isinstance(v, bool) or not isinstance(v, int) or not 0 <= v < combo.count:
-                P.append(f'{what}: must be an index 0..{combo.count - 1} (got {v!r})'); return None
-            return v
+            return SV.check_index(P, x.get(key), combo.count, what)
 
         def flag(x, key, what):
-            v = x.get(key)
-            if not isinstance(v, bool):
-                P.append(f'{what}: must be true or false (got {v!r})'); return None
-            return v
+            return SV.check_flag(P, x.get(key), what)
         if not isinstance(cfg, dict) or cfg.get('schema') != self.CONFIG_SCHEMA:
             return [f'not an analysis-settings file ({self.CONFIG_SCHEMA})'], None
         plan = {}
         pr = obj(cfg, 'profile')
-        spec = None
-        if pr:
-            if not (isinstance(pr.get('digest'), str) and isinstance(pr.get('value_set'), str)):
-                P.append('profile: digest and value_set required')
-            else:
-                spec = next((s for s in self._tech_specs if s['digest'] == pr['digest'] and s['value_set'] == pr['value_set']), None)
-                if spec is None and isinstance(pr.get('path'), str) and Path(pr['path']).is_file():
-                    try:
-                        entry, _ = self.registry.import_file(pr['path'])
-                        if entry['digest'] == pr['digest']:
-                            self._refill_tech()
-                            spec = next((s for s in self._tech_specs if s['digest'] == pr['digest'] and s['value_set'] == pr['value_set']), None)
-                    except Exception:
-                        spec = None
-                if spec is None:
-                    P.append(f"profile {pr.get('profile_id')} ({pr.get('value_set')}, digest {str(pr.get('digest'))[:12]}) is not available "
-                             'with identical content: import that profile file first')
+        spec, staged = None, None
+        if isinstance(cfg.get('profile'), dict):  # rc6: an unregistered profile is STAGED (no registry or selector change)
+            spec, staged, sp = SV.stage_profile(self._tech_specs, pr, self.registry)
+            P.extend(sp)
         stack = None
         if spec is not None:
             try:
                 stack = make_stack(spec)
             except Exception as exc:
                 P.append(f"profile {spec['key']} refused: {'; '.join(getattr(exc, 'errors', [str(exc)]))[:200]}")
-        plan['spec'] = spec; plan['stack'] = stack
+        plan['spec'] = spec; plan['stack'] = stack; plan['staged_entry'] = staged
         mode = cfg.get('mode')
         if mode not in ('passive', 'mosfet'):
             P.append(f'mode: must be "passive" or "mosfet" (got {mode!r})')
@@ -458,18 +434,12 @@ class ProbeResistanceDialog(pya.QDialog):
         plan['mos'] = dict(gate_mode=idx(m, 'gate_mode', self.gate_mode, 'mos.gate_mode'), body_mode=idx(m, 'body_mode', self.body_mode, 'mos.body_mode'),
                            vds=num(m, 'vds', self.vds, 'mos.vds'), vgs=num(m, 'vgs', self.vgs, 'mos.vgs'), vbs=num(m, 'vbs', self.vbs, 'mos.vbs'),
                            temperature_c=num(m, 'temperature_c', self.temp, 'mos.temperature_c'), corner=idx(m, 'corner', self.corner, 'mos.corner'))
-        seg = m.get('segments')
-        if isinstance(seg, bool) or not isinstance(seg, int) or not self.segments.minimum <= seg <= self.segments.maximum:
-            P.append(f'mos.segments: integer {self.segments.minimum}..{self.segments.maximum} required (got {seg!r})')
-        plan['mos']['segments'] = seg
+        plan['mos']['segments'] = SV.check_int_range(P, m.get('segments'), self.segments.minimum, self.segments.maximum, 'mos.segments')
         fc = obj(cfg, 'fields'); f = self.fields
         fp = dict(mode=idx(fc, 'mode', f.mode, 'fields.mode'), auto=flag(fc, 'auto', 'fields.auto'), lock=flag(fc, 'lock', 'fields.lock'),
                   log=flag(fc, 'log', 'fields.log'), arrows=flag(fc, 'arrows', 'fields.arrows'),
                   vmin=num(fc, 'vmin', f.vmin, 'fields.vmin'), vmax=num(fc, 'vmax', f.vmax, 'fields.vmax'))
-        nb = fc.get('nbins')
-        if isinstance(nb, bool) or not isinstance(nb, int) or not f.nbins.minimum <= nb <= f.nbins.maximum:
-            P.append(f'fields.nbins: integer {f.nbins.minimum}..{f.nbins.maximum} required (got {nb!r})')
-        fp['nbins'] = nb
+        fp['nbins'] = SV.check_int_range(P, fc.get('nbins'), f.nbins.minimum, f.nbins.maximum, 'fields.nbins')
         lg = fc.get('layer_gds')
         if lg is not None and not (lg == 'ALL' or (isinstance(lg, str) and layer_id(lg) is not None)):
             P.append(f'fields.layer_gds: must be null, "ALL" or a layer/datatype (got {lg!r})')
@@ -486,8 +456,7 @@ class ProbeResistanceDialog(pya.QDialog):
                 P.append(f'fields.mode volume current: no thickness in profile {stack.profile_id}')
         plan['fields'] = fp
         src = cfg.get('source')
-        if src is not None and not isinstance(src, dict):
-            P.append('source: must be an object or null')
+        P.extend(SV.source_problems(src))          # rc6: nested source types (path, digests, cell, unsaved_edits)
         plan['source'] = src if isinstance(src, dict) else None
         return P, plan
 
@@ -510,7 +479,10 @@ class ProbeResistanceDialog(pya.QDialog):
             self.output.setPlainText('Analysis settings refused (no control was changed):\n' + '\n'.join(f' - {p}' for p in probs))
             return None
         # ---- apply (everything validated) ----
-        self.tech.setCurrentIndex(self._tech_specs.index(plan['spec'])); self._fill_layers()
+        if plan['staged_entry'] is not None:      # rc6: the staged profile is registered only now
+            self.registry.commit(plan['staged_entry'])
+            self._refill_tech(select_key=plan['spec']['key'])
+        self.tech.setCurrentIndex([s['key'] for s in self._tech_specs].index(plan['spec']['key'])); self._fill_layers()
         self.mode.setCurrentIndex(1 if plan['mode'] == 'mosfet' else 0)
         mk = plan['markers']
         self.marker_a.setText(mk['a']); self.marker_b.setText(mk['b']); self.gate_ref.setText(mk['gate']); self.body_ref.setText(mk['body'])
@@ -1520,7 +1492,13 @@ class ProbeResistanceDialog(pya.QDialog):
             self.report(g); return None
         if not path:
             name = 'mos_on_resistance.json' if self._mos() else 'probe_resistance.json'
+            ex0 = self.extraction
             path = pya.QFileDialog.getSaveFileName(self, 'Export result', name, 'JSON (*.json)')
+            if path:                                  # rc6: the modal dialog runs an event loop; check again after it
+                g = None if self.extraction is ex0 and self.extraction else                     'Export JSON refused: the result changed or was cleared while the file dialog was open. Nothing was written.'
+                g = g or self.verify_current('Export JSON')
+                if g:
+                    self.report(g); return None
         if path:
             to_json({k: v for k, v in self.extraction.items() if k not in ('em_screening', 'bottlenecks')}, path)
             if self.fields.fs is not None:

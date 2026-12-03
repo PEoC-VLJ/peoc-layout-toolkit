@@ -57,7 +57,18 @@ class Registry:
         return out
 
     def import_file(self, path):
-        """Validate a user profile file. Returns (entry dict, warnings). Raises ProfileError with every problem."""
+        """Validate a user profile file and register it. Returns (entry dict, warnings). Raises ProfileError with every problem."""
+        entry, warnings = self.stage_file(path)
+        self.commit(entry)
+        return entry, warnings
+
+    def commit(self, entry):
+        """Register an entry returned by stage_file (replaces an entry with the same digest)."""
+        self.user = [u for u in self.user if u['digest'] != entry['digest']] + [entry]
+
+    def stage_file(self, path):
+        """rc6: validate and build-check a user profile file WITHOUT registering it (no side effect). Returns (entry, warnings);
+        raises ProfileError with every problem."""
         raw, data = read_profile(path)                      # one read; the build below uses these exact bytes
         errors, warnings = validate(raw)
         if errors:
@@ -67,7 +78,6 @@ class Registry:
         stack = build_stack(raw, data, str(path), vs[0])     # full build check (raises on any problem)
         entry = dict(family=raw['profile_id'], path=str(Path(path).resolve()), digest=dg, name=raw['name'], value_sets=vs,
                      validation_state=stack.classification)
-        self.user = [u for u in self.user if u['digest'] != dg] + [entry]
         return entry, warnings + stack.provenance.get('warnings', [])
 
 

@@ -1,0 +1,197 @@
+{
+ "schema": "peoc.gui_session/2",
+ "milestone": "rc6-config-hardening",
+ "mouse_driven": false,
+ "steps": [
+  {
+   "n": 1,
+   "title": "Synthetic layout + user profile: baseline extraction and saved settings",
+   "ok": true,
+   "result": {
+    "R": 1.9628631870888495,
+    "profile": "user:0eb64f8f09b9:nominal"
+   },
+   "wall_s": 4.7
+  },
+  {
+   "n": 2,
+   "title": "Huge JSON integers (10**400): refused with a problem list, no OverflowError, controls unchanged",
+   "ok": true,
+   "result": {
+    "mesh_10e400": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_mesh_10e400.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - mesh_um: must be a finite number (got 100000000000000000000000000000000000000000000000000000000000)",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "current_minus_10e400": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_current_minus_10e400.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - current_ma: must be a finite number (got -10000000000000000000000000000000000000000000000000000000000)",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "segments_10e400": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_segments_10e400.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - mos.segments: integer 0..64 required (got 100000000000000000000000000000000000000000000000000000000000)",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "vmax_10e400": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_vmax_10e400.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - fields.vmax: must be a finite number (got 100000000000000000000000000000000000000000000000000000000000)",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "all_refused_cleanly": true
+   },
+   "wall_s": 1.3
+  },
+  {
+   "n": 3,
+   "title": "Malformed nested source metadata: refused before Path(...), controls unchanged",
+   "ok": true,
+   "result": {
+    "source_path_int": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_source_path_int.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - source.path: must be text or null (got int)",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "source_path_list": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_source_path_list.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - source.path: must be text or null (got list)",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "source_sha_bad": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_source_sha_bad.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - source.sha256: must be a 64-character lowercase hex digest",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "source_unsaved_text": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_source_unsaved_text.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - source.unsaved_edits: must be true, false or null",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "all_refused_cleanly": true
+   },
+   "wall_s": 1.3
+  },
+  {
+   "n": 4,
+   "title": "Unregistered profile + another invalid field: refused, registry/selector/controls unchanged; valid file: registered only then",
+   "ok": true,
+   "result": {
+    "variant_digest": "baecd1619d6e",
+    "registered_before": false,
+    "unregistered_plus_invalid_mode": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_staged_plus_bad_mode.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - mode: must be \"passive\" or \"mosfet\" (got 'magic')",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "unregistered_plus_huge_mesh": {
+     "returned": null,
+     "exception": null,
+     "headline": "[!] SETTINGS REFUSED: bad_staged_plus_huge_mesh.json (1 problem(s)); nothing was changed. Details below.",
+     "details": "Analysis settings refused (no control was changed):\n - mesh_um: must be a finite number (got 100000000000000000000000000000000000000000000000000000000000)",
+     "controls_unchanged": true,
+     "registry_unchanged": true,
+     "selector_unchanged": true
+    },
+    "registered_after_refusals": false,
+    "valid_staged": {
+     "returned": "[OK] Settings loaded for this layout and geometry (settings only; press Extract for a result).",
+     "registered": true,
+     "selected": "user:baecd1619d6e:nominal",
+     "expected": "user:baecd1619d6e:nominal"
+    },
+    "R_variant": 2.3851903157547585
+   },
+   "wall_s": 5.6
+  },
+  {
+   "n": 5,
+   "title": "Geometry edited while the modal save dialog is open: every export refused after the dialog, nothing written",
+   "ok": true,
+   "result": {
+    "json": {
+     "R_before": 1.9628631870888495,
+     "returned": null,
+     "written": false,
+     "result_cleared": true,
+     "headline": "[!] Export JSON refused: the layout geometry changed or could not be verified since the extraction. Results and overlays were cleared; press"
+    },
+    "raw": {
+     "R_before": 1.9628631870888495,
+     "returned": "Export raw fields refused: the layout geometry changed or could not be verified since the extraction.",
+     "written": false,
+     "result_cleared": true,
+     "headline": "[!] Export raw fields refused: the layout geometry changed or could not be verified since the extraction. Results and overlays were cleared;"
+    },
+    "em": {
+     "R_before": 1.9628631870888495,
+     "returned": "Export EM screening refused: the layout geometry changed or could not be verified since the extraction.",
+     "written": false,
+     "result_cleared": true,
+     "headline": "[!] Export EM screening refused: the layout geometry changed or could not be verified since the extraction. Results and overlays were cleare"
+    },
+    "image": {
+     "R_before": 1.9628631870888495,
+     "returned": "Export image refused: the layout geometry changed or could not be verified since the extraction.",
+     "written": false,
+     "result_cleared": true,
+     "headline": "[!] Export image refused: the layout geometry changed or could not be verified since the extraction. Results and overlays were cleared; pres"
+    },
+    "all_refused_nothing_written": true
+   },
+   "wall_s": 19.7
+  },
+  {
+   "n": 6,
+   "title": "Control: dialog without an edit: export written",
+   "ok": true,
+   "result": {
+    "R": 1.9628631870888495,
+    "returned": "C:/Users/jduro/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/validation/rc6/session/normal_dialog.json",
+    "written": true,
+    "R_in_file": 1.9628631870888495
+   },
+   "wall_s": 4.4
+  }
+ ],
+ "errors": [],
+ "sources_unchanged": {
+  "layout": true,
+  "profile": true
+ }
+}
