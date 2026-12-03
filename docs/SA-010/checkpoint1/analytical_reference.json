@@ -1,0 +1,142 @@
+{
+ "schema": "peoc.sa010.analytical_reference/1",
+ "continuous_bus": {
+  "R_uniform_ohm": 0.18186666666666665,
+  "R_ideal_taper_ohm": 0.1364,
+  "reduction": 0.25,
+  "P_uniform_w": 0.00016367999999999998,
+  "P_ideal_w": 0.00012276,
+  "ideal_width": "w(x) = 2 A x / L^2 (zero at x = 0: not manufacturable)"
+ },
+ "discrete_stations": [
+  {
+   "stations": 4,
+   "grid": 0.25,
+   "bounds": [
+    1.0,
+    9.0
+   ],
+   "mean_height": 5.0,
+   "optimum": [
+    1.5,
+    3.75,
+    6.25,
+    8.5
+   ],
+   "loss_uniform": 0.06666666666666667,
+   "loss_optimum": 0.05169934640522876,
+   "reduction": 0.2245098039215686,
+   "transfer_search_loss": 0.05169934640522876,
+   "transfer_reaches_optimum": true,
+   "transfer_stats": {
+    "proposals": 89,
+    "rejected_bounds": 28,
+    "duplicates": 9,
+    "accepted": 8,
+    "evaluations": 53
+   }
+  },
+  {
+   "stations": 10,
+   "grid": 0.25,
+   "bounds": [
+    1.0,
+    9.0
+   ],
+   "mean_height": 5.0,
+   "optimum": [
+    1.0,
+    1.5,
+    2.5,
+    3.5,
+    4.5,
+    5.5,
+    6.5,
+    7.5,
+    8.5,
+    9.0
+   ],
+   "loss_uniform": 0.06666666666666667,
+   "loss_optimum": 0.05055047436223906,
+   "reduction": 0.24174288456641402,
+   "transfer_search_loss": 0.05055047436223906,
+   "transfer_reaches_optimum": true,
+   "transfer_stats": {
+    "proposals": 817,
+    "rejected_bounds": 368,
+    "duplicates": 14,
+    "accepted": 14,
+    "evaluations": 436
+   }
+  },
+  {
+   "stations": 20,
+   "grid": 0.25,
+   "bounds": [
+    1.0,
+    9.0
+   ],
+   "mean_height": 5.0,
+   "optimum": [
+    1.0,
+    1.0,
+    1.25,
+    1.75,
+    2.25,
+    2.75,
+    3.25,
+    3.75,
+    4.25,
+    4.75,
+    5.25,
+    5.75,
+    6.25,
+    6.75,
+    7.25,
+    7.75,
+    8.25,
+    8.75,
+    9.0,
+    9.0
+   ],
+   "loss_uniform": 0.06666666666666665,
+   "loss_optimum": 0.05041594002971883,
+   "reduction": 0.24376089955421731,
+   "transfer_search_loss": 0.05041594002971883,
+   "transfer_reaches_optimum": true,
+   "transfer_stats": {
+    "proposals": 10111,
+    "rejected_bounds": 4997,
+    "duplicates": 47,
+    "accepted": 34,
+    "evaluations": 5068
+   }
+  }
+ ],
+ "passive_sensitivity_identities": [
+  {
+   "seed": 0,
+   "R_eff": 0.7562216738921688,
+   "edges": 25,
+   "max_rel_err_dR_dr": 5.735614285732638e-07,
+   "max_abs_err_dR_dg": 8.104452664525752e-10,
+   "euler_check": 2.220446049250313e-16
+  },
+  {
+   "seed": 1,
+   "R_eff": 0.6314958624713622,
+   "edges": 25,
+   "max_rel_err_dR_dr": 4.7789707548182884e-08,
+   "max_abs_err_dR_dg": 2.6100122618721855e-09,
+   "euler_check": -3.3306690738754696e-16
+  },
+  {
+   "seed": 2,
+   "R_eff": 1.8561410899771955,
+   "edges": 25,
+   "max_rel_err_dR_dr": 4.6532223604131285e-08,
+   "max_abs_err_dR_dg": 4.622420890498802e-09,
+   "euler_check": 0.0
+  }
+ ]
+}
