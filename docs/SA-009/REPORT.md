@@ -113,11 +113,20 @@ semiconductor current. FEM meshes h = 0.104 / 0.052 / 0.026 µm. The independent
 - **Targets:**
   - ≤ 0.5 % against refined references: worst 0.032 % on the finest FEM mesh.
   - Conservation ≤ 1e-6: worst 3.4e-10.
-- **Other checks.** Field-integrated power equals I²R to ≤ 3.3e-10. The current direction (mean K_x on the A conductor)
-  is positive in every case. The FVM reproduces the exact strip values to 1e-11, which verifies the reference itself.
-- **Bracketing.** The FEM converges from below and the FVM from above, so the true model value is bracketed; e.g.
-  case 2: 5.17368 ≤ R ≤ 5.17418 Ω. Observed orders are FEM 1.2–1.7 and FVM about 1.35, limited by re-entrant corners
-  and landing-patch edges.
+- **Other checks.** Field-integrated power equals I²R to ≤ 3.3e-10. The current direction is positive in every case.
+  The direction metric is the area integral of K_x over the A conductor (A·µm); the original evidence key
+  `mean_Kx_on_A_layer_a_per_um` holds that integral, not a mean (corrected labels in the SA-009-C1 evidence). The FVM
+  reproduces the exact strip values to 1e-11, which verifies the reference itself.
+- **Observed convergence (corrected in SA-009-C1).**
+  - With refinement, the FEM values increased and the FVM values decreased in every non-trivial case. For example, in
+    case 2 the finest values span the observed interval 5.17368–5.17418 Ω, and both Richardson estimates lie inside it.
+  - Opposite-sided convergence observed on a few levels is **not** a proof of a rigorous enclosure; no guaranteed bound
+    is claimed.
+  - Observed orders are FEM 1.2–1.7 and FVM about 1.35, limited by re-entrant corners and landing-patch edges.
+- **Cut-current units (corrected in SA-009-C1).** The original evidence key `fvm_levels[].cut_currents_a` holds FVM cut
+  currents at the 1 V normalisation, not at 1 mA. Only their split was compared above (equal in the symmetric arrays).
+  The SA-009-C1 evidence normalises them to I_A before comparing them per cut with the FEM currents, and adds an
+  asymmetric three-cut case (section 8).
 - **What this is.** Numerical verification of the model with the published specification values; not silicon
   validation. No DRC deck was run on the fixtures; they are not claimed to be DRC-clean.
 
