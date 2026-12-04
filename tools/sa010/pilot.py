@@ -246,7 +246,8 @@ def phase_search(case, wd, out):
             rr = (e.get('summary') or {}).get('points', [{}])[0].get('R_DS_on_ohm') if e.get('status') == 'OK' else None
             if rr is not None:
                 best = min(best, rr)
-            curve.append(dict(n=e.get('distinct_index'), time_s=e['time_s'], R_ohm=rr, best_so_far_ohm=best, origin=e['origin'], status=e['status']))
+            sw = float((e.get('summary') or {}).get('wall_s') or 0.0)
+            curve.append(dict(n=e.get('distinct_index'), time_s=e['time_s'], solve_wall_s=sw, end_time_s=e['time_s'] + sw, R_ohm=rr, best_so_far_ohm=best, origin=e['origin'], status=e['status']))
         okn = [(c['R_ohm'], c['n']) for c in curve if c['R_ohm'] is not None]
         best_new = min(okn) if okn else None
         bn_entry = next((e for e in new if e.get('distinct_index') == best_new[1]), None) if best_new else None

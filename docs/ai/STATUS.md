@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-03 (SA-009)
+Last updated: 2026-12-04 (SA-010 pilot)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -13,9 +13,16 @@ Last updated: 2026-12-03 (SA-009)
 | SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions (assessor, 2026-11-29) | 4d60c3b, `sa006-implementation` |
 | SA-007 independent validation, positioning, handover | accepted with scientific restrictions (assessor, 2026-11-29): C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
 | SA-008 release consolidation, 0.5.0rc1 | accepted; stable 0.5.0 NOT approved (rc4 approved for user test; review fixes -> rc5) | 38763aa `sa008-implementation`; delivery `v0.5.0rc5` (rc1-rc4 kept) |
-| SA-009 multi-profile passive extraction (GF180 1P6M/TM9K, user profiles) | numerics accepted; C1 corrections done, awaiting review | `sa009-implementation`; fixes on `sa009-corrections` (no tag) |
+| SA-009 multi-profile passive extraction (GF180 1P6M/TM9K, user profiles) | accepted with C1 (assessor, 6959fc6) | `sa009-implementation` + `sa009-corrections` |
+| SA-010 physics-guided / local-ML Metal3 optimisation | checkpoint 1 approved; one-seed pilot done, awaiting review | branch `sa010-physics-ml-optimisation` (no tag) |
 
 Last full acceptance run: 631 passed + 8 subtests, 0 failed, 0 skipped (SA-009-C1, 8b683ee, PSP AVAILABLE, 24 min).
+## SA-010 pilot (docs/SA-010/pilot/PILOT_REPORT.md, review ZIP docs/SA-010/SA-010_pilot_review.zip)
+- Common family 20 stations + 3 groups; A pattern search, B separable reallocation, C B + scikit-learn GP (validation/sa010/gp_env, pinned).
+- Fine h 0.075 vs common start: C -4.48 mOhm NG50 (-0.14 %), -6.30 mOhm NG200 (-0.57 %); B -1.96 / -4.13; A worse. 120/120 calls, 0 failures.
+- Metal3 is 8 % (NG50) / 28 % (NG200) of R_ON; devices 83 % / 63 %. Design space, not algorithm, now limits. Headroom experiment proposed, NOT run.
+- Work dirs outside OneDrive (PEOC_SA010_WORK=C:/Users/jduro/peoc_work/sa010): OneDrive sync slowed solves 6.5x. Disk C: nearly full.
+- rc6 config hardening is separate: branch rc6-config-hardening (5752b26), not merged.
 ## SA-009 outcome (docs/SA-009/REPORT.md; user addendum USER_GUIDE_ADDENDUM.md)
 - Schema peoc.technology/2 (profiles/technology.py), registry (SG13G2 v1 unchanged + GF180 + imports), capability gates.
 - GF180 values byte-verified (third_party/gf180mcu_docs_excerpt, pdk de3240d); test C <= 0.032 % vs exact/independent FVM.
@@ -30,7 +37,7 @@ Last full acceptance run: 631 passed + 8 subtests, 0 failed, 0 skipped (SA-009-C
 - rc5 (s.7, assessor review): A10/A11, wording, overlay after undo, stale view after reopen; EM worker==in-process (5 cases).
 ## Next
 - rc5 user acceptance test docs/SA-008/ACCEPTANCE_TEST.md and assessor approval of 0.5.0 (on main line, not SA-009). No push.
-- SA-009-C1: assessor review of docs/SA-009/corrections_c1/ (CORRECTIONS_C1.md + ZIP); hands-on GUI pass; no RC/SA-010 yet.
+- SA-010: assessor review of the pilot; no 12-seed campaign, no headroom experiment without approval. rc6: user acceptance on copies.
 - Publication prep done (LICENSE/NOTICE/CITATION, THIRD_PARTY_NOTICES); open: 1.gds/inverter.gds provenance; backups peoc_backup/.
 ## Open items
 - PSP reference plane (RSW1 vs contact/diffusion) unresolved; needs Kelvin structures (SA-007 REPORT s.4).

@@ -1,0 +1,859 @@
+{
+ "schema": "peoc.sa010.pilot_summary/1",
+ "cases": {
+  "PS_NG50": {
+   "start": {
+    "name": "analytic_taper_projected",
+    "R_ohm": 3.2751024945563447,
+    "vec": [
+     8.8,
+     8.4,
+     8.0,
+     7.6,
+     7.2,
+     6.8,
+     6.4,
+     6.0,
+     5.6,
+     5.2,
+     4.8,
+     4.4,
+     4.0,
+     3.6,
+     3.2,
+     2.8,
+     2.4,
+     2.0,
+     1.6,
+     1.2,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parameterisation_effect": {
+    "best_4station_representable_seed": {
+     "name": "SA006_Elow2",
+     "R_ohm": 3.2786120323312744
+    },
+    "best_common_seed": {
+     "name": "analytic_taper_projected",
+     "R_ohm": 3.2751024945563447
+    },
+    "dR_ohm": -0.003509537774929683,
+    "definition": "gain from the expanded design space without any search: best common seed minus best seed representable in the SA-006 4-station family (both solved now, h 0.15, I_ref)"
+   },
+   "drift": {
+    "tolerance": 1e-05,
+    "metric": "|R_new - R_archive| / R_archive per operating point, same geometry hash, same settings (h 0.15)",
+    "n": 10,
+    "max_rel": 1.4190639475294927e-06,
+    "within": true
+   },
+   "capacity_proof": {
+    "same_maximal_union": true,
+    "same_status": true,
+    "status": {
+     "30mA": "INFEASIBLE_PROVEN",
+     "3.75mA": "NOT_DECIDED_BY_BOUND"
+    }
+   },
+   "init_cost": {
+    "wall_s_this_run": 87.41598320007324,
+    "solver_calls": 5,
+    "wall_s_of_solves": 436.0209743976593,
+    "note": "one solve per distinct geometry (aliases share it); the init phase was restarted once after the Eref2 loading fix, already solved seeds were cache hits of the first run (first-run log validation/sa010/pilot/PS_NG50_run1_eref2_failure.log; NG200 had no restart unless stated)",
+    "storage_bytes": 295052794
+   },
+   "seeds": {
+    "uniform": [
+     3.3414753371714734,
+     3.125522305409559
+    ],
+    "manual_SA005": [
+     3.277013061828614,
+     3.064871248366113
+    ],
+    "analytic_taper_projected": [
+     3.2751024945563447,
+     3.063073285094476
+    ],
+    "SA006_R1": [
+     3.2786120323312744,
+     3.0663765101991682
+    ],
+    "SA006_R2": [
+     3.2786120323312744,
+     3.0663765101991682
+    ],
+    "SA006_Elow2": [
+     3.2786120323312744,
+     3.0663765101991682
+    ],
+    "Eref2_external": [
+     3.291485557278743,
+     3.0784930109309294
+    ]
+   },
+   "methods": {
+    "A": {
+     "termination": "BUDGET_EXHAUSTED",
+     "accounting": {
+      "budget": 20,
+      "proposals": 44,
+      "solver_calls": 20,
+      "failed_calls": 0,
+      "cache_hits": 1,
+      "duplicate_geometry": 0,
+      "rejected_geometry": 23,
+      "unique_geometries": 21,
+      "equivalent_uncached_wall_s": 1894.944899559021,
+      "cache_hit_saved_wall_s": 88.89449262619019
+     },
+     "wall_s": 1806.8413560390472,
+     "best_new_R_ohm": 3.278116323599195,
+     "best_new_dR_vs_start_mohm": 3.0138290428500802,
+     "best_new_at_solve": 3,
+     "best_new_origin": "poll:h1-h5",
+     "best_new_four_station_representable": false,
+     "best_verified_R_ohm": 3.2751024945563447,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.9201091115603797,
+       "max_violation": 0.9201091115603797,
+       "by_layer": {
+        "Metal3": 1.592254616557235,
+        "Metal1": 1.9201091115603797,
+        "Metal2": 1.4781057910698148,
+        "Via1": 0.6204740570809661,
+        "Via2": 0.7785525256519882
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      },
+      {
+       "status": "EM_PASS_IN_DECLARED_SCOPE",
+       "max_utilisation": 0.239639757646137,
+       "max_violation": 0.0,
+       "by_layer": {
+        "Metal3": 0.19895713924547698,
+        "Metal1": 0.239639757646137,
+        "Metal2": 0.18455532441994157,
+        "Via1": 0.07744995178467814,
+        "Via2": 0.09735792962475205
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "fine": {
+      "R_fine_ohm": 3.280264339522922,
+      "paired": {
+       "dR_fine_ohm": 0.0030324861041646223,
+       "dR_coarse_ohm": 0.0030138290428500802,
+       "paired_mesh_uncertainty_ohm": 1.8657061314542034e-05,
+       "verdict": "WORSE"
+      }
+     },
+     "peak_rss_mb": 232.091648,
+     "storage_mb": 1177.242615
+    },
+    "B": {
+     "termination": "BUDGET_EXHAUSTED",
+     "accounting": {
+      "budget": 20,
+      "proposals": 21,
+      "solver_calls": 20,
+      "failed_calls": 0,
+      "cache_hits": 1,
+      "duplicate_geometry": 0,
+      "rejected_geometry": 0,
+      "unique_geometries": 21,
+      "equivalent_uncached_wall_s": 1799.9516072273254,
+      "cache_hit_saved_wall_s": 88.89449262619019
+     },
+     "wall_s": 1711.892904996872,
+     "best_new_R_ohm": 3.273143828544644,
+     "best_new_dR_vs_start_mohm": -1.9586660117005827,
+     "best_new_at_solve": 2,
+     "best_new_origin": "B:realloc a=0.5",
+     "best_new_four_station_representable": false,
+     "best_verified_R_ohm": 3.273143828544644,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.9196706434779387,
+       "max_violation": 0.9196706434779387,
+       "by_layer": {
+        "Metal3": 1.579470778511357,
+        "Metal1": 1.9196706434779387,
+        "Metal2": 1.479232123452336,
+        "Via1": 0.620332544470937,
+        "Via2": 0.772230811126279
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      },
+      {
+       "status": "EM_PASS_IN_DECLARED_SCOPE",
+       "max_utilisation": 0.23957300227283324,
+       "max_violation": 0.0,
+       "by_layer": {
+        "Metal3": 0.1973576462175049,
+        "Metal1": 0.23957300227283324,
+        "Metal2": 0.18469577245066712,
+        "Via1": 0.07742839087194124,
+        "Via2": 0.09656786217085704
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "fine": {
+      "R_fine_ohm": 3.275274328420475,
+      "paired": {
+       "dR_fine_ohm": -0.0019575249982826115,
+       "dR_coarse_ohm": -0.0019586660117005827,
+       "paired_mesh_uncertainty_ohm": 1.1410134179712372e-06,
+       "verdict": "IMPROVED"
+      }
+     },
+     "peak_rss_mb": 324.99712,
+     "storage_mb": 1177.183494
+    },
+    "C": {
+     "termination": "BUDGET_EXHAUSTED",
+     "accounting": {
+      "budget": 20,
+      "proposals": 21,
+      "solver_calls": 20,
+      "failed_calls": 0,
+      "cache_hits": 1,
+      "duplicate_geometry": 0,
+      "rejected_geometry": 0,
+      "unique_geometries": 21,
+      "equivalent_uncached_wall_s": 1495.4835877418518,
+      "cache_hit_saved_wall_s": 88.89449262619019
+     },
+     "wall_s": 1458.439414024353,
+     "best_new_R_ohm": 3.270622066512735,
+     "best_new_dR_vs_start_mohm": -4.48042804360993,
+     "best_new_at_solve": 17,
+     "best_new_origin": "C:EI h7+h11 L1",
+     "best_new_four_station_representable": false,
+     "best_verified_R_ohm": 3.270622066512735,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.919443352160197,
+       "max_violation": 0.919443352160197,
+       "by_layer": {
+        "Metal3": 1.571169467787101,
+        "Metal1": 1.919443352160197,
+        "Metal2": 1.4669531704283314,
+        "Via1": 0.6202591471773469,
+        "Via2": 0.7681196543439053
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      },
+      {
+       "status": "EM_PASS_IN_DECLARED_SCOPE",
+       "max_utilisation": 0.23954364245654766,
+       "max_violation": 0.0,
+       "by_layer": {
+        "Metal3": 0.19631986749705788,
+        "Metal1": 0.23954364245654766,
+        "Metal2": 0.18316354944787389,
+        "Via1": 0.07741890512318937,
+        "Via2": 0.09605378228251149
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "fine": {
+      "R_fine_ohm": 3.2727543685174574,
+      "paired": {
+       "dR_fine_ohm": -0.004477484901300066,
+       "dR_coarse_ohm": -0.00448042804360993,
+       "paired_mesh_uncertainty_ohm": 2.943142309863589e-06,
+       "verdict": "IMPROVED"
+      }
+     },
+     "peak_rss_mb": 334.454784,
+     "storage_mb": 1177.234377
+    }
+   },
+   "fine": [
+    {
+     "names": [
+      "start:analytic_taper_projected"
+     ],
+     "R_coarse_ohm": 3.2751024945563447,
+     "R_fine_ohm": 3.2772318534187574,
+     "paired": null,
+     "wall_s": 84.1617259979248
+    },
+    {
+     "names": [
+      "best_new_A"
+     ],
+     "R_coarse_ohm": 3.278116323599195,
+     "R_fine_ohm": 3.280264339522922,
+     "paired": {
+      "dR_fine_ohm": 0.0030324861041646223,
+      "dR_coarse_ohm": 0.0030138290428500802,
+      "paired_mesh_uncertainty_ohm": 1.8657061314542034e-05,
+      "verdict": "WORSE"
+     },
+     "wall_s": 83.50918483734131
+    },
+    {
+     "names": [
+      "best_new_B"
+     ],
+     "R_coarse_ohm": 3.273143828544644,
+     "R_fine_ohm": 3.275274328420475,
+     "paired": {
+      "dR_fine_ohm": -0.0019575249982826115,
+      "dR_coarse_ohm": -0.0019586660117005827,
+      "paired_mesh_uncertainty_ohm": 1.1410134179712372e-06,
+      "verdict": "IMPROVED"
+     },
+     "wall_s": 83.48448967933655
+    },
+    {
+     "names": [
+      "best_new_C"
+     ],
+     "R_coarse_ohm": 3.270622066512735,
+     "R_fine_ohm": 3.2727543685174574,
+     "paired": {
+      "dR_fine_ohm": -0.004477484901300066,
+      "dR_coarse_ohm": -0.00448042804360993,
+      "paired_mesh_uncertainty_ohm": 2.943142309863589e-06,
+      "verdict": "IMPROVED"
+     },
+     "wall_s": 84.0991895198822
+    },
+    {
+     "names": [
+      "manual_SA005"
+     ],
+     "R_coarse_ohm": 3.277013061828614,
+     "R_fine_ohm": 3.279136038329241,
+     "paired": {
+      "dR_fine_ohm": 0.0019041849104834974,
+      "dR_coarse_ohm": 0.0019105672722692368,
+      "paired_mesh_uncertainty_ohm": 6.3823617857394765e-06,
+      "verdict": "WORSE"
+     },
+     "wall_s": 83.44023275375366
+    },
+    {
+     "names": [
+      "Eref2_external"
+     ],
+     "R_coarse_ohm": 3.291485557278743,
+     "R_fine_ohm": 3.2939084293614562,
+     "paired": {
+      "dR_fine_ohm": 0.01667657594269878,
+      "dR_coarse_ohm": 0.0163830627223982,
+      "paired_mesh_uncertainty_ohm": 0.0002935132203005786,
+      "verdict": "WORSE"
+     },
+     "wall_s": 90.44295120239258
+    }
+   ],
+   "source_unchanged": true,
+   "phase_wall_s": {
+    "init": 87.883141040802,
+    "search": 4982.43175983429,
+    "fine": 509.3369839191437
+   }
+  },
+  "PS_NG200": {
+   "start": {
+    "name": "SA006_Elow2",
+    "R_ohm": 1.1032390920631503,
+    "vec": [
+     8.66,
+     8.66,
+     8.66,
+     8.66,
+     8.66,
+     6.27,
+     6.27,
+     6.27,
+     6.27,
+     6.27,
+     2.38,
+     2.38,
+     2.38,
+     2.38,
+     2.38,
+     1.015,
+     1.015,
+     1.015,
+     1.015,
+     1.015,
+     0.8,
+     0.4,
+     0.0
+    ]
+   },
+   "parameterisation_effect": {
+    "best_4station_representable_seed": {
+     "name": "SA006_Elow2",
+     "R_ohm": 1.1032390920631503
+    },
+    "best_common_seed": {
+     "name": "SA006_Elow2",
+     "R_ohm": 1.1032390920631503
+    },
+    "dR_ohm": 0.0,
+    "definition": "gain from the expanded design space without any search: best common seed minus best seed representable in the SA-006 4-station family (both solved now, h 0.15, I_ref)"
+   },
+   "drift": {
+    "tolerance": 1e-05,
+    "metric": "|R_new - R_archive| / R_archive per operating point, same geometry hash, same settings (h 0.15)",
+    "n": 10,
+    "max_rel": 2.1206150283933206e-06,
+    "within": true
+   },
+   "capacity_proof": {
+    "same_maximal_union": true,
+    "same_status": true,
+    "status": {
+     "120mA": "INFEASIBLE_PROVEN",
+     "15mA": "NOT_DECIDED_BY_BOUND"
+    }
+   },
+   "init_cost": {
+    "wall_s_this_run": 744.2289805412292,
+    "solver_calls": 7,
+    "wall_s_of_solves": 1607.226257801056,
+    "note": "one solve per distinct geometry (aliases share it); the init phase was restarted once after the Eref2 loading fix, already solved seeds were cache hits of the first run (first-run log validation/sa010/pilot/PS_NG50_run1_eref2_failure.log; NG200 had no restart unless stated)",
+    "storage_bytes": 4277118
+   },
+   "seeds": {
+    "uniform": [
+     1.1655313925290713,
+     1.090956565388833
+    ],
+    "manual_SA005": [
+     1.1084208812146252,
+     1.03754813865083
+    ],
+    "analytic_taper_projected": [
+     1.10698730041045,
+     1.0362068149603965
+    ],
+    "SA006_R1": [
+     1.1061247565336314,
+     1.0353975239731528
+    ],
+    "SA006_R2": [
+     1.1038839798608864,
+     1.0332999521468131
+    ],
+    "SA006_Elow2": [
+     1.1032390920631503,
+     1.0326955932564512
+    ],
+    "Eref2_external": [
+     1.1084911270891393,
+     1.037610543518555
+    ]
+   },
+   "methods": {
+    "A": {
+     "termination": "BUDGET_EXHAUSTED",
+     "accounting": {
+      "budget": 20,
+      "proposals": 56,
+      "solver_calls": 20,
+      "failed_calls": 0,
+      "cache_hits": 1,
+      "duplicate_geometry": 0,
+      "rejected_geometry": 35,
+      "unique_geometries": 21,
+      "equivalent_uncached_wall_s": 2301.5309779644012,
+      "cache_hit_saved_wall_s": 114.93053698539734
+     },
+     "wall_s": 2192.9994320869446,
+     "best_new_R_ohm": 1.1050117684705099,
+     "best_new_dR_vs_start_mohm": 1.7726764073595636,
+     "best_new_at_solve": 16,
+     "best_new_origin": "poll:h2-h6",
+     "best_new_four_station_representable": false,
+     "best_verified_R_ohm": 1.1032390920631503,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error": {
+      "D": 0.0027500000001055014,
+      "S": 0.0027500000001055014
+     },
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 6.178533509802026,
+       "max_violation": 5.178533509802026,
+       "by_layer": {
+        "Metal3": 6.178533509802026,
+        "Metal1": 2.0115586639944056,
+        "Metal2": 3.2310597665601732,
+        "Via1": 0.6500139953433356,
+        "Via2": 1.4990773578560013
+       },
+       "coverage": {
+        "metal3_required": 90,
+        "metal3_evaluable": 90,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 6456,
+        "junction_regions": 12
+       }
+      },
+      {
+       "status": "EM_PASS_IN_DECLARED_SCOPE",
+       "max_utilisation": 0.7722287622595724,
+       "max_violation": 0.0,
+       "by_layer": {
+        "Metal3": 0.7722287622595724,
+        "Metal1": 0.2507205000587945,
+        "Metal2": 0.4035914227313873,
+        "Via1": 0.08103106462056132,
+        "Via2": 0.18722767803272694
+       },
+       "coverage": {
+        "metal3_required": 90,
+        "metal3_evaluable": 90,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 6456,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "fine": {
+      "R_fine_ohm": 1.1073034678316904,
+      "paired": {
+       "dR_fine_ohm": 0.001810978434765742,
+       "dR_coarse_ohm": 0.0017726764073595636,
+       "paired_mesh_uncertainty_ohm": 3.8302027406178496e-05,
+       "verdict": "WORSE"
+      }
+     },
+     "peak_rss_mb": 402.378752,
+     "storage_mb": 11.867916
+    },
+    "B": {
+     "termination": "BUDGET_EXHAUSTED",
+     "accounting": {
+      "budget": 20,
+      "proposals": 26,
+      "solver_calls": 20,
+      "failed_calls": 0,
+      "cache_hits": 1,
+      "duplicate_geometry": 0,
+      "rejected_geometry": 5,
+      "unique_geometries": 21,
+      "equivalent_uncached_wall_s": 3292.186274290085,
+      "cache_hit_saved_wall_s": 114.93053698539734
+     },
+     "wall_s": 3187.112103700638,
+     "best_new_R_ohm": 1.099107798893394,
+     "best_new_dR_vs_start_mohm": -4.131293169756356,
+     "best_new_at_solve": 18,
+     "best_new_origin": "B:transfer h8+h9 L0",
+     "best_new_four_station_representable": false,
+     "best_verified_R_ohm": 1.099107798893394,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error": {
+      "D": 0.0027500000001055014,
+      "S": 0.0027500000001055014
+     },
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 6.1216386238434986,
+       "max_violation": 5.1216386238434986,
+       "by_layer": {
+        "Metal3": 6.1216386238434986,
+        "Metal1": 2.0109376342430103,
+        "Metal2": 3.2271444501143964,
+        "Via1": 0.6498135674025984,
+        "Via2": 1.4795678271291575
+       },
+       "coverage": {
+        "metal3_required": 90,
+        "metal3_evaluable": 90,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 6456,
+        "junction_regions": 12
+       }
+      },
+      {
+       "status": "EM_PASS_IN_DECLARED_SCOPE",
+       "max_utilisation": 0.7651163813063963,
+       "max_violation": 0.0,
+       "by_layer": {
+        "Metal3": 0.7651163813063963,
+        "Metal1": 0.2506335666926534,
+        "Metal2": 0.40310754528673926,
+        "Via1": 0.08100297334241897,
+        "Via2": 0.1847884468025792
+       },
+       "coverage": {
+        "metal3_required": 90,
+        "metal3_evaluable": 90,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 6456,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "fine": {
+      "R_fine_ohm": 1.1013662074363761,
+      "paired": {
+       "dR_fine_ohm": -0.004126281960548539,
+       "dR_coarse_ohm": -0.004131293169756356,
+       "paired_mesh_uncertainty_ohm": 5.011209207816947e-06,
+       "verdict": "IMPROVED"
+      }
+     },
+     "peak_rss_mb": 406.458368,
+     "storage_mb": 11.850048
+    },
+    "C": {
+     "termination": "BUDGET_EXHAUSTED",
+     "accounting": {
+      "budget": 20,
+      "proposals": 23,
+      "solver_calls": 20,
+      "failed_calls": 0,
+      "cache_hits": 1,
+      "duplicate_geometry": 0,
+      "rejected_geometry": 2,
+      "unique_geometries": 21,
+      "equivalent_uncached_wall_s": 2904.565409898758,
+      "cache_hit_saved_wall_s": 114.93053698539734
+     },
+     "wall_s": 2843.4223811626434,
+     "best_new_R_ohm": 1.0969465277763788,
+     "best_new_dR_vs_start_mohm": -6.292564286771496,
+     "best_new_at_solve": 20,
+     "best_new_origin": "C:EI h8-h11 L1",
+     "best_new_four_station_representable": false,
+     "best_verified_R_ohm": 1.0969465277763788,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error": {
+      "D": 0.0027500000001055014,
+      "S": 0.0027500000001055014
+     },
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 6.087389573897389,
+       "max_violation": 5.087389573897389,
+       "by_layer": {
+        "Metal3": 6.087389573897389,
+        "Metal1": 2.0099344099796257,
+        "Metal2": 3.1739243832808866,
+        "Via1": 0.6494894752638205,
+        "Via2": 1.4696629406251671
+       },
+       "coverage": {
+        "metal3_required": 90,
+        "metal3_evaluable": 90,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 6456,
+        "junction_regions": 12
+       }
+      },
+      {
+       "status": "EM_PASS_IN_DECLARED_SCOPE",
+       "max_utilisation": 0.7608353791995098,
+       "max_violation": 0.0,
+       "by_layer": {
+        "Metal3": 0.7608353791995098,
+        "Metal1": 0.2505032072343179,
+        "Metal2": 0.3964727470607037,
+        "Via1": 0.08096084069065675,
+        "Via2": 0.18354918746204113
+       },
+       "coverage": {
+        "metal3_required": 90,
+        "metal3_evaluable": 90,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 6456,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "fine": {
+      "R_fine_ohm": 1.0991889750299941,
+      "paired": {
+       "dR_fine_ohm": -0.0063035143669305516,
+       "dR_coarse_ohm": -0.006292564286771496,
+       "paired_mesh_uncertainty_ohm": 1.095008015905563e-05,
+       "verdict": "IMPROVED"
+      }
+     },
+     "peak_rss_mb": 439.21408,
+     "storage_mb": 11.858195
+    }
+   },
+   "fine": [
+    {
+     "names": [
+      "start:SA006_Elow2"
+     ],
+     "R_coarse_ohm": 1.1032390920631503,
+     "R_fine_ohm": 1.1054924893969247,
+     "paired": null,
+     "wall_s": 572.2991952896118
+    },
+    {
+     "names": [
+      "best_new_A"
+     ],
+     "R_coarse_ohm": 1.1050117684705099,
+     "R_fine_ohm": 1.1073034678316904,
+     "paired": {
+      "dR_fine_ohm": 0.001810978434765742,
+      "dR_coarse_ohm": 0.0017726764073595636,
+      "paired_mesh_uncertainty_ohm": 3.8302027406178496e-05,
+      "verdict": "WORSE"
+     },
+     "wall_s": 8812.836227416992
+    },
+    {
+     "names": [
+      "best_new_B"
+     ],
+     "R_coarse_ohm": 1.099107798893394,
+     "R_fine_ohm": 1.1013662074363761,
+     "paired": {
+      "dR_fine_ohm": -0.004126281960548539,
+      "dR_coarse_ohm": -0.004131293169756356,
+      "paired_mesh_uncertainty_ohm": 5.011209207816947e-06,
+      "verdict": "IMPROVED"
+     },
+     "wall_s": 232.51242518424988
+    },
+    {
+     "names": [
+      "best_new_C"
+     ],
+     "R_coarse_ohm": 1.0969465277763788,
+     "R_fine_ohm": 1.0991889750299941,
+     "paired": {
+      "dR_fine_ohm": -0.0063035143669305516,
+      "dR_coarse_ohm": -0.006292564286771496,
+      "paired_mesh_uncertainty_ohm": 1.095008015905563e-05,
+      "verdict": "IMPROVED"
+     },
+     "wall_s": 214.60450100898743
+    },
+    {
+     "names": [
+      "manual_SA005"
+     ],
+     "R_coarse_ohm": 1.1084208812146252,
+     "R_fine_ohm": 1.1106428368594121,
+     "paired": {
+      "dR_fine_ohm": 0.005150347462487437,
+      "dR_coarse_ohm": 0.005181789151474936,
+      "paired_mesh_uncertainty_ohm": 3.1441688987499106e-05,
+      "verdict": "WORSE"
+     },
+     "wall_s": 238.62444496154785
+    },
+    {
+     "names": [
+      "Eref2_external"
+     ],
+     "R_coarse_ohm": 1.1084911270891393,
+     "R_fine_ohm": 1.1107196983049088,
+     "paired": {
+      "dR_fine_ohm": 0.0052272089079841155,
+      "dR_coarse_ohm": 0.0052520350259890325,
+      "paired_mesh_uncertainty_ohm": 2.4826118004916964e-05,
+      "verdict": "WORSE"
+     },
+     "wall_s": 229.19633269309998
+    }
+   ],
+   "source_unchanged": true,
+   "phase_wall_s": {
+    "init": 744.7451651096344,
+    "search": 8227.251388788223,
+    "fine": 10302.826408863068
+   }
+  }
+ }
+}
