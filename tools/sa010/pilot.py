@@ -65,6 +65,22 @@ def brief(rec):
                 em=[em_of(rec, k) for k in range(len(rec.get('points') or []))], diagnostics=rec.get('diagnostics'))
 
 
+SCRATCH = dict(deleted_bytes=0, runs=0)
+MIN_FREE_BYTES = 10e9                       # SA-006 policy (docs/ai/PITFALLS.md): refuse below 10 GB free
+
+
+def evaluate_clean(ev, cand, **kw):
+    """Evaluator.evaluate, then delete this candidate's solver scratch (runs/<hash16>) after a solve; the cache record,
+    candidate GDS and archive are kept (SA-006 scratch policy). Deleted bytes are counted."""
+    rec = ev.evaluate(cand, **kw)
+    if rec.get('cache') == 'MISS':
+        d = ev.workdir / 'runs' / cand.geometry_hash[:16]
+        if d.is_dir():
+            SCRATCH['deleted_bytes'] += dir_bytes(d); SCRATCH['runs'] += 1
+            shutil.rmtree(d, ignore_errors=True)
+    return rec
+
+
 def dir_bytes(p):
     return sum(f.stat().st_size for f in Path(p).rglob('*') if f.is_file()) if Path(p).exists() else 0
 
@@ -142,7 +158,7 @@ def phase_init(case, wd, out):
     t0 = time.time()
     for name, vec, note in seeds(case, struct):
         cand = sp.materialise(vec, label=name)
-        rec = ev.evaluate(cand, family=M.FAMILY20, label=f'init:{name}')
+        rec = evaluate_clean(ev, cand, family=M.FAMILY20, label=f'init:{name}')
         a = arch.get(cand.geometry_hash)
         drift = None
         if a is not None and rec.get('status') == 'OK':
@@ -154,7 +170,7 @@ def phase_init(case, wd, out):
     eref = ROOT / f'Examples/sa006_results/{case}_Eref2.gds'
     sha0 = G.sha256(eref)
     cand, side = eref2_candidate(case, struct)
-    rec = ev.evaluate(cand, family=FAMILY4, label='init:Eref2_external')
+    rec = evaluate_clean(ev, cand, family=FAMILY4, label='init:Eref2_external')
     a = arch.get(side['geometry_hash'])
     init['Eref2_external'] = dict(note='exact original SA-006 geometry (regenerated in its own 4-station stage-2 family, geometry hash equal to the '
                                        'archived one), identical settings; NOT representable in the common family (0.0155 um^2 Metal3 XOR: SA-006 '
@@ -198,7 +214,7 @@ def phase_search(case, wd, out):
         for f in (wd / 'cache_init').glob('*.json'):
             shutil.copyfile(f, cdir / f.name)
         ev = Evaluator(struct, settings, md, cache=Cache(cdir))
-        evaluate = lambda cand, origin, ev=ev: ev.evaluate(cand, family=M.FAMILY20, label=origin)
+        evaluate = lambda cand, origin, ev=ev: evaluate_clean(ev, cand, family=M.FAMILY20, label=origin)
         led = PatternSearch(sp, evaluate, Problem('R'), budget=BUDGET, archive_path=md / 'archive.json', name=m, max_proposals=600)
         t = time.time()
         diag = None
@@ -275,11 +291,11 @@ def phase_fine(case, wd, out):
             break
         coarse = next((m_['best_new']['record'] for m_ in out.get('search', {}).values() if m_.get('best_new') and m_['best_new']['geometry_hash'] == cand.geometry_hash
                        and m_['best_new'].get('record')), None)
-        rec = ev.evaluate(cand, family=M.FAMILY20, label=f'fine:{name}')
+        rec = evaluate_clean(ev, cand, family=M.FAMILY20, label=f'fine:{name}')
         rows.append(dict(names=seen[cand.geometry_hash], geometry_hash=cand.geometry_hash, record=brief(rec), R_fine_ohm=r_of(rec)))
         print(case, 'fine', name, rec.get('status'), r_of(rec), round(rec.get('wall_s') or 0, 1), flush=True)
     cand, side = eref2_candidate(case, struct)
-    rec = ev.evaluate(cand, family=FAMILY4, label='fine:Eref2_external')
+    rec = evaluate_clean(ev, cand, family=FAMILY4, label='fine:Eref2_external')
     rows.append(dict(names=['Eref2_external'], geometry_hash=cand.geometry_hash, record=brief(rec), R_fine_ohm=r_of(rec)))
     coarse = {}
     for k, v in out['init'].items():
@@ -310,10 +326,14 @@ def main():
                                                                                          budget_per_method=BUDGET, gp_mode=GP_MODE[case])
     src = ROOT / f'Examples/sa005_benchmarks/{case}.gds'
     sha0 = G.sha256(src)
+    free = shutil.disk_usage(ROOT).free
+    if free < MIN_FREE_BYTES:
+        raise SystemExit(f'only {free / 1e9:.1f} GB free on the work disk: refused (needs {MIN_FREE_BYTES / 1e9:.0f} GB)')
     for ph in phases:
         t = time.time()
         {'init': phase_init, 'search': phase_search, 'fine': phase_fine}[ph](case, wd, out)
         out.setdefault('phase_wall_s', {})[ph] = time.time() - t
+        out.setdefault('scratch_deleted', {})[ph] = dict(SCRATCH); SCRATCH.update(deleted_bytes=0, runs=0)
         out['source_unchanged'] = G.sha256(src) == sha0
         dump(ev_path, out)
         print(case, 'phase', ph, 'done', round(time.time() - t), 's', flush=True)

@@ -1,0 +1,3606 @@
+{
+ "schema": "peoc.sa010.pilot/1",
+ "case": "PS_NG50",
+ "seed": 20261203,
+ "budget_per_method": 20,
+ "gp_mode": "residual",
+ "capacity_proof_revalidation": {
+  "sa006_4station_stage2": {
+   "maximal_union_hash": "7e196c43c7e3b5596a8afd08143bc8eb02287fc9eb34c0ee39a4499685597ed0",
+   "proofs": {
+    "30mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": true,
+       "via2_cuts": 300,
+       "outside_stripes": 0,
+       "under_pads": 0,
+       "in_header_bands": 0,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 4.88,
+       "y_c1_um": 5.325
+      },
+      "T4_topology": {
+       "ok": true,
+       "layouts": [
+        {
+         "layout": "source",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 2.74,
+         "c2_width_um": 5.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 129.87176
+        },
+        {
+         "layout": "maximal admissible union (stage 2)",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 4.39,
+         "c2_width_um": 9.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 152.31986
+        }
+       ]
+      },
+      "T5_widths_and_rule": {
+       "ok": true,
+       "w_C1_max_um": 4.389999999999999,
+       "w_C2_max_um": 9.0,
+       "w_last_drain_stripe_um": 2.7399999999999984,
+       "e_max_um": 1.6500000000000001,
+       "rule": "JMAXM3",
+       "rule_value_mA_per_um": 2.0,
+       "applies_when": "drawn width > 0.3 um",
+       "same_rule_at_min_and_max": true
+      }
+     },
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 1.1202378640776698,
+     "explanation": "|I_D| >= 30 mA exceeds the Metal3 capacity 26.78 mA of the two drain-side sections (JMAXM3, 2.0 mA/um): every Metal3 shape of this family (stage 2) violates the Metal3 EM limit at this current (ratio 1.12)."
+    },
+    "3.75mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": true,
+       "via2_cuts": 300,
+       "outside_stripes": 0,
+       "under_pads": 0,
+       "in_header_bands": 0,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 4.88,
+       "y_c1_um": 5.325
+      },
+      "T4_topology": {
+       "ok": true,
+       "layouts": [
+        {
+         "layout": "source",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 2.74,
+         "c2_width_um": 5.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 129.87176
+        },
+        {
+         "layout": "maximal admissible union (stage 2)",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 4.39,
+         "c2_width_um": 9.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 152.31986
+        }
+       ]
+      },
+      "T5_widths_and_rule": {
+       "ok": true,
+       "w_C1_max_um": 4.389999999999999,
+       "w_C2_max_um": 9.0,
+       "w_last_drain_stripe_um": 2.7399999999999984,
+       "e_max_um": 1.6500000000000001,
+       "rule": "JMAXM3",
+       "rule_value_mA_per_um": 2.0,
+       "applies_when": "drawn width > 0.3 um",
+       "same_rule_at_min_and_max": true
+      }
+     },
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.14002973300970872,
+     "explanation": "|I_D| = 3.75 mA does not exceed the capacity bound 26.78 mA: the bound does not decide EM feasibility (a non-exceeded bound never proves feasibility)."
+    }
+   }
+  },
+  "sa010_common20": {
+   "maximal_union_hash": "7e196c43c7e3b5596a8afd08143bc8eb02287fc9eb34c0ee39a4499685597ed0",
+   "proofs": {
+    "30mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": true,
+       "via2_cuts": 300,
+       "outside_stripes": 0,
+       "under_pads": 0,
+       "in_header_bands": 0,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 4.88,
+       "y_c1_um": 5.325
+      },
+      "T4_topology": {
+       "ok": true,
+       "layouts": [
+        {
+         "layout": "source",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 2.74,
+         "c2_width_um": 5.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 129.87176
+        },
+        {
+         "layout": "maximal admissible union (stage 2)",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 4.39,
+         "c2_width_um": 9.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 152.31986
+        }
+       ]
+      },
+      "T5_widths_and_rule": {
+       "ok": true,
+       "w_C1_max_um": 4.389999999999999,
+       "w_C2_max_um": 9.0,
+       "w_last_drain_stripe_um": 2.7399999999999984,
+       "e_max_um": 1.6500000000000001,
+       "rule": "JMAXM3",
+       "rule_value_mA_per_um": 2.0,
+       "applies_when": "drawn width > 0.3 um",
+       "same_rule_at_min_and_max": true
+      }
+     },
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 1.1202378640776698,
+     "explanation": "|I_D| >= 30 mA exceeds the Metal3 capacity 26.78 mA of the two drain-side sections (JMAXM3, 2.0 mA/um): every Metal3 shape of this family (stage 2) violates the Metal3 EM limit at this current (ratio 1.12)."
+    },
+    "3.75mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": true,
+       "via2_cuts": 300,
+       "outside_stripes": 0,
+       "under_pads": 0,
+       "in_header_bands": 0,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 4.88,
+       "y_c1_um": 5.325
+      },
+      "T4_topology": {
+       "ok": true,
+       "layouts": [
+        {
+         "layout": "source",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 2.74,
+         "c2_width_um": 5.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 129.87176
+        },
+        {
+         "layout": "maximal admissible union (stage 2)",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 4.39,
+         "c2_width_um": 9.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 152.31986
+        }
+       ]
+      },
+      "T5_widths_and_rule": {
+       "ok": true,
+       "w_C1_max_um": 4.389999999999999,
+       "w_C2_max_um": 9.0,
+       "w_last_drain_stripe_um": 2.7399999999999984,
+       "e_max_um": 1.6500000000000001,
+       "rule": "JMAXM3",
+       "rule_value_mA_per_um": 2.0,
+       "applies_when": "drawn width > 0.3 um",
+       "same_rule_at_min_and_max": true
+      }
+     },
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.14002973300970872,
+     "explanation": "|I_D| = 3.75 mA does not exceed the capacity bound 26.78 mA: the bound does not decide EM feasibility (a non-exceeded bound never proves feasibility)."
+    }
+   }
+  },
+  "same_maximal_union": true,
+  "same_status": true,
+  "argument": "The proof depends on the family only through its maximal union U (pads, stripes, both header bands at H_MAX over [0, WA], every extension box at e_max) and the bounds H in [H_MIN, H_MAX], e in [0, e_max]. The 20-station family has the same bounds and envelope, so every design d of it satisfies F <= M3(d) <= U with the same U; the proof applies unchanged if and only if U is identical (checked by region hash).",
+  "wall_s": 0.015170812606811523
+ },
+ "init": {
+  "uniform": {
+   "vec": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "requested": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "exact; SA-006 4-station representable",
+   "candidate_status": "GENERATED",
+   "reasons": [],
+   "four_station_representable": true,
+   "record": {
+    "status": "OK",
+    "cache": "HIT",
+    "geometry_hash": "8b380b49691983fcc2322003743dfc7b003aec6bb4f858cfe178e21c7d60a8a2",
+    "wall_s": 85.18260622024536,
+    "peak_rss_bytes": 174145536,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 443604,
+     "h_um": 0.15,
+     "segments": 700
+    },
+    "R_ohm": [
+     3.3414753371714734,
+     3.125522305409559
+    ],
+    "setpoint_relative_error": [
+     8.465450562766819e-13,
+     1.4923247822669814e-12
+    ],
+    "kcl_max_relative": [
+     2.6736504558205364e-08,
+     2.5014125631634843e-08
+    ],
+    "em": [
+     {
+      "status": "EM_FAIL",
+      "max_utilisation": 2.0435311069353745,
+      "max_violation": 1.0435311069353745,
+      "by_layer": {
+       "Metal3": 2.0435311069353745,
+       "Metal1": 1.9234428400033097,
+       "Metal2": 1.6119104913649258,
+       "Via1": 0.6215505752324781,
+       "Via2": 0.856888868486852
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     },
+     {
+      "status": "EM_PASS_IN_DECLARED_SCOPE",
+      "max_utilisation": 0.255390678122098,
+      "max_violation": 0.0,
+      "by_layer": {
+       "Metal3": 0.255390678122098,
+       "Metal1": 0.24006577515811148,
+       "Metal2": 0.20124531083452576,
+       "Via1": 0.07758761281731061,
+       "Via2": 0.1071529639796594
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "diagnostics": null
+   },
+   "archive_record": true,
+   "drift": [
+    {
+     "I_a": 0.03,
+     "R_new": 3.3414753371714734,
+     "R_archive": 3.3414714575706186,
+     "rel": 1.161045636348304e-06
+    },
+    {
+     "I_a": 0.00375,
+     "R_new": 3.125522305409559,
+     "R_archive": 3.125518711269363,
+     "rel": 1.149933987971057e-06
+    }
+   ]
+  },
+  "manual_SA005": {
+   "vec": [
+    8.6,
+    8.6,
+    7.8,
+    7.8,
+    7.0,
+    7.0,
+    6.2,
+    6.2,
+    5.4,
+    5.4,
+    4.6,
+    4.6,
+    3.8,
+    3.8,
+    3.0,
+    3.0,
+    2.2,
+    2.2,
+    1.4,
+    1.4,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "requested": [
+    8.6,
+    8.6,
+    7.8,
+    7.8,
+    7.0,
+    7.0,
+    6.2,
+    6.2,
+    5.4,
+    5.4,
+    4.6,
+    4.6,
+    3.8,
+    3.8,
+    3.0,
+    3.0,
+    2.2,
+    2.2,
+    1.4,
+    1.4,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "exact (all-layer XOR 0); not 4-station representable",
+   "candidate_status": "GENERATED",
+   "reasons": [],
+   "four_station_representable": false,
+   "record": {
+    "status": "OK",
+    "cache": "HIT",
+    "geometry_hash": "e171f12b55960e86eced4051406b63a16beafe60bdbb0339618fdf4a5f2d17eb",
+    "wall_s": 88.24153709411621,
+    "peak_rss_bytes": 184717312,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 443710,
+     "h_um": 0.15,
+     "segments": 700
+    },
+    "R_ohm": [
+     3.277013061828614,
+     3.064871248366113
+    ],
+    "setpoint_relative_error": [
+     4.0615658984203645e-13,
+     5.3910579704089896e-12
+    ],
+    "kcl_max_relative": [
+     2.612666783784217e-08,
+     2.4444794851054817e-08
+    ],
+    "em": [
+     {
+      "status": "EM_FAIL",
+      "max_utilisation": 1.9200839666359175,
+      "max_violation": 0.9200839666359175,
+      "by_layer": {
+       "Metal3": 1.5918418678165567,
+       "Metal1": 1.9200839666359175,
+       "Metal2": 1.4830591624942726,
+       "Via1": 0.620465962616797,
+       "Via2": 0.7783617955357081
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     },
+     {
+      "status": "EM_PASS_IN_DECLARED_SCOPE",
+      "max_utilisation": 0.23963406849558802,
+      "max_violation": 0.0,
+      "by_layer": {
+       "Metal3": 0.19890524253153358,
+       "Metal1": 0.23963406849558802,
+       "Metal2": 0.18517344916065095,
+       "Via1": 0.07744811544037863,
+       "Via2": 0.0973341783924753
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "diagnostics": null
+   },
+   "archive_record": false,
+   "drift": null
+  },
+  "analytic_taper_projected": {
+   "vec": [
+    8.8,
+    8.4,
+    8.0,
+    7.6,
+    7.2,
+    6.8,
+    6.4,
+    6.0,
+    5.6,
+    5.2,
+    4.8,
+    4.4,
+    4.0,
+    3.6,
+    3.2,
+    2.8,
+    2.4,
+    2.0,
+    1.6,
+    1.2,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "requested": [
+    8.8,
+    8.4,
+    8.0,
+    7.6,
+    7.2,
+    6.8,
+    6.4,
+    6.0,
+    5.6,
+    5.199999999999999,
+    4.800000000000001,
+    4.3999999999999995,
+    4.0,
+    3.5999999999999996,
+    3.1999999999999993,
+    2.8000000000000007,
+    2.3999999999999995,
+    2.0,
+    1.5999999999999996,
+    1.1999999999999993,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "projected SA-005 linear law at 20 station midpoints (labelled)",
+   "candidate_status": "GENERATED",
+   "reasons": [],
+   "four_station_representable": false,
+   "record": {
+    "status": "OK",
+    "cache": "HIT",
+    "geometry_hash": "40e67a1cd1665b19d25e13a855208e8689c31a686f22d5cc061a754a4578bc6e",
+    "wall_s": 88.89449262619019,
+    "peak_rss_bytes": 191127552,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 443719,
+     "h_um": 0.15,
+     "segments": 700
+    },
+    "R_ohm": [
+     3.2751024945563447,
+     3.063073285094476
+    ],
+    "setpoint_relative_error": [
+     1.3442950456502938e-12,
+     2.110348932641652e-12
+    ],
+    "kcl_max_relative": [
+     2.6240458013436307e-08,
+     2.4549209987797714e-08
+    ],
+    "em": [
+     {
+      "status": "EM_FAIL",
+      "max_utilisation": 1.9200281569843147,
+      "max_violation": 0.9200281569843147,
+      "by_layer": {
+       "Metal3": 1.5872998444644846,
+       "Metal1": 1.9200281569843147,
+       "Metal2": 1.4755813238706583,
+       "Via1": 0.6204479211078582,
+       "Via2": 0.7761233288293692
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     },
+     {
+      "status": "EM_PASS_IN_DECLARED_SCOPE",
+      "max_utilisation": 0.2396297763369402,
+      "max_violation": 0.0,
+      "by_layer": {
+       "Metal3": 0.19833788858486787,
+       "Metal1": 0.2396297763369402,
+       "Metal2": 0.1842406231720513,
+       "Via1": 0.07744672594600548,
+       "Via2": 0.09705416453862949
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "diagnostics": null
+   },
+   "archive_record": false,
+   "drift": null
+  },
+  "SA006_R1": {
+   "vec": [
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "requested": [
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "exact; SA-006 4-station representable",
+   "candidate_status": "GENERATED",
+   "reasons": [],
+   "four_station_representable": true,
+   "record": {
+    "status": "OK",
+    "cache": "HIT",
+    "geometry_hash": "0f9aacb0e9b6900739327c04c9b4a4983bc7d6f79676b16d4886f0fad4279f03",
+    "wall_s": 86.45102095603943,
+    "peak_rss_bytes": 198864896,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 443508,
+     "h_um": 0.15,
+     "segments": 700
+    },
+    "R_ohm": [
+     3.2786120323312744,
+     3.0663765101991682
+    ],
+    "setpoint_relative_error": [
+     4.066191827689636e-12,
+     6.097899962753672e-12
+    ],
+    "kcl_max_relative": [
+     2.6047254966639356e-08,
+     2.4383640367928603e-08
+    ],
+    "em": [
+     {
+      "status": "EM_FAIL",
+      "max_utilisation": 1.9190474543942309,
+      "max_violation": 0.9190474543942309,
+      "by_layer": {
+       "Metal3": 1.8425591208485255,
+       "Metal1": 1.9190474543942309,
+       "Metal2": 1.5017710168278926,
+       "Via1": 0.6201315440761597,
+       "Via2": 0.7754145258929321
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     },
+     {
+      "status": "EM_PASS_IN_DECLARED_SCOPE",
+      "max_utilisation": 0.239460419802884,
+      "max_violation": 0.0,
+      "by_layer": {
+       "Metal3": 0.2301114337722624,
+       "Metal1": 0.239460419802884,
+       "Metal2": 0.1875064319776812,
+       "Via1": 0.07739204920347617,
+       "Via2": 0.09696692260122354
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "diagnostics": null
+   },
+   "archive_record": true,
+   "drift": [
+    {
+     "I_a": 0.03,
+     "R_new": 3.2786120323312744,
+     "R_archive": 3.2786080992240785,
+     "rel": 1.199627121296118e-06
+    },
+    {
+     "I_a": 0.00375,
+     "R_new": 3.0663765101991682,
+     "R_archive": 3.0663728621926745,
+     "rel": 1.1896813133038696e-06
+    }
+   ]
+  },
+  "SA006_R2": {
+   "vec": [
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "requested": [
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "exact; SA-006 4-station representable",
+   "candidate_status": "GENERATED",
+   "reasons": [],
+   "four_station_representable": true,
+   "record": {
+    "status": "OK",
+    "cache": "HIT",
+    "geometry_hash": "0f9aacb0e9b6900739327c04c9b4a4983bc7d6f79676b16d4886f0fad4279f03",
+    "wall_s": 86.45102095603943,
+    "peak_rss_bytes": 198864896,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 443508,
+     "h_um": 0.15,
+     "segments": 700
+    },
+    "R_ohm": [
+     3.2786120323312744,
+     3.0663765101991682
+    ],
+    "setpoint_relative_error": [
+     4.066191827689636e-12,
+     6.097899962753672e-12
+    ],
+    "kcl_max_relative": [
+     2.6047254966639356e-08,
+     2.4383640367928603e-08
+    ],
+    "em": [
+     {
+      "status": "EM_FAIL",
+      "max_utilisation": 1.9190474543942309,
+      "max_violation": 0.9190474543942309,
+      "by_layer": {
+       "Metal3": 1.8425591208485255,
+       "Metal1": 1.9190474543942309,
+       "Metal2": 1.5017710168278926,
+       "Via1": 0.6201315440761597,
+       "Via2": 0.7754145258929321
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     },
+     {
+      "status": "EM_PASS_IN_DECLARED_SCOPE",
+      "max_utilisation": 0.239460419802884,
+      "max_violation": 0.0,
+      "by_layer": {
+       "Metal3": 0.2301114337722624,
+       "Metal1": 0.239460419802884,
+       "Metal2": 0.1875064319776812,
+       "Via1": 0.07739204920347617,
+       "Via2": 0.09696692260122354
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "diagnostics": null
+   },
+   "archive_record": true,
+   "drift": [
+    {
+     "I_a": 0.03,
+     "R_new": 3.2786120323312744,
+     "R_archive": 3.2786080992240785,
+     "rel": 1.199627121296118e-06
+    },
+    {
+     "I_a": 0.00375,
+     "R_new": 3.0663765101991682,
+     "R_archive": 3.0663728621926745,
+     "rel": 1.1896813133038696e-06
+    }
+   ]
+  },
+  "SA006_Elow2": {
+   "vec": [
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "requested": [
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    8.625,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    6.715,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    3.65,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "exact; SA-006 4-station representable",
+   "candidate_status": "GENERATED",
+   "reasons": [],
+   "four_station_representable": true,
+   "record": {
+    "status": "OK",
+    "cache": "HIT",
+    "geometry_hash": "0f9aacb0e9b6900739327c04c9b4a4983bc7d6f79676b16d4886f0fad4279f03",
+    "wall_s": 86.45102095603943,
+    "peak_rss_bytes": 198864896,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 443508,
+     "h_um": 0.15,
+     "segments": 700
+    },
+    "R_ohm": [
+     3.2786120323312744,
+     3.0663765101991682
+    ],
+    "setpoint_relative_error": [
+     4.066191827689636e-12,
+     6.097899962753672e-12
+    ],
+    "kcl_max_relative": [
+     2.6047254966639356e-08,
+     2.4383640367928603e-08
+    ],
+    "em": [
+     {
+      "status": "EM_FAIL",
+      "max_utilisation": 1.9190474543942309,
+      "max_violation": 0.9190474543942309,
+      "by_layer": {
+       "Metal3": 1.8425591208485255,
+       "Metal1": 1.9190474543942309,
+       "Metal2": 1.5017710168278926,
+       "Via1": 0.6201315440761597,
+       "Via2": 0.7754145258929321
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     },
+     {
+      "status": "EM_PASS_IN_DECLARED_SCOPE",
+      "max_utilisation": 0.239460419802884,
+      "max_violation": 0.0,
+      "by_layer": {
+       "Metal3": 0.2301114337722624,
+       "Metal1": 0.239460419802884,
+       "Metal2": 0.1875064319776812,
+       "Via1": 0.07739204920347617,
+       "Via2": 0.09696692260122354
+      },
+      "coverage": {
+       "metal3_required": 66,
+       "metal3_evaluable": 66,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "diagnostics": null
+   },
+   "archive_record": true,
+   "drift": [
+    {
+     "I_a": 0.03,
+     "R_new": 3.2786120323312744,
+     "R_archive": 3.2786080992240785,
+     "rel": 1.199627121296118e-06
+    },
+    {
+     "I_a": 0.00375,
+     "R_new": 3.0663765101991682,
+     "R_archive": 3.0663728621926745,
+     "rel": 1.1896813133038696e-06
+    }
+   ]
+  },
+  "Eref2_external": {
+   "note": "exact original SA-006 geometry (regenerated in its own 4-station stage-2 family, geometry hash equal to the archived one), identical settings; NOT representable in the common family (0.0155 um^2 Metal3 XOR: SA-006 repair quantum on a 7.75 um station); not a search start",
+   "geometry_hash_equals_archived": true,
+   "record": {
+    "status": "OK",
+    "cache": "MISS",
+    "geometry_hash": "367c9a84e54caa4f2fb717d49074153dd1936c48502eb96bbda6e3f17c062b09",
+    "wall_s": 87.25131750106812,
+    "peak_rss_bytes": 172650496,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": -0.011249999999961346,
+     "S": -0.011249999999961346
+    },
+    "mesh": {
+     "triangles": 443410,
+     "h_um": 0.15,
+     "segments": 700
+    },
+    "R_ohm": [
+     3.291485557278743,
+     3.0784930109309294
+    ],
+    "setpoint_relative_error": [
+     2.3120394487818885e-12,
+     5.4835765557944196e-12
+    ],
+    "kcl_max_relative": [
+     2.6529975390606837e-08,
+     2.4818578107921728e-08
+    ],
+    "em": [
+     {
+      "status": "EM_FAIL",
+      "max_utilisation": 1.9183357500885883,
+      "max_violation": 0.9183357500885883,
+      "by_layer": {
+       "Metal3": 1.8373998399848317,
+       "Metal1": 1.9183357500885883,
+       "Metal2": 1.7165119593754201,
+       "Via1": 0.619901915816774,
+       "Via2": 0.7633501031693818
+      },
+      "coverage": {
+       "metal3_required": 22,
+       "metal3_evaluable": 22,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     },
+     {
+      "status": "EM_PASS_IN_DECLARED_SCOPE",
+      "max_utilisation": 0.23930307753963517,
+      "max_violation": 0.0,
+      "by_layer": {
+       "Metal3": 0.22948072943511424,
+       "Metal1": 0.23930307753963517,
+       "Metal2": 0.21420202054203397,
+       "Via1": 0.07734123885208738,
+       "Via2": 0.09546077821619454
+      },
+      "coverage": {
+       "metal3_required": 22,
+       "metal3_evaluable": 22,
+       "unknown_required": 0,
+       "other_layer_unresolved_excluded": 1614,
+       "junction_regions": 12
+      }
+     }
+    ],
+    "diagnostics": null
+   },
+   "archive_record": true,
+   "gds": "Examples/sa006_results/PS_NG50_Eref2.gds",
+   "gds_unchanged": true,
+   "drift": [
+    {
+     "I_a": 0.03,
+     "R_new": 3.291485557278743,
+     "R_archive": 3.291480886456883,
+     "rel": 1.4190639475294927e-06
+    },
+    {
+     "I_a": 0.00375,
+     "R_new": 3.0784930109309294,
+     "R_archive": 3.078488679258035,
+     "rel": 1.4070777403805374e-06
+    }
+   ]
+  }
+ },
+ "init_aliases": {
+  "8b380b49691983fcc2322003743dfc7b003aec6bb4f858cfe178e21c7d60a8a2": [
+   "uniform"
+  ],
+  "e171f12b55960e86eced4051406b63a16beafe60bdbb0339618fdf4a5f2d17eb": [
+   "manual_SA005"
+  ],
+  "40e67a1cd1665b19d25e13a855208e8689c31a686f22d5cc061a754a4578bc6e": [
+   "analytic_taper_projected"
+  ],
+  "0f9aacb0e9b6900739327c04c9b4a4983bc7d6f79676b16d4886f0fad4279f03": [
+   "SA006_R1",
+   "SA006_R2",
+   "SA006_Elow2"
+  ],
+  "367c9a84e54caa4f2fb717d49074153dd1936c48502eb96bbda6e3f17c062b09": [
+   "Eref2_external"
+  ]
+ },
+ "init_cost": {
+  "wall_s_this_run": 87.41598320007324,
+  "solver_calls": 5,
+  "wall_s_of_solves": 436.0209743976593,
+  "note": "one solve per distinct geometry (aliases share it); the init phase was restarted once after the Eref2 loading fix, already solved seeds were cache hits of the first run (first-run log validation/sa010/pilot/PS_NG50_run1_eref2_failure.log; NG200 had no restart unless stated)",
+  "storage_bytes": 295052794
+ },
+ "drift": {
+  "tolerance": 1e-05,
+  "metric": "|R_new - R_archive| / R_archive per operating point, same geometry hash, same settings (h 0.15)",
+  "n": 10,
+  "max_rel": 1.4190639475294927e-06,
+  "within": true
+ },
+ "start": {
+  "name": "analytic_taper_projected",
+  "R_ohm": 3.2751024945563447,
+  "vec": [
+   8.8,
+   8.4,
+   8.0,
+   7.6,
+   7.2,
+   6.8,
+   6.4,
+   6.0,
+   5.6,
+   5.2,
+   4.8,
+   4.4,
+   4.0,
+   3.6,
+   3.2,
+   2.8,
+   2.4,
+   2.0,
+   1.6,
+   1.2,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "parameterisation_effect": {
+  "best_4station_representable_seed": {
+   "name": "SA006_Elow2",
+   "R_ohm": 3.2786120323312744
+  },
+  "best_common_seed": {
+   "name": "analytic_taper_projected",
+   "R_ohm": 3.2751024945563447
+  },
+  "dR_ohm": -0.003509537774929683,
+  "definition": "gain from the expanded design space without any search: best common seed minus best seed representable in the SA-006 4-station family (both solved now, h 0.15, I_ref)"
+ },
+ "phase_wall_s": {
+  "init": 87.883141040802,
+  "search": 4982.43175983429,
+  "fine": 509.3369839191437
+ },
+ "source_unchanged": true,
+ "search": {
+  "A": {
+   "termination": "BUDGET_EXHAUSTED",
+   "error": null,
+   "wall_s": 1806.8413560390472,
+   "accounting": {
+    "budget": 20,
+    "proposals": 44,
+    "solver_calls": 20,
+    "failed_calls": 0,
+    "cache_hits": 1,
+    "duplicate_geometry": 0,
+    "rejected_geometry": 23,
+    "unique_geometries": 21,
+    "equivalent_uncached_wall_s": 1894.944899559021,
+    "cache_hit_saved_wall_s": 88.89449262619019
+   },
+   "start": {
+    "name": "analytic_taper_projected",
+    "R_ohm": 3.2751024945563447
+   },
+   "best_new": {
+    "R_ohm": 3.278116323599195,
+    "n": 3,
+    "origin": "poll:h1-h5",
+    "geometry_hash": "a862769b9390517830915a21f1abfd092267d8ce51795c05014b5d0653fbbe60",
+    "vec": [
+     7.8,
+     8.4,
+     8.0,
+     7.6,
+     8.2,
+     6.8,
+     6.4,
+     6.0,
+     5.6,
+     5.2,
+     4.8,
+     4.4,
+     4.0,
+     3.6,
+     3.2,
+     2.8,
+     2.4,
+     2.0,
+     1.6,
+     1.2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "drawn": {
+     "h": {
+      "S": [
+       7.8,
+       8.4,
+       8.0,
+       7.6,
+       8.2,
+       6.8,
+       6.4,
+       6.0,
+       5.6,
+       5.2,
+       4.8,
+       4.4,
+       4.0,
+       3.6,
+       3.2,
+       2.8,
+       2.4,
+       2.0,
+       1.6,
+       1.2
+      ],
+      "D": [
+       7.8,
+       8.4,
+       8.0,
+       7.6,
+       8.2,
+       6.8,
+       6.4,
+       6.0,
+       5.6,
+       5.2,
+       4.8,
+       4.4,
+       4.0,
+       3.6,
+       3.2,
+       2.8,
+       2.4,
+       2.0,
+       1.6,
+       1.2
+      ]
+     },
+     "e": {
+      "S": {
+       "near": 0.0,
+       "mid": 0.0,
+       "far": 0.0
+      },
+      "D": {
+       "near": 0.0,
+       "mid": 0.0,
+       "far": 0.0
+      }
+     },
+     "label": "poll:h1-h5"
+    },
+    "four_station_representable": false,
+    "improves_start": false,
+    "record": {
+     "status": "OK",
+     "cache": "MISS",
+     "geometry_hash": "a862769b9390517830915a21f1abfd092267d8ce51795c05014b5d0653fbbe60",
+     "wall_s": 102.60017704963684,
+     "peak_rss_bytes": 179814400,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error_by_net_um2": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "mesh": {
+      "triangles": 443727,
+      "h_um": 0.15,
+      "segments": 700
+     },
+     "R_ohm": [
+      3.278116323599195,
+      3.065909343357097
+     ],
+     "setpoint_relative_error": [
+      3.0429362733267835e-12,
+      7.343200122041557e-12
+     ],
+     "kcl_max_relative": [
+      2.6267149670771824e-08,
+      2.4570253020217732e-08
+     ],
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.9201091115603797,
+       "max_violation": 0.9201091115603797,
+       "by_layer": {
+        "Metal3": 1.592254616557235,
+        "Metal1": 1.9201091115603797,
+        "Metal2": 1.4781057910698148,
+        "Via1": 0.6204740570809661,
+        "Via2": 0.7785525256519882
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      },
+      {
+       "status": "EM_PASS_IN_DECLARED_SCOPE",
+       "max_utilisation": 0.239639757646137,
+       "max_violation": 0.0,
+       "by_layer": {
+        "Metal3": 0.19895713924547698,
+        "Metal1": 0.239639757646137,
+        "Metal2": 0.18455532441994157,
+        "Via1": 0.07744995178467814,
+        "Via2": 0.09735792962475205
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "diagnostics": null
+    }
+   },
+   "best_verified": {
+    "R_ohm": 3.2751024945563447
+   },
+   "curve": [
+    {
+     "n": 1,
+     "time_s": 0.0469815731048584,
+     "R_ohm": 3.278279513627909,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h3",
+     "status": "OK"
+    },
+    {
+     "n": 2,
+     "time_s": 89.8553524017334,
+     "R_ohm": 3.2781413360766978,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h4",
+     "status": "OK"
+    },
+    {
+     "n": 3,
+     "time_s": 180.0211193561554,
+     "R_ohm": 3.278116323599195,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h5",
+     "status": "OK"
+    },
+    {
+     "n": 4,
+     "time_s": 282.6502261161804,
+     "R_ohm": 3.2781314463640365,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h6",
+     "status": "OK"
+    },
+    {
+     "n": 5,
+     "time_s": 371.64563822746277,
+     "R_ohm": 3.2781711903095516,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h7",
+     "status": "OK"
+    },
+    {
+     "n": 6,
+     "time_s": 464.7053871154785,
+     "R_ohm": 3.2782109358895877,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h8",
+     "status": "OK"
+    },
+    {
+     "n": 7,
+     "time_s": 556.7461304664612,
+     "R_ohm": 3.278253395394344,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h9",
+     "status": "OK"
+    },
+    {
+     "n": 8,
+     "time_s": 648.1682198047638,
+     "R_ohm": 3.2783106561554662,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h10",
+     "status": "OK"
+    },
+    {
+     "n": 9,
+     "time_s": 738.9728288650513,
+     "R_ohm": 3.2783637130559287,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h11",
+     "status": "OK"
+    },
+    {
+     "n": 10,
+     "time_s": 828.4356527328491,
+     "R_ohm": 3.278396923576141,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h12",
+     "status": "OK"
+    },
+    {
+     "n": 11,
+     "time_s": 918.7823951244354,
+     "R_ohm": 3.27844163429761,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h13",
+     "status": "OK"
+    },
+    {
+     "n": 12,
+     "time_s": 1007.959867477417,
+     "R_ohm": 3.278518364117247,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h14",
+     "status": "OK"
+    },
+    {
+     "n": 13,
+     "time_s": 1097.621710062027,
+     "R_ohm": 3.2785844712182115,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h15",
+     "status": "OK"
+    },
+    {
+     "n": 14,
+     "time_s": 1187.0890481472015,
+     "R_ohm": 3.2786029131645904,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h16",
+     "status": "OK"
+    },
+    {
+     "n": 15,
+     "time_s": 1276.2571215629578,
+     "R_ohm": 3.278636657891355,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h17",
+     "status": "OK"
+    },
+    {
+     "n": 16,
+     "time_s": 1363.5308103561401,
+     "R_ohm": 3.278765911756985,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h18",
+     "status": "OK"
+    },
+    {
+     "n": 17,
+     "time_s": 1452.9239225387573,
+     "R_ohm": 3.278845540155914,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h19",
+     "status": "OK"
+    },
+    {
+     "n": 18,
+     "time_s": 1542.831936120987,
+     "R_ohm": 3.278852248661189,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h1-h20",
+     "status": "OK"
+    },
+    {
+     "n": 19,
+     "time_s": 1634.1212029457092,
+     "R_ohm": 3.2797826230444564,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h2-h3",
+     "status": "OK"
+    },
+    {
+     "n": 20,
+     "time_s": 1723.9331803321838,
+     "R_ohm": 3.2792944072090515,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "poll:h2-h4",
+     "status": "OK"
+    }
+   ],
+   "diagnostics": null,
+   "storage_bytes": 1177242615,
+   "peak_rss_bytes_max": 232091648
+  },
+  "B": {
+   "termination": "BUDGET_EXHAUSTED",
+   "error": null,
+   "wall_s": 1711.892904996872,
+   "accounting": {
+    "budget": 20,
+    "proposals": 21,
+    "solver_calls": 20,
+    "failed_calls": 0,
+    "cache_hits": 1,
+    "duplicate_geometry": 0,
+    "rejected_geometry": 0,
+    "unique_geometries": 21,
+    "equivalent_uncached_wall_s": 1799.9516072273254,
+    "cache_hit_saved_wall_s": 88.89449262619019
+   },
+   "start": {
+    "name": "analytic_taper_projected",
+    "R_ohm": 3.2751024945563447
+   },
+   "best_new": {
+    "R_ohm": 3.273143828544644,
+    "n": 2,
+    "origin": "B:realloc a=0.5",
+    "geometry_hash": "674231a89e7864e063f8de2c8feccee55584d69a1ca004956f4e8407c0092f33",
+    "vec": [
+     8.9,
+     8.700000000000001,
+     8.5,
+     8.3,
+     8.1,
+     6.78,
+     6.58,
+     6.375,
+     6.165,
+     4.705,
+     4.505,
+     4.305,
+     4.105,
+     2.87,
+     2.605,
+     2.4050000000000002,
+     2.205,
+     1.5,
+     1.3,
+     1.1,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "drawn": {
+     "h": {
+      "S": [
+       8.9,
+       8.7,
+       8.5,
+       8.3,
+       8.1,
+       6.78,
+       6.58,
+       6.375,
+       6.165,
+       4.705,
+       4.505,
+       4.305,
+       4.105,
+       2.87,
+       2.605,
+       2.405,
+       2.205,
+       1.5,
+       1.3,
+       1.095
+      ],
+      "D": [
+       8.9,
+       8.7,
+       8.5,
+       8.3,
+       8.1,
+       6.78,
+       6.58,
+       6.375,
+       6.165,
+       4.705,
+       4.505,
+       4.305,
+       4.105,
+       2.87,
+       2.605,
+       2.405,
+       2.205,
+       1.5,
+       1.3,
+       1.095
+      ]
+     },
+     "e": {
+      "S": {
+       "near": 0.0,
+       "mid": 0.0,
+       "far": 0.0
+      },
+      "D": {
+       "near": 0.0,
+       "mid": 0.0,
+       "far": 0.0
+      }
+     },
+     "label": "B:realloc a=0.5"
+    },
+    "four_station_representable": false,
+    "improves_start": true,
+    "record": {
+     "status": "OK",
+     "cache": "MISS",
+     "geometry_hash": "674231a89e7864e063f8de2c8feccee55584d69a1ca004956f4e8407c0092f33",
+     "wall_s": 84.80513310432434,
+     "peak_rss_bytes": 220459008,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error_by_net_um2": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "mesh": {
+      "triangles": 443750,
+      "h_um": 0.15,
+      "segments": 700
+     },
+     "R_ohm": [
+      3.273143828544644,
+      3.0612303435928907
+     ],
+     "setpoint_relative_error": [
+      6.543839544311444e-12,
+      1.557087792036782e-12
+     ],
+     "kcl_max_relative": [
+      2.6250344669939905e-08,
+      2.4548435989452328e-08
+     ],
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.9196706434779387,
+       "max_violation": 0.9196706434779387,
+       "by_layer": {
+        "Metal3": 1.579470778511357,
+        "Metal1": 1.9196706434779387,
+        "Metal2": 1.479232123452336,
+        "Via1": 0.620332544470937,
+        "Via2": 0.772230811126279
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      },
+      {
+       "status": "EM_PASS_IN_DECLARED_SCOPE",
+       "max_utilisation": 0.23957300227283324,
+       "max_violation": 0.0,
+       "by_layer": {
+        "Metal3": 0.1973576462175049,
+        "Metal1": 0.23957300227283324,
+        "Metal2": 0.18469577245066712,
+        "Via1": 0.07742839087194124,
+        "Via2": 0.09656786217085704
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "diagnostics": null
+    }
+   },
+   "best_verified": {
+    "R_ohm": 3.273143828544644
+   },
+   "curve": [
+    {
+     "n": 1,
+     "time_s": 0.0646207332611084,
+     "R_ohm": 3.2756226640767583,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "B:realloc a=1.0",
+     "status": "OK"
+    },
+    {
+     "n": 2,
+     "time_s": 77.95858192443848,
+     "R_ohm": 3.273143828544644,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:realloc a=0.5",
+     "status": "OK"
+    },
+    {
+     "n": 3,
+     "time_s": 162.80945801734924,
+     "R_ohm": 3.275587442208898,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:realloc a=1.0",
+     "status": "OK"
+    },
+    {
+     "n": 4,
+     "time_s": 252.48305559158325,
+     "R_ohm": 3.2738355169395152,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:realloc a=0.5",
+     "status": "OK"
+    },
+    {
+     "n": 5,
+     "time_s": 340.7818088531494,
+     "R_ohm": 3.273340619711596,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:realloc a=0.25",
+     "status": "OK"
+    },
+    {
+     "n": 6,
+     "time_s": 421.30256485939026,
+     "R_ohm": 3.2766203062469934,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h9+h14 L0",
+     "status": "OK"
+    },
+    {
+     "n": 7,
+     "time_s": 471.5742259025574,
+     "R_ohm": 3.2763876316922667,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h8+h14 L0",
+     "status": "OK"
+    },
+    {
+     "n": 8,
+     "time_s": 559.5126597881317,
+     "R_ohm": 3.2756429781984284,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h9+h15 L0",
+     "status": "OK"
+    },
+    {
+     "n": 9,
+     "time_s": 646.8971190452576,
+     "R_ohm": 3.2762281807429714,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h7+h14 L0",
+     "status": "OK"
+    },
+    {
+     "n": 10,
+     "time_s": 735.0301451683044,
+     "R_ohm": 3.27540935432998,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h8+h15 L0",
+     "status": "OK"
+    },
+    {
+     "n": 11,
+     "time_s": 824.5572581291199,
+     "R_ohm": 3.274714428416284,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h6+h14 L0",
+     "status": "OK"
+    },
+    {
+     "n": 12,
+     "time_s": 912.8503830432892,
+     "R_ohm": 3.2739827440521663,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:ext e_near+ L0",
+     "status": "OK"
+    },
+    {
+     "n": 13,
+     "time_s": 1001.531985282898,
+     "R_ohm": 3.275546164991758,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:ext e_mid+ L0",
+     "status": "OK"
+    },
+    {
+     "n": 14,
+     "time_s": 1079.1610398292542,
+     "R_ohm": 3.27942704419644,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:ext e_far+ L0",
+     "status": "OK"
+    },
+    {
+     "n": 15,
+     "time_s": 1171.518464565277,
+     "R_ohm": 3.2786013733903374,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h9+h10 L0",
+     "status": "OK"
+    },
+    {
+     "n": 16,
+     "time_s": 1260.9598970413208,
+     "R_ohm": 3.2766801810229227,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h13+h14 L0",
+     "status": "OK"
+    },
+    {
+     "n": 17,
+     "time_s": 1347.9161367416382,
+     "R_ohm": 3.2752498927612823,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h7+h15 L0",
+     "status": "OK"
+    },
+    {
+     "n": 18,
+     "time_s": 1439.7038271427155,
+     "R_ohm": 3.2783814302473737,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h8+h10 L0",
+     "status": "OK"
+    },
+    {
+     "n": 19,
+     "time_s": 1530.1908242702484,
+     "R_ohm": 3.2737333345868063,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h6+h15 L0",
+     "status": "OK"
+    },
+    {
+     "n": 20,
+     "time_s": 1616.9706666469574,
+     "R_ohm": 3.276486914121404,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "B:transfer h12+h14 L0",
+     "status": "OK"
+    }
+   ],
+   "diagnostics": {
+    "proposals": [
+     {
+      "seq": 1,
+      "origin": "B:realloc a=1.0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.007822458947019268,
+      "R_ohm": 3.2756226640767583,
+      "observed_dR_ohm": 0.0005201695204135603
+     },
+     {
+      "seq": 2,
+      "origin": "B:realloc a=0.5",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.004950936854430958,
+      "R_ohm": 3.273143828544644,
+      "observed_dR_ohm": -0.0019586660117005827
+     },
+     {
+      "seq": 3,
+      "origin": "B:realloc a=1.0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.0030747605758447544,
+      "R_ohm": 3.275587442208898,
+      "observed_dR_ohm": 0.002443613664254052
+     },
+     {
+      "seq": 4,
+      "origin": "B:realloc a=0.5",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.0018616744285920616,
+      "R_ohm": 3.2738355169395152,
+      "observed_dR_ohm": 0.0006916883948711039
+     },
+     {
+      "seq": 5,
+      "origin": "B:realloc a=0.25",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.001010240705988078,
+      "R_ohm": 3.273340619711596,
+      "observed_dR_ohm": 0.0001967911669518152
+     },
+     {
+      "seq": 6,
+      "origin": "B:transfer h9+h14 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.00031781239380080197,
+      "R_ohm": 3.2766203062469934,
+      "observed_dR_ohm": 0.0034764777023492677
+     },
+     {
+      "seq": 7,
+      "origin": "B:transfer h8+h14 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.00024185749498967156,
+      "R_ohm": 3.2763876316922667,
+      "observed_dR_ohm": 0.003243803147622515
+     },
+     {
+      "seq": 8,
+      "origin": "B:transfer h9+h15 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.00017486309380033624,
+      "R_ohm": 3.2756429781984284,
+      "observed_dR_ohm": 0.0024991496537842828
+     },
+     {
+      "seq": 9,
+      "origin": "B:transfer h7+h14 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.0001626512351765357,
+      "R_ohm": 3.2762281807429714,
+      "observed_dR_ohm": 0.003084352198327256
+     },
+     {
+      "seq": 10,
+      "origin": "B:transfer h8+h15 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -9.890819498920582e-05,
+      "R_ohm": 3.27540935432998,
+      "observed_dR_ohm": 0.002265525785335676
+     },
+     {
+      "seq": 11,
+      "origin": "B:transfer h6+h14 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -9.17762203730914e-05,
+      "R_ohm": 3.274714428416284,
+      "observed_dR_ohm": 0.0015705998716399883
+     },
+     {
+      "seq": 12,
+      "origin": "B:ext e_near+ L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.002248542285343707,
+      "R_ohm": 3.2739827440521663,
+      "observed_dR_ohm": 0.0008389155075221311
+     },
+     {
+      "seq": 13,
+      "origin": "B:ext e_mid+ L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.009382329148063513,
+      "R_ohm": 3.275546164991758,
+      "observed_dR_ohm": 0.00240233644711374
+     },
+     {
+      "seq": 14,
+      "origin": "B:ext e_far+ L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.009382329148063513,
+      "R_ohm": 3.27942704419644,
+      "observed_dR_ohm": 0.006283215651795793
+     },
+     {
+      "seq": 15,
+      "origin": "B:transfer h9+h10 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -4.6331816182492245e-05,
+      "R_ohm": 3.2786013733903374,
+      "observed_dR_ohm": 0.005457544845693274
+     },
+     {
+      "seq": 16,
+      "origin": "B:transfer h13+h14 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -3.428003342143523e-05,
+      "R_ohm": 3.2766801810229227,
+      "observed_dR_ohm": 0.0035363524782785483
+     },
+     {
+      "seq": 17,
+      "origin": "B:transfer h7+h15 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -1.9701935176069948e-05,
+      "R_ohm": 3.2752498927612823,
+      "observed_dR_ohm": 0.0021060642166381704
+     },
+     {
+      "seq": 18,
+      "origin": "B:transfer h8+h10 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 2.962308262863818e-05,
+      "R_ohm": 3.2783814302473737,
+      "observed_dR_ohm": 0.005237601702729577
+     },
+     {
+      "seq": 19,
+      "origin": "B:transfer h6+h15 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 5.117307962737436e-05,
+      "R_ohm": 3.2737333345868063,
+      "observed_dR_ohm": 0.0005895060421621245
+     },
+     {
+      "seq": 20,
+      "origin": "B:transfer h12+h14 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 6.241155538310983e-05,
+      "R_ohm": 3.276486914121404,
+      "observed_dR_ohm": 0.0033430855767599965
+     }
+    ]
+   },
+   "storage_bytes": 1177183494,
+   "peak_rss_bytes_max": 324997120
+  },
+  "C": {
+   "termination": "BUDGET_EXHAUSTED",
+   "error": null,
+   "wall_s": 1458.439414024353,
+   "accounting": {
+    "budget": 20,
+    "proposals": 21,
+    "solver_calls": 20,
+    "failed_calls": 0,
+    "cache_hits": 1,
+    "duplicate_geometry": 0,
+    "rejected_geometry": 0,
+    "unique_geometries": 21,
+    "equivalent_uncached_wall_s": 1495.4835877418518,
+    "cache_hit_saved_wall_s": 88.89449262619019
+   },
+   "start": {
+    "name": "analytic_taper_projected",
+    "R_ohm": 3.2751024945563447
+   },
+   "best_new": {
+    "R_ohm": 3.270622066512735,
+    "n": 17,
+    "origin": "C:EI h7+h11 L1",
+    "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+    "vec": [
+     8.9,
+     8.700000000000001,
+     8.5,
+     8.3,
+     8.1,
+     7.28,
+     7.08,
+     6.375,
+     6.165,
+     5.205,
+     4.505,
+     4.055,
+     3.605,
+     2.87,
+     2.605,
+     2.4050000000000002,
+     2.205,
+     1.0,
+     1.05,
+     1.1,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "drawn": {
+     "h": {
+      "S": [
+       8.9,
+       8.7,
+       8.5,
+       8.3,
+       8.1,
+       7.28,
+       7.08,
+       6.375,
+       6.165,
+       5.205,
+       4.505,
+       4.055,
+       3.605,
+       2.87,
+       2.605,
+       2.405,
+       2.205,
+       1.0,
+       1.05,
+       1.095
+      ],
+      "D": [
+       8.9,
+       8.7,
+       8.5,
+       8.3,
+       8.1,
+       7.28,
+       7.08,
+       6.375,
+       6.165,
+       5.205,
+       4.505,
+       4.055,
+       3.605,
+       2.87,
+       2.605,
+       2.405,
+       2.205,
+       1.0,
+       1.05,
+       1.095
+      ]
+     },
+     "e": {
+      "S": {
+       "near": 0.0,
+       "mid": 0.0,
+       "far": 0.0
+      },
+      "D": {
+       "near": 0.0,
+       "mid": 0.0,
+       "far": 0.0
+      }
+     },
+     "label": "C:EI h7+h11 L1"
+    },
+    "four_station_representable": false,
+    "improves_start": true,
+    "record": {
+     "status": "OK",
+     "cache": "MISS",
+     "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+     "wall_s": 45.330538749694824,
+     "peak_rss_bytes": 248893440,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error_by_net_um2": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "mesh": {
+      "triangles": 443750,
+      "h_um": 0.15,
+      "segments": 700
+     },
+     "R_ohm": [
+      3.270622066512735,
+      3.058857201893576
+     ],
+     "setpoint_relative_error": [
+      1.990907438909062e-11,
+      7.540264708912522e-13
+     ],
+     "kcl_max_relative": [
+      2.568395684719606e-08,
+      2.4044762278453642e-08
+     ],
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.919443352160197,
+       "max_violation": 0.919443352160197,
+       "by_layer": {
+        "Metal3": 1.571169467787101,
+        "Metal1": 1.919443352160197,
+        "Metal2": 1.4669531704283314,
+        "Via1": 0.6202591471773469,
+        "Via2": 0.7681196543439053
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      },
+      {
+       "status": "EM_PASS_IN_DECLARED_SCOPE",
+       "max_utilisation": 0.23954364245654766,
+       "max_violation": 0.0,
+       "by_layer": {
+        "Metal3": 0.19631986749705788,
+        "Metal1": 0.23954364245654766,
+        "Metal2": 0.18316354944787389,
+        "Via1": 0.07741890512318937,
+        "Via2": 0.09605378228251149
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "diagnostics": null
+    }
+   },
+   "best_verified": {
+    "R_ohm": 3.270622066512735
+   },
+   "curve": [
+    {
+     "n": 1,
+     "time_s": 0.06273412704467773,
+     "R_ohm": 3.2756226640767583,
+     "best_so_far_ohm": 3.2751024945563447,
+     "origin": "C-fallback(B, <min_train):realloc a=1.0",
+     "status": "OK"
+    },
+    {
+     "n": 2,
+     "time_s": 85.76922798156738,
+     "R_ohm": 3.273143828544644,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "C-fallback(B, <min_train):realloc a=0.5",
+     "status": "OK"
+    },
+    {
+     "n": 3,
+     "time_s": 186.04254150390625,
+     "R_ohm": 3.273833836685365,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "C:EI h9-h10 L0",
+     "status": "OK"
+    },
+    {
+     "n": 4,
+     "time_s": 264.62300968170166,
+     "R_ohm": 3.2746278192902705,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "C:EI h5-h11 L0",
+     "status": "OK"
+    },
+    {
+     "n": 5,
+     "time_s": 362.801637172699,
+     "R_ohm": 3.2769226862834597,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "C:EI h11-h12 L0",
+     "status": "OK"
+    },
+    {
+     "n": 6,
+     "time_s": 462.99921584129333,
+     "R_ohm": 3.2739827440521663,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "C:explore e_near+ L0",
+     "status": "OK"
+    },
+    {
+     "n": 7,
+     "time_s": 557.3729813098907,
+     "R_ohm": 3.2759733042215293,
+     "best_so_far_ohm": 3.273143828544644,
+     "origin": "C:EI h12-h13 L0",
+     "status": "OK"
+    },
+    {
+     "n": 8,
+     "time_s": 648.9020731449127,
+     "R_ohm": 3.273023795784334,
+     "best_so_far_ohm": 3.273023795784334,
+     "origin": "C:EI h11+h18 L1",
+     "status": "OK"
+    },
+    {
+     "n": 9,
+     "time_s": 744.2128546237946,
+     "R_ohm": 3.2719017028995574,
+     "best_so_far_ohm": 3.2719017028995574,
+     "origin": "C:EI h10+h13 L1",
+     "status": "OK"
+    },
+    {
+     "n": 10,
+     "time_s": 855.8643770217896,
+     "R_ohm": 3.278361716282608,
+     "best_so_far_ohm": 3.2719017028995574,
+     "origin": "C:explore h6-h20 L0",
+     "status": "OK"
+    },
+    {
+     "n": 11,
+     "time_s": 957.6181600093842,
+     "R_ohm": 3.2714877975675747,
+     "best_so_far_ohm": 3.2714877975675747,
+     "origin": "C:EI h6+h12 L1",
+     "status": "OK"
+    },
+    {
+     "n": 12,
+     "time_s": 1035.4847960472107,
+     "R_ohm": 3.270907323456972,
+     "best_so_far_ohm": 3.270907323456972,
+     "origin": "C:EI h12+h19 L2",
+     "status": "OK"
+    },
+    {
+     "n": 13,
+     "time_s": 1083.3670828342438,
+     "R_ohm": 3.2719570129143665,
+     "best_so_far_ohm": 3.270907323456972,
+     "origin": "C:EI h8-h15 L1",
+     "status": "OK"
+    },
+    {
+     "n": 14,
+     "time_s": 1130.3896744251251,
+     "R_ohm": 3.272480202202177,
+     "best_so_far_ohm": 3.270907323456972,
+     "origin": "C:explore h14+h16 L0",
+     "status": "OK"
+    },
+    {
+     "n": 15,
+     "time_s": 1177.0112459659576,
+     "R_ohm": 3.2717127641492882,
+     "best_so_far_ohm": 3.270907323456972,
+     "origin": "C:EI h4-h6 L1",
+     "status": "OK"
+    },
+    {
+     "n": 16,
+     "time_s": 1223.9741065502167,
+     "R_ohm": 3.2723285991491995,
+     "best_so_far_ohm": 3.270907323456972,
+     "origin": "C:EI h7-h14 L1",
+     "status": "OK"
+    },
+    {
+     "n": 17,
+     "time_s": 1271.0282099246979,
+     "R_ohm": 3.270622066512735,
+     "best_so_far_ohm": 3.270622066512735,
+     "origin": "C:EI h7+h11 L1",
+     "status": "OK"
+    },
+    {
+     "n": 18,
+     "time_s": 1318.1990189552307,
+     "R_ohm": 3.2743306800242555,
+     "best_so_far_ohm": 3.270622066512735,
+     "origin": "C:explore h3-h8 L0",
+     "status": "OK"
+    },
+    {
+     "n": 19,
+     "time_s": 1365.2444677352905,
+     "R_ohm": 3.2708428393162543,
+     "best_so_far_ohm": 3.270622066512735,
+     "origin": "C:EI h3+h9 L1",
+     "status": "OK"
+    },
+    {
+     "n": 20,
+     "time_s": 1412.0356011390686,
+     "R_ohm": 3.272199473088995,
+     "best_so_far_ohm": 3.270622066512735,
+     "origin": "C:EI h2-h3 L1",
+     "status": "OK"
+    }
+   ],
+   "diagnostics": {
+    "proposals": [
+     {
+      "seq": 1,
+      "origin": "C-fallback(B, <min_train):realloc a=1.0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.007822458947019268,
+      "R_ohm": 3.2756226640767583,
+      "observed_dR_ohm": 0.0005201695204135603
+     },
+     {
+      "seq": 2,
+      "origin": "C-fallback(B, <min_train):realloc a=0.5",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.004950936854430958,
+      "R_ohm": 3.273143828544644,
+      "observed_dR_ohm": -0.0019586660117005827
+     },
+     {
+      "seq": 3,
+      "origin": "C:EI h9-h10 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.0011049645918216858,
+      "predicted_R_ohm": 3.2734455819267136,
+      "predicted_sd_ohm": 0.00258171124267489,
+      "acquisition": 0.0008861042852994996,
+      "R_ohm": 3.273833836685365,
+      "observed_dR_ohm": 0.0006900081407210656
+     },
+     {
+      "seq": 4,
+      "origin": "C:EI h5-h11 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.0013306950717109638,
+      "predicted_R_ohm": 3.273335198549438,
+      "predicted_sd_ohm": 0.002002299141165495,
+      "acquisition": 0.0007067623780951572,
+      "R_ohm": 3.2746278192902705,
+      "observed_dR_ohm": 0.001483990745626329
+     },
+     {
+      "seq": 5,
+      "origin": "C:EI h11-h12 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.0004805748765446924,
+      "predicted_R_ohm": 3.273637376045607,
+      "predicted_sd_ohm": 0.0019093693199843012,
+      "acquisition": 0.0005402613206205945,
+      "R_ohm": 3.2769226862834597,
+      "observed_dR_ohm": 0.0037788577388155886
+     },
+     {
+      "seq": 6,
+      "origin": "C:explore e_near+ L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.002248542285343707,
+      "predicted_R_ohm": 3.276093543739321,
+      "predicted_sd_ohm": 0.002687961050407726,
+      "acquisition": 0.002687961050407726,
+      "R_ohm": 3.2739827440521663,
+      "observed_dR_ohm": 0.0008389155075221311
+     },
+     {
+      "seq": 7,
+      "origin": "C:EI h12-h13 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.0005548415605883869,
+      "predicted_R_ohm": 3.273607177741093,
+      "predicted_sd_ohm": 0.002235963373229974,
+      "acquisition": 0.0006794302802219026,
+      "R_ohm": 3.2759733042215293,
+      "observed_dR_ohm": 0.0028294756768851848
+     },
+     {
+      "seq": 8,
+      "origin": "C:EI h11+h18 L1",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.0003829714588138924,
+      "predicted_R_ohm": 3.2729473905044895,
+      "predicted_sd_ohm": 0.0013120786747931091,
+      "acquisition": 0.0006275181414564432,
+      "R_ohm": 3.273023795784334,
+      "observed_dR_ohm": -0.00012003276031036236
+     },
+     {
+      "seq": 9,
+      "origin": "C:EI h10+h13 L1",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.0003290917729411245,
+      "predicted_R_ohm": 3.2727644499571786,
+      "predicted_sd_ohm": 0.0011516965271938817,
+      "acquisition": 0.0006007336932641796,
+      "R_ohm": 3.2719017028995574,
+      "observed_dR_ohm": -0.0011220928847763822
+     },
+     {
+      "seq": 10,
+      "origin": "C:explore h6-h20 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.001666665940833649,
+      "predicted_R_ohm": 3.2741982197811557,
+      "predicted_sd_ohm": 0.0021130665829397106,
+      "acquisition": 0.0021130665829397106,
+      "R_ohm": 3.278361716282608,
+      "observed_dR_ohm": 0.0064600133830508
+     },
+     {
+      "seq": 11,
+      "origin": "C:EI h6+h12 L1",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 9.329837395010775e-05,
+      "predicted_R_ohm": 3.27161568656281,
+      "predicted_sd_ohm": 0.001300130435492023,
+      "acquisition": 0.0006741856941783207,
+      "R_ohm": 3.2714877975675747,
+      "observed_dR_ohm": -0.0004139053319827113
+     },
+     {
+      "seq": 12,
+      "origin": "C:EI h12+h19 L2",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.0003976085654589508,
+      "predicted_R_ohm": 3.27112792318865,
+      "predicted_sd_ohm": 0.0005743635033675582,
+      "acquisition": 0.00045263691529822927,
+      "R_ohm": 3.270907323456972,
+      "observed_dR_ohm": -0.0005804741106025801
+     },
+     {
+      "seq": 13,
+      "origin": "C:EI h8-h15 L1",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.0005453418571930719,
+      "predicted_R_ohm": 3.271148410411969,
+      "predicted_sd_ohm": 0.0012063043945186017,
+      "acquisition": 0.00037028152959411945,
+      "R_ohm": 3.2719570129143665,
+      "observed_dR_ohm": 0.001049689457394365
+     },
+     {
+      "seq": 14,
+      "origin": "C:explore h14+h16 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.0010248101890254304,
+      "predicted_R_ohm": 3.2725993087074516,
+      "predicted_sd_ohm": 0.002174719336804513,
+      "acquisition": 0.002174719336804513,
+      "R_ohm": 3.272480202202177,
+      "observed_dR_ohm": 0.001572878745204953
+     },
+     {
+      "seq": 15,
+      "origin": "C:EI h4-h6 L1",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.000493942650606524,
+      "predicted_R_ohm": 3.27088797506012,
+      "predicted_sd_ohm": 0.0010264492560744163,
+      "acquisition": 0.0004192409531332965,
+      "R_ohm": 3.2717127641492882,
+      "observed_dR_ohm": 0.0008054406923161395
+     },
+     {
+      "seq": 16,
+      "origin": "C:EI h7-h14 L1",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.0005040737771820414,
+      "predicted_R_ohm": 3.2711175800101873,
+      "predicted_sd_ohm": 0.0010569745846491503,
+      "acquisition": 0.0003248590254829779,
+      "R_ohm": 3.2723285991491995,
+      "observed_dR_ohm": 0.0014212756922273861
+     },
+     {
+      "seq": 17,
+      "origin": "C:EI h7+h11 L1",
+      "status": "OK",
+      "predicted_separable_dR_ohm": -0.00015473345957057886,
+      "predicted_R_ohm": 3.2709563673961397,
+      "predicted_sd_ohm": 0.000983680234297493,
+      "acquisition": 0.0003683973147416144,
+      "R_ohm": 3.270622066512735,
+      "observed_dR_ohm": -0.00028525694423731096
+     },
+     {
+      "seq": 18,
+      "origin": "C:explore h3-h8 L0",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 0.0007859184450362075,
+      "predicted_R_ohm": 3.271942269478844,
+      "predicted_sd_ohm": 0.0019701889929287105,
+      "acquisition": 0.0019701889929287105,
+      "R_ohm": 3.2743306800242555,
+      "observed_dR_ohm": 0.003708613511520742
+     },
+     {
+      "seq": 19,
+      "origin": "C:EI h3+h9 L1",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 2.120171458973717e-05,
+      "predicted_R_ohm": 3.270860213101401,
+      "predicted_sd_ohm": 0.0010473129274554008,
+      "acquisition": 0.00030949951616208126,
+      "R_ohm": 3.2708428393162543,
+      "observed_dR_ohm": 0.0002207728035195089
+     },
+     {
+      "seq": 20,
+      "origin": "C:EI h2-h3 L1",
+      "status": "OK",
+      "predicted_separable_dR_ohm": 6.563611393178946e-05,
+      "predicted_R_ohm": 3.270850086271849,
+      "predicted_sd_ohm": 0.0009975166119259445,
+      "acquisition": 0.0002942935606336382,
+      "R_ohm": 3.272199473088995,
+      "observed_dR_ohm": 0.0015774065762603762
+     }
+    ],
+    "gp": [
+     {
+      "iteration": 1,
+      "explore": false,
+      "train": 3,
+      "candidates": 138,
+      "status": "OK",
+      "wall_s": 12.668083667755127,
+      "kernel": "1.15**2 * Matern(length_scale=0.283, nu=2.5) + WhiteKernel(noise_level=5.36e-06)",
+      "log_marginal_likelihood": -4.198283735955297,
+      "mode": "residual",
+      "warnings": [],
+      "chosen": {
+       "name": "h9-h10 L0",
+       "mu": 3.2734455819267136,
+       "sd": 0.00258171124267489,
+       "acq": 0.0008861042852994996,
+       "observed": 3.273833836685365
+      }
+     },
+     {
+      "iteration": 2,
+      "explore": false,
+      "train": 4,
+      "candidates": 128,
+      "status": "OK",
+      "wall_s": 1.653027057647705,
+      "kernel": "1.36**2 * Matern(length_scale=0.401, nu=2.5) + WhiteKernel(noise_level=3.98e-08)",
+      "log_marginal_likelihood": -5.218099542567301,
+      "mode": "residual",
+      "warnings": [],
+      "chosen": {
+       "name": "h5-h11 L0",
+       "mu": 3.273335198549438,
+       "sd": 0.002002299141165495,
+       "acq": 0.0007067623780951572,
+       "observed": 3.2746278192902705
+      }
+     },
+     {
+      "iteration": 3,
+      "explore": false,
+      "train": 5,
+      "candidates": 136,
+      "status": "OK",
+      "wall_s": 1.7673749923706055,
+      "kernel": "1.48**2 * Matern(length_scale=0.422, nu=2.5) + WhiteKernel(noise_level=4.56e-08)",
+      "log_marginal_likelihood": -6.434488344145562,
+      "mode": "residual",
+      "warnings": [],
+      "chosen": {
+       "name": "h11-h12 L0",
+       "mu": 3.273637376045607,
+       "sd": 0.0019093693199843012,
+       "acq": 0.0005402613206205945,
+       "observed": 3.2769226862834597
+      }
+     },
+     {
+      "iteration": 4,
+      "explore": true,
+      "train": 6,
+      "candidates": 138,
+      "status": "OK",
+      "wall_s": 6.682861804962158,
+      "kernel": "1.3**2 * Matern(length_scale=0.357, nu=2.5) + WhiteKernel(noise_level=0.1)",
+      "log_marginal_likelihood": -8.046110881241614,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified upper bound 0.1. Increasing the bound and calling fit again may f"
+      ],
+      "chosen": {
+       "name": "e_near+ L0",
+       "mu": 3.276093543739321,
+       "sd": 0.002687961050407726,
+       "acq": 0.002687961050407726,
+       "observed": 3.2739827440521663
+      }
+     },
+     {
+      "iteration": 5,
+      "explore": false,
+      "train": 7,
+      "candidates": 126,
+      "status": "OK",
+      "wall_s": 1.8470566272735596,
+      "kernel": "1.21**2 * Matern(length_scale=0.255, nu=2.5) + WhiteKernel(noise_level=0.000209)",
+      "log_marginal_likelihood": -9.54354348920168,
+      "mode": "residual",
+      "warnings": [],
+      "chosen": {
+       "name": "h12-h13 L0",
+       "mu": 3.273607177741093,
+       "sd": 0.002235963373229974,
+       "acq": 0.0006794302802219026,
+       "observed": 3.2759733042215293
+      }
+     },
+     {
+      "iteration": 6,
+      "explore": false,
+      "train": 8,
+      "candidates": 133,
+      "status": "OK",
+      "wall_s": 1.7773597240447998,
+      "kernel": "1.14**2 * Matern(length_scale=0.206, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -11.058291584352041,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": {
+       "name": "h11+h18 L1",
+       "mu": 3.2729473905044895,
+       "sd": 0.0013120786747931091,
+       "acq": 0.0006275181414564432,
+       "observed": 3.273023795784334
+      }
+     },
+     {
+      "iteration": 7,
+      "explore": false,
+      "train": 9,
+      "candidates": 125,
+      "status": "OK",
+      "wall_s": 1.9383103847503662,
+      "kernel": "1.25**2 * Matern(length_scale=0.252, nu=2.5) + WhiteKernel(noise_level=7.06e-06)",
+      "log_marginal_likelihood": -11.737506846392396,
+      "mode": "residual",
+      "warnings": [],
+      "chosen": {
+       "name": "h10+h13 L1",
+       "mu": 3.2727644499571786,
+       "sd": 0.0011516965271938817,
+       "acq": 0.0006007336932641796,
+       "observed": 3.2719017028995574
+      }
+     },
+     {
+      "iteration": 8,
+      "explore": true,
+      "train": 10,
+      "candidates": 128,
+      "status": "OK",
+      "wall_s": 1.9997010231018066,
+      "kernel": "1.44**2 * Matern(length_scale=0.314, nu=2.5) + WhiteKernel(noise_level=0.00448)",
+      "log_marginal_likelihood": -12.410246457046608,
+      "mode": "residual",
+      "warnings": [],
+      "chosen": {
+       "name": "h6-h20 L0",
+       "mu": 3.2741982197811557,
+       "sd": 0.0021130665829397106,
+       "acq": 0.0021130665829397106,
+       "observed": 3.278361716282608
+      }
+     },
+     {
+      "iteration": 9,
+      "explore": false,
+      "train": 11,
+      "candidates": 132,
+      "status": "OK",
+      "wall_s": 1.8252193927764893,
+      "kernel": "1.33**2 * Matern(length_scale=0.243, nu=2.5) + WhiteKernel(noise_level=1.84e-08)",
+      "log_marginal_likelihood": -14.58187638401973,
+      "mode": "residual",
+      "warnings": [],
+      "chosen": {
+       "name": "h6+h12 L1",
+       "mu": 3.27161568656281,
+       "sd": 0.001300130435492023,
+       "acq": 0.0006741856941783207,
+       "observed": 3.2714877975675747
+      }
+     },
+     {
+      "iteration": 10,
+      "explore": false,
+      "train": 12,
+      "candidates": 140,
+      "status": "OK",
+      "wall_s": 2.089601516723633,
+      "kernel": "1.46**2 * Matern(length_scale=0.295, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -14.88877170589349,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": {
+       "name": "h12+h19 L2",
+       "mu": 3.27112792318865,
+       "sd": 0.0005743635033675582,
+       "acq": 0.00045263691529822927,
+       "observed": 3.270907323456972
+      }
+     },
+     {
+      "iteration": 11,
+      "explore": false,
+      "train": 13,
+      "candidates": 124,
+      "status": "OK",
+      "wall_s": 1.8032753467559814,
+      "kernel": "1.53**2 * Matern(length_scale=0.324, nu=2.5) + WhiteKernel(noise_level=3.1e-08)",
+      "log_marginal_likelihood": -14.514436726589134,
+      "mode": "residual",
+      "warnings": [],
+      "chosen": {
+       "name": "h8-h15 L1",
+       "mu": 3.271148410411969,
+       "sd": 0.0012063043945186017,
+       "acq": 0.00037028152959411945,
+       "observed": 3.2719570129143665
+      }
+     },
+     {
+      "iteration": 12,
+      "explore": true,
+      "train": 14,
+      "candidates": 127,
+      "status": "OK",
+      "wall_s": 1.8249545097351074,
+      "kernel": "1.49**2 * Matern(length_scale=0.313, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -15.258738239945583,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": {
+       "name": "h14+h16 L0",
+       "mu": 3.2725993087074516,
+       "sd": 0.002174719336804513,
+       "acq": 0.002174719336804513,
+       "observed": 3.272480202202177
+      }
+     },
+     {
+      "iteration": 13,
+      "explore": false,
+      "train": 15,
+      "candidates": 121,
+      "status": "OK",
+      "wall_s": 1.882444143295288,
+      "kernel": "1.48**2 * Matern(length_scale=0.314, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -16.41340599473242,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": {
+       "name": "h4-h6 L1",
+       "mu": 3.27088797506012,
+       "sd": 0.0010264492560744163,
+       "acq": 0.0004192409531332965,
+       "observed": 3.2717127641492882
+      }
+     },
+     {
+      "iteration": 14,
+      "explore": false,
+      "train": 16,
+      "candidates": 119,
+      "status": "OK",
+      "wall_s": 1.868471384048462,
+      "kernel": "1.4**2 * Matern(length_scale=0.29, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -17.116298260319624,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": {
+       "name": "h7-h14 L1",
+       "mu": 3.2711175800101873,
+       "sd": 0.0010569745846491503,
+       "acq": 0.0003248590254829779,
+       "observed": 3.2723285991491995
+      }
+     },
+     {
+      "iteration": 15,
+      "explore": false,
+      "train": 17,
+      "candidates": 122,
+      "status": "OK",
+      "wall_s": 1.8125286102294922,
+      "kernel": "1.34**2 * Matern(length_scale=0.264, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -18.3284457982348,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": {
+       "name": "h7+h11 L1",
+       "mu": 3.2709563673961397,
+       "sd": 0.000983680234297493,
+       "acq": 0.0003683973147416144,
+       "observed": 3.270622066512735
+      }
+     },
+     {
+      "iteration": 16,
+      "explore": true,
+      "train": 18,
+      "candidates": 131,
+      "status": "OK",
+      "wall_s": 1.8103952407836914,
+      "kernel": "1.42**2 * Matern(length_scale=0.288, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -18.638461734172708,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": {
+       "name": "h3-h8 L0",
+       "mu": 3.271942269478844,
+       "sd": 0.0019701889929287105,
+       "acq": 0.0019701889929287105,
+       "observed": 3.2743306800242555
+      }
+     },
+     {
+      "iteration": 17,
+      "explore": false,
+      "train": 19,
+      "candidates": 121,
+      "status": "OK",
+      "wall_s": 1.8208656311035156,
+      "kernel": "1.34**2 * Matern(length_scale=0.258, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -20.46955332542958,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": {
+       "name": "h3+h9 L1",
+       "mu": 3.270860213101401,
+       "sd": 0.0010473129274554008,
+       "acq": 0.00030949951616208126,
+       "observed": 3.2708428393162543
+      }
+     },
+     {
+      "iteration": 18,
+      "explore": false,
+      "train": 20,
+      "candidates": 129,
+      "status": "OK",
+      "wall_s": 1.7949440479278564,
+      "kernel": "1.37**2 * Matern(length_scale=0.27, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -20.9073843940007,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": {
+       "name": "h2-h3 L1",
+       "mu": 3.270850086271849,
+       "sd": 0.0009975166119259445,
+       "acq": 0.0002942935606336382,
+       "observed": 3.272199473088995
+      }
+     },
+     {
+      "iteration": 19,
+      "explore": false,
+      "train": 21,
+      "candidates": 130,
+      "status": "OK",
+      "wall_s": 1.8206353187561035,
+      "kernel": "1.36**2 * Matern(length_scale=0.253, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+      "log_marginal_likelihood": -22.44178921903793,
+      "mode": "residual",
+      "warnings": [
+       "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+      ],
+      "chosen": null
+     }
+    ],
+    "mode": "residual"
+   },
+   "storage_bytes": 1177234377,
+   "peak_rss_bytes_max": 334454784
+  }
+ },
+ "fine": {
+  "h_um": 0.075,
+  "I_a": 0.03,
+  "rows": [
+   {
+    "names": [
+     "start:analytic_taper_projected"
+    ],
+    "geometry_hash": "40e67a1cd1665b19d25e13a855208e8689c31a686f22d5cc061a754a4578bc6e",
+    "record": {
+     "status": "OK",
+     "cache": "MISS",
+     "geometry_hash": "40e67a1cd1665b19d25e13a855208e8689c31a686f22d5cc061a754a4578bc6e",
+     "wall_s": 84.1617259979248,
+     "peak_rss_bytes": 284094464,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error_by_net_um2": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "mesh": {
+      "triangles": 1554417,
+      "h_um": 0.075,
+      "segments": 700
+     },
+     "R_ohm": [
+      3.2772318534187574
+     ],
+     "setpoint_relative_error": [
+      4.455047442064597e-11
+     ],
+     "kcl_max_relative": [
+      2.894505250506525e-08
+     ],
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.9201800608244108,
+       "max_violation": 0.9201800608244108,
+       "by_layer": {
+        "Metal3": 1.5810285752379882,
+        "Metal1": 1.9201800608244108,
+        "Metal2": 1.4658241328265453,
+        "Via1": 0.6217488998986817,
+        "Via2": 0.775431525663848
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "diagnostics": null
+    },
+    "R_fine_ohm": 3.2772318534187574,
+    "R_coarse_ohm": 3.2751024945563447
+   },
+   {
+    "names": [
+     "best_new_A"
+    ],
+    "geometry_hash": "a862769b9390517830915a21f1abfd092267d8ce51795c05014b5d0653fbbe60",
+    "record": {
+     "status": "OK",
+     "cache": "MISS",
+     "geometry_hash": "a862769b9390517830915a21f1abfd092267d8ce51795c05014b5d0653fbbe60",
+     "wall_s": 83.50918483734131,
+     "peak_rss_bytes": 280395776,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error_by_net_um2": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "mesh": {
+      "triangles": 1554423,
+      "h_um": 0.075,
+      "segments": 700
+     },
+     "R_ohm": [
+      3.280264339522922
+     ],
+     "setpoint_relative_error": [
+      2.2997344769256266e-11
+     ],
+     "kcl_max_relative": [
+      2.8934647149896748e-08
+     ],
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.9202630202463504,
+       "max_violation": 0.9202630202463504,
+       "by_layer": {
+        "Metal3": 1.5859756816498458,
+        "Metal1": 1.9202630202463504,
+        "Metal2": 1.4683378947822787,
+        "Via1": 0.6217757357730839,
+        "Via2": 0.7778667230556636
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "diagnostics": null
+    },
+    "R_fine_ohm": 3.280264339522922,
+    "R_coarse_ohm": 3.278116323599195,
+    "paired_vs_start": {
+     "dR_fine_ohm": 0.0030324861041646223,
+     "dR_coarse_ohm": 0.0030138290428500802,
+     "paired_mesh_uncertainty_ohm": 1.8657061314542034e-05,
+     "verdict": "WORSE"
+    }
+   },
+   {
+    "names": [
+     "best_new_B"
+    ],
+    "geometry_hash": "674231a89e7864e063f8de2c8feccee55584d69a1ca004956f4e8407c0092f33",
+    "record": {
+     "status": "OK",
+     "cache": "MISS",
+     "geometry_hash": "674231a89e7864e063f8de2c8feccee55584d69a1ca004956f4e8407c0092f33",
+     "wall_s": 83.48448967933655,
+     "peak_rss_bytes": 280678400,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error_by_net_um2": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "mesh": {
+      "triangles": 1554396,
+      "h_um": 0.075,
+      "segments": 700
+     },
+     "R_ohm": [
+      3.275274328420475
+     ],
+     "setpoint_relative_error": [
+      2.8773280054868644e-13
+     ],
+     "kcl_max_relative": [
+      2.8934561784298557e-08
+     ],
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.9198133272795417,
+       "max_violation": 0.9198133272795417,
+       "by_layer": {
+        "Metal3": 1.5731667201401118,
+        "Metal1": 1.9198133272795417,
+        "Metal2": 1.4694513399346711,
+        "Via1": 0.6216303195009045,
+        "Via2": 0.7715081134262076
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "diagnostics": null
+    },
+    "R_fine_ohm": 3.275274328420475,
+    "R_coarse_ohm": 3.273143828544644,
+    "paired_vs_start": {
+     "dR_fine_ohm": -0.0019575249982826115,
+     "dR_coarse_ohm": -0.0019586660117005827,
+     "paired_mesh_uncertainty_ohm": 1.1410134179712372e-06,
+     "verdict": "IMPROVED"
+    }
+   },
+   {
+    "names": [
+     "best_new_C"
+    ],
+    "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+    "record": {
+     "status": "OK",
+     "cache": "MISS",
+     "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+     "wall_s": 84.0991895198822,
+     "peak_rss_bytes": 284176384,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error_by_net_um2": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "mesh": {
+      "triangles": 1554434,
+      "h_um": 0.075,
+      "segments": 700
+     },
+     "R_ohm": [
+      3.2727543685174574
+     ],
+     "setpoint_relative_error": [
+      1.4720632120675724e-11
+     ],
+     "kcl_max_relative": [
+      3.0619243473321315e-08
+     ],
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.9195804146708557,
+       "max_violation": 0.9195804146708557,
+       "by_layer": {
+        "Metal3": 1.564927693264175,
+        "Metal1": 1.9195804146708557,
+        "Metal2": 1.4573035852212606,
+        "Via1": 0.6215549589476784,
+        "Via2": 0.7674107542246472
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "diagnostics": null
+    },
+    "R_fine_ohm": 3.2727543685174574,
+    "R_coarse_ohm": 3.270622066512735,
+    "paired_vs_start": {
+     "dR_fine_ohm": -0.004477484901300066,
+     "dR_coarse_ohm": -0.00448042804360993,
+     "paired_mesh_uncertainty_ohm": 2.943142309863589e-06,
+     "verdict": "IMPROVED"
+    }
+   },
+   {
+    "names": [
+     "manual_SA005"
+    ],
+    "geometry_hash": "e171f12b55960e86eced4051406b63a16beafe60bdbb0339618fdf4a5f2d17eb",
+    "record": {
+     "status": "OK",
+     "cache": "MISS",
+     "geometry_hash": "e171f12b55960e86eced4051406b63a16beafe60bdbb0339618fdf4a5f2d17eb",
+     "wall_s": 83.44023275375366,
+     "peak_rss_bytes": 292241408,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error_by_net_um2": {
+      "D": 0.0,
+      "S": 0.0
+     },
+     "mesh": {
+      "triangles": 1554468,
+      "h_um": 0.075,
+      "segments": 700
+     },
+     "R_ohm": [
+      3.279136038329241
+     ],
+     "setpoint_relative_error": [
+      1.6824504752340395e-11
+     ],
+     "kcl_max_relative": [
+      2.717629312689955e-08
+     ],
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.9202366208541137,
+       "max_violation": 0.9202366208541137,
+       "by_layer": {
+        "Metal3": 1.5854958161064212,
+        "Metal1": 1.9202366208541137,
+        "Metal2": 1.4731891884905415,
+        "Via1": 0.6217672214772917,
+        "Via2": 0.7776424290999095
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "diagnostics": null
+    },
+    "R_fine_ohm": 3.279136038329241,
+    "R_coarse_ohm": 3.277013061828614,
+    "paired_vs_start": {
+     "dR_fine_ohm": 0.0019041849104834974,
+     "dR_coarse_ohm": 0.0019105672722692368,
+     "paired_mesh_uncertainty_ohm": 6.3823617857394765e-06,
+     "verdict": "WORSE"
+    }
+   },
+   {
+    "names": [
+     "Eref2_external"
+    ],
+    "geometry_hash": "367c9a84e54caa4f2fb717d49074153dd1936c48502eb96bbda6e3f17c062b09",
+    "record": {
+     "status": "OK",
+     "cache": "MISS",
+     "geometry_hash": "367c9a84e54caa4f2fb717d49074153dd1936c48502eb96bbda6e3f17c062b09",
+     "wall_s": 90.44295120239258,
+     "peak_rss_bytes": 285941760,
+     "invariants": {
+      "ok": true,
+      "failed": []
+     },
+     "area_error_by_net_um2": {
+      "D": -0.011249999999961346,
+      "S": -0.011249999999961346
+     },
+     "mesh": {
+      "triangles": 1554168,
+      "h_um": 0.075,
+      "segments": 700
+     },
+     "R_ohm": [
+      3.2939084293614562
+     ],
+     "setpoint_relative_error": [
+      7.082297711254645e-12
+     ],
+     "kcl_max_relative": [
+      2.8535820215675966e-08
+     ],
+     "em": [
+      {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.918445641409207,
+       "max_violation": 0.918445641409207,
+       "by_layer": {
+        "Metal3": 1.847368078783431,
+        "Metal1": 1.918445641409207,
+        "Metal2": 1.7078748323530577,
+        "Via1": 0.6211882761763712,
+        "Via2": 0.7623826928605224
+       },
+       "coverage": {
+        "metal3_required": 22,
+        "metal3_evaluable": 22,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 1614,
+        "junction_regions": 12
+       }
+      }
+     ],
+     "diagnostics": null
+    },
+    "R_fine_ohm": 3.2939084293614562,
+    "R_coarse_ohm": 3.291485557278743,
+    "paired_vs_start": {
+     "dR_fine_ohm": 0.01667657594269878,
+     "dR_coarse_ohm": 0.0163830627223982,
+     "paired_mesh_uncertainty_ohm": 0.0002935132203005786,
+     "verdict": "WORSE"
+    }
+   }
+  ],
+  "storage_bytes": 236567119,
+  "solver_calls": 6,
+  "wall_s": 509.1377739906311
+ },
+ "scratch_deleted_after_run": {
+  "bytes": {
+   "fine/runs": 234871319,
+   "init/runs": 292478923,
+   "method_A/runs": 1169946338,
+   "method_B/runs": 1169946123,
+   "method_C/runs": 1169949305
+  },
+  "note": "solver scratch (runs/) deleted after the NG50 pilot because the work disk had 6.4 GB free (SA-006 policy, docs/ai/PITFALLS.md); cache records, candidate GDS, archives kept. storage_bytes above were measured before deletion. NG200 deletes each solve scratch right after the solve."
+ }
+}
