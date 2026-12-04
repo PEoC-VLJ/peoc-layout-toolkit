@@ -97,6 +97,21 @@ def seeds(case, struct):
     return out
 
 
+FAMILY4 = G.Family(stations=4, groups=M.FAMILY20.groups)
+
+
+def eref2_candidate(case, struct):
+    """Eref2 in its EXACT original geometry: regenerated with the SA-006 family it came from (4 stations, stage 2, repair on
+    the 7.75 um station) from the same source; accepted only if the Metal3 geometry hash equals the archived one. (The SA-006
+    output GDS carries no pad labels, so it cannot be re-recognised as a source layout.)"""
+    side = json.loads((ROOT / f'Examples/sa006_results/{case}_Eref2.json').read_text(encoding='utf8'))
+    d = side['candidate']['design']
+    cand = G.generate(struct, FAMILY4, G.Design({k: tuple(v) for k, v in d['h'].items()}, d['e'], 'Eref2_external'))
+    if cand.status != 'GENERATED' or cand.geometry_hash != side['geometry_hash']:
+        raise RuntimeError(f'Eref2 not reproduced exactly: {cand.status} {cand.geometry_hash} != {side["geometry_hash"]}')
+    return cand, side
+
+
 def four_station_representable(vec):
     return all(len({round(v, 6) for v in vec[5 * b:5 * b + 5]}) == 1 for b in range(4))
 
@@ -138,17 +153,23 @@ def phase_init(case, wd, out):
         print(case, 'init', name, cand.status, rec.get('status'), r_of(rec), rec.get('cache'), round(rec.get('wall_s') or 0, 1), flush=True)
     eref = ROOT / f'Examples/sa006_results/{case}_Eref2.gds'
     sha0 = G.sha256(eref)
-    rec = ev.evaluate_source(eref, label='Eref2_external')
-    side = json.loads(eref.with_suffix('.json').read_text(encoding='utf8'))
+    cand, side = eref2_candidate(case, struct)
+    rec = ev.evaluate(cand, family=FAMILY4, label='init:Eref2_external')
     a = arch.get(side['geometry_hash'])
-    init['Eref2_external'] = dict(note='exact original SA-006 geometry, evaluated as a source layout with identical settings; NOT representable in '
-                                       'the common family (0.0155 um^2 Metal3 XOR: SA-006 repair quantum on a 7.75 um station); not a search start',
+    init['Eref2_external'] = dict(note='exact original SA-006 geometry (regenerated in its own 4-station stage-2 family, geometry hash equal to the '
+                                       'archived one), identical settings; NOT representable in the common family (0.0155 um^2 Metal3 XOR: SA-006 '
+                                       'repair quantum on a 7.75 um station); not a search start',
+                                  geometry_hash_equals_archived=cand.geometry_hash == side['geometry_hash'],
                                   record=brief(rec), archive_record=a is not None, gds=eref.relative_to(ROOT).as_posix(), gds_unchanged=G.sha256(eref) == sha0,
                                   drift=[dict(I_a=I[k], R_new=r_of(rec, k), R_archive=r_of(a, k), rel=abs(r_of(rec, k) - r_of(a, k)) / r_of(a, k))
                                          for k in range(len(I))] if a is not None and rec.get('status') == 'OK' else None)
     print(case, 'init Eref2_external', rec.get('status'), r_of(rec), flush=True)
     out['init'] = init
-    out['init_cost'] = dict(wall_s=time.time() - t0, solver_calls=sum(1 for v in init.values() if v['record']['cache'] == 'MISS'),
+    uniq = {v['record']['geometry_hash']: v['record'] for v in init.values()}
+    out['init_aliases'] = {h: [k for k, v in init.items() if v['record']['geometry_hash'] == h] for h in uniq}
+    out['init_cost'] = dict(wall_s_this_run=time.time() - t0, solver_calls=len(uniq), wall_s_of_solves=sum(float(r.get('wall_s') or 0) for r in uniq.values()),
+                            note='one solve per distinct geometry (aliases share it); the init phase was restarted once after the Eref2 '
+                                 'loading fix, already solved seeds were cache hits of the first run (first-run log validation/sa010/pilot/PS_NG50_run1_eref2_failure.log; NG200 had no restart unless stated)',
                             storage_bytes=dir_bytes(wd / 'init') + dir_bytes(wd / 'cache_init'))
     rels = [d['rel'] for v in init.values() for d in (v.get('drift') or [])]
     out['drift'] = dict(tolerance=DRIFT_TOL, metric='|R_new - R_archive| / R_archive per operating point, same geometry hash, same settings (h 0.15)',
@@ -257,9 +278,9 @@ def phase_fine(case, wd, out):
         rec = ev.evaluate(cand, family=M.FAMILY20, label=f'fine:{name}')
         rows.append(dict(names=seen[cand.geometry_hash], geometry_hash=cand.geometry_hash, record=brief(rec), R_fine_ohm=r_of(rec)))
         print(case, 'fine', name, rec.get('status'), r_of(rec), round(rec.get('wall_s') or 0, 1), flush=True)
-    eref = ROOT / f'Examples/sa006_results/{case}_Eref2.gds'
-    rec = ev.evaluate_source(eref, settings=fine, label='fine:Eref2_external')
-    rows.append(dict(names=['Eref2_external'], geometry_hash='SOURCE:' + G.sha256(eref), record=brief(rec), R_fine_ohm=r_of(rec)))
+    cand, side = eref2_candidate(case, struct)
+    rec = ev.evaluate(cand, family=FAMILY4, label='fine:Eref2_external')
+    rows.append(dict(names=['Eref2_external'], geometry_hash=cand.geometry_hash, record=brief(rec), R_fine_ohm=r_of(rec)))
     coarse = {}
     for k, v in out['init'].items():
         coarse[v['record']['geometry_hash']] = v['record']['R_ohm'][0]
