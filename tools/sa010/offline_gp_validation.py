@@ -77,8 +77,12 @@ def freeze():
 
 
 def metrics(y, m, s):
-    y, m, s = map(np.asarray, (y, m, s))
+    y, m = np.asarray(y, float), np.asarray(m, float)
     e = m - y
+    if s is None:                                   # deterministic predictor: no predictive distribution
+        return dict(n=int(len(y)), rmse=float(np.sqrt(np.mean(e ** 2))), mae=float(np.mean(np.abs(e))), max_abs=float(np.max(np.abs(e))),
+                    bias=float(np.mean(e)))
+    s = np.asarray(s, float)
     s = np.maximum(s, 1e-300)
     z = e / s
     nlpd = float(np.mean(0.5 * np.log(2 * np.pi * s ** 2) + 0.5 * z ** 2))
@@ -123,8 +127,8 @@ def fit():
                                        train=metrics(ytr, [base(v) + m for (v, _), m in zip(part['train'], g['train_mean'])], g['train_std']),
                                        validation=metrics([r for _, r in part['validation']], preds[mode][0], preds[mode][1]))
         yv = [r for _, r in part['validation']]
-        out['models']['physics_only'] = dict(validation=metrics(yv, [phys(v) for v, _ in part['validation']], [1e-300] * len(yv)),
-                                             note='deterministic; NLPD/coverage not meaningful')
+        out['models']['physics_only'] = dict(validation=metrics(yv, [phys(v) for v, _ in part['validation']], None),
+                                             note='deterministic, uncalibrated separable header model; no predictive distribution')
         out['models']['train_mean'] = dict(validation=metrics(yv, [float(np.mean(ytr))] * len(yv), [float(np.std(ytr))] * len(yv)))
         ok = [m for m in ('direct', 'residual') if out['models'].get(m, {}).get('status') == 'OK']
         if len(ok) == 2:
@@ -139,7 +143,7 @@ def fit():
         yte = [r for _, r in part['test']]
         for m in ok:                                  # computed once, after selection
             out['models'][m]['test'] = metrics(yte, preds[m][2], preds[m][3])
-        out['models']['physics_only']['test'] = metrics(yte, [phys(v) for v, _ in part['test']], [1e-300] * len(yte))
+        out['models']['physics_only']['test'] = metrics(yte, [phys(v) for v, _ in part['test']], None)
         out['models']['train_mean']['test'] = metrics(yte, [float(np.mean(ytr))] * len(yte), [float(np.std(ytr))] * len(yte))
         res['cases'][case] = out
         print(case, 'selected', sel, {m: (round(out['models'][m]['validation']['rmse'] * 1e3, 4), round(out['models'][m].get('test', {}).get('rmse', float('nan')) * 1e3, 4))
