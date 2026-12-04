@@ -66,12 +66,19 @@ def brief(rec):
 
 
 SCRATCH = dict(deleted_bytes=0, runs=0)
-MIN_FREE_BYTES = 10e9                       # SA-006 policy (docs/ai/PITFALLS.md): refuse below 10 GB free
+MIN_FREE_BYTES = 4e9      # at start. SA-006 verify.py uses 10 GB without per-solve cleanup; here every solve's scratch is deleted
+MIN_FREE_SOLVE = 3e9      # right after it (peak need < 1 GB), and every solve is refused below 3 GB free (clean stop, nothing cached)
+
+
+class DiskLow(RuntimeError):
+    pass
 
 
 def evaluate_clean(ev, cand, **kw):
     """Evaluator.evaluate, then delete this candidate's solver scratch (runs/<hash16>) after a solve; the cache record,
     candidate GDS and archive are kept (SA-006 scratch policy). Deleted bytes are counted."""
+    if shutil.disk_usage(ev.workdir).free < MIN_FREE_SOLVE:
+        raise DiskLow(f'less than {MIN_FREE_SOLVE / 1e9:.0f} GB free before a solve: stopped')
     rec = ev.evaluate(cand, **kw)
     if rec.get('cache') == 'MISS':
         d = ev.workdir / 'runs' / cand.geometry_hash[:16]
@@ -320,13 +327,18 @@ def phase_fine(case, wd, out):
 def main():
     case = sys.argv[1]
     phases = (sys.argv[sys.argv.index('--phase') + 1] if '--phase' in sys.argv else 'init,search,fine').split(',')
-    wd = ROOT / f'validation/sa010/pilot/{case}'; wd.mkdir(parents=True, exist_ok=True)
+    # work directory: PEOC_SA010_WORK (outside the OneDrive-synchronised project: the sync of solver scratch slowed NG200 ~6x),
+    # else validation/sa010/pilot. Location only; numerics and cache keys do not depend on it.
+    import os
+    wd = Path(os.environ.get('PEOC_SA010_WORK') or ROOT / 'validation/sa010/pilot') / case; wd.mkdir(parents=True, exist_ok=True)
+    out_wd = str(wd)
     ev_path = ROOT / f'docs/SA-010/pilot/{case}/pilot_{case}.json'
     out = json.loads(ev_path.read_text(encoding='utf8')) if ev_path.is_file() else dict(schema='peoc.sa010.pilot/1', case=case, seed=SEED,
                                                                                          budget_per_method=BUDGET, gp_mode=GP_MODE[case])
     src = ROOT / f'Examples/sa005_benchmarks/{case}.gds'
     sha0 = G.sha256(src)
-    free = shutil.disk_usage(ROOT).free
+    out['work_dir'] = out_wd
+    free = shutil.disk_usage(wd).free
     if free < MIN_FREE_BYTES:
         raise SystemExit(f'only {free / 1e9:.1f} GB free on the work disk: refused (needs {MIN_FREE_BYTES / 1e9:.0f} GB)')
     for ph in phases:
