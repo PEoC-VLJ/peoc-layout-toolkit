@@ -1,0 +1,189 @@
+{
+ "test": "S2",
+ "status": "OK",
+ "prepare_status": "PREPARED",
+ "R_DS_on_ohm": 181.6473448113323,
+ "R_ref_ohm": 181.64727795917787,
+ "relative_difference": 3.680327895335047e-07,
+ "tolerance": 1e-05,
+ "verdict": "PASS",
+ "gds": "C:\\GitHub\\peoc-layout-toolkit\\Examples\\sa003_nmos\\NMOS_NG1_W5_L013.gds",
+ "gds_sha256_before": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+ "gds_sha256_after": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+ "gds_sha256_historical": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f",
+ "bias": {
+  "VDS_v": 0.05,
+  "VGS_v": 1.0,
+  "VBS_v": 0.0,
+  "VS_v": 0.0,
+  "reference": "external source = 0 V",
+  "ID_target_a": null
+ },
+ "backend": {
+  "ngspice": "ngspice-47",
+  "ngspice_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+  "osdi_sha256": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14",
+  "osdi_build": {
+   "compiler": "openvaf 23.5.0 / osdi_0.3-31-gf47d557",
+   "source": "verilog-a/psp103/psp103.va",
+   "source_sha256": "9bab5086f8e203a820043538ede898d0812d07371b1aa6f081d806aaad95cd50"
+  },
+  "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+  "model_validity_um": {
+   "length": [
+    0.13,
+    10.0
+   ],
+   "width": [
+    0.15,
+    10.0
+   ]
+  },
+  "model_card_version": "PSP 103.6",
+  "corners": [
+   "mos_ff",
+   "mos_ff_mismatch",
+   "mos_fs",
+   "mos_fs_mismatch",
+   "mos_sf",
+   "mos_sf_mismatch",
+   "mos_ss",
+   "mos_ss_mismatch",
+   "mos_tt",
+   "mos_tt_mismatch",
+   "mos_tt_stat"
+  ],
+  "model_lib_sha256": {
+   "cornerMOSlv.lib": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+   "sg13g2_moslv_mismatch.lib": "2d3251e2d42eadb0f8af152a4915fdc60a68bceb95a2d17a52f90cfb34b7e63e",
+   "sg13g2_moslv_mod.lib": "84ec57080b9dd4666417f05db6f7b34c8dd3f12118929f9b308018613bece16e",
+   "sg13g2_moslv_mod_mismatch.lib": "fac66b4344da4e31dece9a95c32d7af5aac7b40a60b4e029201e1904fb4e8acd",
+   "sg13g2_moslv_parm.lib": "cbf10b8453a18bb70b8ad0d6e40faa0937338e699b5460947a94900db6c92a6e",
+   "sg13g2_moslv_stat.lib": "8d807e0ae41be381e655bf51f0eecf72269c8eaa022a2da59a1c90b0772e229a"
+  }
+ },
+ "spice_options": {
+  "reltol": 1e-09,
+  "abstol": 1e-15,
+  "vntol": 1e-12
+ },
+ "energy_equivalent_resistance_ohm": {
+  "components": {
+   "metals": 0.7159712931639681,
+   "vias": 3.6000790048990874,
+   "devices": 177.33192934456562,
+   "metal_8/0": 0.057403756258054515,
+   "metal_10/0": 0.6585675369059135
+  },
+  "sum_metals_vias_devices": 181.64797964262868,
+  "gate_body_supplied_power_w": 4.809949660788959e-11,
+  "gate_body_term_ohm": 0.0006348317376319386,
+  "identity": "R_DS(on) = R_eq,metals + R_eq,vias + R_eq,devices - (V_G I_G + V_B I_B) / I_D^2 (V_S = 0)",
+  "identity_residual_ohm": 4.412470389070222e-10
+ },
+ "energy_ref": {
+  "components": {
+   "metals": 0.715903638161123,
+   "vias": 3.6000789550355186,
+   "devices": 177.33193019699593,
+   "metal_8/0": 0.05733610077330224,
+   "metal_10/0": 0.6585675373878208
+  },
+  "sum_metals_vias_devices": 181.64791279019258,
+  "gate_body_supplied_power_w": 4.809949660788959e-11,
+  "gate_body_term_ohm": 0.0006348312703544059,
+  "identity": "R_DS(on) = R_eq,metals + R_eq,vias + R_eq,devices - (V_G I_G + V_B I_B) / I_D^2 (V_S = 0)",
+  "identity_residual_ohm": 2.5565327632648405e-10
+ },
+ "kcl": {
+  "recovered_interior_kcl_max_abs_a": 2.4424906541753444e-15,
+  "reduced_vs_original_port_current_max_abs_a": 4.0521579147689835e-13,
+  "node_kcl_max_abs_a": 6.628541032033253e-17,
+  "nodes_checked": 12,
+  "terminal_current_sum_a": 1.8605347930148033e-16,
+  "current_scale_a": 0.0002752586818852049,
+  "normalisation": "relative = max |residual| / max(|external currents|, |finger drain currents|, 1e-12 A)",
+  "max_relative": 1.4721271957768487e-09
+ },
+ "on_state_check": {
+  "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+  "min_vgt_v": 0.5633240073874975,
+  "saturated_fingers": [],
+  "on_state": true
+ },
+ "timings_s": {
+  "netlist_generation": 0.00044010000419802964,
+  "ngspice_wall": 0.538172200002009,
+  "total": 0.58657790000143
+ },
+ "prepare_wall_s": 9.205668099995819,
+ "wall_s": 9.793914699999732,
+ "runtime_config": "C:\\GitHub\\peoc-layout-toolkit\\validation\\dev4\\backend.json",
+ "runtime_artifacts": {
+  "executable": {
+   "path": "C:\\GitHub\\peoc-layout-toolkit\\validation\\dev4\\tools\\ngspice47\\Spice64\\bin\\ngspice_con.exe",
+   "sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab"
+  },
+  "osdi": {
+   "path": "C:\\GitHub\\peoc-layout-toolkit\\validation\\dev4\\compile\\psp103.osdi",
+   "sha256": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14"
+  },
+  "manifest": {
+   "path": "C:\\GitHub\\peoc-layout-toolkit\\validation\\dev4\\osdi_build.json",
+   "sha256": "a47e0f95549571bd613c9624f6595d272a762fc4967213d5769177b2fa5897c5"
+  }
+ },
+ "runtime_verify": {
+  "ngspice": "ngspice-47",
+  "ngspice_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+  "osdi_sha256": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14",
+  "osdi_build": {
+   "compiler": "openvaf 23.5.0 / osdi_0.3-31-gf47d557",
+   "source": "verilog-a/psp103/psp103.va",
+   "source_sha256": "9bab5086f8e203a820043538ede898d0812d07371b1aa6f081d806aaad95cd50"
+  },
+  "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+  "model_validity_um": {
+   "length": [
+    0.13,
+    10.0
+   ],
+   "width": [
+    0.15,
+    10.0
+   ]
+  },
+  "model_card_version": "PSP 103.6",
+  "corners": [
+   "mos_ff",
+   "mos_ff_mismatch",
+   "mos_fs",
+   "mos_fs_mismatch",
+   "mos_sf",
+   "mos_sf_mismatch",
+   "mos_ss",
+   "mos_ss_mismatch",
+   "mos_tt",
+   "mos_tt_mismatch",
+   "mos_tt_stat"
+  ],
+  "model_lib_sha256": {
+   "cornerMOSlv.lib": "03d505847c880d233b341be115a1e5460edf4d8e9b3e8a7df791a52fa4455d67",
+   "sg13g2_moslv_mismatch.lib": "2d3251e2d42eadb0f8af152a4915fdc60a68bceb95a2d17a52f90cfb34b7e63e",
+   "sg13g2_moslv_mod.lib": "84ec57080b9dd4666417f05db6f7b34c8dd3f12118929f9b308018613bece16e",
+   "sg13g2_moslv_mod_mismatch.lib": "fac66b4344da4e31dece9a95c32d7af5aac7b40a60b4e029201e1904fb4e8acd",
+   "sg13g2_moslv_parm.lib": "cbf10b8453a18bb70b8ad0d6e40faa0937338e699b5460947a94900db6c92a6e",
+   "sg13g2_moslv_stat.lib": "8d807e0ae41be381e655bf51f0eecf72269c8eaa022a2da59a1c90b0772e229a"
+  }
+ },
+ "module": "C:\\GitHub\\peoc-layout-toolkit\\klayout_power_switch_extractor\\resistance\\mos_extraction.py",
+ "environment": {
+  "python": "3.13.2",
+  "executable": "C:\\Python313\\python.exe",
+  "numpy": "2.4.6",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_file": "C:\\GitHub\\peoc-layout-toolkit\\klayout_power_switch_extractor\\__init__.py",
+  "cwd": "C:\\GitHub\\peoc-layout-toolkit"
+ }
+}

@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-05 (workspace migration accepted; SA-010 closeout prepared)
+Last updated: 2026-12-05 (migration S3 passed; SA-010 closeout committed)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -13,12 +13,12 @@ Last updated: 2026-12-05 (workspace migration accepted; SA-010 closeout prepared
 | SA-007 independent validation, positioning, handover | accepted with restrictions: C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
 | SA-008 release consolidation | accepted; stable 0.5.0 NOT approved | 38763aa `sa008-implementation`; `v0.5.0rc5` |
 | SA-009 multi-profile passive extraction (GF180, user profiles) | accepted with C1 | `sa009-implementation` + `sa009-corrections` (6959fc6) |
-| SA-010 physics-guided / local-ML Metal3 optimisation | pilot ACCEPTED as bounded one-seed experiment; closeout prepared, uncommitted | branch `sa010-physics-ml-optimisation` (no tag) |
+| SA-010 physics-guided / local-ML Metal3 optimisation | pilot ACCEPTED as bounded one-seed experiment; closeout f944257, awaiting review | branch `sa010-physics-ml-optimisation` (no tag) |
 
 Last full acceptance run: 631 passed + 8 subtests, 0 failed (SA-009-C1, 8b683ee, PSP AVAILABLE, 24 min).
 ## Workspace (docs/migration/MIGRATION_REPORT.md)
-- Repo now C:\GitHub\peoc-layout-toolkit (remote PEoC-VLJ). Keep core.autocrlf=false; .gitattributes (`* -text`) prepared, uncommitted.
-- Migration accepted (S1 6.2e-12, S2 3.7e-7, S4 scripted, S5). S3 (89 electrical tests) NOT RUN: permission refused; runner evidence/s3_run.py.
+- Repo now C:\GitHub\peoc-layout-toolkit (remote PEoC-VLJ). .gitattributes (`* -text`) committed b36e0df; keep core.autocrlf=false.
+- Migration accepted (S1 6.2e-12, S2 3.7e-7, S4 scripted, S5). S3: 89/89 passed, 1078 s (SA-009: 827 s), real ~/KLayout unchanged.
 - Restart the Claude app if its process still has the OneDrive PEOC_REPO (the KLayout macro prefers the process value).
 - Branch plan (proposal, trials clean): develop from 6959fc6 + main README + .gitattributes; release line + rc6; SA-010 later.
 ## SA-010 (docs/SA-010/pilot/PILOT_REPORT.md + errata docs/SA-010/closeout/CLOSEOUT.md)
@@ -30,9 +30,9 @@ Last full acceptance run: 631 passed + 8 subtests, 0 failed (SA-009-C1, 8b683ee,
 ## SA-008 / SA-009 essentials
 - Install: resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry).
 - Extract runs in a `klayout_app -b` worker. GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
-- F-C2 fixes changed MOS results by <= 4e-7 (explains S2 3.7e-7 vs SA-003). S2 needs width_segments=4 (default 'contacts' since SA-004).
+- F-C2 fixes changed MOS results by <= 4e-7 (consistent with S2 3.7e-7 vs SA-003, not isolated). S2 needs width_segments=4 (default 'contacts' since SA-004).
 ## Next
-- Commits pending user approval: (1) .gitattributes, (2) migration docs, (3) SA-010 closeout. No tag, no push.
+- Assessor review of migration Part C + SA-010 closeout (local commits b36e0df, f944257, + migration docs). No tag, no push.
 - Manual GUI acceptance (MIGRATION_REPORT s.B3) by the team; then retire stale ~/KLayout/python copy (s.B6).
 - rc5/rc6 user acceptance; assessor approval of 0.5.0. Open: 1.gds/inverter.gds provenance.
 ## Open items
