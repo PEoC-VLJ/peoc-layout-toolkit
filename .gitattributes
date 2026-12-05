@@ -1,0 +1,26 @@
+# Byte-integrity policy (workspace migration, assessor decision 2026-12-05).
+# Git must never convert line endings in this repository, whatever core.autocrlf is on a machine:
+# the tracked bytes (vendored PDK, model cards, GDS, scientific evidence, checksum manifests) are the record.
+# This file changes no tracked content and requires no renormalisation.
+*               -text
+
+# Binary data: no conversion, no textual diff or merge.
+*.gds           binary
+*.oas           binary
+*.png           binary
+*.zip           binary
+*.gz            binary
+*.npz           binary
+*.pkl           binary
+*.osdi          binary
+*.dll           binary
+*.exe           binary
+*.raw           binary
+*.pdf           binary
+*.lvsdb         binary
+
+# Scientific evidence, vendored PDK and model cards: never merged textually (conflicts must be resolved by choosing a side).
+docs/**/evidence/**     -text -merge
+docs/*_evidence/**      -text -merge
+third_party/**          -text -merge
+*.lib                   -text -merge

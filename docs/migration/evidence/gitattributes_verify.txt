@@ -1,0 +1,12 @@
+baseline files: 1809
+A (control, autocrlf=true, no .gitattributes): files differing from baseline = 670
+B commit: eb97439df26c09a905ae4fc26e196af29309c7a2; changed paths vs baseline: .gitattributes tests/test_source_layout.py 
+C (fresh clone, autocrlf=true, with .gitattributes): files differing from baseline = 1
+C git status (autocrlf=true): 0 entries
+C renormalize dry check: 1810 files would change
+C core.autocrlf seen by git: true
+workdir: /c/Users/jduro/peoc_work/migration/gitattr_check_1796480109 (throwaway; delete after review)
+# follow-up (manual, same workdir)
+C differing file: tests/test_source_layout.py (the intended allow-list change; all other 1808 baseline files byte-identical)
+C after a real 'git add --renormalize .' with autocrlf=true: 0 changed entries (policy makes renormalisation a no-op)
+A control after 'git add --renormalize .' with autocrlf=true: 782 entries would be rewritten (the defect the policy prevents)
