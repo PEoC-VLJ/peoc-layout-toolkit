@@ -1,0 +1,20 @@
+{
+ "schema": "peoc.sa010.candidate_schema/1",
+ "description": "One record per distinct Metal3 geometry proposed in SA-010 (proposals that fail exact geometry checks are recorded with their reason and never solved). Status names are exclusive: a value is labelled by the stage that produced it.",
+ "fields": {
+  "candidate_id": "str: <case>/<method>/<sequence>",
+  "family_id": "str: 'sa010-common-20/1'",
+  "source": {"gds": "str", "sha256": "str (must equal the recorded source hash)"},
+  "design": {"h": {"S": "list[20] float um (pad-relative)", "D": "list[20] float um"}, "e": {"S": {"near|mid|far": "float um"}, "D": {}}, "symmetric": "bool"},
+  "drawn_design": "the snapped + area-repaired design actually generated (geometry.Candidate.design)",
+  "geometry_hash": "str: canonical Metal3 region hash (duplicates are detected on this, not on the parameter vector)",
+  "area_by_net_um2": {"S": "float", "D": "float"}, "area_error_by_net_um2": {"S": "float", "D": "float"},
+  "invariants": {"ok": "bool", "failed": "list[str]"},
+  "origin": {"method": "A|B|C|seed", "iteration": "int", "proposal_rule": "str (e.g. 'reallocation', 'transfer i->j', 'EI', 'exploration', 'seed:manual_SA005')", "parent": "candidate_id|null"},
+  "status": "REJECTED_GEOMETRY | DUPLICATE_GEOMETRY | PREDICTED | SOLVED_COARSE | VERIFIED_FINE | FAILED_SOLVE",
+  "prediction": {"model": "str|null", "mean_ohm": "float|null", "std_ohm": "float|null", "acquisition": "float|null", "note": "PREDICTED values are never reported as results"},
+  "solved": {"h_um": "float", "points": [{"I_target_a": "float", "R_DS_on_ohm": "float", "setpoint_rel": "float", "kcl": "float", "power_balance": "float", "em": {"status": "EM_PASS_IN_DECLARED_SCOPE|EM_FAIL|EM_UNKNOWN", "max_utilisation": "float|null", "unknown_required": "int"}}], "track_scores": {"R": "float", "E": {"feasible": "bool", "max_violation": "float|null", "objective": "float"}}},
+  "cost": {"solve_wall_s": "float", "prepare_s": "float", "peak_rss_bytes": "int", "cache": "MISS|HIT", "counted_against": "common_init|search_A|search_B|search_C|final_verification"},
+  "provenance": {"code_fingerprint": "str", "stack_fingerprint": "str", "profile_digest": "str", "runtime_fingerprint": "dict", "revision": "str"}
+ }
+}

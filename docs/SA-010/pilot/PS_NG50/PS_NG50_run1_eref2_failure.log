@@ -1,0 +1,20 @@
+PS_NG50 init uniform GENERATED OK 3.3414753371714734 MISS 85.2
+PS_NG50 init manual_SA005 GENERATED OK 3.277013061828614 MISS 88.2
+PS_NG50 init analytic_taper_projected GENERATED OK 3.2751024945563447 MISS 88.9
+PS_NG50 init SA006_R1 GENERATED OK 3.2786120323312744 MISS 86.5
+PS_NG50 init SA006_R2 GENERATED OK 3.2786120323312744 HIT 86.5
+PS_NG50 init SA006_Elow2 GENERATED OK 3.2786120323312744 HIT 86.5
+Traceback (most recent call last):
+  File "C:\Users\jduro\OneDrive - KU Leuven\2.- Master\1.3 PEC\Project\tools\sa010\pilot.py", line 302, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\jduro\OneDrive - KU Leuven\2.- Master\1.3 PEC\Project\tools\sa010\pilot.py", line 294, in main
+    {'init': phase_init, 'search': phase_search, 'fine': phase_fine}[ph](case, wd, out)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jduro\OneDrive - KU Leuven\2.- Master\1.3 PEC\Project\tools\sa010\pilot.py", line 141, in phase_init
+    rec = ev.evaluate_source(eref, label='Eref2_external')
+  File "C:\Users\jduro\OneDrive - KU Leuven\2.- Master\1.3 PEC\Project\klayout_power_switch_extractor\optimisation\evaluate.py", line 313, in evaluate_source
+    struct = G.recognise(gds)
+  File "C:\Users\jduro\OneDrive - KU Leuven\2.- Master\1.3 PEC\Project\klayout_power_switch_extractor\optimisation\geometry.py", line 192, in recognise
+    raise UnsupportedLayout('S and D pads (rectangles carrying the labels) not found')
+klayout_power_switch_extractor.optimisation.geometry.UnsupportedLayout: S and D pads (rectangles carrying the labels) not found
