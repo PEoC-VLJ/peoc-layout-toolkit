@@ -1,0 +1,911 @@
+{
+ "schema": "peoc.sa009.gf180_references/1",
+ "profile": "gf180mcu_1p6m_tm9k_mimB",
+ "profile_digest": "025b3acfade0b12e1a383b688342628e0e1a508bef1b4f6c8097595d6a7890ae",
+ "value_set": "nominal",
+ "excitation_current_a": 0.001,
+ "fem_h_um": [
+  0.104,
+  0.052,
+  0.026
+ ],
+ "fvm_d_um": [
+  0.065,
+  0.0325,
+  0.01625,
+  0.008125
+ ],
+ "model": "thin-sheet conductors, ideal equipotential terminal and via-landing footprints, lumped cut resistance; no semiconductor current",
+ "cases": {
+  "1a_strip_Metal1": {
+   "fixture": "Examples/sa009/gf180/strip_metal1.gds",
+   "note": "R = R_s (L - 2 l_t) / W",
+   "terminals": {
+    "A": [
+     "Metal1",
+     [
+      0,
+      0,
+      0.52,
+      0.78
+     ]
+    ],
+    "B": [
+     "Metal1",
+     [
+      4.68,
+      0,
+      5.2,
+      0.78
+     ]
+    ]
+   },
+   "fvm_levels": [
+    {
+     "d_um": 0.065,
+     "R_ohm": 0.48000000000003545,
+     "unknowns": 768,
+     "cut_currents_a": []
+    },
+    {
+     "d_um": 0.0325,
+     "R_ohm": 0.4799999999998284,
+     "unknowns": 3072,
+     "cut_currents_a": []
+    },
+    {
+     "d_um": 0.01625,
+     "R_ohm": 0.47999999999902454,
+     "unknowns": 12288,
+     "cut_currents_a": []
+    },
+    {
+     "d_um": 0.008125,
+     "R_ohm": 0.47999999999355913,
+     "unknowns": 49152,
+     "cut_currents_a": []
+    }
+   ],
+   "fem_levels": [
+    {
+     "h_um": 0.104,
+     "status": "OK",
+     "wall_s": 0.29,
+     "R_ohm": 0.480000000000333,
+     "triangles": 3356,
+     "kcl": 9.37916411203983e-15,
+     "terminal_imbalance": 7.064215878931817e-13,
+     "power_balance": 6.940581442909474e-13,
+     "residual": 1.9769277476240156e-15,
+     "P_field_w": 4.800000000006661e-07,
+     "I2R_w": 4.800000000003329e-07,
+     "cut_currents_a": [],
+     "sum_cut_currents_a": null,
+     "mean_Kx_on_A_layer_a_per_um": 0.004160000000002886
+    },
+    {
+     "h_um": 0.052,
+     "status": "OK",
+     "wall_s": 0.28,
+     "R_ohm": 0.4800000000022496,
+     "triangles": 13112,
+     "kcl": 7.673861546245047e-15,
+     "terminal_imbalance": 4.5972825546629704e-12,
+     "power_balance": 4.686597776548434e-12,
+     "residual": 2.8916795330723834e-15,
+     "P_field_w": 4.800000000044993e-07,
+     "I2R_w": 4.800000000022496e-07,
+     "cut_currents_a": [],
+     "sum_cut_currents_a": null,
+     "mean_Kx_on_A_layer_a_per_um": 0.004160000000019497
+    },
+    {
+     "h_um": 0.026,
+     "status": "OK",
+     "wall_s": 2.72,
+     "R_ohm": 0.47999999998811826,
+     "triangles": 51422,
+     "kcl": 1.1937117960474196e-14,
+     "terminal_imbalance": 2.4475141912565836e-11,
+     "power_balance": 2.4753958882071196e-11,
+     "residual": 4.194187825485558e-15,
+     "P_field_w": 4.799999999762367e-07,
+     "I2R_w": 4.799999999881182e-07,
+     "cut_currents_a": [],
+     "sum_cut_currents_a": null,
+     "mean_Kx_on_A_layer_a_per_um": 0.004159999999897026
+    }
+   ],
+   "fvm_richardson_R_ohm": 0.479999999999967,
+   "fvm_observed_order": -2.7653178953640745,
+   "fem_richardson_R_ohm": 0.47999999998811826,
+   "fem_observed_order": null,
+   "reference": "exact analytical value",
+   "reference_R_ohm": 0.48,
+   "fem_finest_rel_error": -2.4753578816335185e-11,
+   "fem_richardson_rel_error": -2.4753578816335185e-11,
+   "fvm_vs_fem_finest_rel_diff": -1.1335145785111485e-11,
+   "fvm_finest_rel_error_vs_exact": -1.3418433031375798e-11,
+   "max_kcl": 1.1937117960474196e-14,
+   "max_power_balance": 2.4753958882071196e-11,
+   "field_power_vs_I2R_rel": 2.4753199490135103e-11,
+   "current_direction_ok": true
+  },
+  "1b_strip_MetalTop": {
+   "fixture": "Examples/sa009/gf180/strip_metaltop.gds",
+   "note": "R = R_s (L - 2 l_t) / W",
+   "terminals": {
+    "A": [
+     "MetalTop",
+     [
+      0,
+      0,
+      0.52,
+      0.78
+     ]
+    ],
+    "B": [
+     "MetalTop",
+     [
+      4.68,
+      0,
+      5.2,
+      0.78
+     ]
+    ]
+   },
+   "fvm_levels": [
+    {
+     "d_um": 0.065,
+     "R_ohm": 0.21333333333333335,
+     "unknowns": 768,
+     "cut_currents_a": []
+    },
+    {
+     "d_um": 0.0325,
+     "R_ohm": 0.21333333333333754,
+     "unknowns": 3072,
+     "cut_currents_a": []
+    },
+    {
+     "d_um": 0.01625,
+     "R_ohm": 0.2133333333335613,
+     "unknowns": 12288,
+     "cut_currents_a": []
+    },
+    {
+     "d_um": 0.008125,
+     "R_ohm": 0.2133333333345861,
+     "unknowns": 49152,
+     "cut_currents_a": []
+    }
+   ],
+   "fem_levels": [
+    {
+     "h_um": 0.104,
+     "status": "OK",
+     "wall_s": 0.28,
+     "R_ohm": 0.21333333333332896,
+     "triangles": 3356,
+     "kcl": 6.821210263296822e-15,
+     "terminal_imbalance": 1.6674069532503344e-14,
+     "power_balance": 2.027415272702111e-14,
+     "residual": 1.7617775158533823e-15,
+     "P_field_w": 2.1333333333332463e-07,
+     "I2R_w": 2.1333333333332894e-07,
+     "cut_currents_a": [],
+     "sum_cut_currents_a": null,
+     "mean_Kx_on_A_layer_a_per_um": 0.0041599999999999155
+    },
+    {
+     "h_um": 0.052,
+     "status": "OK",
+     "wall_s": 0.89,
+     "R_ohm": 0.21333333333236498,
+     "triangles": 13112,
+     "kcl": 1.2126596023583999e-14,
+     "terminal_imbalance": 4.464292639244728e-12,
+     "power_balance": 4.5387575179520485e-12,
+     "residual": 2.8760012807611584e-15,
+     "P_field_w": 2.1333333333139665e-07,
+     "I2R_w": 2.1333333333236497e-07,
+     "cut_currents_a": [],
+     "sum_cut_currents_a": null,
+     "mean_Kx_on_A_layer_a_per_um": 0.004159999999981117
+    },
+    {
+     "h_um": 0.026,
+     "status": "OK",
+     "wall_s": 3.5,
+     "R_ohm": 0.21333333333250162,
+     "triangles": 51422,
+     "kcl": 1.2884508275066251e-14,
+     "terminal_imbalance": 4.367469349121721e-12,
+     "power_balance": 3.8987006215847525e-12,
+     "residual": 3.9717247974203386e-15,
+     "P_field_w": 2.1333333333166992e-07,
+     "I2R_w": 2.133333333325016e-07,
+     "cut_currents_a": [],
+     "sum_cut_currents_a": null,
+     "mean_Kx_on_A_layer_a_per_um": 0.004159999999983782
+    }
+   ],
+   "fvm_richardson_R_ohm": 0.21333333333327503,
+   "fvm_observed_order": -2.1952710150594164,
+   "fem_richardson_R_ohm": 0.21333333333250162,
+   "fem_observed_order": null,
+   "reference": "exact analytical value",
+   "reference_R_ohm": 0.21333333333333335,
+   "fem_finest_rel_error": -3.898704276084075e-12,
+   "fem_richardson_rel_error": -3.898704276084075e-12,
+   "fvm_vs_fem_finest_rel_diff": -9.770960082642687e-12,
+   "fvm_finest_rel_error_vs_exact": 5.872255806615989e-12,
+   "max_kcl": 1.2884508275066251e-14,
+   "max_power_balance": 4.5387575179520485e-12,
+   "field_power_vs_I2R_rel": 4.53903581387749e-12,
+   "current_direction_ok": true
+  },
+  "2_series_M1_V1_M2": {
+   "fixture": "Examples/sa009/gf180/series_m1_v1_m2.gds",
+   "note": "one 0.26 um Via1 cut in the 0.78 um overlap; 2-D spreading at both landings",
+   "terminals": {
+    "A": [
+     "Metal1",
+     [
+      0,
+      0,
+      0.52,
+      0.78
+     ]
+    ],
+    "B": [
+     "Metal2",
+     [
+      6.5,
+      0,
+      7.02,
+      0.78
+     ]
+    ]
+   },
+   "fvm_levels": [
+    {
+     "d_um": 0.065,
+     "R_ohm": 5.175816834248671,
+     "unknowns": 1218,
+     "cut_currents_a": [
+      0.19320621884941055
+     ]
+    },
+    {
+     "d_um": 0.0325,
+     "R_ohm": 5.174754548023612,
+     "unknowns": 4866,
+     "cut_currents_a": [
+      0.193245880691307
+     ]
+    },
+    {
+     "d_um": 0.01625,
+     "R_ohm": 5.174342340866949,
+     "unknowns": 19458,
+     "cut_currents_a": [
+      0.19326127536162355
+     ]
+    },
+    {
+     "d_um": 0.008125,
+     "R_ohm": 5.174180565131072,
+     "unknowns": 77826,
+     "cut_currents_a": [
+      0.1932673178137082
+     ]
+    }
+   ],
+   "fem_levels": [
+    {
+     "h_um": 0.104,
+     "status": "OK",
+     "wall_s": 0.33,
+     "R_ohm": 5.171881115519279,
+     "triangles": 4240,
+     "kcl": 2.270399554286423e-13,
+     "terminal_imbalance": 5.4488153817500385e-12,
+     "power_balance": 5.6194945926911e-12,
+     "residual": 3.2930927421625237e-15,
+     "P_field_w": 5.1718811155483435e-06,
+     "I2R_w": 5.171881115519279e-06,
+     "cut_currents_a": [
+      0.001000000000005555
+     ],
+     "sum_cut_currents_a": 0.001000000000005555,
+     "mean_Kx_on_A_layer_a_per_um": 0.002899151997801188
+    },
+    {
+     "h_um": 0.052,
+     "status": "OK",
+     "wall_s": 0.99,
+     "R_ohm": 5.173131716956684,
+     "triangles": 16288,
+     "kcl": 6.809076603869156e-13,
+     "terminal_imbalance": 1.2913116382434315e-10,
+     "power_balance": 1.1899131481247664e-10,
+     "residual": 5.4220584964908034e-15,
+     "P_field_w": 5.173131717572241e-06,
+     "I2R_w": 5.173131716956684e-06,
+     "cut_currents_a": [
+      0.0010000000001238747
+     ],
+     "sum_cut_currents_a": 0.0010000000001238747,
+     "mean_Kx_on_A_layer_a_per_um": 0.002903003330116439
+    },
+    {
+     "h_um": 0.026,
+     "status": "OK",
+     "wall_s": 3.59,
+     "R_ohm": 5.173680307021571,
+     "triangles": 64004,
+     "kcl": 2.6861710226473403e-12,
+     "terminal_imbalance": 3.8754069228662744e-11,
+     "power_balance": 1.9430309648546215e-12,
+     "residual": 1.0987749191614209e-14,
+     "P_field_w": 5.173680307031628e-06,
+     "I2R_w": 5.1736803070215705e-06,
+     "cut_currents_a": [
+      0.0010000000000186993
+     ],
+     "sum_cut_currents_a": 0.0010000000000186993,
+     "mean_Kx_on_A_layer_a_per_um": 0.0029047340200804997
+    }
+   ],
+   "fvm_richardson_R_ohm": 5.174076059919082,
+   "fvm_observed_order": 1.3493743132072764,
+   "fem_richardson_R_ohm": 5.174109005289255,
+   "fem_observed_order": 1.1888216806122052,
+   "reference": "independent FVM, Richardson-extrapolated",
+   "reference_R_ohm": 5.174076059919082,
+   "fem_finest_rel_error": -7.648764589612413e-05,
+   "fem_richardson_rel_error": 6.367391934667964e-06,
+   "fvm_vs_fem_finest_rel_diff": -9.668354306626756e-05,
+   "max_kcl": 2.6861710226473403e-12,
+   "max_power_balance": 1.1899131481247664e-10,
+   "field_power_vs_I2R_rel": 1.189912612886701e-10,
+   "cut_sum_vs_I_rel": 1.2387468828478632e-10,
+   "current_direction_ok": true
+  },
+  "3_parallel_cuts_one": {
+   "fixture": "Examples/sa009/gf180/parallel_cuts_one.gds",
+   "note": "1 Via1 cut(s) in parallel",
+   "terminals": {
+    "A": [
+     "Metal1",
+     [
+      0,
+      0,
+      0.52,
+      1.04
+     ]
+    ],
+    "B": [
+     "Metal2",
+     [
+      6.24,
+      0,
+      6.76,
+      1.04
+     ]
+    ]
+   },
+   "fvm_levels": [
+    {
+     "d_um": 0.065,
+     "R_ohm": 4.992897673266372,
+     "unknowns": 1634,
+     "cut_currents_a": [
+      0.20028449718770477
+     ]
+    },
+    {
+     "d_um": 0.0325,
+     "R_ohm": 4.991979259075176,
+     "unknowns": 6530,
+     "cut_currents_a": [
+      0.2003213451207688
+     ]
+    },
+    {
+     "d_um": 0.01625,
+     "R_ohm": 4.991624537019003,
+     "unknowns": 26114,
+     "cut_currents_a": [
+      0.2003355806321382
+     ]
+    },
+    {
+     "d_um": 0.008125,
+     "R_ohm": 4.991485498129692,
+     "unknowns": 104450,
+     "cut_currents_a": [
+      0.20034116096321666
+     ]
+    }
+   ],
+   "fem_levels": [
+    {
+     "h_um": 0.104,
+     "status": "OK",
+     "wall_s": 0.38,
+     "R_ohm": 4.989382788723081,
+     "triangles": 5344,
+     "kcl": 9.749216665247552e-14,
+     "terminal_imbalance": 7.388078254132911e-12,
+     "power_balance": 7.39306364901855e-12,
+     "residual": 2.943648334577231e-15,
+     "P_field_w": 4.989382788686193e-06,
+     "I2R_w": 4.9893827887230805e-06,
+     "cut_currents_a": [
+      0.0009999999999926051
+     ],
+     "sum_cut_currents_a": 0.0009999999999926051,
+     "mean_Kx_on_A_layer_a_per_um": 0.0027875292420478
+    },
+    {
+     "h_um": 0.052,
+     "status": "OK",
+     "wall_s": 1.21,
+     "R_ohm": 4.990591780925945,
+     "triangles": 20304,
+     "kcl": 1.595712931686446e-13,
+     "terminal_imbalance": 9.921705296304089e-11,
+     "power_balance": 1.0040843550865157e-10,
+     "residual": 4.650684240514479e-15,
+     "P_field_w": 4.990591780424846e-06,
+     "I2R_w": 4.990591780925945e-06,
+     "cut_currents_a": [
+      0.0009999999999001292
+     ],
+     "sum_cut_currents_a": 0.0009999999999001292,
+     "mean_Kx_on_A_layer_a_per_um": 0.002791048438967405
+    },
+    {
+     "h_um": 0.026,
+     "status": "OK",
+     "wall_s": 5.19,
+     "R_ohm": 4.9909978425636075,
+     "triangles": 80320,
+     "kcl": 2.454023839166106e-13,
+     "terminal_imbalance": 3.394516873805007e-10,
+     "power_balance": 3.34937336329372e-10,
+     "residual": 6.47949972657703e-15,
+     "P_field_w": 4.990997844235278e-06,
+     "I2R_w": 4.990997842563607e-06,
+     "cut_currents_a": [
+      0.0010000000003371123
+     ],
+     "sum_cut_currents_a": 0.0010000000003371123,
+     "mean_Kx_on_A_layer_a_per_um": 0.0027922982785884417
+    }
+   ],
+   "fvm_richardson_R_ohm": 4.991395867524661,
+   "fvm_observed_order": 1.3512005754470737,
+   "fem_richardson_R_ohm": 4.991203197871685,
+   "fem_observed_order": 1.574034298871756,
+   "reference": "independent FVM, Richardson-extrapolated",
+   "reference_R_ohm": 4.991395867524661,
+   "fem_finest_rel_error": -7.97422147265458e-05,
+   "fem_richardson_rel_error": -3.86003551089765e-05,
+   "fvm_vs_fem_finest_rel_diff": -9.769748229607784e-05,
+   "max_kcl": 2.454023839166106e-13,
+   "max_power_balance": 3.34937336329372e-10,
+   "field_power_vs_I2R_rel": 3.349371890948305e-10,
+   "cut_sum_vs_I_rel": 3.371123380446761e-10,
+   "current_direction_ok": true
+  },
+  "3_parallel_cuts_two": {
+   "fixture": "Examples/sa009/gf180/parallel_cuts_two.gds",
+   "note": "2 Via1 cut(s) in parallel",
+   "terminals": {
+    "A": [
+     "Metal1",
+     [
+      0,
+      0,
+      0.52,
+      1.04
+     ]
+    ],
+    "B": [
+     "Metal2",
+     [
+      6.24,
+      0,
+      6.76,
+      1.04
+     ]
+    ]
+   },
+   "fvm_levels": [
+    {
+     "d_um": 0.065,
+     "R_ohm": 2.7107278013004046,
+     "unknowns": 1604,
+     "cut_currents_a": [
+      0.18445230825469283,
+      0.1844523082546939
+     ]
+    },
+    {
+     "d_um": 0.0325,
+     "R_ohm": 2.7098023331002237,
+     "unknowns": 6404,
+     "cut_currents_a": [
+      0.18451530353005904,
+      0.18451530353005977
+     ]
+    },
+    {
+     "d_um": 0.01625,
+     "R_ohm": 2.709432993416118,
+     "unknowns": 25604,
+     "cut_currents_a": [
+      0.18454045595370383,
+      0.18454045595371302
+     ]
+    },
+    {
+     "d_um": 0.008125,
+     "R_ohm": 2.709286144330822,
+     "unknowns": 102404,
+     "cut_currents_a": [
+      0.18455045841152676,
+      0.18455045841158219
+     ]
+    }
+   ],
+   "fem_levels": [
+    {
+     "h_um": 0.104,
+     "status": "OK",
+     "wall_s": 0.45,
+     "R_ohm": 2.70690185528893,
+     "triangles": 5916,
+     "kcl": 2.9923984753665584e-13,
+     "terminal_imbalance": 5.241482276884727e-12,
+     "power_balance": 5.333293115459825e-12,
+     "residual": 4.5530475063035e-15,
+     "P_field_w": 2.706901855274493e-06,
+     "I2R_w": 2.70690185528893e-06,
+     "cut_currents_a": [
+      0.0004999999999972896,
+      0.0004999999999972986
+     ],
+     "sum_cut_currents_a": 0.0009999999999945881,
+     "mean_Kx_on_A_layer_a_per_um": 0.002707867384965584
+    },
+    {
+     "h_um": 0.052,
+     "status": "OK",
+     "wall_s": 1.47,
+     "R_ohm": 2.7083321493433883,
+     "triangles": 22336,
+     "kcl": 6.318243222155863e-13,
+     "terminal_imbalance": 6.092033934176535e-11,
+     "power_balance": 6.06518273947147e-11,
+     "residual": 7.4988567425371e-15,
+     "P_field_w": 2.708332149179123e-06,
+     "I2R_w": 2.708332149343388e-06,
+     "cut_currents_a": [
+      0.0004999999999696738,
+      0.0004999999999696922
+     ],
+     "sum_cut_currents_a": 0.000999999999939366,
+     "mean_Kx_on_A_layer_a_per_um": 0.002716235660328529
+    },
+    {
+     "h_um": 0.026,
+     "status": "OK",
+     "wall_s": 5.49,
+     "R_ohm": 2.7087619165739945,
+     "triangles": 87536,
+     "kcl": 5.330304197479063e-13,
+     "terminal_imbalance": 1.1230527474454162e-10,
+     "power_balance": 1.1838684752967625e-10,
+     "residual": 7.111473534972164e-15,
+     "P_field_w": 2.7087619168946766e-06,
+     "I2R_w": 2.708761916573994e-06,
+     "cut_currents_a": [
+      0.0005000000000573564,
+      0.0005000000000575036
+     ],
+     "sum_cut_currents_a": 0.00100000000011486,
+     "mean_Kx_on_A_layer_a_per_um": 0.002718825812220595
+    }
+   ],
+   "fvm_richardson_R_ohm": 2.7091892204429473,
+   "fvm_observed_order": 1.3306140034885212,
+   "fem_richardson_R_ohm": 2.708946519193434,
+   "fem_observed_order": 1.734684393701637,
+   "reference": "independent FVM, Richardson-extrapolated",
+   "reference_R_ohm": 2.7091892204429473,
+   "fem_finest_rel_error": -0.00015772389234701767,
+   "fem_richardson_rel_error": -8.958445858333902e-05,
+   "fvm_vs_fem_finest_rel_diff": -0.00019349294570620928,
+   "max_kcl": 6.318243222155863e-13,
+   "max_power_balance": 1.1838684752967625e-10,
+   "field_power_vs_I2R_rel": 1.183870779186691e-10,
+   "cut_sum_vs_I_rel": 1.1485989936943497e-10,
+   "current_direction_ok": true
+  },
+  "3_parallel_cuts_four": {
+   "fixture": "Examples/sa009/gf180/parallel_cuts_four.gds",
+   "note": "4 Via1 cut(s) in parallel",
+   "terminals": {
+    "A": [
+     "Metal1",
+     [
+      0,
+      0,
+      0.52,
+      1.04
+     ]
+    ],
+    "B": [
+     "Metal2",
+     [
+      6.24,
+      0,
+      6.76,
+      1.04
+     ]
+    ]
+   },
+   "fvm_levels": [
+    {
+     "d_um": 0.065,
+     "R_ohm": 1.5706417827499266,
+     "unknowns": 1544,
+     "cut_currents_a": [
+      0.15917060321820553,
+      0.15917060321820561,
+      0.15917060321820597,
+      0.15917060321820617
+     ]
+    },
+    {
+     "d_um": 0.0325,
+     "R_ohm": 1.5697450228636027,
+     "unknowns": 6152,
+     "cut_currents_a": [
+      0.1592615337893148,
+      0.15926153378931482,
+      0.15926153378931673,
+      0.15926153378931698
+     ]
+    },
+    {
+     "d_um": 0.01625,
+     "R_ohm": 1.5693849256056591,
+     "unknowns": 24584,
+     "cut_currents_a": [
+      0.15929807653706807,
+      0.15929807653706937,
+      0.15929807653707317,
+      0.1592980765370746
+     ]
+    },
+    {
+     "d_um": 0.008125,
+     "R_ohm": 1.5692418398831298,
+     "unknowns": 98312,
+     "cut_currents_a": [
+      0.15931260155232196,
+      0.1593126015523244,
+      0.15931260155236013,
+      0.15931260155236043
+     ]
+    }
+   ],
+   "fem_levels": [
+    {
+     "h_um": 0.104,
+     "status": "OK",
+     "wall_s": 0.47,
+     "R_ohm": 1.5672889312372216,
+     "triangles": 6972,
+     "kcl": 1.0460904524258487e-13,
+     "terminal_imbalance": 6.253704686172784e-13,
+     "power_balance": 1.8543609026305885e-12,
+     "residual": 3.915623962903729e-15,
+     "P_field_w": 1.5672889312343151e-06,
+     "I2R_w": 1.5672889312372215e-06,
+     "cut_currents_a": [
+      0.0002499999999995212,
+      0.0002499999999995315,
+      0.0002499999999995341,
+      0.00024999999999953526
+     ],
+     "sum_cut_currents_a": 0.0009999999999981222,
+     "mean_Kx_on_A_layer_a_per_um": 0.0026264962910811647
+    },
+    {
+     "h_um": 0.052,
+     "status": "OK",
+     "wall_s": 1.44,
+     "R_ohm": 1.5683610416692193,
+     "triangles": 26032,
+     "kcl": 4.4671813622498103e-13,
+     "terminal_imbalance": 3.740859690817445e-11,
+     "power_balance": 3.6590218554662906e-11,
+     "residual": 8.14686327485487e-15,
+     "P_field_w": 1.5683610416118332e-06,
+     "I2R_w": 1.5683610416692193e-06,
+     "cut_currents_a": [
+      0.0002499999999908011,
+      0.0002499999999908029,
+      0.0002499999999908079,
+      0.0002499999999908097
+     ],
+     "sum_cut_currents_a": 0.0009999999999632217,
+     "mean_Kx_on_A_layer_a_per_um": 0.0026347536242532312
+    },
+    {
+     "h_um": 0.026,
+     "status": "OK",
+     "wall_s": 2.86,
+     "R_ohm": 1.56874285228462,
+     "triangles": 100992,
+     "kcl": 5.320101176442445e-13,
+     "terminal_imbalance": 5.973334796851624e-11,
+     "power_balance": 6.783831104407955e-11,
+     "residual": 7.785568667472189e-15,
+     "P_field_w": 1.5687428523910403e-06,
+     "I2R_w": 1.56874285228462e-06,
+     "cut_currents_a": [
+      0.0002500000000160657,
+      0.0002500000000161328,
+      0.0002500000000161675,
+      0.00025000000001623355
+     ],
+     "sum_cut_currents_a": 0.0010000000000645996,
+     "mean_Kx_on_A_layer_a_per_um": 0.002637636703087892
+    }
+   ],
+   "fvm_richardson_R_ohm": 1.5691474968614436,
+   "fvm_observed_order": 1.3315068904539469,
+   "fem_richardson_R_ohm": 1.5689540349367486,
+   "fem_observed_order": 1.48952439789924,
+   "reference": "independent FVM, Richardson-extrapolated",
+   "reference_R_ohm": 1.5691474968614436,
+   "fem_finest_rel_error": -0.00025787542447915156,
+   "fem_richardson_rel_error": -0.00012329110238648992,
+   "fvm_vs_fem_finest_rel_diff": -0.00031798004987358127,
+   "max_kcl": 5.320101176442445e-13,
+   "max_power_balance": 6.783831104407955e-11,
+   "field_power_vs_I2R_rel": 6.783795747367094e-11,
+   "cut_sum_vs_I_rel": 6.459965895544428e-11,
+   "current_direction_ok": true
+  },
+  "4_overlap_without_via": {
+   "fixture": "Examples/sa009/gf180/overlap_no_via.gds",
+   "status": "OPEN",
+   "has_resistance": false,
+   "diagnostics": [
+    "No path between A and B through the supported conductors and cuts."
+   ],
+   "expected": "OPEN, no resistance"
+  },
+  "5_L_path_MetalTop": {
+   "fixture": "Examples/sa009/gf180/l_path_metaltop.gds",
+   "note": "asymmetric L: 0.78 um arm into a 1.04 um arm, terminal B across the wide arm (re-entrant corner)",
+   "terminals": {
+    "A": [
+     "MetalTop",
+     [
+      0,
+      0,
+      0.52,
+      0.78
+     ]
+    ],
+    "B": [
+     "MetalTop",
+     [
+      4.16,
+      4.68,
+      5.2,
+      5.2
+     ]
+    ]
+   },
+   "fvm_levels": [
+    {
+     "d_um": 0.065,
+     "R_ohm": 0.360041332899015,
+     "unknowns": 1824,
+     "cut_currents_a": []
+    },
+    {
+     "d_um": 0.0325,
+     "R_ohm": 0.359781881949253,
+     "unknowns": 7296,
+     "cut_currents_a": []
+    },
+    {
+     "d_um": 0.01625,
+     "R_ohm": 0.35968031466804656,
+     "unknowns": 29184,
+     "cut_currents_a": []
+    },
+    {
+     "d_um": 0.008125,
+     "R_ohm": 0.35964033580274685,
+     "unknowns": 116736,
+     "cut_currents_a": []
+    }
+   ],
+   "fem_levels": [
+    {
+     "h_um": 0.104,
+     "status": "OK",
+     "wall_s": 0.11,
+     "R_ohm": 0.35895253054027076,
+     "triangles": 4656,
+     "kcl": 1.2752555652904745e-14,
+     "terminal_imbalance": 6.264692964489455e-14,
+     "power_balance": 6.057463935129754e-15,
+     "residual": 2.7036109444532665e-15,
+     "P_field_w": 3.5895253054026857e-07,
+     "I2R_w": 3.5895253054027074e-07,
+     "cut_currents_a": [],
+     "sum_cut_currents_a": null,
+     "mean_Kx_on_A_layer_a_per_um": 0.004159998163889714
+    },
+    {
+     "h_um": 0.052,
+     "status": "OK",
+     "wall_s": 0.35,
+     "R_ohm": 0.35933062711440394,
+     "triangles": 18181,
+     "kcl": 3.4627743376625404e-14,
+     "terminal_imbalance": 1.0316514328566048e-11,
+     "power_balance": 1.046619554187146e-11,
+     "residual": 4.153154611809998e-15,
+     "P_field_w": 3.59330627110643e-07,
+     "I2R_w": 3.5933062711440395e-07,
+     "cut_currents_a": [],
+     "sum_cut_currents_a": null,
+     "mean_Kx_on_A_layer_a_per_um": 0.004159998327012235
+    },
+    {
+     "h_um": 0.026,
+     "status": "OK",
+     "wall_s": 1.55,
+     "R_ohm": 0.35950003303609523,
+     "triangles": 71561,
+     "kcl": 2.1712411643241648e-14,
+     "terminal_imbalance": 8.875267559346247e-12,
+     "power_balance": 8.850362145990765e-12,
+     "residual": 5.575915457844139e-15,
+     "P_field_w": 3.595000330329135e-07,
+     "I2R_w": 3.595000330360952e-07,
+     "cut_currents_a": [],
+     "sum_cut_currents_a": null,
+     "mean_Kx_on_A_layer_a_per_um": 0.0041599983743139
+    }
+   ],
+   "fvm_richardson_R_ohm": 0.3596143843369213,
+   "fvm_observed_order": 1.3451262979749576,
+   "fem_richardson_R_ohm": 0.359637549335787,
+   "fem_observed_order": 1.158270471506881,
+   "reference": "independent FVM, Richardson-extrapolated",
+   "reference_R_ohm": 0.3596143843369213,
+   "fem_finest_rel_error": -0.000317983111373287,
+   "fem_richardson_rel_error": 6.441621880182945e-05,
+   "fvm_vs_fem_finest_rel_diff": -0.0003901196631307909,
+   "max_kcl": 3.4627743376625404e-14,
+   "max_power_balance": 1.046619554187146e-11,
+   "field_power_vs_I2R_rel": 1.04665165423512e-11,
+   "current_direction_ok": true
+  }
+ }
+}

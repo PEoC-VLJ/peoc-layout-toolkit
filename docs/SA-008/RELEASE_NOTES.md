@@ -1,4 +1,55 @@
-# Release notes: 0.5.0rc5 (release candidate, SA-008)
+# Release notes: 0.5.0rc6 (academic release candidate)
+
+## 0.5.0rc6 (2026-12-06, rc6 closeout)
+Decision: `docs/directives/rc6_closeout_and_SA-011_readiness.md`. Accepted for publication as an **academic release
+candidate**, not as production-qualified or silicon-validated software. All scientific restrictions below and in
+`docs/SA-009/REPORT.md` remain in force.
+
+**Included since rc5.**
+- **Multi-profile passive extraction (SA-009, SA-009-C1, accepted as the scientific development baseline).**
+  Technology schema `peoc.technology/2` and a profile registry: IHP SG13G2 Rev. 1.2 (unchanged) and GF180MCU
+  1P6M/TM9K, passive R/K/J only. EM, 2.5D, MOSFET and optimisation are NOT_AVAILABLE for GF180 and user profiles.
+  User-profile import is unverified.
+- **Configuration hardening.**
+  - Huge or non-finite numbers in settings files are refused with a problem line.
+  - Profile import is transactional: stage, then commit.
+  - Source metadata is typed.
+  - Every export checks freshness again after the file dialog.
+  - Details: `docs/rc6_hardening/HARDENING.md`.
+- **GUI lifecycle and usability.** Details: `docs/rc6_hardening/GUI_HARDENING.md` and `RELEASE_VERIFICATION.md`.
+  - Clear overlay and Close restore the layout's layer display.
+  - A result that finishes while the window is closed or minimised updates the text, but nothing is drawn until
+    Draw. Reopening re-verifies it.
+  - Help is a separate, non-modal window, and Esc no longer closes the extractor.
+  - The window has minimise and maximise buttons, and its geometry is stored as one KLayout configuration entry
+    (`peoc-extractor-window`).
+  - At KLayout exit, background extractions end. A running optimisation is asked to cancel, and after 5 s only its
+    own process tree is ended (`KLAYOUT_EXIT_NOTE.txt` in its work folder).
+  - Baseline/optimised comparisons finished in the background are verified (geometry, source, layouts, inputs,
+    profile) before reuse, drawing or export. Stale comparisons are discarded.
+
+**Unchanged.**
+- The solver, mesher, PSP coupling, profile values, EM limits and optimisation workflow.
+- The installed macro `resources/PEoC_Probe_Resistance.lym`.
+- SA-010 (experimental optimisation) is **not** part of rc6.
+
+**Verification.**
+- Full regression on `a705418`: 698 passed and 8 subtests, with 0 failures, errors or skips; PSP runtime AVAILABLE.
+- Scripted KLayout sessions: G1–G12, G6 and G12.
+- Release packages verified in disposable environments: `docs/rc6_hardening/release/`.
+- **Independent manual group acceptance was not performed.** The assessor removed it as a blocking gate on 2026-12-06.
+  This is a policy change, not a claim that manual acceptance took place. Scripted sessions are not mouse-driven.
+
+**Distribution.**
+- The release packages exclude `Examples/1.gds`, `Examples/inverter.gds` and the three layouts derived from
+  `1.gds`. Their redistribution rights are UNCONFIRMED (`third_party/THIRD_PARTY_NOTICES.md`).
+- These files remain in the private repository. The demonstration layout `sa002_demo/drain_bus_probes.gds` is one of
+  them, so the package's passive demonstration uses the private repository checkout.
+
+**Installation, uninstall and rollback.** As for rc5 (below). For rollback to rc5, point `PEOC_REPO` at a checkout of
+`v0.5.0rc5`.
+
+## Earlier release candidates (SA-008)
 
 ## 0.5.0rc5 (2026-12-02, Scientific Assessor review of rc4)
 Evidence and details: `docs/SA-008/RELEASE_CORRECTION.md`, section 7. No new feature; installed macro unchanged.

@@ -1,0 +1,70 @@
+{
+ "schema": "peoc.technology/2",
+ "profile_id": "REPLACE_my_process_2metal",
+ "name": "REPLACE: descriptive name of the process and stack option",
+ "technology": "REPLACE: technology name",
+ "stack_variant": "REPLACE: exact metal stack option (metal count, top-metal thickness, options)",
+ "validation_state": "USER_DEFINED_UNVERIFIED",
+ "silicon_validation": "NOT_ESTABLISHED",
+ "source": {
+  "description": "REPLACE: document, revision, table/section of every value below"
+ },
+ "reference_conditions": {
+  "temperature_C": null,
+  "note": "REPLACE: temperature and measurement conditions of the values, or null if the source states none"
+ },
+ "conductors": [
+  {
+   "name": "M1",
+   "gds": "REPLACE layer/datatype",
+   "level": 1,
+   "sheet_resistance": {
+    "unit": "ohm/sq",
+    "nominal": null,
+    "min": null,
+    "max": null,
+    "ref": "REPLACE: table and row"
+   },
+   "thickness": {
+    "unit": "um",
+    "value": null,
+    "ref": "REPLACE or delete this block (then volume current J is unavailable)"
+   }
+  },
+  {
+   "name": "M2",
+   "gds": "REPLACE layer/datatype",
+   "level": 2,
+   "sheet_resistance": {
+    "unit": "ohm/sq",
+    "nominal": null,
+    "min": null,
+    "max": null,
+    "ref": "REPLACE: table and row"
+   }
+  }
+ ],
+ "cuts": [
+  {
+   "name": "V1",
+   "gds": "REPLACE layer/datatype",
+   "lower": "M1",
+   "upper": "M2",
+   "resistance_per_cut": {
+    "unit": "ohm/cut",
+    "nominal": null,
+    "min": null,
+    "max": null,
+    "ref": "REPLACE: table and row, cut size"
+   }
+  }
+ ],
+ "recorded_only": {
+  "semiconductor": {},
+  "contacts": {}
+ },
+ "em": null,
+ "notes": [
+  "Fill every REPLACE field from a documented source; leave min/max null if not published. Units: sheet resistance ohm/sq or mohm/sq, via ohm/cut or ohm/via, thickness um or nm, elevation um. An imported profile is always USER_DEFINED_UNVERIFIED."
+ ]
+}

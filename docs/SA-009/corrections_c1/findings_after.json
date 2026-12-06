@@ -1,0 +1,260 @@
+{
+ "C1.1_leading_zero_alias_conductor": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor UpperMetal: gds '0211/0' is not canonical: write \"211/0\" (no leading zeros or spaces)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.1_whitespace_alias": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor UpperMetal: gds ' 211/0' is not canonical: write \"211/0\" (no leading zeros or spaces)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.1_alias_cut_vs_conductor": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "cut Cut12: gds '0211/00' is not canonical: write \"211/0\" (no leading zeros or spaces)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.1_alias_recorded_vs_conductor": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "recorded_only.contacts.C: gds '211/000' is not canonical: write \"211/0\" (no leading zeros or spaces)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.1_engine_marker_alias_of_process_layer": {
+  "status": "MARKER_COLLISION",
+  "diagnostics": [
+   "MARKER_COLLISION: Probe A: marker layer 0211/0 (211/0) is the process layer conductor LowerMetal of profile synthetic_two_metal_sa009; draw the terminal on a se"
+  ]
+ },
+ "C1.2_unit_list": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor LowerMetal: sheet_resistance.unit [] not accepted (use one of ['mohm/sq', 'ohm/sq'])"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_unit_list_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "conductor LowerMetal: sheet_resistance.unit [] not accepted (use one of ['mohm/sq', 'ohm/sq'])"
+  ]
+ },
+ "C1.2_cut_lower_list": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "cut Cut12: lower must be the name of a conductor (got [])"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_cut_lower_list_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "cut Cut12: lower must be the name of a conductor (got [])"
+  ]
+ },
+ "C1.2_conductor_name_list": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductors[0]: name must be non-empty text (got [])",
+    "cut Cut12: lower conductor 'LowerMetal' is not defined"
+   ],
+   "n_errors": 2
+  }
+ },
+ "C1.2_conductor_name_list_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "conductors[0]: name must be non-empty text (got [])",
+   "cut Cut12: lower conductor 'LowerMetal' is not defined"
+  ]
+ },
+ "C1.2_recorded_contacts_list": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "recorded_only.contacts: must be an object {name: \"layer/datatype\"} (got list)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_recorded_contacts_list_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "recorded_only.contacts: must be an object {name: \"layer/datatype\"} (got list)"
+  ]
+ },
+ "C1.2_level_float": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor LowerMetal: level must be an integer 1..10000 (stack order, 1 = lowest; got 1.5)",
+    "cut Cut12: lower conductor 'LowerMetal' is not defined"
+   ],
+   "n_errors": 2
+  }
+ },
+ "C1.2_level_float_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "conductor LowerMetal: level must be an integer 1..10000 (stack order, 1 = lowest; got 1.5)",
+   "cut Cut12: lower conductor 'LowerMetal' is not defined"
+  ]
+ },
+ "C1.2_level_bool": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor LowerMetal: level must be an integer 1..10000 (stack order, 1 = lowest; got True)",
+    "cut Cut12: lower conductor 'LowerMetal' is not defined"
+   ],
+   "n_errors": 2
+  }
+ },
+ "C1.2_level_bool_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "conductor LowerMetal: level must be an integer 1..10000 (stack order, 1 = lowest; got True)",
+   "cut Cut12: lower conductor 'LowerMetal' is not defined"
+  ]
+ },
+ "C1.2_nominal_bool": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor LowerMetal: sheet_resistance.nominal must be a finite positive number (got True)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_nominal_bool_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "conductor LowerMetal: sheet_resistance.nominal must be a finite positive number (got True)"
+  ]
+ },
+ "C1.2_nominal_huge": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor LowerMetal: sheet_resistance.max 0.24 < nominal 1e+308"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_nominal_huge_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "conductor LowerMetal: sheet_resistance.max 0.24 < nominal 1e+308"
+  ]
+ },
+ "C1.2_gds_int": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor LowerMetal: gds must be \"layer/datatype\" with integers 0..65535 (got 211)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_gds_int_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "conductor LowerMetal: gds must be \"layer/datatype\" with integers 0..65535 (got 211)"
+  ]
+ },
+ "C1.2_cuts_dict": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "cuts: must be a list (may be empty)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_cuts_dict_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "cuts: must be a list (may be empty)"
+  ]
+ },
+ "C1.2_thickness_list": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor LowerMetal: thickness must be {\"unit\": \"um\"|\"nm\", \"value\": finite > 0} or absent"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_thickness_list_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "conductor LowerMetal: thickness must be {\"unit\": \"um\"|\"nm\", \"value\": finite > 0} or absent"
+  ]
+ },
+ "C1.2_source_list": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "source.description: required (source must be an object with a non-empty \"description\": where the values come from)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_source_list_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "source.description: required (source must be an object with a non-empty \"description\": where the values come from)"
+  ]
+ },
+ "C1.2_refcond_list": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "reference_conditions must be an object with \"temperature_C\" (null if the source states none)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_refcond_list_load": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "reference_conditions must be an object with \"temperature_C\" (null if the source states none)"
+  ]
+ },
+ "C1.2_thickness_vs_elevation": {
+  "outcome": "returned",
+  "value": {
+   "errors": [
+    "conductor LowerMetal: elevation span 100 um contradicts thickness 0.5 um (both describe the same conductor; they must agree within 1 nm)"
+   ],
+   "n_errors": 1
+  }
+ },
+ "C1.2_nan_token_in_file": {
+  "outcome": "ProfileError (refused)",
+  "errors": [
+   "non-finite JSON value NaN is not allowed (every number must be finite)"
+  ]
+ }
+}

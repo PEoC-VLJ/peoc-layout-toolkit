@@ -1,0 +1,70 @@
+{
+ "schema": "peoc.technology/2",
+ "profile_id": "synthetic_two_metal_sa009",
+ "name": "Synthetic two-metal test stack (SA-009 generality test; NOT a technology)",
+ "technology": "SYNTHETIC",
+ "stack_variant": "two metals and one via layer on layer numbers used by neither IHP SG13G2 nor GF180MCU",
+ "validation_state": "SYNTHETIC",
+ "silicon_validation": "NOT_ESTABLISHED",
+ "source": {
+  "description": "Arbitrary positive test values chosen for SA-009 tests; they describe no process."
+ },
+ "reference_conditions": {
+  "temperature_C": null,
+  "note": "not applicable (synthetic)"
+ },
+ "conductors": [
+  {
+   "name": "LowerMetal",
+   "gds": "211/0",
+   "level": 1,
+   "sheet_resistance": {
+    "unit": "ohm/sq",
+    "nominal": 0.08,
+    "min": null,
+    "max": 0.24,
+    "ref": "synthetic"
+   },
+   "thickness": {
+    "unit": "nm",
+    "value": 500,
+    "ref": "synthetic"
+   }
+  },
+  {
+   "name": "UpperMetal",
+   "gds": "213/0",
+   "level": 2,
+   "sheet_resistance": {
+    "unit": "mohm/sq",
+    "nominal": 30,
+    "min": null,
+    "max": 90,
+    "ref": "synthetic"
+   }
+  }
+ ],
+ "cuts": [
+  {
+   "name": "Cut12",
+   "gds": "212/0",
+   "lower": "LowerMetal",
+   "upper": "UpperMetal",
+   "resistance_per_cut": {
+    "unit": "ohm/cut",
+    "nominal": 2.0,
+    "min": null,
+    "max": 6.0,
+    "ref": "synthetic"
+   }
+  }
+ ],
+ "recorded_only": {
+  "semiconductor": {},
+  "contacts": {}
+ },
+ "em": null,
+ "notes": [
+  "'max' = every resistance x3 (linear-scaling test). UpperMetal has no thickness on purpose (J partially unavailable)."
+ ]
+}

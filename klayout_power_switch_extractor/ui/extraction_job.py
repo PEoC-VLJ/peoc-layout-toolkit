@@ -35,13 +35,10 @@ def _status(job, text):
 
 
 def make_stack(key):
-    from ..profiles.canonical import load_canonical, illustrative_stack
-    family, value_set = key.split(':')
-    if family == 'sg13g2':
-        return load_canonical(value_set=value_set)
-    return illustrative_stack('gf180mcu_illustrative', {'Metal1': ('34/0', 3.5e-8 / 0.57e-6)}, {},
-                              semiconductor={'COMP': '22/0', 'Poly2': '30/0'}, semiconductor_cuts={'Contact': '33/0'},
-                              note='GF180 Metal1 only; value from the unverified legacy profile, no spec table')
+    """Stack from a registry spec (dict with key, kind, path, value_set, digest; the digest is verified) or a legacy
+    'sg13g2:<value set>' key. SA-009: no profile is built in code any more."""
+    from ..profiles.registry import make_stack as registry_make_stack
+    return registry_make_stack(key)
 
 
 def _binding(mode_index, text):
@@ -104,7 +101,7 @@ def compute(job, status=None, defer_bottlenecks=False):
     from ..resistance import presentation as pres
     from ..resistance.em_screening import screen
     from ..resistance.bottlenecks import bottleneck_report
-    stack = make_stack(job['tech_key'])
+    stack = make_stack(job.get('profile') or job['tech_key'])
     a = ProbeSpec(job['probe_a'][0], job['probe_a'][1]); b = ProbeSpec(job['probe_b'][0], job['probe_b'][1])
     if job['mode'] == 'passive':
         status('meshing, assembling and solving the passive network')

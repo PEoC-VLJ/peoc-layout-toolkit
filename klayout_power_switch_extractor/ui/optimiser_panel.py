@@ -29,6 +29,26 @@ def _sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def _sha_or_none(p):
+    try:
+        return _sha(p)
+    except Exception:
+        return None
+
+
+def _profile_digest(stack):
+    """Profile identity of a stack: the registry digest, or the canonical profile's SHA-256 (same fallback as technology.py)."""
+    prov = getattr(stack, 'provenance', None) or {}
+    return prov.get('profile_digest') or prov.get('profile_sha256')
+
+
+def _same_path(a, b):
+    try:
+        return os.path.normcase(os.path.abspath(str(a))) == os.path.normcase(os.path.abspath(str(b)))
+    except Exception:
+        return False
+
+
 def default_python():
     return os.environ.get('PEOC_PYTHON') or shutil.which('python') or 'python'
 
@@ -111,6 +131,14 @@ class OptimiserPanel(pya.QWidget):
         p = self.refresh_source()
         if not p:
             self.valid.setText('UNSUPPORTED: the current view has no layout file'); self.struct = None; return None
+        stack = getattr(self.dlg, '_stack', None)
+        if stack is not None:                          # SA-009: optimisation is gated by the profile capability
+            from ..profiles.technology import capability_report
+            cap = capability_report(stack)['capabilities']['optimisation']
+            if cap['status'] != 'AVAILABLE':
+                self.valid.setText(f"[!] NOT_AVAILABLE for profile {stack.profile_id}: {cap['reason']}. Metal3 optimisation exists only "
+                                   'for the IHP SG13G2 PS_NG family.')
+                self.struct = None; self.proof.setText('Capacity proof: not applicable (profile)'); return None
         try:
             s = G.recognise(p)
         except G.UnsupportedLayout as exc:
@@ -333,11 +361,82 @@ class OptimiserPanel(pya.QWidget):
         return dict(mode='compare', baseline=self.cfg['gds'], final=final, current_a=self.cfg['currents_a'][point],
                     h_um=self.cfg['h_um'], workdir=self.cfg['workdir'])
 
+    # ---- rc6 G6: freshness of a comparison. It may be computed while the window is closed or minimised and shown,
+    # inspected or exported later: every later use is checked against the context recorded when it was started.
+    def _compare_context(self, job, point, view):
+        """Source layout (view, file, cell), solve-relevant geometry of that view (canonical profile layers; independent of the
+        dialog's marker settings), SHA-256 of the baseline and optimised files, compare inputs and canonical profile digest."""
+        from ..profiles.canonical import load_canonical
+        from .geometry_snapshot import snapshot, relevant_layers
+        try:
+            st = load_canonical(); digest = _profile_digest(st)
+        except Exception:
+            st = None; digest = None
+        layout = geom = None
+        try:
+            if view is not None and not view._destroyed():
+                cv = view.active_cellview()
+                if cv.is_valid() and _same_path(cv.filename(), job['baseline']):
+                    layout = (os.path.normcase(os.path.abspath(cv.filename())), cv.cell.name)
+                    geom = snapshot(cv.layout(), cv.cell, relevant_layers(st, [])) if st is not None else None
+        except Exception:
+            pass
+        return dict(view=view, layout=layout, geometry=geom, baseline=job['baseline'], baseline_sha=_sha_or_none(job['baseline']),
+                    final=job['final'], final_sha=_sha_or_none(job['final']), point=point,
+                    inputs=(job['current_a'], job['h_um'], str(job['workdir'])), profile_digest=digest)
+
+    def verify_compare(self, action='Compare', discard=True):
+        """None if the comparison data still belong to the current source layout, geometry, files, inputs and profile; else
+        a refusal text (fail closed: the data are discarded when discard=True)."""
+        if not self.compare_data:
+            return f'{action} refused: no comparison data (press Compare baseline / optimised).'
+        ref = getattr(self, '_cmp_ctx', None)
+        why = []
+        if ref is None:
+            why.append('the comparison has no recorded context')
+        else:
+            try:
+                job = dict(baseline=self.cfg['gds'], final=self.final_gds(), current_a=self.cfg['currents_a'][ref['point']],
+                           h_um=self.cfg['h_um'], workdir=self.cfg['workdir'])
+                cur = self._compare_context(job, ref['point'], ref['view'])
+            except Exception as exc:
+                cur = None; why.append(f'the current context could not be read ({type(exc).__name__})')
+            if cur is not None:
+                if ref['layout'] is None or cur['layout'] != ref['layout']:
+                    why.append('the source layout is no longer shown in its view (closed, or another layout or cell)')
+                if ref['geometry'] is None or cur['geometry'] != ref['geometry']:
+                    why.append('the source geometry changed or could not be verified')
+                if ref['baseline_sha'] is None or cur['baseline_sha'] != ref['baseline_sha'] or not _same_path(cur['baseline'], ref['baseline']):
+                    why.append('the baseline layout file changed')
+                if ref['final_sha'] is None or cur['final_sha'] != ref['final_sha'] or not _same_path(cur['final'], ref['final']):
+                    why.append('the optimised layout changed (file or optimisation result)')
+                if cur['inputs'] != ref['inputs']:
+                    why.append('the comparison inputs (current, mesh, work directory) changed')
+                if ref['profile_digest'] is None or cur['profile_digest'] != ref['profile_digest']:
+                    why.append('the technology profile changed')
+            for d in self.compare_data:
+                dg = _profile_digest(getattr(d.get('fs'), 'stack', None))
+                if ref is not None and dg is not None and dg != ref['profile_digest']:
+                    why.append(f"the {d.get('label')} field was computed with another profile"); break
+        if not why:
+            return None
+        msg = f"{action} refused: {'; '.join(dict.fromkeys(why))}."
+        if discard:
+            self.compare_data = []; self._cmp_shown = None; self._cmp_ctx = None
+            try:
+                if getattr(self.dlg.fields, 'compare_owned', False):
+                    self.dlg.fields.clear(restore=True)
+            except Exception:
+                pass
+            self.status.setText(msg + ' The comparison was discarded: press Compare baseline / optimised again.')
+        return msg
+
     def compute_compare(self, point=None):
         """Solve baseline and optimised layout at the same fixed current (in process; scripts and tests)."""
         from .extraction_job import compare_layouts
         j = self._compare_job(point)
         self.compare_data = []; self._cmp_shown = None
+        self._cmp_ctx = self._compare_context(j, qt_int(self.point, 'currentIndex') if point is None else point, self.dlg.view)
         self.compare_data = compare_layouts(j['baseline'], j['final'], j['current_a'], j['h_um'], j['workdir'])
         return self.compare_data
 
@@ -347,7 +446,9 @@ class OptimiserPanel(pya.QWidget):
         if getattr(self, 'cmp_job', None) is not None:
             return
         self.compare_data = []; self._cmp_shown = None
-        self.cmp_job = BackgroundExtraction(self._compare_job(point))
+        j = self._compare_job(point)
+        self._cmp_ctx = self._compare_context(j, qt_int(self.point, 'currentIndex') if point is None else point, self.dlg.view)
+        self.cmp_job = BackgroundExtraction(j)
         self.cmp_btn.setEnabled(False)
         self._cmp_timer = getattr(self, '_cmp_timer', None) or pya.QTimer(self)
         self._cmp_timer.setInterval(500); self._cmp_timer.timeout = lambda *_: self.poll_compare_job(); self._cmp_timer.start()
@@ -367,6 +468,15 @@ class OptimiserPanel(pya.QWidget):
             self.status.setText('compare failed in the background (details in the history)'); self.history.appendPlainText(str(payload)[-2000:])
             return
         self.compare_data = payload['compare_data']
+        g = self.verify_compare('Comparison result')         # rc6 G6: the layout may have changed while it was computed
+        if g:
+            return
+        may = getattr(self.dlg, 'may_draw', None)
+        if may is not None and not may():                    # rc6: closed / minimised: keep the data, open and draw nothing
+            self._cmp_shown = None
+            self.status.setText('Comparison computed while the extractor window was closed or minimised: press Compare baseline / '
+                                'optimised to show it (nothing was drawn or opened).')
+            return
         self.compare()                                       # draws the baseline with the locked range
 
     def wait_for_compare(self, timeout_s=1200):
@@ -387,6 +497,7 @@ class OptimiserPanel(pya.QWidget):
             self.dlg.view = view
         ctx = self.dlg._snapshot_context()
         self.dlg.fields.set_field(d['fs'], d['em'], None, ctx)
+        self.dlg.fields.compare_owned = True                 # rc6 G6: validity follows verify_compare, not the extraction
         self.dlg.fields.mode.setCurrentIndex(mode_index)
         self.dlg.fields._explicit_view = view is not None   # do not switch back to the source tab for this draw
         try:
@@ -400,6 +511,8 @@ class OptimiserPanel(pya.QWidget):
                 if getattr(self.dlg, 'background', False):
                     self.start_compare_job(); return
                 self.compute_compare()
+            if self.verify_compare('Compare'):            # rc6 G6: never show retained data that no longer belong to the layout
+                return
             lines = []
             for d in self.compare_data:
                 p = d['point']; s = d['scoped']

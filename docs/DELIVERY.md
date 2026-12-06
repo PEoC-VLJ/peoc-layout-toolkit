@@ -1,7 +1,9 @@
 # Academic delivery: KLayout power-transistor resistance extractor (IHP SG13G2)
 
-**Release identifier.** 0.5.0rc5, release candidate for user acceptance. The stable designation (0.5.0) requires the
-Scientific Assessor's approval and a successful user acceptance test.
+**Release identifier.** 0.5.0rc6, academic release candidate (tag `v0.5.0rc6`): accepted for publication as a release
+candidate, not production-qualified or silicon-validated; independent manual group acceptance was not performed (no
+longer a gate, assessor decision of 2026-12-06). rc6 notes: `docs/SA-008/RELEASE_NOTES.md`; verification:
+`docs/rc6_hardening/RELEASE_VERIFICATION.md`, `docs/rc6_hardening/release/`. The rc5 text below is kept for history.
 
 **Git.**
 - Branch `sa008-release`.
@@ -29,7 +31,7 @@ Scientific Assessor's approval and a successful user acceptance test.
 |---|---|
 | This PC | `%USERPROFILE%\KLayout\pymacros\PEoC_Probe_Resistance.lym` is the rc3 macro, unchanged in rc4 and rc5 (identical to `resources/PEoC_Probe_Resistance.lym`, replaced on 2026-12-02 to fix the import error); `PEOC_REPO` is set to this folder. Only restart KLayout |
 | Install on another PC | 1. Copy `resources/PEoC_Probe_Resistance.lym` into `<KLayout home>\pymacros\` (Windows: `%USERPROFILE%\KLayout\pymacros\`). 2. Set the user variable: `[Environment]::SetEnvironmentVariable('PEOC_REPO', '<project folder>', 'User')` in PowerShell. 3. Restart KLayout. The macro reads `PEOC_REPO` from the process or, on Windows, from the stored user variable, so a KLayout started earlier also finds it |
-| Check | Tools menu shows the entry below; opening it shows *Power-transistor resistance extractor 0.5.0rc5*. If the project folder is not found, a message lists what was checked |
+| Check | Tools menu shows the entry below; opening it shows *Power-transistor resistance extractor 0.5.0rc6*. If the project folder is not found, a message lists what was checked |
 | Requirements | KLayout 0.30.x; CPython 3.13 with numpy, scipy, klayout (optimiser worker); the pinned ngspice + PSP runtime for MOSFET mode, checked with `python tools/runtime/verify_psp_runtime.py` |
 | Launch | open a layout in KLayout, then **Tools > Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)**. Keep the dialog open: it follows the layouts you open, switch and close |
 | Uninstall | delete that one `.lym` file and the `PEOC_REPO` variable |

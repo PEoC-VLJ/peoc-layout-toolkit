@@ -66,10 +66,11 @@ class TechnologyStack:
                                            value_set=self.value_set, **self.provenance))
 
 
-def load_canonical(path=SG13G2_PROFILE, value_set='target'):
+def load_canonical(path=SG13G2_PROFILE, value_set='target', *, data=None):
     """Load a canonical profile. value_set: 'target' (nominal), or 'min'/'max'
-    (specification bounds, not statistical corners)."""
-    raw = Path(path).read_bytes()
+    (specification bounds, not statistical corners). data: the exact file bytes already read and verified by the
+    caller (SA-009-C1: no second, independent read)."""
+    raw = Path(path).read_bytes() if data is None else bytes(data)
     profile = json.loads(raw)
     if profile.get('schema') != SCHEMA or profile.get('canonical') is not True:
         raise ValueError(f'{Path(path).name} is not a canonical technology profile (schema {SCHEMA!r}); '

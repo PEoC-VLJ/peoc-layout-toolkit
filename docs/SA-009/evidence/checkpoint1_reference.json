@@ -1,0 +1,103 @@
+{
+ "schema": "peoc.sa009.checkpoint1/1",
+ "units": {
+  "R": "ohm",
+  "V": "V",
+  "P": "W",
+  "K": "A/um",
+  "lengths": "um"
+ },
+ "excitation_current_a": 0.001,
+ "note": "synthetic stack: numerical verification of the unchanged engine on arbitrary layer numbers, not a technology",
+ "cases": {
+  "1_strip": {
+   "geometry": {
+    "W": 1.0,
+    "L": 20.0,
+    "footprint": 1.0,
+    "layer": "201/0"
+   },
+   "R_sheet_ohm_sq": 0.1,
+   "expected_R_ohm": 1.8,
+   "expected_basis": "R_s * (L - 2 * footprint) / W (uniform field; the P1 FEM reproduces linear potentials exactly)",
+   "levels": [
+    {
+     "h_um": 0.5,
+     "R_ohm": 1.800000000000041,
+     "rel_error": 2.2697892947892088e-14,
+     "triangles": 412,
+     "kcl": 1.5987211554602617e-14,
+     "power_balance": 2.2781776465308732e-14,
+     "residual": 1.6246158219096687e-15
+    },
+    {
+     "h_um": 0.25,
+     "R_ohm": 1.8000000000000123,
+     "rel_error": 6.7846962615981784e-15,
+     "triangles": 1624,
+     "kcl": 1.7585932710062597e-14,
+     "power_balance": 6.794564910706004e-15,
+     "residual": 2.1917287302769664e-15
+    },
+    {
+     "h_um": 0.1,
+     "R_ohm": 1.80000000000011,
+     "rel_error": 6.106226635438361e-14,
+     "triangles": 10060,
+     "kcl": 3.5171865420127106e-14,
+     "power_balance": 6.115108419635735e-14,
+     "residual": 4.254834330121631e-15
+    }
+   ],
+   "max_abs_rel_error": 6.106226635438361e-14
+  },
+  "2_remap": {
+   "layers": [
+    "201/0",
+    "8/0"
+   ],
+   "R_ohm": [
+    1.980000000000466,
+    1.980000000000466
+   ],
+   "identical_R": true,
+   "identical_element_K": true,
+   "max_abs_K_difference": 0.0
+  },
+  "3_scaling": {
+   "factor": 3.0,
+   "R_ratio": 2.9999999999997145,
+   "V_ratio": 2.999999999999715,
+   "P_ratio": 2.99999999999943,
+   "max_rel_K_change": 6.273193770000785e-13,
+   "expected": "3, 3, 3 and 0"
+  },
+  "4_junction": {
+   "geometry": {
+    "W1": 2.0,
+    "W2": 0.5,
+    "L1": 8.0,
+    "L2": 8.0,
+    "footprint": 1.0
+   },
+   "one_d_sum_ohm": 1.75,
+   "note": "1-D sum ignores the spreading resistance of the step; the 2-D value must exceed it slightly",
+   "levels": [
+    {
+     "h_um": 0.25,
+     "R_ohm": 1.7738131727536177
+    },
+    {
+     "h_um": 0.125,
+     "R_ohm": 1.7787438923840233
+    },
+    {
+     "h_um": 0.0625,
+     "R_ohm": 1.7809539434370223
+    }
+   ],
+   "change_last_two": 0.0012409366683193714,
+   "above_1d_sum": true
+  }
+ }
+}

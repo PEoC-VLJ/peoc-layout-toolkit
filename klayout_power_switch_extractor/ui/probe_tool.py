@@ -17,11 +17,13 @@ import math
 
 import pya
 
-from ..profiles.canonical import load_canonical, illustrative_stack
+from ..profiles.registry import Registry, make_stack as registry_make_stack
+from ..profiles.technology import ProfileError, capability_report, capability_text
 from ..resistance.probe_extraction import extract_probe_resistance, ProbeSpec, to_json
 from ..resistance.mos_extraction import MosOnResistanceExtraction, MosSetup, NetBinding, SUPPORTED_CORNERS
 from .qtcompat import qt_get, qt_int, qt_str
 from .field_panel import FieldPanel
+from . import window_state
 from ..resistance import presentation as pres
 from .. import __version__
 import json
@@ -36,36 +38,13 @@ MARKER_HELP = ('Terminals are marker boxes on their own layers (defaults: 9000/0
                'If the box overlaps several metals, choose the conductor explicitly. Prefer axis-aligned boxes: other shapes may be '
                'refused by the footprint check.')
 
-PROFILE_KEYS = ['sg13g2:target', 'sg13g2:min', 'sg13g2:max', 'gf180:illustrative']     # the profiles offered (selection only)
-VALUE_SET_TEXT = dict(target='target (nominal)', min='min bound', max='max bound')
+# SA-009: the technology selector is built from the profile registry (built-in verified profiles + imported user
+# profiles). The former illustrative GF180 entry (Metal1 value derived from a resistivity) is no longer offered.
+TECHNOLOGIES = [(label, spec['key']) for label, spec in Registry().entries()]      # built-ins (labels from the profiles)
 
 
-def technology_label(key):
-    """Selector text built from the PROFILE itself (technology name, source document, revision, value set), not from GUI text."""
-    family, value_set = key.split(':')
-    if family == 'sg13g2':
-        from ..profiles.canonical import SG13G2_PROFILE
-        raw = json.loads(Path(SG13G2_PROFILE).read_text(encoding='utf8'))
-        src = raw.get('source', {})
-        return f"{raw.get('technology', raw['profile_id'])} - {src.get('document', 'profile')} Rev. {src.get('revision', '?')}, {VALUE_SET_TEXT.get(value_set, value_set)}"
-    return 'GF180MCU - ILLUSTRATIVE values (unverified legacy profile; workflow test only)'
-
-
-TECHNOLOGIES = [(technology_label(k), k) for k in PROFILE_KEYS]
-
-
-def gf180_illustrative():
-    """No verified GF180 specification table is available in this project. The
-    Metal1 sheet value is derived from the unverified legacy profile
-    (3.5e-8 ohm m / 0.57 um) and is illustrative only."""
-    return illustrative_stack('gf180mcu_illustrative', {'Metal1': ('34/0', 3.5e-8 / 0.57e-6)}, {},
-                              semiconductor={'COMP': '22/0', 'Poly2': '30/0'}, semiconductor_cuts={'Contact': '33/0'},
-                              note='GF180 Metal1 only; value from the unverified legacy profile, no spec table')
-
-
-def make_stack(key):
-    family, value_set = key.split(':')
-    return load_canonical(value_set=value_set) if family == 'sg13g2' else gf180_illustrative()
+def make_stack(spec):
+    return registry_make_stack(spec)
 
 
 def _colour(t):
@@ -78,6 +57,13 @@ def _colour(t):
 class ProbeResistanceDialog(pya.QDialog):
     def __init__(self, parent=None, view=None):
         super().__init__(parent)
+        # rc6 GUI-03/04/05 (decision D3): an ordinary non-modal window owned by the KLayout main window, with minimise,
+        # maximise and close buttons and without the context-help "?" button (it had no help content).
+        self.setWindowFlags(pya.Qt.Window | pya.Qt.WindowTitleHint | pya.Qt.WindowSystemMenuHint | pya.Qt.WindowMinimizeButtonHint
+                            | pya.Qt.WindowMaximizeButtonHint | pya.Qt.WindowCloseButtonHint)
+        self.setModal(False)
+        self._closed = False; self._in_poll = False; self._help = None; self._start_maximised = False
+        self.lifecycle_log = []                       # rc6: close / reopen / shutdown notes (scripted evidence, Details panel)
         self.view = view or pya.LayoutView.current()
         self.extraction = None
         self.markers = []
@@ -93,17 +79,30 @@ class ProbeResistanceDialog(pya.QDialog):
         self.mode.addItem('MOSFET on-resistance R_DS(on) (bias-dependent, PSP)')
         self.mode.currentIndexChanged = lambda *_: self._mode_changed()
         form.addRow('Mode', self.mode)
+        self.registry = Registry(); self._tech_specs = []
         self.tech = pya.QComboBox()
-        for label, _ in TECHNOLOGIES:
-            self.tech.addItem(label)
+        self._refill_tech()
         self.tech.currentIndexChanged = lambda *_: self._fill_layers()
-        form.addRow('Technology', self.tech)
+        tech_row = pya.QHBoxLayout(); tech_row.addWidget(self.tech, 1)
+        self.import_btn = pya.QPushButton('Import profile...'); self.import_btn.clicked = lambda *_: self.import_profile()
+        self.import_btn.setToolTip('Load a passive technology profile (JSON, schema peoc.technology/2). It is validated before use and '
+                                   'always marked USER-DEFINED, unverified. Template: klayout_power_switch_extractor/profiles/templates.')
+        tech_row.addWidget(self.import_btn)
+        form.addRow('Technology', tech_row)
+        cfg_row = pya.QHBoxLayout()
+        self.save_cfg_btn = pya.QPushButton('Save settings...'); self.save_cfg_btn.clicked = lambda *_: self.report(self.save_config())
+        self.load_cfg_btn = pya.QPushButton('Load settings...'); self.load_cfg_btn.clicked = lambda *_: self.load_config()
+        for w in (self.save_cfg_btn, self.load_cfg_btn):
+            w.setToolTip('Analysis settings (layout identity, profile and digest, markers, conductors, mode, bias/current, mesh, solver, '
+                         'field display) as JSON. Settings, not results: press Extract after loading.')
+            cfg_row.addWidget(w)
+        cfg_row.addStretch(1)
+        form.addRow('Analysis settings', cfg_row)
         self.example_label = pya.QLabel(''); self.example_label.setWordWrap(True); self.example_label.setTextFormat(pya.Qt.RichText)
         self.example_btn = pya.QPushButton('Load verified settings'); self.example_btn.clicked = lambda *_: self.load_example()
         self.example_label.setVisible(False); self.example_btn.setVisible(False)
         form.addRow(self.example_btn, self.example_label)
-        tech_note = self.tech_note = pya.QLabel('Verified technology: IHP SG13G2 (Process Specification Rev. 1.2 values, official LVS and PSP '
-                               'model). Other entries are illustrative workflow tests without verified values.')
+        tech_note = self.tech_note = pya.QLabel('Select a technology profile.')
         tech_note.setWordWrap(True); tech_note.setStyleSheet('color: #52514e')
         self.tech_toggle = self._toggle('What this technology profile supports', tech_note)
         form.addRow('', self.tech_toggle); form.addRow('', tech_note)
@@ -166,9 +165,9 @@ class ProbeResistanceDialog(pya.QDialog):
         self._job_timer = pya.QTimer(self); self._job_timer.setInterval(300); self._job_timer.timeout = lambda *_: self.poll_job()
         check = pya.QPushButton('Check inputs'); check.clicked = lambda *_: self.show_check()
         export = pya.QPushButton('Export JSON...'); export.clicked = self.export
-        clear = pya.QPushButton('Clear overlay'); clear.clicked = self.clear_overlay
-        about = pya.QPushButton('Model scope / help'); about.clicked = lambda *_: self.show_scope()
-        close = pya.QPushButton('Close'); close.clicked = self.close
+        clear = pya.QPushButton('Clear overlay'); clear.clicked = lambda *_: self.clear_overlay()
+        about = pya.QPushButton('Model scope / help'); about.clicked = lambda *_: self.show_help()
+        close = pya.QPushButton('Close'); close.clicked = lambda *_: self.close()     # rc6 GUI-02: never bind the native slot
         buttons = pya.QHBoxLayout()
         for b in (run, self.cancel_btn, check, export, clear, about, close):
             buttons.addWidget(b)
@@ -267,6 +266,240 @@ class ProbeResistanceDialog(pya.QDialog):
                 colour = '#ef6c00'
         return f'<span style="color:{colour}"><b>Operating point:</b> {txt}</span>'
 
+    # -------------------------------------------------------------- rc6 window lifecycle (decision D1-D4)
+    def may_draw(self):
+        """Automatic drawing, layer hiding and view activation are allowed only while this window is open and not minimised."""
+        try:
+            return (not self._closed and not self._destroyed() and bool(qt_get(self, 'isVisible', False))
+                    and not bool(qt_get(self, 'isMinimized', False)))
+        except Exception:
+            return False
+
+    def keyPressEvent(self, ev):
+        """D2: Esc does not close the extractor (Close and the title-bar X do); other keys keep the QDialog behaviour."""
+        try:
+            k = ev.key() if callable(getattr(ev, 'key', None)) else ev.key
+            k = k.to_i() if hasattr(k, 'to_i') else int(k)
+            esc = pya.Qt.Key_Escape
+            if k == (esc.to_i() if hasattr(esc, 'to_i') else int(esc)):
+                ev.accept(); return
+        except Exception:
+            pass
+        super().keyPressEvent(ev)
+
+    def closeEvent(self, ev):
+        self._release_on_close('window closed')
+        super().closeEvent(ev)
+
+    def reject(self):                                # QDialog.close() and the title-bar X arrive here (Esc is filtered above)
+        self._release_on_close('window closed')
+        super().reject()
+
+    def _log(self, text):
+        self.lifecycle_log.append(text)
+
+    def _release_on_close(self, why):
+        """Idempotent. Graphics released, layer display restored, monitoring stopped; settings, valid results and running
+        background jobs are kept (D1: a job that completes while the window is closed stores its result, draws nothing)."""
+        if self._closed:
+            return None
+        self._closed = True
+        self.save_geometry()
+        notes = []
+        try:
+            self._watch.stop()
+        except Exception:
+            pass
+        try:
+            self._clear_highlights()
+        except Exception as exc:
+            notes.append(f'highlights: {type(exc).__name__}')
+        try:
+            n = self.fields.release()
+            if n:
+                notes.append(n)
+        except Exception as exc:
+            notes.append(f'overlay release failed: {type(exc).__name__}: {str(exc)[:120]}')
+        try:
+            if self._help is not None and not self._help._destroyed():
+                self._help.hide()
+        except Exception:
+            pass
+        self._log(f'{why}: overlay and highlights removed, layer display restored, monitoring stopped'
+                  + (f' ({"; ".join(notes)})' if notes else ''))
+        return notes
+
+    def reopen(self):
+        """Called when the Tools entry shows a closed window again: monitoring resumes and the kept result is verified in
+        full (fail closed). Nothing is redrawn automatically: the user presses Draw."""
+        if not self._closed:
+            return None
+        self._closed = False
+        self._watch.start()
+        self.watch_layout()
+        msg = None
+        if self.extraction is not None and not self._is_analysis(self._current_layout_key()):
+            msg = self.verify_current('Reuse after reopening')
+            if msg is None:
+                self.report('Window reopened: the kept result was verified against the current layout, geometry, file, settings '
+                            'and profile. The overlay is not redrawn automatically: press Draw in Field analysis.')
+        self._log('reopened: ' + (msg or ('result verified' if self.extraction is not None else 'no result')))
+        return msg
+
+    def save_geometry(self):
+        """D4: the NORMAL geometry (never a minimised one) and the maximised state, in KLayout's own configuration."""
+        try:
+            g = qt_get(self, 'normalGeometry', None)
+            if g is None or qt_get(g, 'width', 0) <= 0:
+                g = qt_get(self, 'geometry', None)
+            ws = qt_get(self, 'windowState', 0)
+            ws = ws.to_i() if hasattr(ws, 'to_i') else int(ws)
+            mx = pya.Qt.WindowMaximized; mx = mx.to_i() if hasattr(mx, 'to_i') else int(mx)
+            text = window_state.encode(int(qt_get(g, 'x')), int(qt_get(g, 'y')), int(qt_get(g, 'width')), int(qt_get(g, 'height')),
+                                       bool(ws & mx))
+            if text:
+                pya.Application.instance().set_config(window_state.CONFIG_KEY, text)
+            return text
+        except Exception as exc:
+            self._log(f'geometry not saved: {type(exc).__name__}')
+            return None
+
+    @staticmethod
+    def _screens():
+        out = []
+        try:
+            for sc in pya.QGuiApplication.screens():
+                a = qt_get(sc, 'availableGeometry')
+                out.append((int(qt_get(a, 'x')), int(qt_get(a, 'y')), int(qt_get(a, 'width')), int(qt_get(a, 'height'))))
+        except Exception:
+            pass
+        return out
+
+    def restore_geometry(self):
+        """Stored geometry if it is valid and on an available screen; else None (the caller uses fit_to_screen)."""
+        try:
+            text = pya.Application.instance().get_config(window_state.CONFIG_KEY)
+        except Exception:
+            text = None
+        g, why = window_state.place(text, self._screens())
+        self.geometry_restore = dict(applied=g, reason=why)
+        if g is None:
+            return None
+        self.setGeometry(g['x'], g['y'], g['width'], g['height'])
+        self.splitter.setSizes([int(0.62 * g['height']), int(0.38 * g['height'])])
+        self._start_maximised = g['maximised']
+        return g
+
+    def show_window(self):
+        """Show (or bring back) the window: restores a minimised window to its previous normal or maximised state."""
+        was_closed = self._closed or not qt_get(self, 'isVisible', False)
+        if qt_get(self, 'isMinimized', False):
+            ws = qt_get(self, 'windowState', 0); ws = ws.to_i() if hasattr(ws, 'to_i') else int(ws)
+            mx = pya.Qt.WindowMaximized; mx = mx.to_i() if hasattr(mx, 'to_i') else int(mx)
+            self.showMaximized() if ws & mx else self.showNormal()
+            self._sig = None                         # re-run the marker check: candidate outlines are drawn now
+        elif was_closed and self._start_maximised:
+            self.showMaximized()
+        else:
+            self.show()
+        self._start_maximised = False
+        self.raise_(); self.activateWindow()
+        if self._closed:
+            self.reopen()
+        else:
+            self.watch_layout()
+
+    def shutdown(self):
+        """KLayout exits: no orphan workers, no timers on destroyed views. Every step is independent."""
+        done = []
+        for name in ('_watch', '_job_timer'):
+            try:
+                getattr(self, name).stop(); done.append(f'{name} stopped')
+            except Exception:
+                pass
+        for name in ('job', 'bn_job'):
+            j = getattr(self, name, None)
+            if j is not None:
+                try:
+                    j.cancel(); done.append(f'{name} worker stopped')
+                except Exception as exc:
+                    done.append(f'{name} stop failed: {type(exc).__name__}')
+                setattr(self, name, None)
+        o = getattr(self, 'optimiser', None)
+        if o is not None:
+            for name in ('_cmp_timer', 'timer'):
+                try:
+                    t = getattr(o, name, None)
+                    if t is not None:
+                        t.stop(); done.append(f'optimiser.{name} stopped')
+                except Exception:
+                    pass
+            j = getattr(o, 'cmp_job', None)
+            if j is not None:
+                try:
+                    j.cancel(); done.append('compare worker stopped')
+                except Exception as exc:
+                    done.append(f'compare stop failed: {type(exc).__name__}')
+                o.cmp_job = None
+            pr = getattr(o, 'proc', None)
+            if pr is not None and pr.poll() is None:
+                # rc6 G12: the cancel file is honoured only between solves (one solve may take up to its timeout): request it,
+                # wait a bounded grace period, then end the run's own process tree. Never any other process.
+                from .process_stop import stop_process
+                try:
+                    rep = stop_process(pr, request_cancel=o.cancel)
+                except Exception as exc:
+                    rep = dict(state=f'stop failed: {type(exc).__name__}: {exc}')
+                self.optimisation_stop = rep
+                done.append(f"optimisation run: {rep.get('state')} ({rep.get('waited_s')} s)")
+                try:
+                    o.log.close()
+                except Exception:
+                    pass
+                try:
+                    if o.cfg and rep.get('state') != 'cancelled_cooperatively':
+                        Path(o.cfg['workdir'], 'KLAYOUT_EXIT_NOTE.txt').write_text(
+                            f"KLayout exited while this optimisation was running: {rep}. The cancellation was requested; the run did "
+                            "not finish its current solve within the grace period and its process tree was ended. archive.json and "
+                            "progress.json keep the evaluations completed so far; result.json was not written by this run.\n",
+                            encoding='utf8')
+                except Exception:
+                    pass
+        try:
+            self.fields._vp_timer.stop()
+        except Exception:
+            pass
+        if not self._closed:
+            self._release_on_close('KLayout exit')
+        self._log('shutdown: ' + ', '.join(done))
+        return done
+
+    def show_help(self):
+        """rc6 GUI-03: one non-modal Help / model scope window (same text as before); the extractor stays usable."""
+        h = self._help
+        try:
+            alive = h is not None and not h._destroyed()
+        except Exception:
+            alive = False
+        if not alive:
+            h = self._help = pya.QDialog(self)
+            h.setWindowTitle('Model scope and limitations')
+            h.setWindowFlags(pya.Qt.Window | pya.Qt.WindowTitleHint | pya.Qt.WindowSystemMenuHint | pya.Qt.WindowMinimizeButtonHint
+                             | pya.Qt.WindowMaximizeButtonHint | pya.Qt.WindowCloseButtonHint)
+            h.setModal(False)
+            lay = pya.QVBoxLayout(h)
+            h._text = pya.QTextBrowser(h); h._text.setReadOnly(True); h._text.setOpenExternalLinks(False)
+            lay.addWidget(h._text)
+            b = pya.QPushButton('Close', h); b.clicked = lambda *_: h.close()
+            row = pya.QHBoxLayout(); row.addStretch(1); row.addWidget(b); lay.addLayout(row)
+            h.resize(620, 560)
+        h._text.setPlainText(self.scope_text())
+        h.show(); h.raise_(); h.activateWindow()
+        return h
+
+    def scope_text(self):
+        return pres.SCOPE_TEXT + ('\n\nSelected profile\n - ' + self.technology_summary(self._stack) if self._stack else '')
+
     def fit_to_screen(self):
         """Initial size within the available area of the screen holding the KLayout window (Windows scaling aware)."""
         try:
@@ -309,21 +542,251 @@ class ProbeResistanceDialog(pya.QDialog):
         return (tuple(out), bool(cv.is_dirty()))
 
     def technology_summary(self, stack):
-        """What the selected technology profile actually supports (no inference from GDS layer numbers)."""
-        canonical = stack.classification == 'CANONICAL'
-        em_layers = [n for n, c in stack.conductors.items() if getattr(c, 'em_limits', None)]
-        em_cuts = [n for n, c in stack.cuts.items() if getattr(c, 'em_limits', None)]
-        head = (f"Profile {stack.profile_id} ({stack.classification}, {stack.value_set} values). "
-                "The numerical solvers are technology independent; the parameters and models are not.")
-        if canonical and stack.profile_id.startswith('ihp_sg13g2'):
-            caps = (f"Supported here: passive resistance on {len(stack.conductors)} metal layers and {len(stack.cuts)} via layers; "
-                    "MOSFET R_DS(on) for sg13_lv_nmos (official IHP LVS + PSP model); "
-                    f"EM screening with published limits ({len(em_layers)} metals, {len(em_cuts)} vias); "
-                    "Metal3 optimisation for the PS_NG power-switch family only.")
+        """What the selected profile supports, derived from its data (SA-009 capability contract; never from GDS numbers)."""
+        rep = capability_report(stack)
+        state = dict(CANONICAL='verified (canonical)', CANONICAL_VERIFIED='verified (canonical)',
+                     USER_DEFINED_UNVERIFIED='USER-DEFINED, unverified: the values are the profile author\'s responsibility',
+                     ILLUSTRATIVE='ILLUSTRATIVE: workflow test only', SYNTHETIC='SYNTHETIC test values').get(stack.classification, stack.classification)
+        return (f"Profile {stack.profile_id} ({state}; {stack.value_set} values; digest {str(rep['digest'])[:12]}). "
+                f"Silicon validation: not established. The numerical solvers are technology independent; the parameters and models are not. "
+                f"Supported: {capability_text(rep)}")
+
+    def _refill_tech(self, select_key=None):
+        """Selector entries from the registry; keeps the current selection when possible."""
+        entries = self.registry.entries()
+        old = self._tech_specs[qt_int(self.tech, 'currentIndex')]['key'] if self._tech_specs and qt_int(self.tech, 'currentIndex') >= 0 else None
+        self._tech_specs = [spec for _, spec in entries]
+        self.tech.blockSignals(True); self.tech.clear()
+        for label, _ in entries:
+            self.tech.addItem(label)
+        keys = [s['key'] for s in self._tech_specs]
+        want = select_key or old
+        self.tech.setCurrentIndex(keys.index(want) if want in keys else 0)
+        self.tech.blockSignals(False)
+
+    def _tech_spec(self):
+        i = qt_int(self.tech, 'currentIndex')
+        return self._tech_specs[i if 0 <= i < len(self._tech_specs) else 0]
+
+    # ------------------------------------------------------------------ saved analysis configuration (SA-009 WP4)
+    CONFIG_SCHEMA = 'peoc.analysis_config/1'
+
+    def config_dict(self):
+        spec = self._tech_spec(); f = self.fields
+        try:
+            cv = self._cellview()
+            src = dict(path=cv.filename() or None, sha256=self._gds_sha(), cell=cv.cell.name, unsaved_edits=bool(cv.is_dirty()),
+                       geometry_snapshot=self._geometry_snapshot())
+        except Exception:
+            src = None
+        layer_gds = f._layer_gds() if f.fs is not None else None
+        if f.fs is not None and layer_gds is None and qt_str(f.layer, 'currentText').startswith('All layers'):
+            layer_gds = 'ALL'
+        return dict(schema=self.CONFIG_SCHEMA, release=__version__,
+                    note='Saved analysis SETTINGS, not a numerical result: press Extract after loading.',
+                    source=src,
+                    profile=dict(key=spec['key'], digest=spec['digest'], path=spec['path'], value_set=spec['value_set'],
+                                 profile_id=self._stack.profile_id if self._stack else None,
+                                 validation_state=self._stack.classification if self._stack else None),
+                    mode='mosfet' if self._mos() else 'passive',
+                    markers=dict(a=qt_str(self.marker_a), b=qt_str(self.marker_b), gate=qt_str(self.gate_ref), body=qt_str(self.body_ref)),
+                    conductors=dict(a=self._layer(self.layer_a), b=self._layer(self.layer_b)),
+                    mesh_um=float(qt_get(self.mesh, 'value', 0.2)), solver=qt_int(self.solver, 'currentIndex'),
+                    common_terminal=bool(qt_get(self.common, 'isChecked', False)), current_ma=float(qt_get(self.current, 'value', 0.0)),
+                    mos=dict(gate_mode=qt_int(self.gate_mode, 'currentIndex'), body_mode=qt_int(self.body_mode, 'currentIndex'),
+                             vds=float(qt_get(self.vds, 'value', 0)), vgs=float(qt_get(self.vgs, 'value', 0)), vbs=float(qt_get(self.vbs, 'value', 0)),
+                             temperature_c=float(qt_get(self.temp, 'value', 27)), corner=qt_int(self.corner, 'currentIndex'),
+                             segments=int(qt_get(self.segments, 'value', 0))),
+                    fields=dict(mode=qt_int(f.mode, 'currentIndex'), layer_gds=layer_gds, auto=bool(qt_get(f.auto, 'isChecked', True)),
+                                lock=bool(qt_get(f.lock, 'isChecked', False)), log=bool(qt_get(f.log, 'isChecked', False)),
+                                vmin=float(qt_get(f.vmin, 'value', 0)), vmax=float(qt_get(f.vmax, 'value', 1)), nbins=qt_int(f.nbins, 'value', 12),
+                                arrows=bool(qt_get(f.arrows, 'isChecked', True))))
+
+    def save_config(self, path=None):
+        path = path or pya.QFileDialog.getSaveFileName(self, 'Save analysis settings', 'analysis_settings.json', 'JSON (*.json)')
+        if not path:
+            return None
+        Path(path).write_text(json.dumps(self.config_dict(), indent=1), encoding='utf8')
+        return f'Analysis settings saved to {path} (settings only; no result).'
+
+    def _config_problems(self, cfg):
+        """SA-009-C1: complete structural, range and capability validation BEFORE anything is applied. Returns (problems, plan)."""
+        from ..profiles.technology import layer_id, capability_report
+        from . import settings_validation as SV
+        P = []
+
+        def obj(x, key):
+            v = x.get(key) if isinstance(x, dict) else None
+            if not isinstance(v, dict):
+                P.append(f'{key}: must be an object'); return {}
+            return v
+
+        def num(x, key, widget, what):              # rc6: huge JSON integers (10**400) are refused, never OverflowError
+            return SV.check_number(P, x.get(key), widget.minimum, widget.maximum, what)
+
+        def idx(x, key, combo, what):
+            return SV.check_index(P, x.get(key), combo.count, what)
+
+        def flag(x, key, what):
+            return SV.check_flag(P, x.get(key), what)
+        if not isinstance(cfg, dict) or cfg.get('schema') != self.CONFIG_SCHEMA:
+            return [f'not an analysis-settings file ({self.CONFIG_SCHEMA})'], None
+        plan = {}
+        pr = obj(cfg, 'profile')
+        spec, staged = None, None
+        if isinstance(cfg.get('profile'), dict):  # rc6: an unregistered profile is STAGED (no registry or selector change)
+            spec, staged, sp = SV.stage_profile(self._tech_specs, pr, self.registry)
+            P.extend(sp)
+        stack = None
+        if spec is not None:
+            try:
+                stack = make_stack(spec)
+            except Exception as exc:
+                P.append(f"profile {spec['key']} refused: {'; '.join(getattr(exc, 'errors', [str(exc)]))[:200]}")
+        plan['spec'] = spec; plan['stack'] = stack; plan['staged_entry'] = staged
+        mode = cfg.get('mode')
+        if mode not in ('passive', 'mosfet'):
+            P.append(f'mode: must be "passive" or "mosfet" (got {mode!r})')
+        elif mode == 'mosfet' and stack is not None and capability_report(stack)['capabilities']['nonlinear_device']['status'] != 'AVAILABLE':
+            P.append(f'mode mosfet is not available for profile {stack.profile_id}')
+        plan['mode'] = mode
+        mk = obj(cfg, 'markers')
+        for k in ('a', 'b', 'gate', 'body'):
+            if not (isinstance(mk.get(k), str) and layer_id(mk[k]) is not None):
+                P.append(f'markers.{k}: must be a layer/datatype such as 9000/0 (got {mk.get(k)!r})')
+        if stack is not None:
+            from ..profiles.technology import process_roles
+            roles = process_roles(stack)
+            for k in ('a', 'b', 'gate', 'body'):
+                pair = layer_id(mk.get(k)) if isinstance(mk.get(k), str) else None
+                if pair in roles:
+                    P.append(f'markers.{k}: {mk[k]} is {roles[pair]} of profile {stack.profile_id}')
+        plan['markers'] = mk
+        cd = obj(cfg, 'conductors')
+        for k in ('a', 'b'):
+            v = cd.get(k)
+            if v is not None and not (isinstance(v, str) and stack is not None and v in stack.conductors):
+                P.append(f'conductors.{k}: {v!r} is not a conductor of the selected profile')
+        plan['conductors'] = cd
+        plan['mesh_um'] = num(cfg, 'mesh_um', self.mesh, 'mesh_um')
+        plan['solver'] = idx(cfg, 'solver', self.solver, 'solver')
+        plan['common_terminal'] = flag(cfg, 'common_terminal', 'common_terminal')
+        plan['current_ma'] = num(cfg, 'current_ma', self.current, 'current_ma')
+        m = obj(cfg, 'mos')
+        plan['mos'] = dict(gate_mode=idx(m, 'gate_mode', self.gate_mode, 'mos.gate_mode'), body_mode=idx(m, 'body_mode', self.body_mode, 'mos.body_mode'),
+                           vds=num(m, 'vds', self.vds, 'mos.vds'), vgs=num(m, 'vgs', self.vgs, 'mos.vgs'), vbs=num(m, 'vbs', self.vbs, 'mos.vbs'),
+                           temperature_c=num(m, 'temperature_c', self.temp, 'mos.temperature_c'), corner=idx(m, 'corner', self.corner, 'mos.corner'))
+        plan['mos']['segments'] = SV.check_int_range(P, m.get('segments'), self.segments.minimum, self.segments.maximum, 'mos.segments')
+        fc = obj(cfg, 'fields'); f = self.fields
+        fp = dict(mode=idx(fc, 'mode', f.mode, 'fields.mode'), auto=flag(fc, 'auto', 'fields.auto'), lock=flag(fc, 'lock', 'fields.lock'),
+                  log=flag(fc, 'log', 'fields.log'), arrows=flag(fc, 'arrows', 'fields.arrows'),
+                  vmin=num(fc, 'vmin', f.vmin, 'fields.vmin'), vmax=num(fc, 'vmax', f.vmax, 'fields.vmax'))
+        fp['nbins'] = SV.check_int_range(P, fc.get('nbins'), f.nbins.minimum, f.nbins.maximum, 'fields.nbins')
+        lg = fc.get('layer_gds')
+        if lg is not None and not (lg == 'ALL' or (isinstance(lg, str) and layer_id(lg) is not None)):
+            P.append(f'fields.layer_gds: must be null, "ALL" or a layer/datatype (got {lg!r})')
+        elif isinstance(lg, str) and lg != 'ALL' and stack is not None and lg not in {c.gds for c in stack.conductors.values()}:
+            P.append(f'fields.layer_gds: {lg} is not a conductor layer of profile {stack.profile_id}')
+        fp['layer_gds'] = lg
+        if fp['mode'] is not None and stack is not None:
+            from .field_panel import DISPLAY_MODES
+            fm = DISPLAY_MODES[fp['mode']][1]
+            caps = capability_report(stack)['capabilities']
+            if fm == 'em_utilisation' and caps['em_screening']['status'] != 'AVAILABLE':
+                P.append(f'fields.mode EM utilisation: EM screening is NOT_AVAILABLE for profile {stack.profile_id}')
+            if fm == 'volume_current' and caps['volume_current']['status'] == 'NOT_AVAILABLE':
+                P.append(f'fields.mode volume current: no thickness in profile {stack.profile_id}')
+        plan['fields'] = fp
+        src = cfg.get('source')
+        P.extend(SV.source_problems(src))          # rc6: nested source types (path, digests, cell, unsaved_edits)
+        plan['source'] = src if isinstance(src, dict) else None
+        return P, plan
+
+    def load_config(self, path=None):
+        """Apply saved settings ATOMICALLY: the whole file is validated (structure, types, ranges, profile digest, capability
+        compatibility) before any control changes; any problem refuses the file and nothing changes. A different source
+        layout or geometry is applied with a visible warning. Settings, not a result: press Extract."""
+        path = path or pya.QFileDialog.getOpenFileName(self, 'Load analysis settings', '', 'JSON (*.json)')
+        if not path:
+            return None
+        if self._cellview_or_none() is None:
+            self._set_head('[!] SETTINGS REFUSED: open the layout first (settings are applied to the layout in the view).'); return None
+        try:
+            cfg = json.loads(Path(path).read_text(encoding='utf8'))
+        except Exception as exc:
+            self._set_head(f'[!] SETTINGS REFUSED: {Path(str(path)).name} is not readable JSON ({type(exc).__name__}).'); return None
+        probs, plan = self._config_problems(cfg)
+        if probs:
+            self._set_head(f'[!] SETTINGS REFUSED: {Path(str(path)).name} ({len(probs)} problem(s)); nothing was changed. Details below.')
+            self.output.setPlainText('Analysis settings refused (no control was changed):\n' + '\n'.join(f' - {p}' for p in probs))
+            return None
+        # ---- apply (everything validated) ----
+        if plan['staged_entry'] is not None:      # rc6: the staged profile is registered only now
+            self.registry.commit(plan['staged_entry'])
+            self._refill_tech(select_key=plan['spec']['key'])
+        self.tech.setCurrentIndex([s['key'] for s in self._tech_specs].index(plan['spec']['key'])); self._fill_layers()
+        self.mode.setCurrentIndex(1 if plan['mode'] == 'mosfet' else 0)
+        mk = plan['markers']
+        self.marker_a.setText(mk['a']); self.marker_b.setText(mk['b']); self.gate_ref.setText(mk['gate']); self.body_ref.setText(mk['body'])
+        names = list(self._stack.conductors)
+        for side, combo in (('a', self.layer_a), ('b', self.layer_b)):
+            want = plan['conductors'].get(side)
+            combo.setCurrentIndex(0 if want is None else names.index(want) + 1)
+        self.mesh.setValue(plan['mesh_um']); self.solver.setCurrentIndex(plan['solver']); self.common.setChecked(plan['common_terminal'])
+        self.current.setValue(plan['current_ma'])
+        m = plan['mos']
+        self.gate_mode.setCurrentIndex(m['gate_mode']); self.body_mode.setCurrentIndex(m['body_mode'])
+        self.vds.setValue(m['vds']); self.vgs.setValue(m['vgs']); self.vbs.setValue(m['vbs']); self.temp.setValue(m['temperature_c'])
+        self.corner.setCurrentIndex(m['corner']); self.segments.setValue(m['segments'])
+        f, fc = self.fields, plan['fields']
+        f.mode.setCurrentIndex(fc['mode']); f.auto.setChecked(fc['auto']); f.lock.setChecked(fc['lock']); f.log.setChecked(fc['log'])
+        f.vmin.setValue(fc['vmin']); f.vmax.setValue(fc['vmax']); f.nbins.setValue(fc['nbins']); f.arrows.setChecked(fc['arrows'])
+        f.pending_layer = fc['layer_gds']             # restored after the next compatible solve (or reported)
+        notes = [f"field layer {fc['layer_gds']} will be selected after the next Extract"] if fc['layer_gds'] else []
+        src = plan['source'] or {}
+        cur = dict(sha256=self._gds_sha(), cell=self._cellview().cell.name, snap=self._geometry_snapshot())
+        diffs = []
+        if src.get('sha256') != cur['sha256'] or src.get('cell') != cur['cell']:
+            diffs.append(f"file/cell differ (saved for {Path(src.get('path') or '?').name}, cell {src.get('cell')})")
+        if src.get('geometry_snapshot') is not None and src.get('geometry_snapshot') != cur['snap']:
+            diffs.append('the solve-relevant geometry (incl. unsaved edits) differs from the geometry it was saved with')
+        elif src.get('geometry_snapshot') is None:
+            diffs.append('the saved file records no geometry snapshot (older settings file): geometry identity not checked')
+        if diffs:
+            head = '[!] Settings applied, but ' + '; '.join(diffs) + ': check markers and conductors, then press Extract.'
         else:
-            caps = ("ILLUSTRATIVE profile: unverified values, workflow test only. No MOSFET model, no published EM limits, "
-                    "no optimisation; results are not physical.")
-        return head + ' ' + caps
+            head = '[OK] Settings loaded for this layout and geometry (settings only; press Extract for a result).'
+        if cfg.get('release') != __version__:
+            notes.append(f"saved with release {cfg.get('release')}, this is {__version__}")
+        self._set_head(head)
+        self.output.setPlainText(f'Analysis settings loaded from {path}.' + ('\nNotes:\n' + '\n'.join(f' - {n}' for n in notes) if notes else ''))
+        return head
+
+    def _cellview_or_none(self):
+        try:
+            return self._cellview()
+        except Exception:
+            return None
+
+    def import_profile(self, path=None):
+        """Import a user-defined passive profile (data only; validated before it can be selected)."""
+        path = path or pya.QFileDialog.getOpenFileName(self, 'Import technology profile (JSON, peoc.technology/2)', '', 'JSON (*.json)')
+        if not path:
+            return None
+        try:
+            entry, warnings = self.registry.import_file(path)
+        except Exception as exc:                       # SA-009-C1: every failure is a refusal, never an unhandled error
+            errs = getattr(exc, 'errors', None) or [f'{type(exc).__name__}: {exc}']
+            self._set_head(f'[!] PROFILE REFUSED: {Path(str(path)).name} ({len(errs)} problem(s)); details below. Nothing was changed.')
+            self.output.setPlainText('Profile refused (no solve was started; the previous selection is kept):\n'
+                                     + '\n'.join(f' - {e}' for e in errs))
+            return None
+        self._refill_tech(select_key=f"user:{entry['digest'][:12]}:{entry['value_sets'][0]}")
+        self._fill_layers()
+        self._set_head(f"[OK] Profile imported: {entry['name']} (USER-DEFINED, unverified; value sets {', '.join(entry['value_sets'])}).")
+        self.output.setPlainText('Imported profile ' + entry['path'] + '\nDigest ' + entry['digest'] + '\n'
+                                 + self.technology_summary(self._stack) + ('\nWarnings:\n' + '\n'.join(f' - {w}' for w in warnings) if warnings else ''))
+        return entry
 
     def register_analysis_path(self, path):
         """A layout opened by the tool itself (2.5D analysis layout, optimised candidate in Compare): showing it must
@@ -367,14 +830,71 @@ class ProbeResistanceDialog(pya.QDialog):
         except Exception:
             return None
 
+    def _geometry_snapshot(self):
+        """Full hash of the solve-relevant geometry (geometry_snapshot); None if unavailable."""
+        from .geometry_snapshot import snapshot, relevant_layers
+        try:
+            cv = self.view.active_cellview()
+            markers = [qt_str(e) for e in (self.marker_a, self.marker_b, self.gate_ref, self.body_ref)]
+            return snapshot(cv.layout(), cv.cell, relevant_layers(self._stack, markers))
+        except Exception:
+            return None
+
+    def _snapshot_changed(self, *, only_if_dirty=False):
+        """SA-009-C1 (fail closed): True if a result exists and its geometry cannot be confirmed: no snapshot recorded at
+        extraction, current snapshot unavailable, or different. only_if_dirty: cheap watcher path (skip the hash while the
+        layout has no unsaved edits); every reuse/export/draw uses the full check."""
+        if self.extraction is None:
+            return False
+        ref = getattr(self, '_extract_snap', None)
+        if ref is None:
+            return True
+        if only_if_dirty:
+            try:
+                if not self._cellview().is_dirty():
+                    return False
+            except Exception:
+                return True
+        cur = self._geometry_snapshot()
+        return cur is None or cur != ref
+
+    def verify_current(self, action='This operation'):
+        """Fresh validity check immediately before reuse or export of the current result, independent of watcher timing.
+        Returns None if the result belongs to the current source, geometry (incl. hierarchy and unsaved edits), profile
+        digest and analysis inputs; else a refusal text (and the result is cleared)."""
+        if self.extraction is None:
+            return f'{action} refused: no current result (press Extract).'
+        why = []
+        if self._current_layout_key() != getattr(self, '_extract_key', None):
+            why.append('another layout or cell is selected')
+        if self._snapshot_changed():
+            why.append('the layout geometry changed or could not be verified since the extraction')
+        rc = getattr(self, 'run_context', None) or {}
+        if rc.get('inputs_key') != self.inputs_key():
+            why.append('analysis settings or the technology profile changed since the extraction')
+        if rc.get('gds_sha256') != self._gds_sha():
+            why.append('the layout file on disk changed since the extraction')
+        dg = ((self.extraction.get('technology') or {}).get('provenance') or {}).get('profile_digest')
+        if dg is not None and dg != self._tech_spec().get('digest'):
+            why.append('the selected profile digest differs from the profile of the result')
+        if why:
+            self._clear_results(f"[!] {action} refused: {'; '.join(why)}. Results and overlays were cleared; press Extract again.")
+            return f"{action} refused: {'; '.join(why)}."
+        return None
+
     def _clear_results(self, message):
-        self.extraction = None; self._extract_geom = None
+        self.extraction = None; self._extract_geom = None; self._extract_snap = None
         self.fields.set_field(None); self.output.clear()
         self._set_head(message)
 
     def watch_layout(self):
-        if not qt_get(self, 'isVisible', True):
+        if not qt_get(self, 'isVisible', True) or getattr(self, '_closed', False):
             return
+        drawable = self.may_draw()
+        if drawable and not getattr(self, '_was_drawable', True):
+            self._sig = None                         # restored from minimised: candidate outlines are drawn again
+        self._was_drawable = drawable
+        self.fields.refresh_if_dirty()
         try:
             t = self.operating_point_text()
             if t != getattr(self, '_op_text', None):
@@ -420,6 +940,9 @@ class ProbeResistanceDialog(pya.QDialog):
             if g is not None and g != self._extract_geom:
                 self._clear_results('[!] The layout changed after the extraction (shapes, markers or unsaved edits): results and '
                                     'overlays were cleared. Press Extract again.')
+            elif self._snapshot_changed(only_if_dirty=True):    # edits inside a bounding box (cheap tick; reuse/export re-check fully)
+                self._clear_results('[!] The layout geometry changed after the extraction or could not be verified (full geometry '
+                                    'snapshot): results and overlays were cleared. Press Extract again.')
         sig = self._marker_signature()
         if sig != self._sig:
             self._sig = sig
@@ -428,6 +951,8 @@ class ProbeResistanceDialog(pya.QDialog):
     def _reset_incompatible_conductors(self):
         """Keep compatible settings across layouts; a conductor choice that does not lie under the marker in the new layout
         goes back to 'auto' (and is reported), instead of silently carrying a wrong choice over."""
+        if getattr(self, '_stack', None) is None:
+            return None
         self._reset_notes = []
         for r in (self.marker_report() or []):
             c = r.get('combo')
@@ -504,6 +1029,8 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def marker_report(self):
         """Per terminal marker: shapes present and conductors under it (exact boolean, limited to the marker box)."""
+        if getattr(self, '_stack', None) is None:
+            return None
         try:
             cv = self.view.active_cellview(); ly = cv.layout(); cell = cv.cell
         except Exception:
@@ -588,10 +1115,11 @@ class ProbeResistanceDialog(pya.QDialog):
     def _highlight(self, r):
         """Outline, in the layout view, where the marker meets each candidate conductor (view markers; the GDS is untouched)."""
         out = []
+        draw = self.may_draw()                       # rc6: minimised: the colours are named, the outlines drawn when shown again
         for k, name in enumerate(r['overlaps']):
             rgb, cname = CANDIDATE_COLOURS[k % len(CANDIDATE_COLOURS)]
             reg, dbu = r['regions'][name]
-            for poly in reg.each():
+            for poly in (reg.each() if draw else ()):
                 m = pya.Marker(self.view); m.set(poly.to_dtype(dbu))
                 m.color = rgb; m.frame_color = rgb; m.line_width = 3; m.dither_pattern = 1
                 self._cand_markers.append(m)
@@ -636,7 +1164,27 @@ class ProbeResistanceDialog(pya.QDialog):
             self.update_marker_status()
 
     def _fill_layers(self):
-        stack = make_stack(TECHNOLOGIES[qt_int(self.tech, 'currentIndex')][1])
+        spec = self._tech_spec()
+        try:
+            stack = make_stack(spec)
+        except Exception as exc:                      # SA-009-C1: never substitute another technology
+            errs = getattr(exc, 'errors', None) or [f'{type(exc).__name__}: {exc}']
+            msg = f"[!] PROFILE REFUSED ({spec['key']}): {'; '.join(errs)[:300]}."
+            keys = [s['key'] for s in self._tech_specs]
+            prev = getattr(self, '_good_key', None)
+            if prev in keys and prev != spec['key'] and getattr(self, '_stack', None) is not None:
+                self.tech.blockSignals(True); self.tech.setCurrentIndex(keys.index(prev)); self.tech.blockSignals(False)
+                self._set_head(msg + ' The previous valid selection is kept; no other technology was substituted.')
+                return
+            self._stack = None
+            for combo in (self.layer_a, self.layer_b):
+                combo.clear(); combo.addItem('auto (only if unambiguous)')
+            if hasattr(self, 'extraction'):
+                self._clear_results(msg + ' No valid technology profile is selected: Extract is blocked until you select one.')
+            if hasattr(self, 'tech_note'):
+                self.tech_note.setText('No valid technology profile selected.')
+            return
+        self._good_key = spec['key']
         for combo in (self.layer_a, self.layer_b):
             combo.clear(); combo.addItem('auto (only if unambiguous)')
             for name, c in stack.conductors.items():
@@ -649,7 +1197,9 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def _layer(self, combo):
         i = qt_int(combo, 'currentIndex')
-        return None if i == 0 else list(self._stack.conductors)[i - 1]
+        if i <= 0 or getattr(self, '_stack', None) is None:
+            return None
+        return list(self._stack.conductors)[i - 1]
 
     def set_inputs(self, *, technology=0, marker_a=None, marker_b=None, layer_a=None, layer_b=None, mesh_um=None,
                    current_ma=None, overlay=None, allow_common=None):
@@ -786,6 +1336,22 @@ class ProbeResistanceDialog(pya.QDialog):
             if r.get('combo') is not None and r['shapes'] and r['chosen'] is None and len(r['overlaps']) > 1:
                 probs.append(f"{r['label']} marker {r['marker']} lies over {', '.join(r['overlaps'])}: choose its conductor "
                              f"in the 'conductor' box below the marker")
+        stack = getattr(self, '_stack', None)
+        if stack is None:
+            probs.insert(0, 'no valid technology profile is selected (the last selection was refused): select or import a valid profile')
+        if stack is not None:                          # SA-009: markers must not be process layers of the selected profile
+            from ..profiles.technology import process_roles, layer_id
+            roles = process_roles(stack)               # SA-009-C1: compare integer (layer, datatype), all roles
+            for name, text in markers:
+                pair = layer_id(text)
+                if pair is not None and pair in roles:
+                    probs.append(f'{name} marker {text} is layer {pair[0]}/{pair[1]} = {roles[pair]} of profile {stack.profile_id}: '
+                                 'use a separate marker layer for terminals')
+            if self._mos():
+                cap = capability_report(stack)['capabilities']['nonlinear_device']
+                if cap['status'] != 'AVAILABLE':
+                    probs.append(f"MOSFET mode is not available for profile {stack.profile_id}: {cap['reason']}. Use passive mode, "
+                                 'or select IHP SG13G2 for sg13_lv_nmos')
         if self._mos():
             path = cv.filename()
             if not path or not Path(path).is_file():
@@ -803,11 +1369,8 @@ class ProbeResistanceDialog(pya.QDialog):
             self._set_head('[OK] Inputs ready: marker layers found' + (' and layout saved' if self._mos() else ''))
         return probs
 
-    def show_scope(self):
-        box = pya.QMessageBox(self)
-        box.setWindowTitle('Model scope and limitations')
-        box.setText(pres.SCOPE_TEXT)
-        box.exec_()
+    def show_scope(self):                            # rc6: former modal box; now the non-modal Help window (same text)
+        return self.show_help()
 
     def _busy(self, on, text=None):
         if on:
@@ -839,14 +1402,20 @@ class ProbeResistanceDialog(pya.QDialog):
         finally:
             self._busy(False)
         self._extract_geom = self._geometry_signature() if self.extraction is not None else None
+        self._extract_snap = self._geometry_snapshot() if self.extraction is not None else None
+        self._extract_key = self._current_layout_key() if self.extraction is not None else None
 
     # -------------------------------------------------------------- background extraction (separate KLayout process)
     def _job_spec(self):
         import tempfile
         cv = self._cellview()
         path = cv.filename()
-        tech_key = TECHNOLOGIES[qt_int(self.tech, 'currentIndex')][1]
-        job = dict(mode='mosfet' if self._mos() else 'passive', cell=cv.cell.name, tech_key=tech_key,
+        from ..profiles.registry import freeze_spec
+        spec = freeze_spec(self._tech_spec())         # SA-009-C1: exact profile bytes read once, digest verified; the worker uses them
+        if self._stack is None or self._stack.provenance.get('profile_digest') != spec['digest']:
+            raise ProfileError([f"the selected profile {spec['key']} no longer matches the stack shown in the dialog: select it again"])
+        tech_key = spec['key']
+        job = dict(mode='mosfet' if self._mos() else 'passive', cell=cv.cell.name, tech_key=tech_key, profile=spec,
                    probe_a=[qt_str(self.marker_a).strip(), self._layer(self.layer_a)],
                    probe_b=[qt_str(self.marker_b).strip(), self._layer(self.layer_b)],
                    mesh_um=float(qt_get(self.mesh, 'value', 0.2)), method='direct' if qt_int(self.solver, 'currentIndex') == 0 else 'pcg',
@@ -872,13 +1441,18 @@ class ProbeResistanceDialog(pya.QDialog):
     def start_job(self):
         from .extraction_job import BackgroundExtraction
         self._stop_bn_job()                          # one background process at a time: a leftover bottleneck report is dropped
+        snap = self._geometry_snapshot()                # SA-009-C1: a valid snapshot is required at launch
+        if snap is None:
+            self._set_head('[!] Extraction not started: the layout geometry could not be read for the result-validity snapshot.'); return
         try:
             spec = self._job_spec()
             self.job = BackgroundExtraction(spec)
         except Exception as exc:
             self.job = None
-            self._set_head(f'[!] ERROR: the background extraction could not start: {type(exc).__name__}: {str(exc)[:200]}'); return
-        self.job_context = dict(layout_key=self._current_layout_key(), geom=self._geometry_signature(), inputs=self.inputs_key(),
+            msg = '; '.join(getattr(exc, 'errors', None) or [f'{type(exc).__name__}: {str(exc)[:200]}'])
+            self._set_head(f'[!] The background extraction was not started: {msg}'); return
+        self.job_context = dict(layout_key=self._current_layout_key(), geom=self._geometry_signature(), snap=snap,
+                                inputs=self.inputs_key(),
                                 snapshot=self._snapshot_context(), spec=spec)
         self.extraction = None; self.fields.set_field(None)
         self.output.setPlainText('')
@@ -931,6 +1505,15 @@ class ProbeResistanceDialog(pya.QDialog):
         self._set_head(f'[!] Extraction {why}. No result; press Extract to run again.')
 
     def poll_job(self):
+        if self._in_poll:                            # rc6: re-entrant event processing inside apply_payload
+            return
+        self._in_poll = True
+        try:
+            return self._poll_job()
+        finally:
+            self._in_poll = False
+
+    def _poll_job(self):
         if self.job is None:
             self.poll_bn_job()
             return
@@ -951,7 +1534,8 @@ class ProbeResistanceDialog(pya.QDialog):
         if status != 'done':
             self._set_head('[!] ERROR: the extraction failed (details below).')
             self.output.setPlainText('ERROR in the background extraction:\n' + str(payload)); return
-        if self._current_layout_key() != ctx['layout_key'] or self._geometry_signature() != ctx['geom']:
+        if (self._current_layout_key() != ctx['layout_key'] or self._geometry_signature() != ctx['geom']
+                or ctx.get('snap') is None or self._geometry_snapshot() != ctx['snap']):     # SA-009-C1: fail closed
             self._set_head('[!] The layout changed while the extraction was running: the result belongs to the old geometry and was '
                            'discarded. Press Extract again.'); return
         if self.inputs_key() != ctx['inputs']:
@@ -984,11 +1568,22 @@ class ProbeResistanceDialog(pya.QDialog):
             self.fields.set_field(None)
         text += f"\nBackground process: {payload.get('wall_s', 0):.1f} s (separate KLayout batch process; same code and environment)."
         self.output.setPlainText(text)
-        self._extract_geom = ctx['geom']
+        self._extract_geom = ctx['geom']; self._extract_snap = ctx.get('snap'); self._extract_key = ctx['layout_key']
         n_tri = sum(len(e['Kmag']) for e in fs.elements()) if fs is not None else 0
+        if not self.may_draw():                                      # rc6 D1: closed / minimised: store, draw nothing
+            self._set_head(payload['head'])
+            self.report('Result computed while the extractor window was closed or minimised: nothing was drawn. After reopening, '
+                        'the result is verified again; press Draw in Field analysis to show the overlay.')
+            self._log('completion while hidden: result stored, nothing drawn'); T['draw_overlay'] = None
+            return
         if n_tri > 30000:                                            # large field: say why the window pauses for a few seconds
             self._set_head(payload['head'] + f'   (drawing the field map: {n_tri} triangles, a few seconds ...)')
             pya.Application.instance().process_events()
+            if self.extraction is not r or not self.may_draw():      # rc6: closed, cleared or replaced during the events
+                self._log('draw skipped after event processing (window closed or result replaced)'); T['draw_overlay'] = None
+                if self.extraction is r:
+                    self._set_head(payload['head'])
+                return
         self.draw_overlay(); T['draw_overlay'] = _t.time() - t
         self._set_head(payload['head'])
 
@@ -1081,7 +1676,9 @@ class ProbeResistanceDialog(pya.QDialog):
         return '\n'.join(lines)
 
     def clear_overlay(self):
-        self.fields.clear()
+        """rc6 GUI-01: removes the overlay and the candidate highlights and restores the layer display (results kept)."""
+        self._clear_highlights()
+        return self.fields.clear(restore=True)
 
     def draw_overlay(self):
         return self.fields.draw()
@@ -1089,7 +1686,7 @@ class ProbeResistanceDialog(pya.QDialog):
     # -------------------------------------------------------------- SA-004 context / reporting
     def inputs_key(self):
         """Every extraction input visible in the dialog; an overlay drawn for other inputs is stale."""
-        vals = [qt_int(self.mode, 'currentIndex'), qt_int(self.tech, 'currentIndex'), qt_str(self.marker_a), qt_str(self.marker_b),
+        vals = [qt_int(self.mode, 'currentIndex'), self._tech_spec()['key'], self._tech_spec()['digest'], qt_str(self.marker_a), qt_str(self.marker_b),
                 qt_int(self.layer_a, 'currentIndex'), qt_int(self.layer_b, 'currentIndex'), qt_get(self.mesh, 'value', 0),
                 qt_get(self.current, 'value', 0), qt_int(self.solver, 'currentIndex'), bool(qt_get(self.common, 'isChecked', False))]
         if self._mos():
@@ -1110,14 +1707,11 @@ class ProbeResistanceDialog(pya.QDialog):
         return dict(self.run_context)
 
     def current_context(self):
-        try:
-            dirty = bool(self._cellview().is_dirty())
-        except Exception:
-            dirty = False
-        if dirty and getattr(self, '_extract_geom', None) is not None and self._geometry_signature() == self._extract_geom:
-            dirty = False        # the result was computed from exactly this in-memory geometry (e.g. edit, undo, Extract again)
+        # SA-009-C1: the full geometry snapshot decides (fail closed); unsaved edits that leave the solve geometry identical
+        # (e.g. edit + undo + Extract) are valid, any difference or an unverifiable snapshot is not.
         fs = self.fields.fs
-        return dict(field_id=fs.field_id if fs else None, gds_sha256=self._gds_sha(), inputs_key=self.inputs_key(), layout_dirty=dirty)
+        return dict(field_id=fs.field_id if fs else None, gds_sha256=self._gds_sha(), inputs_key=self.inputs_key(),
+                    layout_dirty=False, geometry_changed=self._snapshot_changed())
 
     def report(self, text):
         if text:
@@ -1136,8 +1730,13 @@ class ProbeResistanceDialog(pya.QDialog):
             j = r['J_a_per_um2']
             lines.append(f"  {r['layer_name']}: raw max |K| {r['K_a_per_um'] * 1e3:.4g} mA/um" + (f" (|J| {j * 100:.4g} MA/cm2)" if j else '')
                          + f" at ({r['centroid_um'][0]:.3f}, {r['centroid_um'][1]:.3f}) {r['flags'] or ''}")
-        lines.append(f'EM SCREENING (published limits of profile {fs.stack.profile_id} at the reference conditions 105 °C / 11 years / DC; '
-                     'a screening, not a lifetime prediction)')
+        ref = (em or {}).get('em_reference')        # SA-009-C1: conditions from the profile's own EM report, never borrowed
+        if (em or {}).get('status') == 'NOT_AVAILABLE' or not ref:
+            lines.append(f'EM SCREENING: NOT_AVAILABLE for profile {fs.stack.profile_id} (the profile defines no EM rules; no reference '
+                         'conditions apply). Contact EM: NOT_MODELLED.')
+            return '\n'.join(lines)
+        lines.append(f"EM SCREENING (published limits of profile {fs.stack.profile_id} at its reference conditions "
+                     f"{ref.get('temperature_c'):g} °C / {ref.get('lifetime_years'):g} years / {ref.get('current')}; a screening, not a lifetime prediction)")
         lines.append(f"  overall: {em['status']} {em.get('counts', '')}")
         if em.get('arrays'):
             worst = max(em['arrays'], key=lambda a: a['max_utilisation'] or 0)
@@ -1155,9 +1754,18 @@ class ProbeResistanceDialog(pya.QDialog):
     def export(self, path=None):
         if not self.extraction:
             return None
+        g = self.verify_current('Export JSON')        # SA-009-C1: fresh check right before every export
+        if g:
+            self.report(g); return None
         if not path:
             name = 'mos_on_resistance.json' if self._mos() else 'probe_resistance.json'
+            ex0 = self.extraction
             path = pya.QFileDialog.getSaveFileName(self, 'Export result', name, 'JSON (*.json)')
+            if path:                                  # rc6: the modal dialog runs an event loop; check again after it
+                g = None if self.extraction is ex0 and self.extraction else                     'Export JSON refused: the result changed or was cleared while the file dialog was open. Nothing was written.'
+                g = g or self.verify_current('Export JSON')
+                if g:
+                    self.report(g); return None
         if path:
             to_json({k: v for k, v in self.extraction.items() if k not in ('em_screening', 'bottlenecks')}, path)
             if self.fields.fs is not None:
@@ -1185,7 +1793,32 @@ def show_dialog():
         alive = False
     if not alive:
         dialog = _DIALOG = ProbeResistanceDialog(mw, pya.LayoutView.current())
-        dialog.fit_to_screen()
-    dialog.show(); dialog.raise_(); dialog.activateWindow()
-    dialog.watch_layout()
+        if dialog.restore_geometry() is None:       # rc6 D4: stored geometry if valid and on a screen, else the default
+            dialog.fit_to_screen()
+        _hook_quit()
+    dialog.show_window()
     return dialog
+
+
+_QUIT_HOOKED = False
+
+
+def _on_quit(*_):
+    d = _DIALOG
+    try:
+        if d is not None and not d._destroyed():
+            d.shutdown()
+    except Exception:
+        pass
+
+
+def _hook_quit():
+    """Once per KLayout session: stop workers and timers and save the geometry when KLayout exits."""
+    global _QUIT_HOOKED
+    if _QUIT_HOOKED:
+        return
+    try:
+        pya.Application.instance().aboutToQuit += _on_quit
+        _QUIT_HOOKED = True
+    except Exception:
+        pass

@@ -1,0 +1,117 @@
+{
+ "schema": "peoc.rc6_gui_session/1",
+ "phase": "p2",
+ "mouse_driven": false,
+ "manual_gui_acceptance": false,
+ "klayout": "KLayout 0.30.12",
+ "klayout_home": "<REPO>\\validation\\rc6\\gui_session\\klayout_home",
+ "steps": [
+  {
+   "name": "20_G12_no_orphans_after_p1_exit",
+   "ok": true,
+   "result": {
+    "no_orphan_workers": true,
+    "shutdown_ran": true,
+    "timers_stopped": true,
+    "gate": "PASS",
+    "pids": {
+     "job": 36544,
+     "bn_job": 29856,
+     "cmp_job": 18164
+    },
+    "alive": {
+     "job": false,
+     "bn_job": false,
+     "cmp_job": false
+    },
+    "at_quit": {
+     "shutdown": [
+      "KLayout exit: overlay and highlights removed, layer display restored, monitoring stopped",
+      "shutdown: _watch stopped, _job_timer stopped, job worker stopped, bn_job worker stopped, optimiser._cmp_timer stopped, optimiser.timer stopped, compare worker stopped"
+     ],
+     "timers_active": {
+      "watch": false,
+      "job": false,
+      "viewport": false,
+      "compare": false,
+      "optimiser": false
+     },
+     "jobs": {
+      "job": true,
+      "bn_job": true,
+      "cmp_job": true
+     },
+     "stored_geometry": "{\"height\": 600, \"maximised\": false, \"schema\": \"peoc.extractor_window/1\", \"width\": 760, \"x\": -1660, \"y\": 40}"
+    }
+   },
+   "wall_s": 2.27
+  },
+  {
+   "name": "21_G10_geometry_restored_in_new_process",
+   "ok": true,
+   "result": {
+    "stored": "{\"height\": 600, \"maximised\": false, \"schema\": \"peoc.extractor_window/1\", \"width\": 760, \"x\": -1660, \"y\": 40}",
+    "stored_is_p1_geometry": true,
+    "restored_exactly": true,
+    "not_maximised": true,
+    "not_minimised": true,
+    "gate": "PASS",
+    "normal_geometry": [
+     -1660,
+     40,
+     760,
+     600
+    ],
+    "geometry_restore": {
+     "applied": {
+      "x": -1660,
+      "y": 40,
+      "width": 760,
+      "height": 600,
+      "maximised": false
+     },
+     "reason": null
+    }
+   },
+   "wall_s": 1.37
+  },
+  {
+   "name": "22_maximise_before_exit",
+   "ok": true,
+   "result": {
+    "maximised": true,
+    "normal_geometry": [
+     -1660,
+     40,
+     760,
+     600
+    ]
+   },
+   "wall_s": 0.81
+  }
+ ],
+ "errors": [],
+ "modal_closed": [
+  "QDialog_Native|Tip"
+ ],
+ "source_gds_unchanged": true,
+ "at_quit": {
+  "shutdown": [
+   "KLayout exit: overlay and highlights removed, layer display restored, monitoring stopped",
+   "shutdown: _watch stopped, _job_timer stopped, optimiser.timer stopped"
+  ],
+  "timers_active": {
+   "watch": false,
+   "job": false,
+   "viewport": false,
+   "compare": false,
+   "optimiser": false
+  },
+  "jobs": {
+   "job": true,
+   "bn_job": true,
+   "cmp_job": true
+  },
+  "stored_geometry": "{\"height\": 600, \"maximised\": true, \"schema\": \"peoc.extractor_window/1\", \"width\": 760, \"x\": -1660, \"y\": 40}"
+ }
+}

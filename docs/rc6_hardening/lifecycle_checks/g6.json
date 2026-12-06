@@ -1,0 +1,294 @@
+{
+ "schema": "peoc.rc6_lifecycle_checks/1",
+ "phase": "g6",
+ "mouse_driven": false,
+ "manual_gui_acceptance": false,
+ "solve": false,
+ "klayout": "KLayout 0.30.12",
+ "steps": [
+  {
+   "name": "G6_00_valid_control",
+   "ok": true,
+   "result": {
+    "retained_after_hidden_completion": true,
+    "drawn": true,
+    "compare_field_owned": true,
+    "exported": true,
+    "gate": "PASS",
+    "retained_before_reuse": true,
+    "completion_status": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "status_after_reopen": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "compare_status": "Showing BASELINE: |K| with the colour range locked for both layouts, same fixed current. Press Compare again to show the optimised layout.",
+    "markers_after_compare": 9938,
+    "data_after_compare": true,
+    "views_after_compare": 1,
+    "compare_owned": true,
+    "export_valid": "Raw element fields and vias written to <REPO>/validation/rc6/lifecycle_checks/g6/export_valid.json",
+    "export_written": true
+   },
+   "wall_s": 6.16
+  },
+  {
+   "name": "G6_geometry_retained_then_reused",
+   "ok": true,
+   "result": {
+    "retained_until_reuse": true,
+    "reuse_refused": true,
+    "nothing_drawn": true,
+    "data_discarded": true,
+    "no_view_opened": true,
+    "gate": "PASS",
+    "retained_before_reuse": true,
+    "completion_status": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "status_after_reopen": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "compare_status": "Compare refused: the source geometry changed or could not be verified. The comparison was discarded: press Compare baseline / optimised again.",
+    "markers_after_compare": 0,
+    "data_after_compare": false,
+    "views_after_compare": 1,
+    "compare_owned": true
+   },
+   "wall_s": 5.22
+  },
+  {
+   "name": "G6_geometry_shown_then_export_and_draw",
+   "ok": true,
+   "result": {
+    "was_shown": true,
+    "export_refused": true,
+    "overlay_removed": true,
+    "data_discarded": true,
+    "draw_refused": true,
+    "gate": "PASS",
+    "shown_markers": 9938,
+    "export_result": "Export raw fields refused: the source geometry changed or could not be verified.",
+    "export_written": false,
+    "markers_after_export": 0,
+    "data_after_export": false,
+    "draw_returned": false,
+    "markers_after_draw": 0,
+    "legend": "STALE overlay refused: the comparison this field belongs to was discarded. Run the extraction again."
+   },
+   "wall_s": 6.22
+  },
+  {
+   "name": "G6_source_file_retained_then_reused",
+   "ok": true,
+   "result": {
+    "retained_until_reuse": true,
+    "reuse_refused": true,
+    "nothing_drawn": true,
+    "data_discarded": true,
+    "no_view_opened": true,
+    "gate": "PASS",
+    "retained_before_reuse": true,
+    "completion_status": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "status_after_reopen": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "compare_status": "Compare refused: the baseline layout file changed. The comparison was discarded: press Compare baseline / optimised again.",
+    "markers_after_compare": 0,
+    "data_after_compare": false,
+    "views_after_compare": 1,
+    "compare_owned": true
+   },
+   "wall_s": 5.2
+  },
+  {
+   "name": "G6_source_file_shown_then_export_and_draw",
+   "ok": true,
+   "result": {
+    "was_shown": true,
+    "export_refused": true,
+    "overlay_removed": true,
+    "data_discarded": true,
+    "draw_refused": true,
+    "gate": "PASS",
+    "shown_markers": 9938,
+    "export_result": "Export raw fields refused: the baseline layout file changed.",
+    "export_written": false,
+    "markers_after_export": 0,
+    "data_after_export": false,
+    "draw_returned": false,
+    "markers_after_draw": 0,
+    "legend": "STALE overlay refused: the comparison this field belongs to was discarded. Run the extraction again."
+   },
+   "wall_s": 6.14
+  },
+  {
+   "name": "G6_inputs_retained_then_reused",
+   "ok": true,
+   "result": {
+    "retained_until_reuse": true,
+    "reuse_refused": true,
+    "nothing_drawn": true,
+    "data_discarded": true,
+    "no_view_opened": true,
+    "gate": "PASS",
+    "retained_before_reuse": true,
+    "completion_status": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "status_after_reopen": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "compare_status": "Compare refused: the comparison inputs (current, mesh, work directory) changed. The comparison was discarded: press Compare baseline / optimised again.",
+    "markers_after_compare": 0,
+    "data_after_compare": false,
+    "views_after_compare": 1,
+    "compare_owned": true
+   },
+   "wall_s": 5.19
+  },
+  {
+   "name": "G6_inputs_shown_then_export_and_draw",
+   "ok": true,
+   "result": {
+    "was_shown": true,
+    "export_refused": true,
+    "overlay_removed": true,
+    "data_discarded": true,
+    "draw_refused": true,
+    "gate": "PASS",
+    "shown_markers": 9938,
+    "export_result": "Export raw fields refused: the comparison inputs (current, mesh, work directory) changed.",
+    "export_written": false,
+    "markers_after_export": 0,
+    "data_after_export": false,
+    "draw_returned": false,
+    "markers_after_draw": 0,
+    "legend": "STALE overlay refused: the comparison this field belongs to was discarded. Run the extraction again."
+   },
+   "wall_s": 6.11
+  },
+  {
+   "name": "G6_profile_retained_then_reused",
+   "ok": true,
+   "result": {
+    "retained_until_reuse": true,
+    "reuse_refused": true,
+    "nothing_drawn": true,
+    "data_discarded": true,
+    "no_view_opened": true,
+    "gate": "PASS",
+    "retained_before_reuse": true,
+    "completion_status": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "status_after_reopen": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "compare_status": "Compare refused: the technology profile changed. The comparison was discarded: press Compare baseline / optimised again.",
+    "markers_after_compare": 0,
+    "data_after_compare": false,
+    "views_after_compare": 1,
+    "compare_owned": true
+   },
+   "wall_s": 5.2
+  },
+  {
+   "name": "G6_profile_shown_then_export_and_draw",
+   "ok": true,
+   "result": {
+    "was_shown": true,
+    "export_refused": true,
+    "overlay_removed": true,
+    "data_discarded": true,
+    "draw_refused": true,
+    "gate": "PASS",
+    "shown_markers": 9938,
+    "export_result": "Export raw fields refused: the technology profile changed.",
+    "export_written": false,
+    "markers_after_export": 0,
+    "data_after_export": false,
+    "draw_returned": false,
+    "markers_after_draw": 0,
+    "legend": "STALE overlay refused: the comparison this field belongs to was discarded. Run the extraction again."
+   },
+   "wall_s": 6.14
+  },
+  {
+   "name": "G6_optimised_layout_retained_then_reused",
+   "ok": true,
+   "result": {
+    "retained_until_reuse": true,
+    "reuse_refused": true,
+    "nothing_drawn": true,
+    "data_discarded": true,
+    "no_view_opened": true,
+    "gate": "PASS",
+    "retained_before_reuse": true,
+    "completion_status": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "status_after_reopen": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "compare_status": "Compare refused: the optimised layout changed (file or optimisation result). The comparison was discarded: press Compare baseline / optimised again.",
+    "markers_after_compare": 0,
+    "data_after_compare": false,
+    "views_after_compare": 1,
+    "compare_owned": true
+   },
+   "wall_s": 5.27
+  },
+  {
+   "name": "G6_optimised_layout_shown_then_export_and_draw",
+   "ok": true,
+   "result": {
+    "was_shown": true,
+    "export_refused": true,
+    "overlay_removed": true,
+    "data_discarded": true,
+    "draw_refused": true,
+    "gate": "PASS",
+    "shown_markers": 9938,
+    "export_result": "Export raw fields refused: the optimised layout changed (file or optimisation result).",
+    "export_written": false,
+    "markers_after_export": 0,
+    "data_after_export": false,
+    "draw_returned": false,
+    "markers_after_draw": 0,
+    "legend": "STALE overlay refused: the comparison this field belongs to was discarded. Run the extraction again."
+   },
+   "wall_s": 6.29
+  },
+  {
+   "name": "G6_inputs_changed_during_computation",
+   "ok": true,
+   "result": {
+    "discarded_at_completion": true,
+    "gate": "PASS",
+    "status": "Comparison result refused: the comparison inputs (current, mesh, work directory) changed. The comparison was discarded: press Compare baseline / optimised again.",
+    "data": false
+   },
+   "wall_s": 3.22
+  },
+  {
+   "name": "G6_source_view_closed",
+   "ok": true,
+   "result": {
+    "reuse_refused": true,
+    "nothing_drawn": true,
+    "no_view_opened": true,
+    "gate": "PASS",
+    "retained_before_reuse": false,
+    "completion_status": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+    "status_after_reopen": "Comparison closed (layout changed). Press Compare baseline / optimised again.",
+    "compare_status": "Computing the comparison in the background (1 s): starting the worker (KLayout batch process). KLayout stays usable.",
+    "markers_after_compare": 0,
+    "data_after_compare": false,
+    "views_after_compare": 0,
+    "compare_owned": false
+   },
+   "wall_s": 4.89
+  }
+ ],
+ "errors": [],
+ "modal_closed": [
+  "QDialog_Native|Tip"
+ ],
+ "worker_class_during_phase": "StubJob (no real worker can start)",
+ "completions": [
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+  "Comparison result refused: the comparison inputs (current, mesh, work directory) changed. The comparison was discarded: press Compare baseline / optimised again.",
+  "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened)."
+ ],
+ "stub_jobs_created": 14,
+ "source_gds_unchanged": true
+}

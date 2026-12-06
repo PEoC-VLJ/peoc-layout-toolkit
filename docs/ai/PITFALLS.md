@@ -70,3 +70,10 @@
 - KLayout: plain show-in-menu macros in <home>/pymacros were not listed in the menu in our tests; the release macro registers its Tools action itself (autorun). `-rm` start-up scripts run BEFORE user autorun macros. Quit test instances with a deferred close, not app.exit inside a timer callback (heap crash).
 - KLAYOUT_HOME=<empty temp folder> gives an isolated configuration for fresh-launch tests without touching the user's KLayout home.
 - The PSP runtime (validation/dev4) is git-ignored: an old-revision worktree needs a junction to it for comparison runs.
+
+## Multi-profile (SA-009)
+- Field panel mode index 0 is 'Display off': select modes by label in scripts (a Draw in mode 0 silently draws nothing).
+- Canonical v1 loader divides thickness by 1000 assuming nm; v2 profiles convert by the declared unit. Never feed a v2 file to load_canonical.
+- em_screening NOT_AVAILABLE shortcut applies to v2 profiles only; legacy stacks keep item-level UNKNOWN (SA-004 test k).
+- field_id hashes potentials, excitation and meta only: adding provenance keys (profile digest) does not change field ids.
+- Session-script layer-state checks must compare with the state captured before the FIRST Draw (apply_payload auto-draws).

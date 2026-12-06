@@ -1,0 +1,99 @@
+{
+ "schema": "peoc.rc6_lifecycle_checks/1",
+ "phase": "g12_check",
+ "mouse_driven": false,
+ "manual_gui_acceptance": false,
+ "solve": false,
+ "klayout": "KLayout 0.30.12",
+ "steps": [
+  {
+   "name": "G12_g12_coop",
+   "ok": true,
+   "result": {
+    "alive": {
+     "run": false
+    },
+    "at_quit": {
+     "t_quit_request": 1796590419.538303,
+     "t_after_shutdown": 1796590419.6633205,
+     "shutdown_s": 0.13,
+     "stop": {
+      "state": "cancelled_cooperatively",
+      "waited_s": 0.1,
+      "returncode": 0,
+      "note": null
+     },
+     "lifecycle": [
+      "KLayout exit: overlay and highlights removed, layer display restored, monitoring stopped",
+      "shutdown: _watch stopped, _job_timer stopped, optimiser.timer stopped, optimisation run: cancelled_cooperatively (0.1 s)"
+     ],
+     "opt_timer_active": false
+    },
+    "result": {
+     "termination": "CANCELLED",
+     "distinct_evaluations": 5,
+     "stub": true
+    },
+    "note": null,
+    "cancel_file": true,
+    "log_closed": true,
+    "gate": {
+     "cooperative": true,
+     "bounded": true,
+     "run_ended": true,
+     "result_cancelled": true,
+     "no_note": true,
+     "log_closed": true,
+     "gate": "PASS"
+    }
+   }
+  },
+  {
+   "name": "G12_g12_long",
+   "ok": true,
+   "result": {
+    "alive": {
+     "run": false,
+     "child": false,
+     "unrelated": true
+    },
+    "at_quit": {
+     "t_quit_request": 1796590433.9507906,
+     "t_after_shutdown": 1796590439.4893212,
+     "shutdown_s": 5.54,
+     "stop": {
+      "state": "terminated_after_grace",
+      "waited_s": 5.52,
+      "returncode": 1,
+      "method": "taskkill exit 0",
+      "note": null
+     },
+     "lifecycle": [
+      "KLayout exit: overlay and highlights removed, layer display restored, monitoring stopped",
+      "shutdown: _watch stopped, _job_timer stopped, optimiser.timer stopped, optimisation run: terminated_after_grace (5.52 s)"
+     ],
+     "opt_timer_active": false
+    },
+    "result": null,
+    "note": "KLayout exited while this optimisation was running: {'state': 'terminated_after_grace', 'waited_s': 5.52, 'returncode': 1, 'method': 'taskkill exit 0', 'note': None}. The cancellation was requested; the run did not finish its current solve within the grace period and its process tree was ended. arch",
+    "cancel_file": true,
+    "log_closed": true,
+    "gate": {
+     "cancel_requested": true,
+     "terminated_after_grace": true,
+     "bounded": true,
+     "run_ended": true,
+     "child_ended": true,
+     "unrelated_untouched": true,
+     "note_written": true,
+     "log_closed": true,
+     "gate": "PASS"
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "modal_closed": [
+  "QDialog_Native|Tip"
+ ]
+}

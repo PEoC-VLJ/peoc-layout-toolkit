@@ -1,0 +1,125 @@
+{
+ "schema": "peoc.rc6_release_install_verification/1",
+ "real_home_before": "b5b9efa8bf10a0c6bd2e59fcae6816b7b2d5665c0f837ccfaf09bd44c55fa73a",
+ "steps": {
+  "1_checksums": {
+   "files": {
+    "peoc-layout-toolkit-0.5.0rc6.zip": true,
+    "PEoC_Probe_Resistance.lym": true,
+    "release-manifest.json": true
+   },
+   "PASS": true
+  },
+  "2_contents": {
+   "entries": 1815,
+   "equals_manifest": true,
+   "content_hashes_match": true,
+   "excluded_absent": {
+    "Examples/1.gds": true,
+    "Examples/inverter.gds": true,
+    "Examples/constructed_dev5/constructed_five_source_vias.gds": true,
+    "Examples/sa002_demo/drain_bus_probes.gds": true,
+    "Examples/library/demo/drain_bus_probes_metal2_plus_0p1um.gds": true
+   },
+   "required_present": {
+    "klayout_power_switch_extractor/ui/probe_tool.py": true,
+    "klayout_power_switch_extractor/__init__.py": true,
+    "resources/PEoC_Probe_Resistance.lym": true,
+    "klayout_power_switch_extractor/profiles/canonical/ihp_sg13g2_spec_rev1p2.json": true,
+    "tools/runtime/verify_psp_runtime.py": true,
+    "runtime/psp_ngspice_runtime_manifest.json": true,
+    "LICENSE": true,
+    "NOTICE": true,
+    "third_party/THIRD_PARTY_NOTICES.md": true,
+    "README.md": true,
+    "CITATION.cff": true
+   },
+   "all_under_root": true,
+   "macro_identical_to_package_copy": true,
+   "PASS": true
+  },
+  "3_python": {
+   "version": "0.5.0rc6",
+   "from_package": true,
+   "stderr": "",
+   "PASS": true
+  },
+  "4_install": {
+   "schema": "peoc.rc6_release_install_check/1",
+   "klayout": "KLayout 0.30.12",
+   "python": "3.11.6",
+   "peoc_repo_is_package": null,
+   "checks": {
+    "tools_menu_entry": true,
+    "dialog_title": "Power-transistor resistance extractor 0.5.0rc6",
+    "package_version": "0.5.0rc6",
+    "package_from_peoc_repo": true
+   },
+   "wall_s": 71.7,
+   "exit_code": null,
+   "PASS": true
+  },
+  "5_rollback_to_rc5": {
+   "schema": "peoc.rc6_release_install_check/1",
+   "klayout": "KLayout 0.30.12",
+   "python": "3.11.6",
+   "peoc_repo_is_package": null,
+   "checks": {
+    "tools_menu_entry": true,
+    "dialog_title": "Power-transistor resistance extractor 0.5.0rc5",
+    "package_version": "0.5.0rc5",
+    "package_from_peoc_repo": true
+   },
+   "wall_s": 49.1,
+   "exit_code": null,
+   "PASS": true
+  },
+  "6_reinstall_rc6": {
+   "schema": "peoc.rc6_release_install_check/1",
+   "klayout": "KLayout 0.30.12",
+   "python": "3.11.6",
+   "peoc_repo_is_package": null,
+   "checks": {
+    "tools_menu_entry": true,
+    "dialog_title": "Power-transistor resistance extractor 0.5.0rc6",
+    "package_version": "0.5.0rc6",
+    "package_from_peoc_repo": true
+   },
+   "wall_s": 48.5,
+   "exit_code": null,
+   "PASS": true
+  },
+  "7_uninstall": {
+   "schema": "peoc.rc6_release_install_check/1",
+   "klayout": "KLayout 0.30.12",
+   "python": "3.11.6",
+   "peoc_repo_is_package": null,
+   "checks": {
+    "tools_menu_entry": false
+   },
+   "wall_s": 43.1,
+   "exit_code": null,
+   "PASS": true
+  },
+  "8_package_tests": {
+   "tests": [
+    "tests/test_rc6_settings_validation.py",
+    "tests/test_rc6_gui_state.py",
+    "tests/test_rc6_optimisation_stop.py",
+    "tests/test_source_layout.py"
+   ],
+   "exit_code": 0,
+   "summary": "73 passed in 29.61s",
+   "seconds": 31.8,
+   "PASS": true
+  }
+ },
+ "manifest": {
+  "version": "0.5.0rc6",
+  "source_commit": "016c6c39b5b26bd2067144e50d1baef983f62691",
+  "source_tree": "c99cdb9cab0cdc4d3391b1e3d64ce712e403ac4f"
+ },
+ "real_home_after": "b5b9efa8bf10a0c6bd2e59fcae6816b7b2d5665c0f837ccfaf09bd44c55fa73a",
+ "real_home_unchanged": true,
+ "PASS": true
+}
