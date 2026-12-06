@@ -11,7 +11,7 @@ validation results and software demonstration.
 
 Academic research project developed in the context of *Power Electronics on Chip*, KU Leuven.
 
-**Current software:** `v0.5.0rc5` — release candidate, research use only. Code revision reported by the developer: `b8f73fc`. Manual user acceptance is pending. This project is not silicon-validated, not a production sign-off tool and not an official university or foundry product.
+**Current software:** `v0.5.0rc6` — academic release candidate, research use only (release notes: [docs/SA-008/RELEASE_NOTES.md](docs/SA-008/RELEASE_NOTES.md)). Automated verification accepted; independent manual group acceptance was not performed. This project is not silicon-validated, not a production sign-off tool and not an official university or foundry product.
 
 ![Actual current-density maps of uniform and modified NG50 Metal3 routing at matched current and common colour range](website/assets/F2_current_density_uniform_vs_optimised.png)
 
@@ -88,7 +88,7 @@ Copy-Item resources\PEoC_Probe_Resistance.lym $macroDir
 [Environment]::SetEnvironmentVariable('PEOC_REPO', $repo, 'User')
 ```
 
-Open a **copy** of `Examples/sa002_demo/drain_bus_probes.gds`. In KLayout select **Tools → Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)**. Confirm the title is 0.5.0rc5. Press **Load verified settings**, then **Extract**. Expected R ≈ **8.171 Ω** at h = 0.1 µm and 1 mA. The preset selects A on Metal2 and B on Metal1; arbitrary supported layouts use the general marker workflow.
+Open a **copy** of `Examples/sa002_demo/drain_bus_probes.gds`. In KLayout select **Tools → Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)**. Confirm the title is 0.5.0rc6. Press **Load verified settings**, then **Extract**. Expected R ≈ **8.171 Ω** at h = 0.1 µm and 1 mA. The preset selects A on Metal2 and B on Metal1; arbitrary supported layouts use the general marker workflow.
 
 To inspect the field, select **Field analysis**, choose sheet current and the required layer, and press **Draw**. Use **Clear (restore layout)** to restore visibility. After every geometry edit, explicitly re-extract; a same-bounds move or resize in an already-edited layout may escape the current stale detection. For MOSFET mode use a saved layout, as the official LVS reads the file on disk.
 
@@ -114,7 +114,7 @@ The static project website lives in `website/`. Open `website/index.html` locall
 
 ### Validation and reproduction
 
-The 500-test full suite passed on the scientific consolidation revision `38763aa` (`sa008-implementation`). The final developer update for rc5 reports 93 targeted tests passed, zero failed/skipped; 17 continuous-session scripted checks; equivalent EM classifications and utilisations for five in-process/worker cases; and repeated export, zoom and view-switch checks. The full 500-test suite was not rerun on rc4 or rc5. The rc5 raw records should be retained under `docs/SA-008/session_rc4/` (historical directory name). Manual acceptance is pending.
+The 500-test full suite passed on the scientific consolidation revision `38763aa` (`sa008-implementation`). The final developer update for rc5 reports 93 targeted tests passed, zero failed/skipped; 17 continuous-session scripted checks; equivalent EM classifications and utilisations for five in-process/worker cases; and repeated export, zoom and view-switch checks. The full 500-test suite was not rerun on rc4 or rc5. The rc5 raw records should be retained under `docs/SA-008/session_rc4/` (historical directory name). For rc6, the complete suite passed on the final implementation `a705418`: 698 passed and 8 subtests, with 0 failures, errors or skips, and the PSP runtime AVAILABLE ([verification report](docs/rc6_hardening/RELEASE_VERIFICATION.md)). Independent manual group acceptance was not performed.
 
 ```powershell
 # With the required pinned dependencies and PSP runtime available:
@@ -123,7 +123,7 @@ python -m pytest Testing tests -q
 python -m pytest tests/test_windows_delivery.py -q
 ```
 
-Use the accepted revision and appropriate runtime for reproducing historical comparisons. Preserved benchmark evidence is not a cache hit on a new code revision. Runtime binaries and temporary solver/cache files may be git-ignored; follow the bootstrap guide. Never overwrite source layouts; use generated copies and retain provenance. A clean checkout and full final regression have not been independently demonstrated for rc5.
+Use the accepted revision and appropriate runtime for reproducing historical comparisons. Preserved benchmark evidence is not a cache hit on a new code revision. Runtime binaries and temporary solver/cache files may be git-ignored; follow the bootstrap guide. Never overwrite source layouts; use generated copies and retain provenance. A clean checkout and full final regression have not been independently demonstrated for rc5. For rc6 the full regression ran in the development clone with an empty temporary KLayout home.
 
 ## Limitations and future work
 
@@ -133,7 +133,7 @@ Use the accepted revision and appropriate runtime for reproducing historical com
 - EM screening uses published reference limits, not a lifetime prediction; unknown checks never mean pass.
 - The fixed-area optimiser only supports the declared Metal3 PS_NG family. It is not a global optimiser or a full-stack route synthesis tool. The transferred NG1000 geometry is coarse-mesh evidence only.
 - No isolated example is fabrication-ready. DRC/LVS claims concern the documented device/routing scope, not full chip-level density/fill or industrial sign-off.
-- Manual rc5 usability is not yet verified. Large rendering can temporarily pause KLayout; explicitly re-extract after edits to avoid stale displays.
+- Independent manual usability acceptance was not performed for rc5 or rc6; GUI behaviour was verified by scripted, not mouse-driven, sessions. Large rendering can temporarily pause KLayout; explicitly re-extract after edits to avoid stale displays.
 
 Future research: Kelvin structures, contact/reference-plane modelling, electrothermal coupling, thick-metal and full-stack optimisation, broader device/PDK adapters and optional accelerated solvers.
 
@@ -151,8 +151,8 @@ The academic website includes `website/design-insights.html`, covering distribut
 
 ## Technology extension (in development)
 
-SA-009 is working on verification of a documented GF180MCU passive stack and user-defined passive profile import. This work is separate from the rc5 baseline. Do not assume GF180 device, EM or optimisation support or a verified release until reviewed.
+rc6 includes the accepted SA-009 work: a documented GF180MCU passive stack (passive R/K/J only) and user-defined passive profile import (unverified user data). Do not assume GF180 device, EM, 2.5D or optimisation support.
 
 ## Development roadmap (proposed, not released)
 
-The next optimisation study investigates physics-guided deterministic search and optional CPU-local Gaussian-process/Bayesian candidate selection for static R_ON at matched conditions. A manual taper is retained as an admissible incumbent and all finalists are solved and independently verified. No LLM is required or included in this stage. An optional local language-model design assistant belongs only to a hypothetical long-term integrated workbench, after verification of the underlying tools. The GF180MCU and custom profile implementation is developer-reported; full regression and final assessor review are pending. The published baseline remains rc5.
+The next optimisation study investigates physics-guided deterministic search and optional CPU-local Gaussian-process/Bayesian candidate selection for static R_ON at matched conditions. A manual taper is retained as an admissible incumbent and all finalists are solved and independently verified. No LLM is required or included in this stage. An optional local language-model design assistant belongs only to a hypothetical long-term integrated workbench, after verification of the underlying tools. The experimental optimisation work (SA-010) is not part of rc6. The published baseline is rc6.
