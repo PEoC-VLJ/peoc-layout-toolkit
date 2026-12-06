@@ -92,11 +92,13 @@ def main():
     not_packaged = sorted(set(blobs) - set(files) - set(UNCONFIRMED))   # e.g. export-ignore attributes
     if not_packaged:
         problems.append(f'tracked files missing from the archive: {not_packaged[:10]}')
-    sa010_paths = [p for p in files if 'sa010' in p.lower() or 'sa-010' in p.lower()]
-    code = ('klayout_power_switch_extractor/', 'src/', 'tests/', 'Testing/', 'resources/')
+    code = ('klayout_power_switch_extractor/', 'src/', 'tests/', 'Testing/', 'resources/', 'tools/', 'Examples/', 'runtime/')
+    named = [p for p in files if 'sa010' in p.lower() or 'sa-010' in p.lower()]
+    sa010_paths = [p for p in named if p.startswith(code)]
+    sa010_doc_paths = [p for p in named if not p.startswith(code)]   # documentation that records the exclusion
     sa010_refs = []
     for p in files:
-        if p.startswith(code) and p.endswith(('.py', '.lym', '.json')):
+        if p.startswith(code) and p.endswith(('.py', '.lym', '.json')) and not p.startswith('tools/rc6/'):
             if SA010.search(git('cat-file', 'blob', blobs[p][1], binary=True)):
                 sa010_refs.append(p)
     if sa010_paths or sa010_refs:
@@ -121,7 +123,7 @@ def main():
         packages={zname: dict(sha256=sha(zbytes), bytes=len(zbytes), entries=len(files), root_folder=prefix.rstrip('/')),
                   'PEoC_Probe_Resistance.lym': dict(sha256=sha(macro), bytes=len(macro), source=MACRO)},
         excluded_unconfirmed_rights=UNCONFIRMED,
-        sa010=dict(paths=sa010_paths, references_in_code=sa010_refs),
+        sa010=dict(paths_in_code=sa010_paths, references_in_code=sa010_refs, documentation_only=sa010_doc_paths),
         byte_integrity='every packaged file equals its git blob (SHA-1 blob id recomputed from the packaged bytes)',
         problems=problems, verified=not problems,
         files=files)
