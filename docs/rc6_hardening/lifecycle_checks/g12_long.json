@@ -1,0 +1,43 @@
+{
+ "schema": "peoc.rc6_lifecycle_checks/1",
+ "phase": "g12_long",
+ "mouse_driven": false,
+ "manual_gui_acceptance": false,
+ "solve": false,
+ "klayout": "KLayout 0.30.12",
+ "steps": [],
+ "errors": [],
+ "modal_closed": [
+  "QDialog_Native|Tip"
+ ],
+ "before_exit": {
+  "pids": {
+   "run": 27108,
+   "child": 19940,
+   "unrelated": 38708,
+   "workdir": "<REPO>/validation/rc6/lifecycle_checks/g12_long/opt"
+  },
+  "alive": {
+   "run": true,
+   "child": true,
+   "unrelated": true
+  }
+ },
+ "at_quit": {
+  "t_quit_request": 1796590433.9507906,
+  "t_after_shutdown": 1796590439.4893212,
+  "shutdown_s": 5.54,
+  "stop": {
+   "state": "terminated_after_grace",
+   "waited_s": 5.52,
+   "returncode": 1,
+   "method": "taskkill exit 0",
+   "note": null
+  },
+  "lifecycle": [
+   "KLayout exit: overlay and highlights removed, layer display restored, monitoring stopped",
+   "shutdown: _watch stopped, _job_timer stopped, optimiser.timer stopped, optimisation run: terminated_after_grace (5.52 s)"
+  ],
+  "opt_timer_active": false
+ }
+}
