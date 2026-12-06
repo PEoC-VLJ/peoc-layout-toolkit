@@ -1,78 +1,158 @@
-# KLayout power-transistor resistance extractor (IHP SG13G2) — 0.5.0rc5
+# PEoC Extractor
 
-Marker-defined effective resistance and MOSFET R_DS(on) from real GDS layouts (full 2-D sheet FEM of the metal stack,
-lumped vias, official LVS + PSP 103.6 via ngspice), current density / Joule power / EM screening with native KLayout 2.5D,
-and constrained Metal3 shape optimisation for a supported power-switch family. Academic research tool: not silicon-validated,
-not a sign-off tool (see *Model scope / help* in the dialog).
+**Distributed power-transistor resistance extraction, current-density analysis and constrained layout optimisation in KLayout.**
 
-**Start here: [`docs/DELIVERY.md`](docs/DELIVERY.md)** (install, demonstration, examples, results, limitations, revision).
+## Academic website
 
-| | |
+[PEoC Extractor — Academic Website](https://jduroncortiz.github.io/peoc-layout-toolkit-website/)
+
+Scientific background, user manual, examples, design discussion,
+validation results and software demonstration.
+
+Academic research project developed in the context of *Power Electronics on Chip*, KU Leuven.
+
+**Current software:** `v0.5.0rc5` — release candidate, research use only. Code revision reported by the developer: `b8f73fc`. Manual user acceptance is pending. This project is not silicon-validated, not a production sign-off tool and not an official university or foundry product.
+
+![Actual current-density maps of uniform and modified NG50 Metal3 routing at matched current and common colour range](website/assets/F2_current_density_uniform_vs_optimised.png)
+
+*Actual KLayout-derived fields from the earlier eight-evaluation NG50 demonstration: fixed 30 mA, VGS = 1.2 V, h = 0.15 µm; both designs exceed the reference EM limits. The fine-mesh optimisation campaign is reported separately below.*
+
+## Motivation
+
+In integrated power transistors, the metal network is not an ideal equipotential connection. Sheet resistance, via resistance and local current crowding increasingly affect the external on-resistance as more device fingers are connected in parallel. This toolkit studies those effects directly on editable IC layouts, combining a distributed metal model with nonlinear semiconductor coupling and a controlled shape-optimisation experiment.
+
+## Capabilities
+
+| Analysis | What the toolkit implements |
 |---|---|
-| Install (one file) | copy `resources/PEoC_Probe_Resistance.lym` to `%USERPROFILE%\KLayout\pymacros\`, set user variable `PEOC_REPO` to this folder, restart KLayout |
-| Open | `Tools > Power-transistor resistance extractor (...)` on an open layout |
-| Check the PSP runtime | `python tools/runtime/verify_psp_runtime.py` |
-| First example | `docs/SA-008/USER_GUIDE.md`, section 2 (expected R = 8.171 Ω) |
-| Demonstration | `docs/SA-008/DEMO_GUIDE.md` |
-| Release notes, compatibility, rollback | `docs/SA-008/RELEASE_NOTES.md` |
-| Examples and exercises | `Examples/README.md` |
-| Scientific record | `docs/SA-008/REPORT.md` and the earlier milestone reports in `docs/`, `docs/ai/STATUS.md` |
+| Passive resistance | Marker-defined, multilayer thin-sheet finite element model with explicit lumped inter-metal vias and sparse solvers. |
+| MOSFET on-resistance | Official SG13G2 LV NMOS LVS and unmodified PSP model via ngspice/OSDI; local finger/contact-row bias; fixed-voltage extraction and fixed-current analysis through the optimisation/API path. |
+| Field analysis | Potential, voltage drop, sheet current, thickness-averaged volume-current density, Joule power and EM screening; calculated current direction, numerical legends, ruler/region measurements and JSON/image export. |
+| Native 2.5D | Colour-binned thin-sheet field extrusion with metal layers and lumped vias in KLayout's native viewer. Not a full 3D solution. |
+| Layout optimisation | Bounded, deterministic, fixed-area Metal3 shape search for the supported PS_NG comb/header family; resistance minimisation or scoped EM feasibility-first search. |
+| Integration | Active-layout tracking, optional example presets, guided terminal selection, background extraction/comparison, cancellation, and saved results/provenance. |
 
----
+### Technology support
 
-*Historical dev6 notes (Spanish), kept unchanged:*
+The numerical engine is not intrinsically tied to a foundry. Physical layer mappings, material parameters, device models and EM limits are technology dependent.
 
-# PEoC Layout Toolkit — 0.4.0.dev6
+| Capability | IHP SG13G2 | GF180MCU |
+|---|---|---|
+| Passive extraction and fields | Numerically verified within studied scope | Illustrative workflow profile only |
+| Semiconductor extraction | `sg13_lv_nmos` only | Not supported |
+| EM screening | Published reference limits | Not available |
+| Optimisation | PS_NG family, Metal3 | Not supported |
 
-Fuente canónica de desarrollo dev6. Las releases ZIP existentes se conservan como respaldo; no se han borrado históricos en esta iteración.
+## Principal results
 
-En el repositorio, los únicos archivos de la raíz son `README.md`, `pyproject.toml` y `.gitignore`.
+Preserved matched-current optimisation benchmarks (SA-006 archive), VGS = 1.2 V, VBS = 0, 27 °C, `mos_tt`, equal per-net Metal3 area. NG50/NG200 are refined to h = 0.075 µm; NG1000 is a coarse h = 0.15 µm **transfer study**, not a full search.
 
-## Organización
+| Benchmark | Current | Uniform R | Manual taper R | Automatic / transferred R | Reduction vs uniform |
+|---|---:|---:|---:|---:|---:|
+| NG50 | 30 mA | 3.343800 Ω | 3.279135 Ω | 3.280816 Ω | 1.88% |
+| NG200 | 120 mA | 1.167984 Ω | 1.110642 Ω | 1.105492 Ω | 5.35% |
+| NG1000 | 600 mA | 0.747163 Ω | — | 0.637983 Ω | 14.6% |
 
-| Ruta | Uso |
-|---|---|
-| `src/` | Módulos activos de la aplicación KLayout, conservando sus nombres de importación. |
-| `resources/` | Macro de entrada, metadatos KLayout y configuración inicial. |
-| `requirements/` | Dependencias de validación y benchmarks. |
-| `klayout_power_switch_extractor/` | Geometría, redes, PSP–PEX, resolución y reporting modular. |
-| `tests/`, `Testing/` | Pruebas activas; `tests/native/` contiene macros de regresión KLayout. |
-| `tools/` | Compilación PSP, benchmarks y automatización; los scripts de backend históricos siguen siendo dependencias activas, no copias del plug-in. |
-| `docs/` | Guías actuales y evidencias científicas de referencia utilizadas por las pruebas. |
-| `Examples/` | GDS originales y fixtures construidos identificados por separado. |
-| `peoc_profiles/` | Perfiles tecnológicos; se conservan los personalizados. |
-| `IHP-Open-PDK-main/`, `third_party/` | PDK y cierres oficiales fijados por hashes. |
-| `validation/dev4/` | Runtime PSP activo (ngspice, OpenVAF y OSDI); el nombre indica su origen, no una versión antigua del plug-in. |
-| `dist/` | Release actual y SHA-256; releases anteriores conservadas. |
+- NG50's automated layout is 0.051% worse than the manual taper: a verified negative result within the model.
+- NG200 Elow2 is 0.464% better than the manual taper. At 15 mA its Metal3 EM utilisation is 0.769 vs 0.969 for the manual taper and 1.078 for uniform, using the published reference limits. This is scoped screening, not reliability validation.
+- All three reference loads exceed the conservative drain-side Metal3 capacity for the studied family. NG1000 at 75 mA also exceeds its capacity. Lower resistance does not establish EM feasibility.
+- The optimisation archive contains 263 distinct solved geometries and 526 fixed-current points. Analytical and independently assembled finite-volume reference cases, coupled-network checks, mesh refinement and one-at-a-time sensitivity studies underpin the numerical conclusions.
 
-## Desarrollo y prueba
+![Resistance changes for the three studied benchmark sizes](website/assets/F5_resistance_comparison.png)
 
+The full interpretation, exact conditions and caveats are in the website's **Validation & Results** page, the [SA-006 report](docs/SA-006/REPORT.md), and the [SA-007 scientific errata](docs/SA-007/SA-006_ERRATA.md). The numbers are historical scientific evidence, not reruns on rc5.
+
+## Comparison with fabricated silicon (exploratory)
+
+The IHP S542_1 measured NMOS and the educational NG1 GDS share nominal W = 5 µm, L = 0.13 µm and one finger. At VDS = 100 mV and VGS = 1.2 V, the historical simulated result is 141.54 Ω; linear interpolation of the supplied measured currents gives an estimated 144.80 Ω (-2.25% relative discrepancy). The measured point at 1.2 V is **interpolated, not directly measured**. The access geometry, reference plane and process conditions are not established as equivalent, and the official PSP model is calibrated on related foundry structures. This is not a silicon-accuracy claim. See [the full comparison](website/validation.html#silicon-comparison).
+
+## Quick start
+
+Reference environment: Windows, KLayout 0.30.12 with embedded Python 3.11 and numpy/scipy available, and external CPython 3.13 for the optimiser/test tools. The PDK is pinned to IHP Open PDK commit `5e6d592`, process specification Rev. 1.2. The MOS runtime uses pinned ngspice and PSP/OSDI. See [runtime setup](docs/runtime/BOOTSTRAP.md) rather than substituting model cards.
+
+From the repository root in PowerShell:
+
+```powershell
+python -m pip install numpy scipy "klayout>=0.30.12,<0.31" pytest
+python tools/runtime/verify_psp_runtime.py
 ```
+
+The runtime check must end with `AVAILABLE` for MOSFET mode. Close KLayout. Back up any existing same-named macro before installing `resources/PEoC_Probe_Resistance.lym` into `%USERPROFILE%\KLayout\pymacros\`. Set the user environment variable `PEOC_REPO` to the project root and restart KLayout.
+
+```powershell
+$repo = (Get-Location).Path
+$macroDir = Join-Path $env:USERPROFILE 'KLayout\pymacros'
+New-Item -ItemType Directory -Force $macroDir | Out-Null
+# Back up any existing same-named macro first.
+Copy-Item resources\PEoC_Probe_Resistance.lym $macroDir
+[Environment]::SetEnvironmentVariable('PEOC_REPO', $repo, 'User')
+```
+
+Open a **copy** of `Examples/sa002_demo/drain_bus_probes.gds`. In KLayout select **Tools → Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)**. Confirm the title is 0.5.0rc5. Press **Load verified settings**, then **Extract**. Expected R ≈ **8.171 Ω** at h = 0.1 µm and 1 mA. The preset selects A on Metal2 and B on Metal1; arbitrary supported layouts use the general marker workflow.
+
+To inspect the field, select **Field analysis**, choose sheet current and the required layer, and press **Draw**. Use **Clear (restore layout)** to restore visibility. After every geometry edit, explicitly re-extract; a same-bounds move or resize in an already-edited layout may escape the current stale detection. For MOSFET mode use a saved layout, as the official LVS reads the file on disk.
+
+The legacy dev6 installer does not install this extractor. See [delivery instructions](docs/DELIVERY.md), the [user guide](docs/SA-008/USER_GUIDE.md) and [release notes](docs/SA-008/RELEASE_NOTES.md) for the actual installation, rollback and supported workflow.
+
+## Documentation and examples
+
+The static project website lives in `website/`. Open `website/index.html` locally, or use the GitHub Pages site after deployment. It includes Home, Background, Manual, Examples, Design Discussion, Validation & Results and References, plus a demonstration page linked from Home and a separate discussion worksheet. No network or JavaScript framework is required to read it.
+
+| Repository path | Contents |
+|---|---|
+| [`Examples/README.md`](Examples/README.md) | Editable layouts, saved fields and configurations |
+| [`docs/DELIVERY.md`](docs/DELIVERY.md) | Academic delivery entry point |
+| [`docs/SA-008/DEMO_GUIDE.md`](docs/SA-008/DEMO_GUIDE.md) | Rehearsable demonstration |
+| [`docs/SA-008/ACCEPTANCE_TEST.md`](docs/SA-008/ACCEPTANCE_TEST.md) | Manual acceptance protocol |
+| [`docs/SA-007/REPORT.md`](docs/SA-007/REPORT.md) | Independent numerical validation, prior art, physical limitations |
+| [`docs/SA-008/REPORT.md`](docs/SA-008/REPORT.md) | Scientific consolidation and full regression at its own revision |
+| [`docs/SA-008/RELEASE_CORRECTION.md`](docs/SA-008/RELEASE_CORRECTION.md) | Interface, worker and release-candidate corrections |
+| `klayout_power_switch_extractor/` | Active extraction, numerical and optimisation implementation |
+| `resources/` | KLayout entry macro and resources |
+| `tools/`, `tests/`, `Testing/` | Reproduction, runtime setup and tests |
+| `website/assets/` | Actual historical project figures, curated CSV and figure provenance |
+
+### Validation and reproduction
+
+The 500-test full suite passed on the scientific consolidation revision `38763aa` (`sa008-implementation`). The final developer update for rc5 reports 93 targeted tests passed, zero failed/skipped; 17 continuous-session scripted checks; equivalent EM classifications and utilisations for five in-process/worker cases; and repeated export, zoom and view-switch checks. The full 500-test suite was not rerun on rc4 or rc5. The rc5 raw records should be retained under `docs/SA-008/session_rc4/` (historical directory name). Manual acceptance is pending.
+
+```powershell
+# With the required pinned dependencies and PSP runtime available:
 python -m pytest Testing tests -q
-python tools/packaging/build_dist.py
+# Close KLayout before the Windows delivery test:
+python -m pytest tests/test_windows_delivery.py -q
 ```
 
-El empaquetador adapta `src/` y `tests/native/` al formato instalable de KLayout.
-No se necesitan versiones antiguas ni una carpeta Plugins. Los instaladores y el gestor de versiones están en `tools/install/`; las herramientas CLI, en `tools/cli/`.
+Use the accepted revision and appropriate runtime for reproducing historical comparisons. Preserved benchmark evidence is not a cache hit on a new code revision. Runtime binaries and temporary solver/cache files may be git-ignored; follow the bootstrap guide. Never overwrite source layouts; use generated copies and retain provenance. A clean checkout and full final regression have not been independently demonstrated for rc5.
 
-El gestor se abre con `tools\install\gestor_peoc.bat` y encuentra el ZIP en `dist/`.
-El ZIP mantiene el formato plano instalable de KLayout. Para probarlo, extráelo
-en una carpeta de pruebas separada y ejecuta allí `install.bat -Destination C:\PEoC-tests\home`.
-El repositorio usa `pyproject.toml` declarativo; ya no necesita `setup.py`.
+## Limitations and future work
 
-La instalación se realiza desde el ZIP extraído en un destino aislado. No se ha
-alterado la instalación real de KLayout. Instrucciones: [docs/DEV5_INSTALL.md](docs/DEV5_INSTALL.md).
+- **No compatible silicon validation.** The available measurement reference plane and de-embedding are not sufficiently documented. A Kelvin measurement programme is needed.
+- Explicit contact/diffusion resistances are excluded; semiconductor contact-row segmentation has not demonstrated convergence of local Metal1 loss. Contact-level EM is not modelled.
+- Isothermal DC thin sheets and lumped vias, not switching, electrothermal or volumetric field simulation.
+- EM screening uses published reference limits, not a lifetime prediction; unknown checks never mean pass.
+- The fixed-area optimiser only supports the declared Metal3 PS_NG family. It is not a global optimiser or a full-stack route synthesis tool. The transferred NG1000 geometry is coarse-mesh evidence only.
+- No isolated example is fabrication-ready. DRC/LVS claims concern the documented device/routing scope, not full chip-level density/fill or industrial sign-off.
+- Manual rc5 usability is not yet verified. Large rendering can temporarily pause KLayout; explicitly re-extract after edits to avoid stale displays.
 
-## Alcance físico
+Future research: Kelvin structures, contact/reference-plane modelling, electrothermal coupling, thick-metal and full-stack optimisation, broader device/PDK adapters and optional accelerated solvers.
 
-El GDS original `Examples/1.gds` permanece intacto y OPEN por Source Metal2 sin
-conexión. El circuito construido de cinco vías demuestra diez instancias PSP
-independientes, con excitaciones G/B y acceso Contact idealizados explícitamente.
-No constituye validación con silicio ni un R_ON experimental del original.
-Detalles: [docs/DEV5_MULTIFINGER.md](docs/DEV5_MULTIFINGER.md).
+## Scientific context and attribution
 
-Los resultados de pruebas anteriores documentan el estado previo a la reorganización.
-La verificación de la organización actual está en `docs/MINIMAL_ROOT_VALIDATION.md`.
-El inventario de borrados y traslados está en `docs/PROJECT_ORGANIZATION.json`.
+Distributed metal resistance extraction, PSP compact modelling, EM analysis and direct search have substantial prior art. The contribution here is a reproducible integrated engineering workflow and a controlled case study. No priority claim, industrial superiority claim or peer-reviewed status is asserted. See `website/references.html` for the bibliography and the [SA-007 report](docs/SA-007/REPORT.md) for the scope of the prior-art search.
 
-Migración segura y correcciones del gestor: [docs/INSTALLATION_MIGRATION.md](docs/INSTALLATION_MIGRATION.md).
+The project relies on KLayout, NumPy/SciPy, ngspice/OSDI and the official IHP Open PDK. Their respective licences and notices remain applicable. Project-owned code is licensed Apache-2.0 in publication-preparation commit `d30580c` (copyright 2026 J. Duron). IHP Open PDK components retain their respective Apache-2.0 or GPL-3.0 licences; PSP retains its CMC redistribution terms. We acknowledge NXP Semiconductors, Delft University of Technology and CEA for PSP; see `NOTICE` and `third_party/THIRD_PARTY_NOTICES.md`. Two legacy example files (`Examples/1.gds`, `Examples/inverter.gds`) still have unconfirmed provenance; the repository must remain private and their hosting/redistribution rights must be cleared. The complete historical source repository is to be preserved privately pending review; the upstream PDK licence does not automatically licence the project or third-party components. Course teaching materials are not part of this public documentation bundle.
+
+The project used AI-assisted software engineering and scientific review under student direction. Development records are retained; publication of the full history is subject to rights and privacy review.
+
+## Engineering interpretation and technology extensions
+
+The academic website includes `website/design-insights.html`, covering distributed resistance scaling, physics-informed tapering, manual versus automated routing and reliability limits. The Manual explains the existing illustrative GF180MCU passive workflow and the data and validation required to add another PDK. These are not claims of new rc5 capabilities.
+
+## Technology extension (in development)
+
+SA-009 is working on verification of a documented GF180MCU passive stack and user-defined passive profile import. This work is separate from the rc5 baseline. Do not assume GF180 device, EM or optimisation support or a verified release until reviewed.
+
+## Development roadmap (proposed, not released)
+
+The next optimisation study investigates physics-guided deterministic search and optional CPU-local Gaussian-process/Bayesian candidate selection for static R_ON at matched conditions. A manual taper is retained as an admissible incumbent and all finalists are solved and independently verified. No LLM is required or included in this stage. An optional local language-model design assistant belongs only to a hypothetical long-term integrated workbench, after verification of the underlying tools. The GF180MCU and custom profile implementation is developer-reported; full regression and final assessor review are pending. The published baseline remains rc5.
