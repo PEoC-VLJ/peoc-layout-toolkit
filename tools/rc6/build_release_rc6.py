@@ -130,9 +130,9 @@ def main():
     mtext = json.dumps(manifest, indent=1, sort_keys=False)
     (OUT / 'release-manifest.json').write_text(mtext, encoding='utf8')
     sums = ''.join(f'{sha((OUT / n).read_bytes())}  {n}\n' for n in (zname, 'PEoC_Probe_Resistance.lym', 'release-manifest.json'))
-    (OUT / 'SHA256SUMS.txt').write_text(sums, encoding='ascii')
+    (OUT / 'SHA256SUMS.txt').write_text(sums, encoding='ascii', newline='\n')
     (DOC / 'release-manifest.json').write_text(mtext, encoding='utf8')
-    (DOC / 'SHA256SUMS.txt').write_text(sums, encoding='ascii')
+    (DOC / 'SHA256SUMS.txt').write_text(sums, encoding='ascii', newline='\n')
     print(json.dumps({k: v for k, v in manifest.items() if k != 'files'}, indent=1))
     print(sums)
     return 0 if not problems else 1

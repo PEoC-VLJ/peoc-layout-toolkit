@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-06 (repository migration and consolidation ACCEPTED; rc6 next)
+Last updated: 2026-12-06 (rc6 closeout: v0.5.0rc6 released privately; SA-011 Checkpoint 1 plan submitted)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -11,28 +11,30 @@ Last updated: 2026-12-06 (repository migration and consolidation ACCEPTED; rc6 n
 | SA-005 scalable extraction, NG10..NG1000 benchmarks | accepted with scientific restrictions | 03261e2, `sa005-implementation` |
 | SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions | 4d60c3b, `sa006-implementation` |
 | SA-007 independent validation, positioning, handover | accepted with restrictions: C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
-| SA-008 release consolidation | accepted; stable 0.5.0 NOT approved | 38763aa `sa008-implementation`; `v0.5.0rc5` |
+| SA-008 release consolidation | accepted; rc1-rc5 | 38763aa `sa008-implementation`; `v0.5.0rc5` |
 | SA-009 multi-profile passive extraction (GF180, user profiles) | accepted with C1 | `sa009-implementation` + `sa009-c1` (6959fc6) |
-| SA-010 physics-guided / local-ML Metal3 optimisation | closeout ACCEPTED (2026-12-06) as bounded nominal one-seed pilot; not production, not reliability acceptance | `sa010-pilot-closeout` (f944257), ac100a0 historical tip; merged into develop |
+| SA-010 physics-guided / local-ML Metal3 optimisation | closeout ACCEPTED as bounded one-seed pilot; experimental, develop only | `sa010-pilot-closeout` (f944257) |
+| rc6 config + GUI hardening, 0.5.0rc6 | ACCEPTED as academic release candidate (not production, not silicon-validated; no manual group acceptance) | `v0.5.0rc6` on main 15332ca |
 
-Last integrated regression: ece818c, 654 passed + 8 subtests, 0 failures/skips (53 min); rc6 targeted: 108 passed, PSP AVAILABLE. See docs/migration/REPOSITORY_INTEGRATION_REPORT.md; runtime increase unresolved.
-## Branches and remote (REPOSITORY_publication_and_retirement_decision.md)
-- origin = private org repo github.com/PEoC-VLJ/peoc-layout-toolkit. Clone C:\GitHub\peoc-layout-toolkit, core.autocrlf=false.
-- Consolidation ACCEPTED: published `develop` (641b1d8 before this status update), tracks origin/develop; sole integrated development baseline.
-- `rc6-config-hardening` published (0b4017f), independent SA-009-C1 + rc6 hardening + byte protection; no SA-010 ancestry; not merged into develop.
-- `main` unchanged (c749d8b), default reviewed release branch; no release or merge to main approved.
-- Four historical branches retired after ancestry checks; their exact tips remain reachable in develop. 14 original tags preserved + `sa009-c1` and `sa010-pilot-closeout` published (16 total, as reported by SE).
-- Migration ACCEPTED (MIGRATION_REPORT.md: S1 6.2e-12, S2 3.7e-7, S3 89/89, S4 scripted, S5); process env correct: PEOC_REPO = clone, PEOC_SA010_WORK = C:\Users\jduro\peoc_work\sa010.
-- Postintegration bundle SHA-256 verified independently; remote retirement checks reported by SE. Keep OneDrive evidence and all backups intact.
-## SA-010 (docs/SA-010/pilot/PILOT_REPORT.md + errata docs/SA-010/closeout/CLOSEOUT.md)
-- A pattern search, B separable reallocation, C B + GP. Fine h 0.075 vs start: C -4.48 / -6.30 mOhm (NG50/NG200), B -1.96 / -4.13.
-- Method C stays EXPERIMENTAL, never the production default. Metal3-only campaign closed; no new optimisation,
-  headroom or replication campaign authorised.
+Last full regression: a705418 (rc6), 698 passed + 8 subtests, 0 failures/errors/skips, PSP AVAILABLE (55 min).
+develop after rc6 merge (1f32f73): targeted 142 passed (rc6 GUI + SA-010 + SA-006 + version); no full run on develop.
+## Branches and remote (private org repo github.com/PEoC-VLJ/peoc-layout-toolkit; clone C:\GitHub\peoc-layout-toolkit, autocrlf=false)
+- `main` 15332ca = --no-ff merge of rc6; tag `v0.5.0rc6` (17 tags). Never merge develop into main.
+- `develop` 1f32f73+ = SA-009-C1 + SA-010 + rc6 (--no-ff); integration branch for SA-011.
+- `rc6-config-hardening` ab977af pushed; retirement deferred until the assessor reviews the closeout evidence.
+- Private GitHub release v0.5.0rc6 prepared as a DRAFT pre-release with 4 verified assets (owner publishes).
+## rc6 evidence: docs/rc6_hardening/ (RELEASE_VERIFICATION.md, RC6_CLOSEOUT_AND_SA-011_READINESS.md, release/, integration/)
+- Package peoc-layout-toolkit-0.5.0rc6.zip sha256 da087889...3481; built by tools/rc6/build_release_rc6.py
+  (git-ignored output validation/rc6/release/); install/rollback verified by tools/rc6/verify_release_install_rc6.py.
+- 1.gds, inverter.gds (+3 derived layouts incl. sa002_demo/drain_bus_probes.gds) rights UNCONFIRMED: excluded from
+  packages, kept in the repository. Repository stays private.
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
-extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE; S2 needs width_segments=4.
-## Open gates (release, merges, push, tags, retirement need explicit approval)
-- Manual KLayout GUI acceptance (MIGRATION_REPORT s.B3), then separately authorised retirement of stale ~/KLayout copy (s.B6).
-- Next priority rc6: GUI hardening, full release regression, hands-on group acceptance; separate reviewed integration into develop and main.
-- Provenance/redistribution rights of 1.gds / inverter.gds before any public redistribution. Repository stays private.
-- SA-011 and SA-012 ON HOLD until explicit start authorisation (earlier SA-011 Checkpoint 1 permission paused).
+extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
+## Next
+- SA-011 Resistance Explorer: Checkpoint 1 plan docs/SA-011/CHECKPOINT1_PLAN.md awaits review. Original SA-011
+  directive text NOT FOUND locally: obtain it as docs/directives/SA-011.md and reconcile before implementing.
+  Branch sa011-resistance-explorer from develop after approval. No optimisation campaign.
+- SA-012 on hold. Manual GUI acceptance no longer a gate (policy change, documented, not performed).
+## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
+- Stale ~/KLayout copy and OneDrive archive kept (retirement not authorised). Method C stays experimental.
