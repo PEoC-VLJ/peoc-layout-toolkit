@@ -1,6 +1,8 @@
 # rc6 GUI hardening: manual GUI acceptance procedure (three project members)
 
-Status: **PENDING.** Scripted sessions (docs/rc6_hardening/gui_session/) are not manual GUI acceptance. Each of the three
+Status: **PENDING.** Scripted sessions (docs/rc6_hardening/gui_session/, docs/rc6_hardening/lifecycle_checks/) and the
+automated regression (docs/rc6_hardening/release_regression/) are not manual GUI acceptance and are reported separately
+(docs/rc6_hardening/RELEASE_VERIFICATION.md). Each of the three
 project members runs this procedure independently, on their own Windows machine, with the mouse and keyboard, and fills in
 one copy of the record table at the end. About 25 minutes.
 
@@ -8,7 +10,8 @@ one copy of the record table at the end. About 25 minutes.
 
 1. Use KLayout 0.30.12 and a checkout of `rc6-config-hardening` at the commit under review (`git log -1` shows the hash;
    write it into the record).
-2. Install the plug-in as described in docs/SA-008/USER_GUIDE.md, or start KLayout with the macro path of the checkout.
+2. Install or update the plug-in as described in docs/rc6_hardening/RELEASE_VERIFICATION.md, section "Team installation
+   and update".
 3. Optional: to keep your own window settings untouched, start KLayout once with a separate home:
    `set KLAYOUT_HOME=%TEMP%\peoc_manual_home` then `klayout_app.exe -e`. Otherwise the extractor stores one entry,
    `peoc-extractor-window`, in your KLayout configuration (that is the new feature).
@@ -38,18 +41,51 @@ Record OK / NOT OK and a comment for each step.
 | M15 | With a result, close the window; in the layout, move or delete one shape of Metal2 in the copy; reopen from Tools. | The result is refused as stale and cleared ("Reuse after reopening refused ..."); no map. Undo the edit. |
 | M16 | Exit KLayout while an extraction is running (start Extract, then File > Exit). Open Task Manager. | KLayout exits; no `klayout_app.exe` worker remains after a few seconds. |
 | M17 | Finally: open the original `Examples/sa002_demo/drain_bus_probes.gds` hash (`certutil -hashfile <file> SHA256`). | Unchanged: `git status` shows no change of the example. |
+| M18 | Only with two monitors: move the open extractor window (map drawn) from one monitor to the other and back; if the monitors use different Windows display scaling, note both values. Then press Draw, Clear overlay, and close/reopen. | Window stays usable and fully reachable on both monitors; map, layers, settings and result unchanged; no error. A size change when crossing monitors with different scaling is recorded as an observation (not yet established as platform behaviour). |
+| M19 | MOSFET (only where `python tools/runtime/verify_psp_runtime.py` ends with AVAILABLE; otherwise record "NOT RUN: PSP runtime unavailable" and the check's last line). Copy `Examples/sa003_nmos/NMOS_NG1_W5_L013.gds` to the scratch folder, open and save the copy. Extraction mode *MOSFET*: drain 9000/0, source 9001/0, gate 9002/0, body 9003/0, mos_tt, 27 °C, width segments *contacts*, mesh 0.15 µm, V_DS 0.1 V, V_GS 1.2 V. Press Extract. | `R_DS(on) = 141.5 Ω at V_DS 100.0 mV, V_GS 1.2 V, I_D 706.5 µA` (simulation reference, not a silicon value). No crash. |
+| M20 | After M19: Draw, then Clear overlay; Draw, then Close; reopen. | As M3, M5 and M6 for the MOSFET result: layers restored, no map drawn automatically after reopening. |
+| M21 | Throughout M1–M20 | No crash, no stale result shown as current, no change to a view other than the extractor's own overlay and analysis view. Record any such event, with a screenshot and the Details text, even if the step passed otherwise. |
 
-## Record (one per member)
+## Record (one per member; manual results only, separate from scripted results)
+
+Header:
 
 | Field | Value |
 |-------|-------|
 | Member | |
 | Date | |
-| Commit (rc6-config-hardening) | |
-| Windows version / display scaling / number of monitors | |
+| Commit (`git log -1 --format=%H` of rc6-config-hardening) | |
+| Windows version / display scaling / number of monitors (scaling per monitor) | |
 | KLayout version | |
-| M1 … M17 (OK / NOT OK / not done + comment) | |
+| PSP runtime check (last line of `verify_psp_runtime.py`) | |
 | Overall: ACCEPTED / NOT ACCEPTED | |
 
+Per step (OK / NOT OK / NOT RUN; give the reason for NOT RUN, e.g. "no second monitor", "PSP runtime unavailable"):
+
+| Step | Result | Observed behaviour / comment |
+|------|--------|------------------------------|
+| M1 | | |
+| M2 (passive R value) | | |
+| M3 | | |
+| M4 | | |
+| M5 | | |
+| M6 | | |
+| M7 | | |
+| M8 | | |
+| M9 | | |
+| M10 | | |
+| M11 | | |
+| M12 | | |
+| M13 | | |
+| M14 | | |
+| M15 | | |
+| M16 | | |
+| M17 | | |
+| M18 (multi-monitor) | | |
+| M19 (MOSFET R_DS(on) value) | | |
+| M20 | | |
+| M21 (crash / stale result / unexpected view change) | | |
+
 A NOT OK step is reported to the Scientific Assessor with a screenshot and the text of the Details panel. Any member's
-NOT ACCEPTED blocks the GUI part of the release gate.
+NOT ACCEPTED blocks the GUI part of the release gate. A NOT RUN step is not a pass; unavailable capabilities (second
+monitor, PSP runtime) are recorded as such.

@@ -1,5 +1,7 @@
 # rc6 GUI hardening: implementation and verification report (for Scientific Assessor review)
 
+> **Follow-up (2026-12-06):** provisionally accepted. G12 and G6 corrections, the targeted lifecycle checks, the full release regression and the team-testing publication are in `docs/rc6_hardening/RELEASE_VERIFICATION.md` (decision: `docs/directives/rc6_GUI_implementation_assessment.md`).
+
 Date: 2026-12-06. Branch `rc6-config-hardening` (local, not pushed). Baseline `0b4017f` plus local documentation commits
 `a299294` (SA-009 final acceptance copy) and `6e3ca8b` (plan, assessor decision, pre-change probe).
 Decision implemented: `docs/directives/rc6_GUI_hardening_decision.md` (D1-D5, gates G1-G12).

@@ -14,7 +14,7 @@ evidence, the legacy `src/peoc_toolkit_*` toolkit.
   no configuration written), on a copy of `Examples/sa002_demo/drain_bus_probes.gds` (source SHA-256 unchanged).
   **No extraction or solve was run.** Analysis-view layer hiding was triggered with the same call `draw()` uses
   (`FieldPanel._layout_layers(shown='8/0')`); buttons were triggered with `QPushButton.click()`. Script and result:
-  `C:\Users\jduro\peoc_work\rc6_gui_probe\probe.py`, `probe_result.json` (outside the repository).
+  `<USERPROFILE> `probe_result.json` (outside the repository).
   This is not manual GUI acceptance.
 
 | ID | Status | Key evidence |
