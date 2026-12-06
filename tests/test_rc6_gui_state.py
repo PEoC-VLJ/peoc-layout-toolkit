@@ -194,3 +194,23 @@ def test_compare_completion_is_guarded():
     src = _src('optimiser_panel.py')
     body = src.split('def poll_compare_job')[1].split('\n    def ')[0]
     assert body.index('may_draw') < body.index('self.compare()')
+
+
+def test_compare_fields_are_no_longer_exempt_from_freshness_checks():
+    """rc6 G6 (assessment of 2026-12-06): a Compare field is checked against its own comparison context before export,
+    draw and reuse; the former unconditional exemption is gone."""
+    fp = _src('field_panel.py'); op = _src('optimiser_panel.py')
+    guard = fp.split('def _export_guard')[1].split('\n    def ')[0]
+    assert 'verify_compare' in guard and 'compare_owned' in guard
+    valid = fp.split('    def _valid(self)')[1].split('\n    def ')[0]
+    assert 'verify_compare' in valid
+    for fn in ('def start_compare_job', 'def compute_compare'):
+        assert '_compare_context(' in op.split(fn)[1].split('\n    def ')[0]
+    for fn in ('def poll_compare_job', '    def compare(self)'):
+        assert 'verify_compare(' in op.split(fn)[1].split('\n    def ')[0]
+    assert 'profile_sha256' in op                       # the canonical profile identity (no profile_digest key there)
+
+
+def test_shutdown_bounds_the_optimisation_run():
+    src = _src('probe_tool.py').split('    def shutdown(self)')[1].split('\n    def ')[0]
+    assert 'stop_process(' in src and 'request_cancel=o.cancel' in src
