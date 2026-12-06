@@ -23,6 +23,7 @@ from ..resistance.probe_extraction import extract_probe_resistance, ProbeSpec, t
 from ..resistance.mos_extraction import MosOnResistanceExtraction, MosSetup, NetBinding, SUPPORTED_CORNERS
 from .qtcompat import qt_get, qt_int, qt_str
 from .field_panel import FieldPanel
+from . import window_state
 from ..resistance import presentation as pres
 from .. import __version__
 import json
@@ -56,6 +57,13 @@ def _colour(t):
 class ProbeResistanceDialog(pya.QDialog):
     def __init__(self, parent=None, view=None):
         super().__init__(parent)
+        # rc6 GUI-03/04/05 (decision D3): an ordinary non-modal window owned by the KLayout main window, with minimise,
+        # maximise and close buttons and without the context-help "?" button (it had no help content).
+        self.setWindowFlags(pya.Qt.Window | pya.Qt.WindowTitleHint | pya.Qt.WindowSystemMenuHint | pya.Qt.WindowMinimizeButtonHint
+                            | pya.Qt.WindowMaximizeButtonHint | pya.Qt.WindowCloseButtonHint)
+        self.setModal(False)
+        self._closed = False; self._in_poll = False; self._help = None; self._start_maximised = False
+        self.lifecycle_log = []                       # rc6: close / reopen / shutdown notes (scripted evidence, Details panel)
         self.view = view or pya.LayoutView.current()
         self.extraction = None
         self.markers = []
@@ -157,9 +165,9 @@ class ProbeResistanceDialog(pya.QDialog):
         self._job_timer = pya.QTimer(self); self._job_timer.setInterval(300); self._job_timer.timeout = lambda *_: self.poll_job()
         check = pya.QPushButton('Check inputs'); check.clicked = lambda *_: self.show_check()
         export = pya.QPushButton('Export JSON...'); export.clicked = self.export
-        clear = pya.QPushButton('Clear overlay'); clear.clicked = self.clear_overlay
-        about = pya.QPushButton('Model scope / help'); about.clicked = lambda *_: self.show_scope()
-        close = pya.QPushButton('Close'); close.clicked = self.close
+        clear = pya.QPushButton('Clear overlay'); clear.clicked = lambda *_: self.clear_overlay()
+        about = pya.QPushButton('Model scope / help'); about.clicked = lambda *_: self.show_help()
+        close = pya.QPushButton('Close'); close.clicked = lambda *_: self.close()     # rc6 GUI-02: never bind the native slot
         buttons = pya.QHBoxLayout()
         for b in (run, self.cancel_btn, check, export, clear, about, close):
             buttons.addWidget(b)
@@ -257,6 +265,222 @@ class ProbeResistanceDialog(pya.QDialog):
             if rc['inputs_key'] != self.inputs_key():
                 colour = '#ef6c00'
         return f'<span style="color:{colour}"><b>Operating point:</b> {txt}</span>'
+
+    # -------------------------------------------------------------- rc6 window lifecycle (decision D1-D4)
+    def may_draw(self):
+        """Automatic drawing, layer hiding and view activation are allowed only while this window is open and not minimised."""
+        try:
+            return (not self._closed and not self._destroyed() and bool(qt_get(self, 'isVisible', False))
+                    and not bool(qt_get(self, 'isMinimized', False)))
+        except Exception:
+            return False
+
+    def keyPressEvent(self, ev):
+        """D2: Esc does not close the extractor (Close and the title-bar X do); other keys keep the QDialog behaviour."""
+        try:
+            k = ev.key() if callable(getattr(ev, 'key', None)) else ev.key
+            k = k.to_i() if hasattr(k, 'to_i') else int(k)
+            esc = pya.Qt.Key_Escape
+            if k == (esc.to_i() if hasattr(esc, 'to_i') else int(esc)):
+                ev.accept(); return
+        except Exception:
+            pass
+        super().keyPressEvent(ev)
+
+    def closeEvent(self, ev):
+        self._release_on_close('window closed')
+        super().closeEvent(ev)
+
+    def reject(self):                                # QDialog.close() and the title-bar X arrive here (Esc is filtered above)
+        self._release_on_close('window closed')
+        super().reject()
+
+    def _log(self, text):
+        self.lifecycle_log.append(text)
+
+    def _release_on_close(self, why):
+        """Idempotent. Graphics released, layer display restored, monitoring stopped; settings, valid results and running
+        background jobs are kept (D1: a job that completes while the window is closed stores its result, draws nothing)."""
+        if self._closed:
+            return None
+        self._closed = True
+        self.save_geometry()
+        notes = []
+        try:
+            self._watch.stop()
+        except Exception:
+            pass
+        try:
+            self._clear_highlights()
+        except Exception as exc:
+            notes.append(f'highlights: {type(exc).__name__}')
+        try:
+            n = self.fields.release()
+            if n:
+                notes.append(n)
+        except Exception as exc:
+            notes.append(f'overlay release failed: {type(exc).__name__}: {str(exc)[:120]}')
+        try:
+            if self._help is not None and not self._help._destroyed():
+                self._help.hide()
+        except Exception:
+            pass
+        self._log(f'{why}: overlay and highlights removed, layer display restored, monitoring stopped'
+                  + (f' ({"; ".join(notes)})' if notes else ''))
+        return notes
+
+    def reopen(self):
+        """Called when the Tools entry shows a closed window again: monitoring resumes and the kept result is verified in
+        full (fail closed). Nothing is redrawn automatically: the user presses Draw."""
+        if not self._closed:
+            return None
+        self._closed = False
+        self._watch.start()
+        self.watch_layout()
+        msg = None
+        if self.extraction is not None and not self._is_analysis(self._current_layout_key()):
+            msg = self.verify_current('Reuse after reopening')
+            if msg is None:
+                self.report('Window reopened: the kept result was verified against the current layout, geometry, file, settings '
+                            'and profile. The overlay is not redrawn automatically: press Draw in Field analysis.')
+        self._log('reopened: ' + (msg or ('result verified' if self.extraction is not None else 'no result')))
+        return msg
+
+    def save_geometry(self):
+        """D4: the NORMAL geometry (never a minimised one) and the maximised state, in KLayout's own configuration."""
+        try:
+            g = qt_get(self, 'normalGeometry', None)
+            if g is None or qt_get(g, 'width', 0) <= 0:
+                g = qt_get(self, 'geometry', None)
+            ws = qt_get(self, 'windowState', 0)
+            ws = ws.to_i() if hasattr(ws, 'to_i') else int(ws)
+            mx = pya.Qt.WindowMaximized; mx = mx.to_i() if hasattr(mx, 'to_i') else int(mx)
+            text = window_state.encode(int(qt_get(g, 'x')), int(qt_get(g, 'y')), int(qt_get(g, 'width')), int(qt_get(g, 'height')),
+                                       bool(ws & mx))
+            if text:
+                pya.Application.instance().set_config(window_state.CONFIG_KEY, text)
+            return text
+        except Exception as exc:
+            self._log(f'geometry not saved: {type(exc).__name__}')
+            return None
+
+    @staticmethod
+    def _screens():
+        out = []
+        try:
+            for sc in pya.QGuiApplication.screens():
+                a = qt_get(sc, 'availableGeometry')
+                out.append((int(qt_get(a, 'x')), int(qt_get(a, 'y')), int(qt_get(a, 'width')), int(qt_get(a, 'height'))))
+        except Exception:
+            pass
+        return out
+
+    def restore_geometry(self):
+        """Stored geometry if it is valid and on an available screen; else None (the caller uses fit_to_screen)."""
+        try:
+            text = pya.Application.instance().get_config(window_state.CONFIG_KEY)
+        except Exception:
+            text = None
+        g, why = window_state.place(text, self._screens())
+        self.geometry_restore = dict(applied=g, reason=why)
+        if g is None:
+            return None
+        self.setGeometry(g['x'], g['y'], g['width'], g['height'])
+        self.splitter.setSizes([int(0.62 * g['height']), int(0.38 * g['height'])])
+        self._start_maximised = g['maximised']
+        return g
+
+    def show_window(self):
+        """Show (or bring back) the window: restores a minimised window to its previous normal or maximised state."""
+        was_closed = self._closed or not qt_get(self, 'isVisible', False)
+        if qt_get(self, 'isMinimized', False):
+            ws = qt_get(self, 'windowState', 0); ws = ws.to_i() if hasattr(ws, 'to_i') else int(ws)
+            mx = pya.Qt.WindowMaximized; mx = mx.to_i() if hasattr(mx, 'to_i') else int(mx)
+            self.showMaximized() if ws & mx else self.showNormal()
+            self._sig = None                         # re-run the marker check: candidate outlines are drawn now
+        elif was_closed and self._start_maximised:
+            self.showMaximized()
+        else:
+            self.show()
+        self._start_maximised = False
+        self.raise_(); self.activateWindow()
+        if self._closed:
+            self.reopen()
+        else:
+            self.watch_layout()
+
+    def shutdown(self):
+        """KLayout exits: no orphan workers, no timers on destroyed views. Every step is independent."""
+        done = []
+        for name in ('_watch', '_job_timer'):
+            try:
+                getattr(self, name).stop(); done.append(f'{name} stopped')
+            except Exception:
+                pass
+        for name in ('job', 'bn_job'):
+            j = getattr(self, name, None)
+            if j is not None:
+                try:
+                    j.cancel(); done.append(f'{name} worker stopped')
+                except Exception as exc:
+                    done.append(f'{name} stop failed: {type(exc).__name__}')
+                setattr(self, name, None)
+        o = getattr(self, 'optimiser', None)
+        if o is not None:
+            for name in ('_cmp_timer', 'timer'):
+                try:
+                    t = getattr(o, name, None)
+                    if t is not None:
+                        t.stop(); done.append(f'optimiser.{name} stopped')
+                except Exception:
+                    pass
+            j = getattr(o, 'cmp_job', None)
+            if j is not None:
+                try:
+                    j.cancel(); done.append('compare worker stopped')
+                except Exception as exc:
+                    done.append(f'compare stop failed: {type(exc).__name__}')
+                o.cmp_job = None
+            pr = getattr(o, 'proc', None)
+            if pr is not None and pr.poll() is None:
+                try:
+                    o.cancel(); done.append('optimisation run asked to stop (cancel file; best incumbent kept)')
+                except Exception:
+                    pass
+        try:
+            self.fields._vp_timer.stop()
+        except Exception:
+            pass
+        if not self._closed:
+            self._release_on_close('KLayout exit')
+        self._log('shutdown: ' + ', '.join(done))
+        return done
+
+    def show_help(self):
+        """rc6 GUI-03: one non-modal Help / model scope window (same text as before); the extractor stays usable."""
+        h = self._help
+        try:
+            alive = h is not None and not h._destroyed()
+        except Exception:
+            alive = False
+        if not alive:
+            h = self._help = pya.QDialog(self)
+            h.setWindowTitle('Model scope and limitations')
+            h.setWindowFlags(pya.Qt.Window | pya.Qt.WindowTitleHint | pya.Qt.WindowSystemMenuHint | pya.Qt.WindowMinimizeButtonHint
+                             | pya.Qt.WindowMaximizeButtonHint | pya.Qt.WindowCloseButtonHint)
+            h.setModal(False)
+            lay = pya.QVBoxLayout(h)
+            h._text = pya.QTextBrowser(h); h._text.setReadOnly(True); h._text.setOpenExternalLinks(False)
+            lay.addWidget(h._text)
+            b = pya.QPushButton('Close', h); b.clicked = lambda *_: h.close()
+            row = pya.QHBoxLayout(); row.addStretch(1); row.addWidget(b); lay.addLayout(row)
+            h.resize(620, 560)
+        h._text.setPlainText(self.scope_text())
+        h.show(); h.raise_(); h.activateWindow()
+        return h
+
+    def scope_text(self):
+        return pres.SCOPE_TEXT + ('\n\nSelected profile\n - ' + self.technology_summary(self._stack) if self._stack else '')
 
     def fit_to_screen(self):
         """Initial size within the available area of the screen holding the KLayout window (Windows scaling aware)."""
@@ -646,8 +870,13 @@ class ProbeResistanceDialog(pya.QDialog):
         self._set_head(message)
 
     def watch_layout(self):
-        if not qt_get(self, 'isVisible', True):
+        if not qt_get(self, 'isVisible', True) or getattr(self, '_closed', False):
             return
+        drawable = self.may_draw()
+        if drawable and not getattr(self, '_was_drawable', True):
+            self._sig = None                         # restored from minimised: candidate outlines are drawn again
+        self._was_drawable = drawable
+        self.fields.refresh_if_dirty()
         try:
             t = self.operating_point_text()
             if t != getattr(self, '_op_text', None):
@@ -868,10 +1097,11 @@ class ProbeResistanceDialog(pya.QDialog):
     def _highlight(self, r):
         """Outline, in the layout view, where the marker meets each candidate conductor (view markers; the GDS is untouched)."""
         out = []
+        draw = self.may_draw()                       # rc6: minimised: the colours are named, the outlines drawn when shown again
         for k, name in enumerate(r['overlaps']):
             rgb, cname = CANDIDATE_COLOURS[k % len(CANDIDATE_COLOURS)]
             reg, dbu = r['regions'][name]
-            for poly in reg.each():
+            for poly in (reg.each() if draw else ()):
                 m = pya.Marker(self.view); m.set(poly.to_dtype(dbu))
                 m.color = rgb; m.frame_color = rgb; m.line_width = 3; m.dither_pattern = 1
                 self._cand_markers.append(m)
@@ -1121,11 +1351,8 @@ class ProbeResistanceDialog(pya.QDialog):
             self._set_head('[OK] Inputs ready: marker layers found' + (' and layout saved' if self._mos() else ''))
         return probs
 
-    def show_scope(self):
-        box = pya.QMessageBox(self)
-        box.setWindowTitle('Model scope and limitations')
-        box.setText(pres.SCOPE_TEXT + ('\n\nSelected profile\n - ' + self.technology_summary(self._stack) if self._stack else ''))
-        box.exec_()
+    def show_scope(self):                            # rc6: former modal box; now the non-modal Help window (same text)
+        return self.show_help()
 
     def _busy(self, on, text=None):
         if on:
@@ -1260,6 +1487,15 @@ class ProbeResistanceDialog(pya.QDialog):
         self._set_head(f'[!] Extraction {why}. No result; press Extract to run again.')
 
     def poll_job(self):
+        if self._in_poll:                            # rc6: re-entrant event processing inside apply_payload
+            return
+        self._in_poll = True
+        try:
+            return self._poll_job()
+        finally:
+            self._in_poll = False
+
+    def _poll_job(self):
         if self.job is None:
             self.poll_bn_job()
             return
@@ -1316,9 +1552,20 @@ class ProbeResistanceDialog(pya.QDialog):
         self.output.setPlainText(text)
         self._extract_geom = ctx['geom']; self._extract_snap = ctx.get('snap'); self._extract_key = ctx['layout_key']
         n_tri = sum(len(e['Kmag']) for e in fs.elements()) if fs is not None else 0
+        if not self.may_draw():                                      # rc6 D1: closed / minimised: store, draw nothing
+            self._set_head(payload['head'])
+            self.report('Result computed while the extractor window was closed or minimised: nothing was drawn. After reopening, '
+                        'the result is verified again; press Draw in Field analysis to show the overlay.')
+            self._log('completion while hidden: result stored, nothing drawn'); T['draw_overlay'] = None
+            return
         if n_tri > 30000:                                            # large field: say why the window pauses for a few seconds
             self._set_head(payload['head'] + f'   (drawing the field map: {n_tri} triangles, a few seconds ...)')
             pya.Application.instance().process_events()
+            if self.extraction is not r or not self.may_draw():      # rc6: closed, cleared or replaced during the events
+                self._log('draw skipped after event processing (window closed or result replaced)'); T['draw_overlay'] = None
+                if self.extraction is r:
+                    self._set_head(payload['head'])
+                return
         self.draw_overlay(); T['draw_overlay'] = _t.time() - t
         self._set_head(payload['head'])
 
@@ -1411,7 +1658,9 @@ class ProbeResistanceDialog(pya.QDialog):
         return '\n'.join(lines)
 
     def clear_overlay(self):
-        self.fields.clear()
+        """rc6 GUI-01: removes the overlay and the candidate highlights and restores the layer display (results kept)."""
+        self._clear_highlights()
+        return self.fields.clear(restore=True)
 
     def draw_overlay(self):
         return self.fields.draw()
@@ -1526,7 +1775,32 @@ def show_dialog():
         alive = False
     if not alive:
         dialog = _DIALOG = ProbeResistanceDialog(mw, pya.LayoutView.current())
-        dialog.fit_to_screen()
-    dialog.show(); dialog.raise_(); dialog.activateWindow()
-    dialog.watch_layout()
+        if dialog.restore_geometry() is None:       # rc6 D4: stored geometry if valid and on a screen, else the default
+            dialog.fit_to_screen()
+        _hook_quit()
+    dialog.show_window()
     return dialog
+
+
+_QUIT_HOOKED = False
+
+
+def _on_quit(*_):
+    d = _DIALOG
+    try:
+        if d is not None and not d._destroyed():
+            d.shutdown()
+    except Exception:
+        pass
+
+
+def _hook_quit():
+    """Once per KLayout session: stop workers and timers and save the geometry when KLayout exits."""
+    global _QUIT_HOOKED
+    if _QUIT_HOOKED:
+        return
+    try:
+        pya.Application.instance().aboutToQuit += _on_quit
+        _QUIT_HOOKED = True
+    except Exception:
+        pass

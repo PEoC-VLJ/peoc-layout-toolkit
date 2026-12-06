@@ -375,6 +375,12 @@ class OptimiserPanel(pya.QWidget):
             self.status.setText('compare failed in the background (details in the history)'); self.history.appendPlainText(str(payload)[-2000:])
             return
         self.compare_data = payload['compare_data']
+        may = getattr(self.dlg, 'may_draw', None)
+        if may is not None and not may():                    # rc6: closed / minimised: keep the data, open and draw nothing
+            self._cmp_shown = None
+            self.status.setText('Comparison computed while the extractor window was closed or minimised: press Compare baseline / '
+                                'optimised to show it (nothing was drawn or opened).')
+            return
         self.compare()                                       # draws the baseline with the locked range
 
     def wait_for_compare(self, timeout_s=1200):
