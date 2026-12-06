@@ -113,6 +113,7 @@ class FieldPanel(pya.QWidget):
     # ------------------------------------------------------------------ data
     def set_field(self, fs, em_report=None, bottlenecks=None, context=None):
         self.clear(restore=True)
+        self.compare_owned = False                   # set by the optimiser's Compare for its own fields (rc6 G6)
         self.fs, self.em, self.bottlenecks, self.context = fs, em_report, bottlenecks, context or {}
         self.reference.clear()
         for t in (fs.terminals if fs else {}):
@@ -168,6 +169,13 @@ class FieldPanel(pya.QWidget):
     def _valid(self):
         if self.fs is None or self.state is None:
             return 'NO_FIELD', ['no field drawn']
+        if getattr(self, 'compare_owned', False):    # rc6 G6: a Compare field is valid only while its comparison is fresh
+            opt = getattr(self.dlg, 'optimiser', None)
+            if opt is None or not any(d.get('fs') is self.fs for d in (opt.compare_data or [])):
+                return 'STALE', ['the comparison this field belongs to was discarded']
+            g = opt.verify_compare('Comparison field', discard=False)
+            if g:
+                return 'STALE', [g]
         return self.state.check(**self.dlg.current_context())
 
     # ------------------------------------------------------------------ drawing
@@ -367,6 +375,9 @@ class FieldPanel(pya.QWidget):
         self.state = fd.OverlayState(self.fs.field_id, run.get('gds_sha256'), run.get('inputs_key'), mode)
         st, why = self._valid()
         if st != 'VALID':
+            self.clear(restore=True)                 # rc6: nothing drawn, layer display back to normal
+            if getattr(self, 'compare_owned', False) and getattr(self.dlg, 'optimiser', None) is not None:
+                self.dlg.optimiser.verify_compare('Comparison field')        # discard the stale comparison (fail closed)
             self.legend.setText(f'STALE overlay refused: {"; ".join(why)}. Run the extraction again.'); return None
         if mode == 'em_utilisation' and (not self.em or not self.em.get('sections')):
             self.legend.setText(f"EM utilisation not applicable: {(self.em or {}).get('status', 'no EM report')} "
@@ -681,7 +692,13 @@ class FieldPanel(pya.QWidget):
         """SA-009-C1: fresh validity check immediately before an export (independent of the watcher). A field shown by the
         optimiser's Compare is a separate, labelled analysis of files on disk and is not the current extraction."""
         opt = getattr(self.dlg, 'optimiser', None)
-        if opt is not None and any(d.get('fs') is self.fs for d in (getattr(opt, 'compare_data', None) or [])):
+        if getattr(self, 'compare_owned', False):     # rc6 G6: Compare fields are checked against their own comparison context
+            if opt is None or not any(d.get('fs') is self.fs for d in (getattr(opt, 'compare_data', None) or [])):
+                self.clear(restore=True)
+                return f'{action} refused: the comparison this field belongs to was discarded.'
+            g = opt.verify_compare(action)
+            if g:
+                self.clear(restore=True); return g
             return None
         g = self.dlg.verify_current(action) if hasattr(self.dlg, 'verify_current') else None
         if g:

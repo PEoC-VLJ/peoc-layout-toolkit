@@ -443,8 +443,26 @@ class ProbeResistanceDialog(pya.QDialog):
                 o.cmp_job = None
             pr = getattr(o, 'proc', None)
             if pr is not None and pr.poll() is None:
+                # rc6 G12: the cancel file is honoured only between solves (one solve may take up to its timeout): request it,
+                # wait a bounded grace period, then end the run's own process tree. Never any other process.
+                from .process_stop import stop_process
                 try:
-                    o.cancel(); done.append('optimisation run asked to stop (cancel file; best incumbent kept)')
+                    rep = stop_process(pr, request_cancel=o.cancel)
+                except Exception as exc:
+                    rep = dict(state=f'stop failed: {type(exc).__name__}: {exc}')
+                self.optimisation_stop = rep
+                done.append(f"optimisation run: {rep.get('state')} ({rep.get('waited_s')} s)")
+                try:
+                    o.log.close()
+                except Exception:
+                    pass
+                try:
+                    if o.cfg and rep.get('state') != 'cancelled_cooperatively':
+                        Path(o.cfg['workdir'], 'KLAYOUT_EXIT_NOTE.txt').write_text(
+                            f"KLayout exited while this optimisation was running: {rep}. The cancellation was requested; the run did "
+                            "not finish its current solve within the grace period and its process tree was ended. archive.json and "
+                            "progress.json keep the evaluations completed so far; result.json was not written by this run.\n",
+                            encoding='utf8')
                 except Exception:
                     pass
         try:
