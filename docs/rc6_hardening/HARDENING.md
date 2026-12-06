@@ -15,3 +15,9 @@ Branch `rc6-config-hardening` from `6959fc6`. No numerical solver, PSP or optimi
 
 **Not done:** complete regression (needed only before a public rc6), hands-on user acceptance on copies. The Compare exemption
 path after the dialog is covered by code (same guard), not exercised in the session.
+
+## GUI hardening (GUI-01..06, assessor decision of 2026-12-06)
+
+Implemented on this branch (local commits, not pushed): see `GUI_HARDENING.md` (report, G1-G12 all PASS in scripted
+KLayout sessions), evidence in `gui_session/`, manual procedure in `GUI_MANUAL_ACCEPTANCE.md` (**manual acceptance by the
+three project members still PENDING**). Full release regression not run (mandatory at the release gate).
