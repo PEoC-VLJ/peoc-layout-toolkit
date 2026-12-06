@@ -1,0 +1,20 @@
+## collision check
+sa009-c1 local: absent remote: 0 refs
+sa010-pilot-closeout local: absent remote: 0 refs
+create sa009-c1 exit=0
+create sa010-pilot-closeout exit=0
+local sa009-c1: obj=1cf6efc21e321b76bbb50d0ee44461c992df06f5 type=tag peeled=6959fc6376f6eaf4c96e451f914bf19609c022b3
+local sa010-pilot-closeout: obj=a93cf3bc746d4e52dbd183d02542e416a5371603 type=tag peeled=f9442577ace32d0ff091be89fea6aa4eee7ef920
+$ git push --no-follow-tags origin refs/tags/sa009-c1:refs/tags/sa009-c1
+To https://github.com/PEoC-VLJ/peoc-layout-toolkit.git
+ * [new tag]         sa009-c1 -> sa009-c1
+exit=0
+$ git push --no-follow-tags origin refs/tags/sa010-pilot-closeout:refs/tags/sa010-pilot-closeout
+To https://github.com/PEoC-VLJ/peoc-layout-toolkit.git
+ * [new tag]         sa010-pilot-closeout -> sa010-pilot-closeout
+exit=0
+## remote
+1cf6efc21e321b76bbb50d0ee44461c992df06f5	refs/tags/sa009-c1
+6959fc6376f6eaf4c96e451f914bf19609c022b3	refs/tags/sa009-c1^{}
+a93cf3bc746d4e52dbd183d02542e416a5371603	refs/tags/sa010-pilot-closeout
+f9442577ace32d0ff091be89fea6aa4eee7ef920	refs/tags/sa010-pilot-closeout^{}
