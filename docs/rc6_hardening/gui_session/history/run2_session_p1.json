@@ -1,0 +1,475 @@
+{
+ "schema": "peoc.rc6_gui_session/1",
+ "phase": "p1",
+ "mouse_driven": false,
+ "manual_gui_acceptance": false,
+ "klayout": "KLayout 0.30.12",
+ "klayout_home": "<REPO>\\validation\\rc6\\gui_session\\klayout_home",
+ "steps": [
+  {
+   "name": "00_window_flags_D3",
+   "ok": true,
+   "result": {
+    "context_help_bit_absent": true,
+    "minimise_button": true,
+    "maximise_button": true,
+    "close_button": true,
+    "non_modal": true,
+    "owned_by_main_window": true,
+    "single_instance": true,
+    "gate": "PASS",
+    "flags": "0x800f001",
+    "geometry": [
+     653,
+     34,
+     620,
+     697
+    ],
+    "geometry_restore": {
+     "applied": null,
+     "reason": "no stored geometry"
+    }
+   },
+   "wall_s": 0.0
+  },
+  {
+   "name": "01_S1_real_extraction",
+   "ok": true,
+   "result": {
+    "R_within_tolerance": true,
+    "payload_captured": true,
+    "overlay_drawn": true,
+    "layers_changed_by_analysis_view": true,
+    "profile_is_ihp_rev12": true,
+    "gate": "PASS",
+    "R_ohm": 8.171074335595675,
+    "R_ref_ohm": 8.171074335595675,
+    "rel_err": 0.0,
+    "tolerance": 1e-05,
+    "profile": "sg13g2:target",
+    "profile_digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a",
+    "status": "OK",
+    "mesh_um": 0.1,
+    "current_mA": 10.0,
+    "markers": 9938,
+    "source": "real solve (background worker)",
+    "hidden_entries": 5,
+    "n_entries": 9
+   },
+   "wall_s": 18.08
+  },
+  {
+   "name": "02_G1_both_clear_buttons",
+   "ok": true,
+   "result": {
+    "bottom_clear_restores": true,
+    "field_clear_restores": true,
+    "results_kept": true,
+    "redraw_worked": true,
+    "gate": "PASS",
+    "bottom_clear": {
+     "markers": 0,
+     "layers_restored": true,
+     "result_kept": true,
+     "highlights": 0
+    },
+    "redrawn_markers": 9938,
+    "field_tab_clear": {
+     "button_found": true,
+     "markers": 0,
+     "layers_restored": true,
+     "result_kept": true
+    }
+   },
+   "wall_s": 1.53
+  },
+  {
+   "name": "03_G3_repeated_clear_and_release",
+   "ok": true,
+   "result": {
+    "no_errors": true,
+    "layers_restored": true,
+    "no_markers": true,
+    "no_pending_state": true,
+    "gate": "PASS",
+    "errors": []
+   },
+   "wall_s": 1.22
+  },
+  {
+   "name": "04_G2_close_button",
+   "ok": true,
+   "result": {
+    "no_exception": true,
+    "hidden": true,
+    "overlay_removed": true,
+    "layers_restored": true,
+    "monitoring_stopped": true,
+    "result_kept": true,
+    "reopened": true,
+    "no_auto_redraw": true,
+    "monitoring_resumed": true,
+    "valid_result_reusable": true,
+    "gate": "PASS",
+    "drawn_before": 9938,
+    "exception": null,
+    "visible": false,
+    "markers": 0,
+    "watch_active": false,
+    "vp_timer": false,
+    "viewport_hooked": false,
+    "destroyed": false,
+    "reopen_same_object": true,
+    "visible_after_reopen": true,
+    "watch_after_reopen": true,
+    "markers_after_reopen": 0,
+    "layers_after_reopen_base": true,
+    "result_after_reopen": true,
+    "log": [
+     "window closed: overlay and highlights removed, layer display restored, monitoring stopped",
+     "reopened: result verified"
+    ]
+   },
+   "wall_s": 1.72
+  },
+  {
+   "name": "05_G2_title_bar_X",
+   "ok": true,
+   "result": {
+    "hidden": true,
+    "overlay_removed": true,
+    "layers_restored": true,
+    "monitoring_stopped": true,
+    "result_kept": true,
+    "no_auto_redraw": true,
+    "gate": "PASS",
+    "real_wm_close": true,
+    "visible": false,
+    "markers": 0,
+    "watch_active": false,
+    "markers_after_reopen": 0,
+    "result_after_reopen": true
+   },
+   "wall_s": 1.98
+  },
+  {
+   "name": "06_G4_escape_ignored",
+   "ok": true,
+   "result": {
+    "window_stays_open": true,
+    "overlay_untouched": true,
+    "monitoring_running": true,
+    "gate": "PASS",
+    "visible": true,
+    "markers_kept": true,
+    "watch": true,
+    "closed_flag": false
+   },
+   "wall_s": 0.94
+  },
+  {
+   "name": "07_G8_help_window",
+   "ok": true,
+   "result": {
+    "returns_immediately": true,
+    "non_modal": true,
+    "single_instance": true,
+    "same_scientific_text": true,
+    "extractor_usable": true,
+    "help_esc_normal": true,
+    "no_context_help_bit": true,
+    "extractor_still_open": true,
+    "gate": "PASS",
+    "seconds": 0.43,
+    "help_flags": "0x800f001",
+    "modal_before": "None"
+   },
+   "wall_s": 1.15
+  },
+  {
+   "name": "08_G9_minimise_maximise",
+   "ok": true,
+   "result": {
+    "minimise_works": true,
+    "minimise_preserves": true,
+    "no_draw_while_minimised": true,
+    "restore_preserves": true,
+    "maximise_works": true,
+    "maximise_preserves": true,
+    "tools_entry_restores_maximised": true,
+    "gate": "PASS",
+    "minimised": {
+     "real": true,
+     "isMinimized": true,
+     "may_draw": false,
+     "same": true
+    },
+    "minimised_tick_same": true,
+    "restored": {
+     "real": true,
+     "normal": true,
+     "same": true
+    },
+    "maximised": {
+     "real": true,
+     "isMaximized": true,
+     "same": true
+    },
+    "tools_entry_from_minimised": {
+     "maximised": true,
+     "minimised": false,
+     "same": true
+    }
+   },
+   "wall_s": 5.79
+  },
+  {
+   "name": "09_G5_completion_while_closed",
+   "ok": true,
+   "result": {
+    "result_stored": true,
+    "no_overlay": true,
+    "no_layer_hiding": true,
+    "no_view_change": true,
+    "not_reopened": true,
+    "reopen_verifies_and_keeps_valid": true,
+    "no_auto_redraw": true,
+    "gate": "PASS",
+    "job_done": true,
+    "markers": 0,
+    "layers_base": true,
+    "views_same": true,
+    "current_view_same": true,
+    "visible": false,
+    "minimised": false,
+    "worker_alive_after": false,
+    "R": 8.171074335595675,
+    "after_reopen_result": true,
+    "after_reopen_markers": 0,
+    "log": [
+     "completion while hidden: result stored, nothing drawn",
+     "reopened: result verified"
+    ]
+   },
+   "wall_s": 3.67
+  },
+  {
+   "name": "10_G5_completion_while_minimised",
+   "ok": false,
+   "result": {
+    "result_stored": false,
+    "no_overlay": true,
+    "no_layer_hiding": true,
+    "no_view_change": true,
+    "not_reopened": true,
+    "reopen_verifies_and_keeps_valid": false,
+    "no_auto_redraw": true,
+    "gate": "FAIL",
+    "job_done": true,
+    "markers": 0,
+    "layers_base": true,
+    "views_same": true,
+    "current_view_same": true,
+    "visible": true,
+    "minimised": true,
+    "worker_alive_after": false,
+    "R": null,
+    "after_reopen_result": false,
+    "after_reopen_markers": 0,
+    "log": [
+     "completion while hidden: result stored, nothing drawn",
+     "reopened: result verified"
+    ]
+   },
+   "wall_s": 3.99
+  },
+  {
+   "name": "11_G5_reentrant_events_during_apply",
+   "ok": true,
+   "result": {
+    "applied_once": true,
+    "closed_during_events": true,
+    "nothing_drawn": true,
+    "layers_base": true,
+    "result_stored": true,
+    "gate": "PASS",
+    "calls": {
+     "apply": 1,
+     "reentrant_poll": 1
+    },
+    "visible": false,
+    "markers": 0,
+    "log": [
+     "completion while hidden: result stored, nothing drawn",
+     "reopened: result verified",
+     "window closed: overlay and highlights removed, layer display restored, monitoring stopped"
+    ]
+   },
+   "wall_s": 3.26
+  },
+  {
+   "name": "12_G6_reuse_after_reopen_and_stale_rejection",
+   "ok": true,
+   "result": {
+    "valid_reusable": true,
+    "stale_rejected": true,
+    "gate": "PASS",
+    "reuse_valid": true,
+    "export_after_reopen": true,
+    "stale_after_reopen": {
+     "result": false,
+     "head": "[!] The layout changed after the extraction (shapes, markers or unsaved edits): results and overlays were cleared. Press Extract again.",
+     "markers": 0,
+     "log": "reopened: no result"
+    }
+   },
+   "wall_s": 2.02
+  },
+  {
+   "name": "13_G7_views_and_entries",
+   "ok": false,
+   "result": {
+    "inserted_entry_untouched": true,
+    "restored_by_node_id": true,
+    "deletion_reported": true,
+    "user_change_kept_and_reported": true,
+    "source_change_restores_origin": true,
+    "analysis_view_handled": false,
+    "destroyed_view_safe": true,
+    "gate": "FAIL",
+    "reapplied": true,
+    "a": {
+     "new_entry_untouched": true,
+     "restored_by_id": true,
+     "deleted_reported": true,
+     "user_modified_left": true,
+     "note": "Layer display of the layout view: 8 entries restored; 1 no longer in the layer list; 1 changed by the user meanwhile, left as is.",
+     "duplicate_source_entries": 2
+    },
+    "b": {
+     "hidden_before": 4,
+     "originating_view_restored": true,
+     "other_view_untouched": true,
+     "result_cleared": true
+    },
+    "c_reapplied": true,
+    "c": {
+     "open_d25": "Native 2.5D view opened (19 layers in its list). How to read it: each metal is the thin-sheet 2-D field of the solution extruded through its thickness, one colo",
+     "analysis_view_current": false,
+     "result_kept_with_analysis_view": true,
+     "draw_switched_to_source": true,
+     "source_restored": true,
+     "analysis_view_untouched": true,
+     "reopen_with_analysis_view_keeps_result": true
+    },
+    "d": {
+     "error": null,
+     "view_destroyed": true,
+     "pending": false,
+     "report": null,
+     "log": "window closed: overlay and highlights removed, layer display restored, monitoring stopped",
+     "after_reopen_result_cleared": true
+    }
+   },
+   "wall_s": 17.78
+  },
+  {
+   "name": "14_G12_hidden_compare_completion",
+   "ok": false,
+   "result": {
+    "closed_no_compare_draw": true,
+    "minimised_no_compare_draw": false,
+    "gate": "FAIL",
+    "closed": {
+     "compare_called": false,
+     "data_stored": true,
+     "views_same": true,
+     "current_view_same": true,
+     "job_done": true,
+     "status": "Comparison computed while the extractor window was closed or minimised: press Compare baseline / optimised to show it (nothing was drawn or opened).",
+     "visible": false
+    },
+    "minimised": {
+     "compare_called": false,
+     "data_stored": false,
+     "views_same": true,
+     "current_view_same": true,
+     "job_done": true,
+     "status": "compare failed in the background (details in the history)",
+     "visible": true
+    }
+   },
+   "wall_s": 4.97
+  },
+  {
+   "name": "15_G12_shutdown_preparation",
+   "ok": true,
+   "result": {
+    "pids": {
+     "job": 38620,
+     "bn_job": 14696,
+     "cmp_job": 38056
+    },
+    "alive": {
+     "job": false,
+     "bn_job": false,
+     "cmp_job": false
+    },
+    "geometry": [
+     210,
+     60,
+     760,
+     600
+    ],
+    "normal_geometry": [
+     210,
+     60,
+     760,
+     600
+    ]
+   },
+   "wall_s": 2.26
+  }
+ ],
+ "errors": [
+  "10_G5_completion_while_minimised: gate FAIL",
+  "13_G7_views_and_entries: gate FAIL",
+  "14_G12_hidden_compare_completion: gate FAIL"
+ ],
+ "modal_closed": [
+  "QDialog_Native|Tip"
+ ],
+ "package": "<REPO>/klayout_power_switch_extractor/ui/probe_tool.py",
+ "reapply": [
+  {
+   "ok": true,
+   "head": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+   "job_done": true
+  },
+  {
+   "ok": true,
+   "head": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+   "job_done": true
+  }
+ ],
+ "source_gds_unchanged": true,
+ "at_quit": {
+  "shutdown": [
+   "KLayout exit: overlay and highlights removed, layer display restored, monitoring stopped",
+   "shutdown: _watch stopped, _job_timer stopped, bn_job worker stopped, optimiser._cmp_timer stopped, optimiser.timer stopped, compare worker stopped"
+  ],
+  "timers_active": {
+   "watch": false,
+   "job": false,
+   "viewport": false,
+   "compare": false,
+   "optimiser": false
+  },
+  "jobs": {
+   "job": true,
+   "bn_job": true,
+   "cmp_job": true
+  },
+  "stored_geometry": "{\"height\": 600, \"maximised\": false, \"schema\": \"peoc.extractor_window/1\", \"width\": 760, \"x\": 210, \"y\": 60}"
+ }
+}

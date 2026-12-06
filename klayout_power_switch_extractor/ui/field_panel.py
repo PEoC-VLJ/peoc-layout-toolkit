@@ -18,6 +18,7 @@ import pya
 from ..resistance import field_display as fd
 from ..resistance.field_analysis import flag_names
 from ..resistance.presentation import format_cross_section
+from .layer_state import LayerState, report_text
 from .qtcompat import qt_get, qt_int, qt_str
 
 # index order keeps the SA-002/SA-003 meaning of 0..2 (none, potential, sheet current)
@@ -70,7 +71,8 @@ class FieldPanel(pya.QWidget):
         self.analysis_view = pya.QCheckBox('Analysis view: hide the layout fill (only outlines of the shown layer and the markers)')
         self.analysis_view.setChecked(True); self.analysis_view.toggled = lambda *_: self._layout_layers()
         grid.addWidget(self.analysis_view, r, 0, 1, 4); r += 1
-        self._saved_layers = None
+        self._layer_states = []                     # rc6 GUI-01: one LayerState per (originating view, layer list)
+        self.last_restore = []; self._arrows_dirty = False
         self.bar = pya.QLabel(); self.bar.setMinimumHeight(56)
         self.legend = pya.QLabel('No field yet: run Extract (passive: set a physical current I_A > 0 for absolute fields and EM screening).'); self.legend.setWordWrap(True)
         grid.addWidget(self.bar, r, 0, 1, 4); r += 1
@@ -111,6 +113,7 @@ class FieldPanel(pya.QWidget):
     # ------------------------------------------------------------------ data
     def set_field(self, fs, em_report=None, bottlenecks=None, context=None):
         self.clear(restore=True)
+        self.compare_owned = False                   # set by the optimiser's Compare for its own fields (rc6 G6)
         self.fs, self.em, self.bottlenecks, self.context = fs, em_report, bottlenecks, context or {}
         self.reference.clear()
         for t in (fs.terminals if fs else {}):
@@ -166,10 +169,19 @@ class FieldPanel(pya.QWidget):
     def _valid(self):
         if self.fs is None or self.state is None:
             return 'NO_FIELD', ['no field drawn']
+        if getattr(self, 'compare_owned', False):    # rc6 G6: a Compare field is valid only while its comparison is fresh
+            opt = getattr(self.dlg, 'optimiser', None)
+            if opt is None or not any(d.get('fs') is self.fs for d in (opt.compare_data or [])):
+                return 'STALE', ['the comparison this field belongs to was discarded']
+            g = opt.verify_compare('Comparison field', discard=False)
+            if g:
+                return 'STALE', [g]
         return self.state.check(**self.dlg.current_context())
 
     # ------------------------------------------------------------------ drawing
     def clear(self, restore=False):
+        """Remove the overlay markers (the field result stays). restore=True also restores the layer display; returns a
+        note on entries that could not be restored (None if all were restored)."""
         for m in self.markers + self.arrow_markers:
             try:
                 m._destroy()
@@ -177,7 +189,17 @@ class FieldPanel(pya.QWidget):
                 pass
         self.markers = []; self.arrow_markers = []
         if restore:
-            self._restore_layers()
+            return self._restore_layers()
+        return None
+
+    def release(self):
+        """rc6 Close / X / KLayout exit: overlay, arrows, layer display and the viewport hook are released; the field result
+        and its validity context are kept (a reopened window verifies them; the user presses Draw to show the map again)."""
+        self._vp_timer.stop()
+        note = self.clear(restore=True)
+        self._unhook_viewport()
+        self._arrows_dirty = False
+        return note
 
     def _unlock(self):
         self.locked_scale = None; self.locked_kref = None
@@ -210,47 +232,140 @@ class FieldPanel(pya.QWidget):
             pass
         return v
 
-    # ---- analysis view: hide the layout fill, keep outlines of the shown layer and the terminal markers; restorable
+    # ---- analysis view: hide the layout fill, keep outlines of the shown layer and the terminal markers; restorable.
+    # rc6 GUI-01: the state is kept per originating view and layer list, entries are matched by their layer-properties node
+    # id (not by position or layer/datatype), and only entries this panel changed are restored (layer_state.py).
+    @property
+    def _saved_layers(self):                         # compatibility: truthy while some view holds an analysis view
+        return self._layer_states or None
+
+    @staticmethod
+    def _view_alive(view):
+        try:
+            return view is not None and not view._destroyed()
+        except Exception:
+            return False
+
+    @staticmethod
+    def _node_key(lp):
+        try:
+            return ('id', int(lp.id()))
+        except Exception:                            # no node id: source + name (duplicates are then ambiguous, never guessed)
+            return ('src', str(lp.source), str(lp.name))
+
+    def _nodes(self, view, list_index):
+        out = []
+        it = view.begin_layers(list_index)
+        while not it.at_end():
+            lp = it.current()
+            out.append((self._node_key(lp), dict(visible=bool(lp.visible), dither_pattern=lp.dither_pattern, width=lp.width,
+                                                 transparent=bool(lp.transparent)), f'{lp.source_layer}/{lp.source_datatype}'))
+            it.next()
+        return out
+
+    def _set_nodes(self, view, list_index, changes):
+        want = dict(changes); done, failed = [], []
+        it = view.begin_layers(list_index)
+        while not it.at_end():
+            lp = it.current(); k = self._node_key(lp)
+            if k in want:
+                p = want.pop(k)
+                try:
+                    lp.visible = p['visible']; lp.dither_pattern = p['dither_pattern']; lp.width = p['width']
+                    lp.transparent = p['transparent']
+                    view.set_layer_properties(it, lp); done.append(k)
+                except Exception:
+                    failed.append(k)
+            it.next()
+        return done, failed + list(want)
+
+    def _state_for(self, view, list_index):
+        for st in self._layer_states:
+            try:
+                if (st.view_token is view or st.view_token == view) and st.list_index == list_index:
+                    return st
+            except Exception:
+                pass
+        return None
+
     def _layout_layers(self, shown=None):
         view = self.dlg.view
         if view is None:
             return
-        if not qt_get(self.analysis_view, 'isChecked', True) or shown is None and self._saved_layers is None:
+        if not qt_get(self.analysis_view, 'isChecked', True) or shown is None and not self._layer_states:
             self._restore_layers(); return
-        if self._saved_layers is None:
-            saved = []
-            it = view.begin_layers()
-            while not it.at_end():
-                lp = it.current(); saved.append((lp.visible, lp.dither_pattern, lp.width, lp.transparent)); it.next()
-            self._saved_layers = (view, saved)
+        li = view.current_layer_list
+        nodes = self._nodes(view, li)
+        st = self._state_for(view, li)
+        if st is None:
+            st = LayerState(view, li, [(k, p) for k, p, _ in nodes]); self._layer_states.append(st)
         keep = {shown} if shown else set()
         markers = set()                              # the terminal marker layers entered in the dialog (not fixed numbers)
         for w in ('marker_a', 'marker_b', 'gate_ref', 'body_ref'):
             t = qt_str(getattr(self.dlg, w, None)).strip() if getattr(self.dlg, w, None) is not None else ''
             if '/' in t:
                 markers.add(t)
-        it = view.begin_layers()
-        while not it.at_end():
-            lp = it.current(); ld = f'{lp.source_layer}/{lp.source_datatype}'
-            if ld in keep or ld in markers:
-                lp.visible = True; lp.dither_pattern = 1; lp.width = 1      # hollow outline
-            else:
-                lp.visible = False
-            view.set_layer_properties(it, lp); it.next()
+        desired = {}
+        for k, p, ld in nodes:
+            desired[k] = (dict(p, visible=True, dither_pattern=1, width=1) if ld in keep or ld in markers   # hollow outline
+                          else dict(p, visible=False))
+        changes, skipped = st.plan_apply([(k, p) for k, p, _ in nodes], desired)
+        done, failed = self._set_nodes(view, li, changes)
+        applied = dict(changes)
+        for k in done:
+            st.note_applied(k, applied[k])
+        if (skipped or failed) and hasattr(self.dlg, 'report'):
+            self.dlg.report(f'Analysis view: {len(skipped)} layer entries left unchanged (added after the first draw or '
+                            f'ambiguous duplicates){f", {len(failed)} could not be changed" if failed else ""}.')
 
     def _restore_layers(self):
-        if self._saved_layers is None:
-            return
-        view, saved = self._saved_layers; self._saved_layers = None
+        """Restore every view this panel changed. Returns a note (None if everything was restored cleanly)."""
+        states, self._layer_states = self._layer_states, []
+        notes, reports = [], []
+        for st in states:
+            touched = list(st.applied)
+            if not self._view_alive(st.view_token):
+                rep = st.finish(dict(restored=[], unmatched=touched, ambiguous=list(st.ambiguous), modified=[], failed=[]), [], [])
+                reports.append(dict(rep, view='closed'))
+                if touched:
+                    notes.append(f'Layer display: the view that held the analysis view was closed ({len(touched)} entries; nothing to restore).')
+                continue
+            try:
+                changes, rep = st.plan_restore([(k, p) for k, p, _ in self._nodes(st.view_token, st.list_index)])
+                done, failed = self._set_nodes(st.view_token, st.list_index, changes)
+            except Exception as exc:
+                rep = dict(restored=[], unmatched=[], ambiguous=[], modified=[], failed=touched); done, failed = [], []
+                notes.append(f'Layer display could not be restored ({type(exc).__name__}: {str(exc)[:120]}).')
+            st.finish(rep, done, failed)
+            reports.append(dict(rep, view='alive'))
+            t = report_text(rep, 'layout view')
+            if t:
+                notes.append(t)
+        self.last_restore = reports
+        note = '\n'.join(notes) or None
+        if note and hasattr(self.dlg, 'report'):
+            self.dlg.report(note)
+        return note
+
+    def _unhook_viewport(self):
+        v, self._vp_view = self._vp_view, None
+        if v is not None and self._view_alive(v):
+            try:
+                v.on_viewport_changed -= self._viewport_changed
+            except Exception:
+                pass
+
+    def _may_draw(self):
+        f = getattr(self.dlg, 'may_draw', None)
         try:
-            it = view.begin_layers(); k = 0
-            while not it.at_end() and k < len(saved):
-                lp = it.current(); lp.visible, lp.dither_pattern, lp.width, lp.transparent = saved[k]
-                view.set_layer_properties(it, lp); it.next(); k += 1
+            return True if f is None else bool(f())
         except Exception:
-            pass                                     # the view was closed: nothing to restore
+            return False
 
     def draw(self):
+        if not self._may_draw():                     # rc6: never draw into a closed or minimised extractor window's views
+            self.legend.setText('Overlay not drawn: the extractor window is closed or minimised. Reopen it and press Draw.')
+            return None
         self._activate_source()
         self.clear()
         mode = self._mode()
@@ -260,6 +375,9 @@ class FieldPanel(pya.QWidget):
         self.state = fd.OverlayState(self.fs.field_id, run.get('gds_sha256'), run.get('inputs_key'), mode)
         st, why = self._valid()
         if st != 'VALID':
+            self.clear(restore=True)                 # rc6: nothing drawn, layer display back to normal
+            if getattr(self, 'compare_owned', False) and getattr(self.dlg, 'optimiser', None) is not None:
+                self.dlg.optimiser.verify_compare('Comparison field')        # discard the stale comparison (fail closed)
             self.legend.setText(f'STALE overlay refused: {"; ".join(why)}. Run the extraction again.'); return None
         if mode == 'em_utilisation' and (not self.em or not self.em.get('sections')):
             self.legend.setText(f"EM utilisation not applicable: {(self.em or {}).get('status', 'no EM report')} "
@@ -365,9 +483,18 @@ class FieldPanel(pya.QWidget):
 
     def _viewport_changed(self, *_):
         if self.arrow_markers or (self.markers and qt_get(self.arrows, 'isChecked', False)):
+            if not self._may_draw():                 # rc6: minimised: refresh once the window is shown again
+                self._arrows_dirty = True; return
             self._vp_timer.start()
 
+    def refresh_if_dirty(self):
+        if self._arrows_dirty and self._may_draw():
+            self._arrows_dirty = False
+            self._refresh_arrows()
+
     def _refresh_arrows(self):
+        if not self._may_draw():
+            self._arrows_dirty = True; return
         only = self._layer_gds()
         if (not self.markers or only is None or not qt_get(self.arrows, 'isChecked', False) or self.fs is None
                 or self._mode() not in ('sheet_current', 'volume_current', 'power_density', 'potential', 'voltage_drop')):
@@ -554,11 +681,24 @@ class FieldPanel(pya.QWidget):
         return 'Via: ' + json.dumps({k: v.get(k) for k in keys}, indent=1, default=str)
 
     # ------------------------------------------------------------------ export / 2.5D
+    def _recheck_after_dialog(self, action, fs_before):
+        """rc6: the modal file dialog runs an event loop (watcher ticks, edits, a finished job, Compare). Check again after it
+        returns: the field must be the same object, and the same guard (Compare scope included) must still pass."""
+        if self.fs is not fs_before:
+            return f'{action} refused: the displayed field changed while the file dialog was open. Nothing was written.'
+        return self._export_guard(action) if self.fs is not None else None
+
     def _export_guard(self, action):
         """SA-009-C1: fresh validity check immediately before an export (independent of the watcher). A field shown by the
         optimiser's Compare is a separate, labelled analysis of files on disk and is not the current extraction."""
         opt = getattr(self.dlg, 'optimiser', None)
-        if opt is not None and any(d.get('fs') is self.fs for d in (getattr(opt, 'compare_data', None) or [])):
+        if getattr(self, 'compare_owned', False):     # rc6 G6: Compare fields are checked against their own comparison context
+            if opt is None or not any(d.get('fs') is self.fs for d in (getattr(opt, 'compare_data', None) or [])):
+                self.clear(restore=True)
+                return f'{action} refused: the comparison this field belongs to was discarded.'
+            g = opt.verify_compare(action)
+            if g:
+                self.clear(restore=True); return g
             return None
         g = self.dlg.verify_current(action) if hasattr(self.dlg, 'verify_current') else None
         if g:
@@ -575,7 +715,12 @@ class FieldPanel(pya.QWidget):
         g = self._export_guard('Export raw fields')
         if g:
             return g
-        path = path or pya.QFileDialog.getSaveFileName(self, 'Export raw fields', 'fields_raw.json', 'JSON (*.json)')
+        if not path:
+            fs0 = self.fs
+            path = pya.QFileDialog.getSaveFileName(self, 'Export raw fields', 'fields_raw.json', 'JSON (*.json)')
+            g = self._recheck_after_dialog('Export raw fields', fs0) if path else None
+            if g:
+                return g
         if path:
             self.fs.export_raw(path)
             return f'Raw element fields and vias written to {path}'
@@ -587,7 +732,12 @@ class FieldPanel(pya.QWidget):
         g = self._export_guard('Export EM screening')
         if g:
             return g
-        path = path or pya.QFileDialog.getSaveFileName(self, 'Export EM screening', 'em_screening.json', 'JSON (*.json)')
+        if not path:
+            fs0 = self.fs
+            path = pya.QFileDialog.getSaveFileName(self, 'Export EM screening', 'em_screening.json', 'JSON (*.json)')
+            g = self._recheck_after_dialog('Export EM screening', fs0) if path else None
+            if g:
+                return g
         if path:
             from ..resistance.field_analysis import _clean
             pending = getattr(self.dlg, 'bn_job', None) is not None and self.bottlenecks is None
@@ -612,9 +762,14 @@ class FieldPanel(pya.QWidget):
                 return 'No field to export: run Extract first.'
             if self.draw() is None:
                 return 'Nothing to export: the field could not be drawn (see the legend).'
-        path = path or pya.QFileDialog.getSaveFileName(self, 'Export image with legend', 'field_map.png', 'PNG (*.png)')
         if not path:
-            return None
+            fs0 = self.fs
+            path = pya.QFileDialog.getSaveFileName(self, 'Export image with legend', 'field_map.png', 'PNG (*.png)')
+            if not path:
+                return None
+            g = self._recheck_after_dialog('Export image', fs0) if (fs0 is not None or self.fs is not None) else None
+            if g:
+                return g
         tmp = Path(tempfile.mkdtemp(prefix='peoc_img_')) / 'view.png'
         (getattr(self, '_draw_view', None) or self.dlg.view).save_image(str(tmp), width, height)
         view_img = pya.QImage(str(tmp))

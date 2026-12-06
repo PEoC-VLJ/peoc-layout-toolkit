@@ -8,7 +8,7 @@ import math
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-VERSION = "0.5.0rc5"
+VERSION = "0.5.0rc6"
 COLORS = ("0x47B881", "0x477AE6", "0xD78B43", "0xB65FC1", "0x48A9B8", "0xD65B75", "0x9DAF4A", "0x8062D6")
 LAYER_ID = re.compile(r"^\d+/\d+$")
 

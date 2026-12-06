@@ -1,3 +1,17 @@
+# 0.5.0rc6 — configuration and GUI hardening, multi-profile passive extraction (2026-12-06)
+
+Academic release candidate (research use; not production-qualified, not silicon-validated). Contains the accepted
+SA-009/SA-009-C1 multi-profile passive extraction (GF180MCU 1P6M/TM9K passive R/K/J, staged user-profile import) and
+the rc6 hardening. **Configuration:** total number checks (no overflow on huge JSON numbers), transactional profile
+import (stage, then commit), typed source metadata, export freshness re-checked after the file dialog. **GUI lifecycle:**
+Clear/Close restore the layer display; results finishing while the window is closed or minimised are kept but never
+drawn automatically; non-modal Help; minimise/maximise buttons; window geometry stored (`peoc-extractor-window`);
+KLayout exit ends background jobs and stops an optimisation run within a 5 s grace period (only its own processes);
+deferred baseline/optimised comparisons are re-verified (geometry, source, layouts, inputs, profile) before reuse,
+drawing or export. No solver, PSP, profile value or optimiser change; SA-010 not included. Evidence: full regression
+698 passed + 8 subtests, 0 failed/skipped (`a705418`); `docs/rc6_hardening/`. Independent manual group acceptance was
+not performed (removed as a gate by the assessor, 2026-12-06).
+
 # 0.5.0rc5 — Scientific Assessor review of rc4 (2026-12-02)
 
 Acceptance-test A10/A11 corrected (undo and extract again before fields / 2.5D); overlay no longer refused after an undo

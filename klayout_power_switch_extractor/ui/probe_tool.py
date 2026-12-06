@@ -23,6 +23,7 @@ from ..resistance.probe_extraction import extract_probe_resistance, ProbeSpec, t
 from ..resistance.mos_extraction import MosOnResistanceExtraction, MosSetup, NetBinding, SUPPORTED_CORNERS
 from .qtcompat import qt_get, qt_int, qt_str
 from .field_panel import FieldPanel
+from . import window_state
 from ..resistance import presentation as pres
 from .. import __version__
 import json
@@ -56,6 +57,13 @@ def _colour(t):
 class ProbeResistanceDialog(pya.QDialog):
     def __init__(self, parent=None, view=None):
         super().__init__(parent)
+        # rc6 GUI-03/04/05 (decision D3): an ordinary non-modal window owned by the KLayout main window, with minimise,
+        # maximise and close buttons and without the context-help "?" button (it had no help content).
+        self.setWindowFlags(pya.Qt.Window | pya.Qt.WindowTitleHint | pya.Qt.WindowSystemMenuHint | pya.Qt.WindowMinimizeButtonHint
+                            | pya.Qt.WindowMaximizeButtonHint | pya.Qt.WindowCloseButtonHint)
+        self.setModal(False)
+        self._closed = False; self._in_poll = False; self._help = None; self._start_maximised = False
+        self.lifecycle_log = []                       # rc6: close / reopen / shutdown notes (scripted evidence, Details panel)
         self.view = view or pya.LayoutView.current()
         self.extraction = None
         self.markers = []
@@ -157,9 +165,9 @@ class ProbeResistanceDialog(pya.QDialog):
         self._job_timer = pya.QTimer(self); self._job_timer.setInterval(300); self._job_timer.timeout = lambda *_: self.poll_job()
         check = pya.QPushButton('Check inputs'); check.clicked = lambda *_: self.show_check()
         export = pya.QPushButton('Export JSON...'); export.clicked = self.export
-        clear = pya.QPushButton('Clear overlay'); clear.clicked = self.clear_overlay
-        about = pya.QPushButton('Model scope / help'); about.clicked = lambda *_: self.show_scope()
-        close = pya.QPushButton('Close'); close.clicked = self.close
+        clear = pya.QPushButton('Clear overlay'); clear.clicked = lambda *_: self.clear_overlay()
+        about = pya.QPushButton('Model scope / help'); about.clicked = lambda *_: self.show_help()
+        close = pya.QPushButton('Close'); close.clicked = lambda *_: self.close()     # rc6 GUI-02: never bind the native slot
         buttons = pya.QHBoxLayout()
         for b in (run, self.cancel_btn, check, export, clear, about, close):
             buttons.addWidget(b)
@@ -257,6 +265,240 @@ class ProbeResistanceDialog(pya.QDialog):
             if rc['inputs_key'] != self.inputs_key():
                 colour = '#ef6c00'
         return f'<span style="color:{colour}"><b>Operating point:</b> {txt}</span>'
+
+    # -------------------------------------------------------------- rc6 window lifecycle (decision D1-D4)
+    def may_draw(self):
+        """Automatic drawing, layer hiding and view activation are allowed only while this window is open and not minimised."""
+        try:
+            return (not self._closed and not self._destroyed() and bool(qt_get(self, 'isVisible', False))
+                    and not bool(qt_get(self, 'isMinimized', False)))
+        except Exception:
+            return False
+
+    def keyPressEvent(self, ev):
+        """D2: Esc does not close the extractor (Close and the title-bar X do); other keys keep the QDialog behaviour."""
+        try:
+            k = ev.key() if callable(getattr(ev, 'key', None)) else ev.key
+            k = k.to_i() if hasattr(k, 'to_i') else int(k)
+            esc = pya.Qt.Key_Escape
+            if k == (esc.to_i() if hasattr(esc, 'to_i') else int(esc)):
+                ev.accept(); return
+        except Exception:
+            pass
+        super().keyPressEvent(ev)
+
+    def closeEvent(self, ev):
+        self._release_on_close('window closed')
+        super().closeEvent(ev)
+
+    def reject(self):                                # QDialog.close() and the title-bar X arrive here (Esc is filtered above)
+        self._release_on_close('window closed')
+        super().reject()
+
+    def _log(self, text):
+        self.lifecycle_log.append(text)
+
+    def _release_on_close(self, why):
+        """Idempotent. Graphics released, layer display restored, monitoring stopped; settings, valid results and running
+        background jobs are kept (D1: a job that completes while the window is closed stores its result, draws nothing)."""
+        if self._closed:
+            return None
+        self._closed = True
+        self.save_geometry()
+        notes = []
+        try:
+            self._watch.stop()
+        except Exception:
+            pass
+        try:
+            self._clear_highlights()
+        except Exception as exc:
+            notes.append(f'highlights: {type(exc).__name__}')
+        try:
+            n = self.fields.release()
+            if n:
+                notes.append(n)
+        except Exception as exc:
+            notes.append(f'overlay release failed: {type(exc).__name__}: {str(exc)[:120]}')
+        try:
+            if self._help is not None and not self._help._destroyed():
+                self._help.hide()
+        except Exception:
+            pass
+        self._log(f'{why}: overlay and highlights removed, layer display restored, monitoring stopped'
+                  + (f' ({"; ".join(notes)})' if notes else ''))
+        return notes
+
+    def reopen(self):
+        """Called when the Tools entry shows a closed window again: monitoring resumes and the kept result is verified in
+        full (fail closed). Nothing is redrawn automatically: the user presses Draw."""
+        if not self._closed:
+            return None
+        self._closed = False
+        self._watch.start()
+        self.watch_layout()
+        msg = None
+        if self.extraction is not None and not self._is_analysis(self._current_layout_key()):
+            msg = self.verify_current('Reuse after reopening')
+            if msg is None:
+                self.report('Window reopened: the kept result was verified against the current layout, geometry, file, settings '
+                            'and profile. The overlay is not redrawn automatically: press Draw in Field analysis.')
+        self._log('reopened: ' + (msg or ('result verified' if self.extraction is not None else 'no result')))
+        return msg
+
+    def save_geometry(self):
+        """D4: the NORMAL geometry (never a minimised one) and the maximised state, in KLayout's own configuration."""
+        try:
+            g = qt_get(self, 'normalGeometry', None)
+            if g is None or qt_get(g, 'width', 0) <= 0:
+                g = qt_get(self, 'geometry', None)
+            ws = qt_get(self, 'windowState', 0)
+            ws = ws.to_i() if hasattr(ws, 'to_i') else int(ws)
+            mx = pya.Qt.WindowMaximized; mx = mx.to_i() if hasattr(mx, 'to_i') else int(mx)
+            text = window_state.encode(int(qt_get(g, 'x')), int(qt_get(g, 'y')), int(qt_get(g, 'width')), int(qt_get(g, 'height')),
+                                       bool(ws & mx))
+            if text:
+                pya.Application.instance().set_config(window_state.CONFIG_KEY, text)
+            return text
+        except Exception as exc:
+            self._log(f'geometry not saved: {type(exc).__name__}')
+            return None
+
+    @staticmethod
+    def _screens():
+        out = []
+        try:
+            for sc in pya.QGuiApplication.screens():
+                a = qt_get(sc, 'availableGeometry')
+                out.append((int(qt_get(a, 'x')), int(qt_get(a, 'y')), int(qt_get(a, 'width')), int(qt_get(a, 'height'))))
+        except Exception:
+            pass
+        return out
+
+    def restore_geometry(self):
+        """Stored geometry if it is valid and on an available screen; else None (the caller uses fit_to_screen)."""
+        try:
+            text = pya.Application.instance().get_config(window_state.CONFIG_KEY)
+        except Exception:
+            text = None
+        g, why = window_state.place(text, self._screens())
+        self.geometry_restore = dict(applied=g, reason=why)
+        if g is None:
+            return None
+        self.setGeometry(g['x'], g['y'], g['width'], g['height'])
+        self.splitter.setSizes([int(0.62 * g['height']), int(0.38 * g['height'])])
+        self._start_maximised = g['maximised']
+        return g
+
+    def show_window(self):
+        """Show (or bring back) the window: restores a minimised window to its previous normal or maximised state."""
+        was_closed = self._closed or not qt_get(self, 'isVisible', False)
+        if qt_get(self, 'isMinimized', False):
+            ws = qt_get(self, 'windowState', 0); ws = ws.to_i() if hasattr(ws, 'to_i') else int(ws)
+            mx = pya.Qt.WindowMaximized; mx = mx.to_i() if hasattr(mx, 'to_i') else int(mx)
+            self.showMaximized() if ws & mx else self.showNormal()
+            self._sig = None                         # re-run the marker check: candidate outlines are drawn now
+        elif was_closed and self._start_maximised:
+            self.showMaximized()
+        else:
+            self.show()
+        self._start_maximised = False
+        self.raise_(); self.activateWindow()
+        if self._closed:
+            self.reopen()
+        else:
+            self.watch_layout()
+
+    def shutdown(self):
+        """KLayout exits: no orphan workers, no timers on destroyed views. Every step is independent."""
+        done = []
+        for name in ('_watch', '_job_timer'):
+            try:
+                getattr(self, name).stop(); done.append(f'{name} stopped')
+            except Exception:
+                pass
+        for name in ('job', 'bn_job'):
+            j = getattr(self, name, None)
+            if j is not None:
+                try:
+                    j.cancel(); done.append(f'{name} worker stopped')
+                except Exception as exc:
+                    done.append(f'{name} stop failed: {type(exc).__name__}')
+                setattr(self, name, None)
+        o = getattr(self, 'optimiser', None)
+        if o is not None:
+            for name in ('_cmp_timer', 'timer'):
+                try:
+                    t = getattr(o, name, None)
+                    if t is not None:
+                        t.stop(); done.append(f'optimiser.{name} stopped')
+                except Exception:
+                    pass
+            j = getattr(o, 'cmp_job', None)
+            if j is not None:
+                try:
+                    j.cancel(); done.append('compare worker stopped')
+                except Exception as exc:
+                    done.append(f'compare stop failed: {type(exc).__name__}')
+                o.cmp_job = None
+            pr = getattr(o, 'proc', None)
+            if pr is not None and pr.poll() is None:
+                # rc6 G12: the cancel file is honoured only between solves (one solve may take up to its timeout): request it,
+                # wait a bounded grace period, then end the run's own process tree. Never any other process.
+                from .process_stop import stop_process
+                try:
+                    rep = stop_process(pr, request_cancel=o.cancel)
+                except Exception as exc:
+                    rep = dict(state=f'stop failed: {type(exc).__name__}: {exc}')
+                self.optimisation_stop = rep
+                done.append(f"optimisation run: {rep.get('state')} ({rep.get('waited_s')} s)")
+                try:
+                    o.log.close()
+                except Exception:
+                    pass
+                try:
+                    if o.cfg and rep.get('state') != 'cancelled_cooperatively':
+                        Path(o.cfg['workdir'], 'KLAYOUT_EXIT_NOTE.txt').write_text(
+                            f"KLayout exited while this optimisation was running: {rep}. The cancellation was requested; the run did "
+                            "not finish its current solve within the grace period and its process tree was ended. archive.json and "
+                            "progress.json keep the evaluations completed so far; result.json was not written by this run.\n",
+                            encoding='utf8')
+                except Exception:
+                    pass
+        try:
+            self.fields._vp_timer.stop()
+        except Exception:
+            pass
+        if not self._closed:
+            self._release_on_close('KLayout exit')
+        self._log('shutdown: ' + ', '.join(done))
+        return done
+
+    def show_help(self):
+        """rc6 GUI-03: one non-modal Help / model scope window (same text as before); the extractor stays usable."""
+        h = self._help
+        try:
+            alive = h is not None and not h._destroyed()
+        except Exception:
+            alive = False
+        if not alive:
+            h = self._help = pya.QDialog(self)
+            h.setWindowTitle('Model scope and limitations')
+            h.setWindowFlags(pya.Qt.Window | pya.Qt.WindowTitleHint | pya.Qt.WindowSystemMenuHint | pya.Qt.WindowMinimizeButtonHint
+                             | pya.Qt.WindowMaximizeButtonHint | pya.Qt.WindowCloseButtonHint)
+            h.setModal(False)
+            lay = pya.QVBoxLayout(h)
+            h._text = pya.QTextBrowser(h); h._text.setReadOnly(True); h._text.setOpenExternalLinks(False)
+            lay.addWidget(h._text)
+            b = pya.QPushButton('Close', h); b.clicked = lambda *_: h.close()
+            row = pya.QHBoxLayout(); row.addStretch(1); row.addWidget(b); lay.addLayout(row)
+            h.resize(620, 560)
+        h._text.setPlainText(self.scope_text())
+        h.show(); h.raise_(); h.activateWindow()
+        return h
+
+    def scope_text(self):
+        return pres.SCOPE_TEXT + ('\n\nSelected profile\n - ' + self.technology_summary(self._stack) if self._stack else '')
 
     def fit_to_screen(self):
         """Initial size within the available area of the screen holding the KLayout window (Windows scaling aware)."""
@@ -370,6 +612,7 @@ class ProbeResistanceDialog(pya.QDialog):
     def _config_problems(self, cfg):
         """SA-009-C1: complete structural, range and capability validation BEFORE anything is applied. Returns (problems, plan)."""
         from ..profiles.technology import layer_id, capability_report
+        from . import settings_validation as SV
         P = []
 
         def obj(x, key):
@@ -378,54 +621,29 @@ class ProbeResistanceDialog(pya.QDialog):
                 P.append(f'{key}: must be an object'); return {}
             return v
 
-        def num(x, key, widget, what):
-            v = x.get(key)
-            if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v or v in (float('inf'), float('-inf')):
-                P.append(f'{what}: must be a finite number (got {v!r})'); return None
-            lo, hi = float(widget.minimum), float(widget.maximum)
-            if not lo <= float(v) <= hi:
-                P.append(f'{what}: {v} outside the allowed range {lo:g}..{hi:g} (not clamped)'); return None
-            return float(v)
+        def num(x, key, widget, what):              # rc6: huge JSON integers (10**400) are refused, never OverflowError
+            return SV.check_number(P, x.get(key), widget.minimum, widget.maximum, what)
 
         def idx(x, key, combo, what):
-            v = x.get(key)
-            if isinstance(v, bool) or not isinstance(v, int) or not 0 <= v < combo.count:
-                P.append(f'{what}: must be an index 0..{combo.count - 1} (got {v!r})'); return None
-            return v
+            return SV.check_index(P, x.get(key), combo.count, what)
 
         def flag(x, key, what):
-            v = x.get(key)
-            if not isinstance(v, bool):
-                P.append(f'{what}: must be true or false (got {v!r})'); return None
-            return v
+            return SV.check_flag(P, x.get(key), what)
         if not isinstance(cfg, dict) or cfg.get('schema') != self.CONFIG_SCHEMA:
             return [f'not an analysis-settings file ({self.CONFIG_SCHEMA})'], None
         plan = {}
         pr = obj(cfg, 'profile')
-        spec = None
-        if pr:
-            if not (isinstance(pr.get('digest'), str) and isinstance(pr.get('value_set'), str)):
-                P.append('profile: digest and value_set required')
-            else:
-                spec = next((s for s in self._tech_specs if s['digest'] == pr['digest'] and s['value_set'] == pr['value_set']), None)
-                if spec is None and isinstance(pr.get('path'), str) and Path(pr['path']).is_file():
-                    try:
-                        entry, _ = self.registry.import_file(pr['path'])
-                        if entry['digest'] == pr['digest']:
-                            self._refill_tech()
-                            spec = next((s for s in self._tech_specs if s['digest'] == pr['digest'] and s['value_set'] == pr['value_set']), None)
-                    except Exception:
-                        spec = None
-                if spec is None:
-                    P.append(f"profile {pr.get('profile_id')} ({pr.get('value_set')}, digest {str(pr.get('digest'))[:12]}) is not available "
-                             'with identical content: import that profile file first')
+        spec, staged = None, None
+        if isinstance(cfg.get('profile'), dict):  # rc6: an unregistered profile is STAGED (no registry or selector change)
+            spec, staged, sp = SV.stage_profile(self._tech_specs, pr, self.registry)
+            P.extend(sp)
         stack = None
         if spec is not None:
             try:
                 stack = make_stack(spec)
             except Exception as exc:
                 P.append(f"profile {spec['key']} refused: {'; '.join(getattr(exc, 'errors', [str(exc)]))[:200]}")
-        plan['spec'] = spec; plan['stack'] = stack
+        plan['spec'] = spec; plan['stack'] = stack; plan['staged_entry'] = staged
         mode = cfg.get('mode')
         if mode not in ('passive', 'mosfet'):
             P.append(f'mode: must be "passive" or "mosfet" (got {mode!r})')
@@ -458,18 +676,12 @@ class ProbeResistanceDialog(pya.QDialog):
         plan['mos'] = dict(gate_mode=idx(m, 'gate_mode', self.gate_mode, 'mos.gate_mode'), body_mode=idx(m, 'body_mode', self.body_mode, 'mos.body_mode'),
                            vds=num(m, 'vds', self.vds, 'mos.vds'), vgs=num(m, 'vgs', self.vgs, 'mos.vgs'), vbs=num(m, 'vbs', self.vbs, 'mos.vbs'),
                            temperature_c=num(m, 'temperature_c', self.temp, 'mos.temperature_c'), corner=idx(m, 'corner', self.corner, 'mos.corner'))
-        seg = m.get('segments')
-        if isinstance(seg, bool) or not isinstance(seg, int) or not self.segments.minimum <= seg <= self.segments.maximum:
-            P.append(f'mos.segments: integer {self.segments.minimum}..{self.segments.maximum} required (got {seg!r})')
-        plan['mos']['segments'] = seg
+        plan['mos']['segments'] = SV.check_int_range(P, m.get('segments'), self.segments.minimum, self.segments.maximum, 'mos.segments')
         fc = obj(cfg, 'fields'); f = self.fields
         fp = dict(mode=idx(fc, 'mode', f.mode, 'fields.mode'), auto=flag(fc, 'auto', 'fields.auto'), lock=flag(fc, 'lock', 'fields.lock'),
                   log=flag(fc, 'log', 'fields.log'), arrows=flag(fc, 'arrows', 'fields.arrows'),
                   vmin=num(fc, 'vmin', f.vmin, 'fields.vmin'), vmax=num(fc, 'vmax', f.vmax, 'fields.vmax'))
-        nb = fc.get('nbins')
-        if isinstance(nb, bool) or not isinstance(nb, int) or not f.nbins.minimum <= nb <= f.nbins.maximum:
-            P.append(f'fields.nbins: integer {f.nbins.minimum}..{f.nbins.maximum} required (got {nb!r})')
-        fp['nbins'] = nb
+        fp['nbins'] = SV.check_int_range(P, fc.get('nbins'), f.nbins.minimum, f.nbins.maximum, 'fields.nbins')
         lg = fc.get('layer_gds')
         if lg is not None and not (lg == 'ALL' or (isinstance(lg, str) and layer_id(lg) is not None)):
             P.append(f'fields.layer_gds: must be null, "ALL" or a layer/datatype (got {lg!r})')
@@ -486,8 +698,7 @@ class ProbeResistanceDialog(pya.QDialog):
                 P.append(f'fields.mode volume current: no thickness in profile {stack.profile_id}')
         plan['fields'] = fp
         src = cfg.get('source')
-        if src is not None and not isinstance(src, dict):
-            P.append('source: must be an object or null')
+        P.extend(SV.source_problems(src))          # rc6: nested source types (path, digests, cell, unsaved_edits)
         plan['source'] = src if isinstance(src, dict) else None
         return P, plan
 
@@ -510,7 +721,10 @@ class ProbeResistanceDialog(pya.QDialog):
             self.output.setPlainText('Analysis settings refused (no control was changed):\n' + '\n'.join(f' - {p}' for p in probs))
             return None
         # ---- apply (everything validated) ----
-        self.tech.setCurrentIndex(self._tech_specs.index(plan['spec'])); self._fill_layers()
+        if plan['staged_entry'] is not None:      # rc6: the staged profile is registered only now
+            self.registry.commit(plan['staged_entry'])
+            self._refill_tech(select_key=plan['spec']['key'])
+        self.tech.setCurrentIndex([s['key'] for s in self._tech_specs].index(plan['spec']['key'])); self._fill_layers()
         self.mode.setCurrentIndex(1 if plan['mode'] == 'mosfet' else 0)
         mk = plan['markers']
         self.marker_a.setText(mk['a']); self.marker_b.setText(mk['b']); self.gate_ref.setText(mk['gate']); self.body_ref.setText(mk['body'])
@@ -674,8 +888,13 @@ class ProbeResistanceDialog(pya.QDialog):
         self._set_head(message)
 
     def watch_layout(self):
-        if not qt_get(self, 'isVisible', True):
+        if not qt_get(self, 'isVisible', True) or getattr(self, '_closed', False):
             return
+        drawable = self.may_draw()
+        if drawable and not getattr(self, '_was_drawable', True):
+            self._sig = None                         # restored from minimised: candidate outlines are drawn again
+        self._was_drawable = drawable
+        self.fields.refresh_if_dirty()
         try:
             t = self.operating_point_text()
             if t != getattr(self, '_op_text', None):
@@ -896,10 +1115,11 @@ class ProbeResistanceDialog(pya.QDialog):
     def _highlight(self, r):
         """Outline, in the layout view, where the marker meets each candidate conductor (view markers; the GDS is untouched)."""
         out = []
+        draw = self.may_draw()                       # rc6: minimised: the colours are named, the outlines drawn when shown again
         for k, name in enumerate(r['overlaps']):
             rgb, cname = CANDIDATE_COLOURS[k % len(CANDIDATE_COLOURS)]
             reg, dbu = r['regions'][name]
-            for poly in reg.each():
+            for poly in (reg.each() if draw else ()):
                 m = pya.Marker(self.view); m.set(poly.to_dtype(dbu))
                 m.color = rgb; m.frame_color = rgb; m.line_width = 3; m.dither_pattern = 1
                 self._cand_markers.append(m)
@@ -1149,11 +1369,8 @@ class ProbeResistanceDialog(pya.QDialog):
             self._set_head('[OK] Inputs ready: marker layers found' + (' and layout saved' if self._mos() else ''))
         return probs
 
-    def show_scope(self):
-        box = pya.QMessageBox(self)
-        box.setWindowTitle('Model scope and limitations')
-        box.setText(pres.SCOPE_TEXT + ('\n\nSelected profile\n - ' + self.technology_summary(self._stack) if self._stack else ''))
-        box.exec_()
+    def show_scope(self):                            # rc6: former modal box; now the non-modal Help window (same text)
+        return self.show_help()
 
     def _busy(self, on, text=None):
         if on:
@@ -1288,6 +1505,15 @@ class ProbeResistanceDialog(pya.QDialog):
         self._set_head(f'[!] Extraction {why}. No result; press Extract to run again.')
 
     def poll_job(self):
+        if self._in_poll:                            # rc6: re-entrant event processing inside apply_payload
+            return
+        self._in_poll = True
+        try:
+            return self._poll_job()
+        finally:
+            self._in_poll = False
+
+    def _poll_job(self):
         if self.job is None:
             self.poll_bn_job()
             return
@@ -1344,9 +1570,20 @@ class ProbeResistanceDialog(pya.QDialog):
         self.output.setPlainText(text)
         self._extract_geom = ctx['geom']; self._extract_snap = ctx.get('snap'); self._extract_key = ctx['layout_key']
         n_tri = sum(len(e['Kmag']) for e in fs.elements()) if fs is not None else 0
+        if not self.may_draw():                                      # rc6 D1: closed / minimised: store, draw nothing
+            self._set_head(payload['head'])
+            self.report('Result computed while the extractor window was closed or minimised: nothing was drawn. After reopening, '
+                        'the result is verified again; press Draw in Field analysis to show the overlay.')
+            self._log('completion while hidden: result stored, nothing drawn'); T['draw_overlay'] = None
+            return
         if n_tri > 30000:                                            # large field: say why the window pauses for a few seconds
             self._set_head(payload['head'] + f'   (drawing the field map: {n_tri} triangles, a few seconds ...)')
             pya.Application.instance().process_events()
+            if self.extraction is not r or not self.may_draw():      # rc6: closed, cleared or replaced during the events
+                self._log('draw skipped after event processing (window closed or result replaced)'); T['draw_overlay'] = None
+                if self.extraction is r:
+                    self._set_head(payload['head'])
+                return
         self.draw_overlay(); T['draw_overlay'] = _t.time() - t
         self._set_head(payload['head'])
 
@@ -1439,7 +1676,9 @@ class ProbeResistanceDialog(pya.QDialog):
         return '\n'.join(lines)
 
     def clear_overlay(self):
-        self.fields.clear()
+        """rc6 GUI-01: removes the overlay and the candidate highlights and restores the layer display (results kept)."""
+        self._clear_highlights()
+        return self.fields.clear(restore=True)
 
     def draw_overlay(self):
         return self.fields.draw()
@@ -1520,7 +1759,13 @@ class ProbeResistanceDialog(pya.QDialog):
             self.report(g); return None
         if not path:
             name = 'mos_on_resistance.json' if self._mos() else 'probe_resistance.json'
+            ex0 = self.extraction
             path = pya.QFileDialog.getSaveFileName(self, 'Export result', name, 'JSON (*.json)')
+            if path:                                  # rc6: the modal dialog runs an event loop; check again after it
+                g = None if self.extraction is ex0 and self.extraction else                     'Export JSON refused: the result changed or was cleared while the file dialog was open. Nothing was written.'
+                g = g or self.verify_current('Export JSON')
+                if g:
+                    self.report(g); return None
         if path:
             to_json({k: v for k, v in self.extraction.items() if k not in ('em_screening', 'bottlenecks')}, path)
             if self.fields.fs is not None:
@@ -1548,7 +1793,32 @@ def show_dialog():
         alive = False
     if not alive:
         dialog = _DIALOG = ProbeResistanceDialog(mw, pya.LayoutView.current())
-        dialog.fit_to_screen()
-    dialog.show(); dialog.raise_(); dialog.activateWindow()
-    dialog.watch_layout()
+        if dialog.restore_geometry() is None:       # rc6 D4: stored geometry if valid and on a screen, else the default
+            dialog.fit_to_screen()
+        _hook_quit()
+    dialog.show_window()
     return dialog
+
+
+_QUIT_HOOKED = False
+
+
+def _on_quit(*_):
+    d = _DIALOG
+    try:
+        if d is not None and not d._destroyed():
+            d.shutdown()
+    except Exception:
+        pass
+
+
+def _hook_quit():
+    """Once per KLayout session: stop workers and timers and save the geometry when KLayout exits."""
+    global _QUIT_HOOKED
+    if _QUIT_HOOKED:
+        return
+    try:
+        pya.Application.instance().aboutToQuit += _on_quit
+        _QUIT_HOOKED = True
+    except Exception:
+        pass
