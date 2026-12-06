@@ -1,0 +1,211 @@
+repo=C:/GitHub/peoc-layout-toolkit mode=operational autocrlf=false git=git version 2.39.0.windows.2
+## 4.1 develop baseline
+Switched to a new branch 'develop'
+Merge made by the 'ort' strategy.
+ README.md | 236 +++++++++++++++++++++++++++++++++++++++++---------------------
+ 1 file changed, 158 insertions(+), 78 deletions(-)
+[develop d240202] Byte-integrity policy: .gitattributes disables line-ending conversion
+ Date: Sat Dec 5 15:40:06 2026 +0100
+ 4 files changed, 77 insertions(+), 2 deletions(-)
+ create mode 100644 .gitattributes
+ create mode 100644 docs/migration/evidence/gitattributes_verify.sh
+ create mode 100644 docs/migration/evidence/gitattributes_verify.txt
+PRE_SA010_BASELINE=d240202eef64d85968cfa8d299c8793656afc1a6
+## 4.2 rc6
+branch 'rc6-config-hardening' set up to track 'origin/rc6-config-hardening'.
+Switched to a new branch 'rc6-config-hardening'
+Merge made by the 'ort' strategy.
+ .gitattributes                                   |  26 +++
+ README.md                                        | 236 +++++++++++++++--------
+ docs/migration/evidence/gitattributes_verify.sh  |  36 ++++
+ docs/migration/evidence/gitattributes_verify.txt |  12 ++
+ tests/test_source_layout.py                      |   5 +-
+ 5 files changed, 235 insertions(+), 80 deletions(-)
+ create mode 100644 .gitattributes
+ create mode 100644 docs/migration/evidence/gitattributes_verify.sh
+ create mode 100644 docs/migration/evidence/gitattributes_verify.txt
+RC6_INTEGRATED=0b4017fafc8d2f037f290371ba9437513676ba2c
+## 4.3 SA-010 into develop
+Switched to branch 'develop'
+Merge made by the 'ort' strategy.
+ docs/SA-010/CHECKPOINT1.md                         |  155 +
+ docs/SA-010/SA-010_closeout_review.zip             |  Bin 0 -> 4260014 bytes
+ docs/SA-010/SA-010_pilot_review.zip                |  Bin 0 -> 405947 bytes
+ docs/SA-010/checkpoint1/analytical_reference.json  |  142 +
+ docs/SA-010/checkpoint1/archive_inventory.json     |  251 +
+ docs/SA-010/checkpoint1/candidate_schema.json      |   20 +
+ .../checkpoint1/manual_representability.json       |  658 ++
+ docs/SA-010/checkpoint1/preregistration.json       |   70 +
+ docs/SA-010/closeout/CLOSEOUT.md                   |  161 +
+ docs/SA-010/closeout/closeout_data.json            | 1413 ++++
+ docs/SA-010/closeout/closeout_extract.py           |  165 +
+ docs/SA-010/closeout/inventory_raw_records.py      |   51 +
+ docs/SA-010/closeout/pack_raw_records.py           |   44 +
+ docs/SA-010/closeout/pytest_sa010.txt              |    2 +
+ docs/SA-010/closeout/raw_record_inventory.json     | 1913 +++++
+ docs/SA-010/closeout/raw_records_PS_NG200.tar.gz   |  Bin 0 -> 2184092 bytes
+ docs/SA-010/closeout/raw_records_PS_NG50.tar.gz    |  Bin 0 -> 1691886 bytes
+ docs/SA-010/closeout/raw_records_manifest.json     |  766 ++
+ docs/SA-010/pilot/PILOT_REPORT.md                  |  314 +
+ .../pilot/PS_NG200/PS_NG200_run1_onedrive_slow.log |    1 +
+ docs/SA-010/pilot/PS_NG200/pilot_PS_NG200.json     | 3799 +++++++++
+ docs/SA-010/pilot/PS_NG200/pilot_PS_NG200.log      |   18 +
+ .../pilot/PS_NG50/PS_NG50_run1_eref2_failure.log   |   20 +
+ docs/SA-010/pilot/PS_NG50/pilot_PS_NG50.json       | 3726 ++++++++
+ docs/SA-010/pilot/PS_NG50/pilot_PS_NG50.log        |   18 +
+ docs/SA-010/pilot/analytic_replay.json             | 8897 ++++++++++++++++++++
+ docs/SA-010/pilot/figures/r_vs_evaluations.png     |  Bin 0 -> 123796 bytes
+ docs/SA-010/pilot/figures/r_vs_walltime.png        |  Bin 0 -> 123439 bytes
+ .../SA-010/pilot/gp_and_direction_diagnostics.json |   89 +
+ docs/SA-010/pilot/loss_decomposition.json          |  275 +
+ docs/SA-010/pilot/offline_gp_validation.json       |  350 +
+ docs/SA-010/pilot/offline_split_manifest.json      |  297 +
+ docs/SA-010/pilot/pilot_summary.json               |  859 ++
+ docs/SA-010/pilot/preregistration_amended.json     |   88 +
+ docs/ai/STATUS.md                                  |   54 +-
+ ...TION_acceptance_and_SA-010_closeout_decision.md |   54 +
+ .../MIGRATION_final_verification_decision.md       |   44 +
+ docs/directives/README.md                          |    1 +
+ docs/directives/SA-009_final_acceptance.md         |   30 +
+ docs/directives/SA-010.md                          |   79 +
+ docs/directives/SA-010_checkpoint1_decision.md     |   61 +
+ docs/directives/SA-010_pilot_assessment.md         |   40 +
+ docs/directives/SA-010_pilot_discussion.md         |   17 +
+ docs/directives/SA-012_directive.md                |  105 +
+ docs/directives/SA-020_vision.md                   |   20 +
+ docs/migration/MIGRATION_REPORT.md                 |  373 +
+ docs/migration/evidence/branch_ancestry.sh         |   22 +
+ docs/migration/evidence/branch_ancestry.txt        |  227 +
+ docs/migration/evidence/integration_trial.sh       |   42 +
+ docs/migration/evidence/integration_trial.txt      |   58 +
+ docs/migration/evidence/klayout_import_check.json  |   27 +
+ docs/migration/evidence/nonelectrical_pytest.txt   |   25 +
+ docs/migration/evidence/psp_runtime_check.json     |    6 +
+ docs/migration/evidence/s1_passive.json            |   96 +
+ docs/migration/evidence/s2_mosfet.json             |  189 +
+ docs/migration/evidence/s3_collect_only.txt        |   91 +
+ docs/migration/evidence/s3_durations.json          |  197 +
+ docs/migration/evidence/s3_durations.py            |   31 +
+ docs/migration/evidence/s3_junit.xml               |    1 +
+ docs/migration/evidence/s3_provenance.json         |   69 +
+ docs/migration/evidence/s3_pytest.txt              |  122 +
+ docs/migration/evidence/s3_run.py                  |   76 +
+ docs/migration/evidence/s4/s1_dialog_result.png    |  Bin 0 -> 88619 bytes
+ docs/migration/evidence/s4/s1_field_04.png         |  Bin 0 -> 49984 bytes
+ docs/migration/evidence/s4/s1_window_fields.png    |  Bin 0 -> 130078 bytes
+ docs/migration/evidence/s4/s1_window_result.png    |  Bin 0 -> 130639 bytes
+ .../migration/evidence/s4/s2_dialog_configured.png |  Bin 0 -> 75827 bytes
+ docs/migration/evidence/s4/s2_dialog_result.png    |  Bin 0 -> 94504 bytes
+ docs/migration/evidence/s4/s2_field_04.png         |  Bin 0 -> 48897 bytes
+ docs/migration/evidence/s4/s2_window_fields.png    |  Bin 0 -> 149000 bytes
+ docs/migration/evidence/s4/session.json            |  164 +
+ docs/migration/evidence/s4_gui_session.py          |  158 +
+ docs/migration/evidence/s5_gp_env.json             |  109 +
+ docs/migration/evidence/s5_gp_env_probe.py         |   58 +
+ .../migration/evidence/s5_pytest_sa010_methods.txt |    2 +
+ docs/migration/evidence/smoke_s1_s2.py             |   98 +
+ .../optimisation/gp_service.py                     |   51 +
+ .../optimisation/physics_reference.py              |  183 +
+ .../optimisation/sa010_methods.py                  |  377 +
+ tests/test_sa010_methods.py                        |   89 +
+ tests/test_sa010_reference_problems.py             |   75 +
+ tools/sa010/analytic_replay.py                     |  134 +
+ tools/sa010/analytical_reference.py                |   33 +
+ tools/sa010/gp_env/requirements.lock.txt           |    7 +
+ tools/sa010/inventory_sa006.py                     |  110 +
+ tools/sa010/make_review_zip_pilot.py               |   51 +
+ tools/sa010/manual_representability.py             |  105 +
+ tools/sa010/offline_gp_validation.py               |  155 +
+ tools/sa010/pilot.py                               |  356 +
+ tools/sa010/pilot_report.py                        |  190 +
+ 90 files changed, 29197 insertions(+), 27 deletions(-)
+ create mode 100644 docs/SA-010/CHECKPOINT1.md
+ create mode 100644 docs/SA-010/SA-010_closeout_review.zip
+ create mode 100644 docs/SA-010/SA-010_pilot_review.zip
+ create mode 100644 docs/SA-010/checkpoint1/analytical_reference.json
+ create mode 100644 docs/SA-010/checkpoint1/archive_inventory.json
+ create mode 100644 docs/SA-010/checkpoint1/candidate_schema.json
+ create mode 100644 docs/SA-010/checkpoint1/manual_representability.json
+ create mode 100644 docs/SA-010/checkpoint1/preregistration.json
+ create mode 100644 docs/SA-010/closeout/CLOSEOUT.md
+ create mode 100644 docs/SA-010/closeout/closeout_data.json
+ create mode 100644 docs/SA-010/closeout/closeout_extract.py
+ create mode 100644 docs/SA-010/closeout/inventory_raw_records.py
+ create mode 100644 docs/SA-010/closeout/pack_raw_records.py
+ create mode 100644 docs/SA-010/closeout/pytest_sa010.txt
+ create mode 100644 docs/SA-010/closeout/raw_record_inventory.json
+ create mode 100644 docs/SA-010/closeout/raw_records_PS_NG200.tar.gz
+ create mode 100644 docs/SA-010/closeout/raw_records_PS_NG50.tar.gz
+ create mode 100644 docs/SA-010/closeout/raw_records_manifest.json
+ create mode 100644 docs/SA-010/pilot/PILOT_REPORT.md
+ create mode 100644 docs/SA-010/pilot/PS_NG200/PS_NG200_run1_onedrive_slow.log
+ create mode 100644 docs/SA-010/pilot/PS_NG200/pilot_PS_NG200.json
+ create mode 100644 docs/SA-010/pilot/PS_NG200/pilot_PS_NG200.log
+ create mode 100644 docs/SA-010/pilot/PS_NG50/PS_NG50_run1_eref2_failure.log
+ create mode 100644 docs/SA-010/pilot/PS_NG50/pilot_PS_NG50.json
+ create mode 100644 docs/SA-010/pilot/PS_NG50/pilot_PS_NG50.log
+ create mode 100644 docs/SA-010/pilot/analytic_replay.json
+ create mode 100644 docs/SA-010/pilot/figures/r_vs_evaluations.png
+ create mode 100644 docs/SA-010/pilot/figures/r_vs_walltime.png
+ create mode 100644 docs/SA-010/pilot/gp_and_direction_diagnostics.json
+ create mode 100644 docs/SA-010/pilot/loss_decomposition.json
+ create mode 100644 docs/SA-010/pilot/offline_gp_validation.json
+ create mode 100644 docs/SA-010/pilot/offline_split_manifest.json
+ create mode 100644 docs/SA-010/pilot/pilot_summary.json
+ create mode 100644 docs/SA-010/pilot/preregistration_amended.json
+ create mode 100644 docs/directives/MIGRATION_acceptance_and_SA-010_closeout_decision.md
+ create mode 100644 docs/directives/MIGRATION_final_verification_decision.md
+ create mode 100644 docs/directives/README.md
+ create mode 100644 docs/directives/SA-009_final_acceptance.md
+ create mode 100644 docs/directives/SA-010.md
+ create mode 100644 docs/directives/SA-010_checkpoint1_decision.md
+ create mode 100644 docs/directives/SA-010_pilot_assessment.md
+ create mode 100644 docs/directives/SA-010_pilot_discussion.md
+ create mode 100644 docs/directives/SA-012_directive.md
+ create mode 100644 docs/directives/SA-020_vision.md
+ create mode 100644 docs/migration/MIGRATION_REPORT.md
+ create mode 100644 docs/migration/evidence/branch_ancestry.sh
+ create mode 100644 docs/migration/evidence/branch_ancestry.txt
+ create mode 100644 docs/migration/evidence/integration_trial.sh
+ create mode 100644 docs/migration/evidence/integration_trial.txt
+ create mode 100644 docs/migration/evidence/klayout_import_check.json
+ create mode 100644 docs/migration/evidence/nonelectrical_pytest.txt
+ create mode 100644 docs/migration/evidence/psp_runtime_check.json
+ create mode 100644 docs/migration/evidence/s1_passive.json
+ create mode 100644 docs/migration/evidence/s2_mosfet.json
+ create mode 100644 docs/migration/evidence/s3_collect_only.txt
+ create mode 100644 docs/migration/evidence/s3_durations.json
+ create mode 100644 docs/migration/evidence/s3_durations.py
+ create mode 100644 docs/migration/evidence/s3_junit.xml
+ create mode 100644 docs/migration/evidence/s3_provenance.json
+ create mode 100644 docs/migration/evidence/s3_pytest.txt
+ create mode 100644 docs/migration/evidence/s3_run.py
+ create mode 100644 docs/migration/evidence/s4/s1_dialog_result.png
+ create mode 100644 docs/migration/evidence/s4/s1_field_04.png
+ create mode 100644 docs/migration/evidence/s4/s1_window_fields.png
+ create mode 100644 docs/migration/evidence/s4/s1_window_result.png
+ create mode 100644 docs/migration/evidence/s4/s2_dialog_configured.png
+ create mode 100644 docs/migration/evidence/s4/s2_dialog_result.png
+ create mode 100644 docs/migration/evidence/s4/s2_field_04.png
+ create mode 100644 docs/migration/evidence/s4/s2_window_fields.png
+ create mode 100644 docs/migration/evidence/s4/session.json
+ create mode 100644 docs/migration/evidence/s4_gui_session.py
+ create mode 100644 docs/migration/evidence/s5_gp_env.json
+ create mode 100644 docs/migration/evidence/s5_gp_env_probe.py
+ create mode 100644 docs/migration/evidence/s5_pytest_sa010_methods.txt
+ create mode 100644 docs/migration/evidence/smoke_s1_s2.py
+ create mode 100644 klayout_power_switch_extractor/optimisation/gp_service.py
+ create mode 100644 klayout_power_switch_extractor/optimisation/physics_reference.py
+ create mode 100644 klayout_power_switch_extractor/optimisation/sa010_methods.py
+ create mode 100644 tests/test_sa010_methods.py
+ create mode 100644 tests/test_sa010_reference_problems.py
+ create mode 100644 tools/sa010/analytic_replay.py
+ create mode 100644 tools/sa010/analytical_reference.py
+ create mode 100644 tools/sa010/gp_env/requirements.lock.txt
+ create mode 100644 tools/sa010/inventory_sa006.py
+ create mode 100644 tools/sa010/make_review_zip_pilot.py
+ create mode 100644 tools/sa010/manual_representability.py
+ create mode 100644 tools/sa010/offline_gp_validation.py
+ create mode 100644 tools/sa010/pilot.py
+ create mode 100644 tools/sa010/pilot_report.py
+DEVELOP_INTEGRATED=4f5a0a41e8bed72fe775845f61b8949d2fa0efff

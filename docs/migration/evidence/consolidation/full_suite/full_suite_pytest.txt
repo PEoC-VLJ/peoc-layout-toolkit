@@ -1,0 +1,75 @@
+................................................................ [  9%]
+........................................................................ [ 20%]
+........................................................................ [ 31%]
+........................................................................ [ 42%]
+........................................................................ [ 53%]
+........................................................................ [ 64%]
+........................................................................ [ 75%]
+........................................................................ [ 86%]
+........................................................................ [ 97%]
+..............                                                           [100%]
+============================== warnings summary ===============================
+tests/test_reproducible_delivery.py::test_synthetic_headless_result_is_explicit_and_ports_are_refused
+  C:\GitHub\peoc-layout-toolkit\tests\test_reproducible_delivery.py:106: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    p.run(ROOT/'Examples/1.gds',terminal_ports={})
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_end_to_end_extraction
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:15: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    result = pipeline.run(
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_temperature_dependency
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:47: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    r_20 = pipeline.run(GDS_1, temp_c=20.0).r_on_total_ohm
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_temperature_dependency
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:48: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    r_60 = pipeline.run(GDS_1, temp_c=60.0).r_on_total_ohm
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_temperature_dependency
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:49: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    r_100 = pipeline.run(GDS_1, temp_c=100.0).r_on_total_ohm
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_bias_sweep_vs_measured_benchmark
+Testing/unit/test_pipeline_e2e.py::test_pipeline_invalid_bias_cutoff
+  C:\GitHub\peoc-layout-toolkit\klayout_power_switch_extractor\resistance\pipeline.py:234: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    return pipeline.run(
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_missing_parameters_raises_rule5_error
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:109: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    pipeline.run(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 30 durations =============================
+515.99s call     tests/test_windows_delivery.py::test_powershell_install_upgrade_uninstall_integrity_and_rollback
+303.44s call     tests/test_sa003_layout.py::test_K_convergence_failure_in_workflow
+300.05s call     tests/test_sa004_mos.py::test_failed_operating_point_has_no_field
+233.38s call     tests/test_cache_aware_release.py::test_powershell_cached_release_and_python_policy_parity
+219.65s call     tests/test_cache_aware_release.py::test_install_before_and_after_normal_pytest_cache_generation
+130.67s call     tests/test_reproducible_delivery.py::test_deterministic_build_complete_manifest_and_no_legacy_sources
+92.92s call     tests/test_sa006_mos.py::test_sa005_taper_metal3_coverage_restored
+81.48s call     tests/test_sa006_mos.py::test_candidate_resolved_with_actual_psp_and_conservation
+70.64s setup    tests/test_cache_aware_release.py::test_install_before_and_after_normal_pytest_cache_generation
+68.17s call     tests/test_sa006_mos.py::test_unreachable_current_and_resource_limit_and_cancellation
+45.55s call     Testing/unit/test_installer.py::test_build_dist_packaging
+41.24s call     Testing/unit/test_installer.py::test_build_dist_cli
+38.23s call     tests/test_cache_aware_release.py::test_known_metadata_allowed_without_deployment[.pytest_cache/CACHEDIR.TAG]
+36.66s call     tests/test_cache_aware_release.py::test_known_metadata_allowed_without_deployment[.pytest_cache/v/cache/nodeids]
+36.19s setup    tests/test_sa005_mos.py::test_c_backends_agree[0.1-1.2]
+35.29s call     tests/test_cache_aware_release.py::test_known_metadata_allowed_without_deployment[.coverage]
+35.19s call     tests/test_cache_aware_release.py::test_known_metadata_allowed_without_deployment[.ruff_cache/0.1/12345]
+35.02s call     tests/test_cache_aware_release.py::test_known_metadata_allowed_without_deployment[klayout_power_switch_extractor/__pycache__/x.cpython-313.pyc]
+34.44s call     tests/test_cache_aware_release.py::test_known_metadata_allowed_without_deployment[.coverage.host.1234.abcxyz]
+34.38s call     tests/test_cache_aware_release.py::test_known_metadata_allowed_without_deployment[.DS_Store]
+34.15s call     tests/test_cache_aware_release.py::test_known_metadata_allowed_without_deployment[.tox/test/log/1.log]
+34.15s call     tests/test_cache_aware_release.py::test_known_metadata_allowed_without_deployment[.mypy_cache/3.13/module.data.json]
+23.98s call     tests/test_sa005_mos.py::test_k_excessive_ports_and_mesh_limit
+22.13s call     tests/test_cache_aware_release.py::test_unexpected_payload_rejected_even_inside_cache_names[.mypy_cache/evil.py]
+21.76s call     tests/test_cache_aware_release.py::test_unexpected_payload_rejected_even_inside_cache_names[nested/release-manifest.json]
+20.48s call     tests/test_sa005_mos.py::test_g_fixed_current_matches_fixed_voltage
+20.42s call     tests/test_cache_aware_release.py::test_unexpected_payload_rejected_even_inside_cache_names[.pytest_cache/v/cache/unknown]
+19.88s call     tests/test_legacy_migration_windows.py::test_modified_and_unknown_uninstall
+19.47s call     tests/test_cache_aware_release.py::test_unexpected_payload_rejected_even_inside_cache_names[klayout_power_switch_extractor/__pycache__/evil.py]
+19.05s call     tests/test_legacy_migration_windows.py::test_reproduce_legacy_conflict_then_migrate
+654 passed, 8 warnings, 8 subtests passed in 3182.46s (0:53:02)
+
+--- stderr ---

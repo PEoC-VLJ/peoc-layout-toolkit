@@ -1,0 +1,100 @@
+## BEFORE (refs at preflight; graph from 6959fc6 merge-base region)
+* ac100a0  (origin/sa010-physics-ml-optimisation) Workspace migration: verification report, assessor decisions and evidence
+* f944257  SA-010 pilot closeout: errata, reconstructed records, separate review package
+* b36e0df  Byte-integrity policy: .gitattributes disables line-ending conversion
+* 76593fa  docs: preserve SA-012 directive, directive index and SA-020 vision
+* e49fba8  SA-010 pilot review package (ZIP with SHA-256 manifest)
+* dba2ecd  SA-010 pilot: NG200 evidence, pilot report, figures, summaries and review-package script
+* 44ee46b  SA-010: record the assessor's additional pilot discussion directive
+* 112474a  SA-010 pilot: work directory outside the OneDrive-synchronised project (PEOC_SA010_WORK); disk guard 4 GB at start, 3 GB per solve with per-solve scratch cleanup
+* 5269264  SA-010 pilot NG50 evidence; disk guard and per-solve scratch cleanup for NG200
+* b6e91c8  SA-010 pilot: Eref2 external in its exact original geometry (regenerated in its SA-006 family, hash-checked); analytic replay results
+* 127ef2c  SA-010 pilot: methods A/B/C on the common family, isolated GP service, offline GP validation, amended preregistration (frozen before the electrical pilot)
+* 1858293  SA-010 pilot: freeze the offline 60/20/20 split manifest (grouped by geometry, seed 20261203) before any model fit
+* 682b1aa  SA-010: record the Checkpoint 1 assessor decision
+* 20a33d9  SA-010 checkpoint 1: optimiser audit, historical archive inventory, analytical reference, common design space, preregistration
+* ffc2568  SA-010: record SA-009 final acceptance and the SA-010 directive
+| * 5752b26  (origin/rc6-config-hardening) rc6 configuration hardening: total number checks, staged profile import, typed source metadata, post-dialog export re-check
+|/  
+* 6959fc6  (origin/sa009-corrections) STATUS: SA-009-C1 corrections complete, awaiting assessor review
+* 77ea1a2  SA-009-C1 review package (manifest with SHA-256)
+* c2819d9  SA-009-C1: corrections report, complete-suite evidence (631 passed + 8 subtests, 0 failed, 0 skipped), LF endings restored
+* 8b683ee  SA-009-C1: GUI session evidence (10 steps: no fallback, digest refusals, between-tick edit, missing snapshot, stale exports, atomic settings, EM text; scripted, not mouse-driven)
+* 3038aa5  SA-009-C1: restore original LF line endings of two fixture scripts (content change only: overwrite guard)
+* 0c790af  SA-009-C1: fixture writers never overwrite existing original fixtures (GDS timestamps); originals restored
+* 92b4cdc  SA-009-C1 C1.5: corrected labels and wording, asymmetric via-array case; before/after findings
+* 7bf47ff  SA-009-C1 C1.3/C1.4: fail-closed stale-result checks and exports; atomic settings; EM reporting per profile
+* 5315cb8  SA-009-C1 C1.1/C1.2: canonical integer layer identity, total profile validation, no implicit technology fallback
+* cdf5746  SA-009-C1: record the assessor review and corrective directive
+* f3164ed  (tag: sa009-implementation, origin/sa009-multiprofile) SA-009 review package (manifest with SHA-256)
+* 193b82c  SA-009 report, user guide addendum, feasibility note, full-suite evidence (568 passed, 0 failed, 0 skipped)
+* 82444be  SA-009 test F: continuous scripted KLayout session (11 steps, screenshots, per-step log; not mouse-driven)
+* a113f7c  SA-009 test D: unrecognised two-metal layout with an imported profile; remapping identity, x3 scaling, wrong profile
+* 5ee9db3  SA-009 WP4: full geometry snapshot for stale-result protection, saved analysis settings
+* 3488fc3  SA-009 WP4: profile registry in the dialog and worker, Import profile, capability gates
+* 4a5d3e9  SA-009 WP2 test C: GF180 references vs exact and independent FVM; registry; marker collision; EM NOT_AVAILABLE for v2 profiles
+* 9d4f13d  SA-009 WP2/WP3 core: data-only profile schema peoc.technology/2, GF180MCU 1P6M TM9K profile from byte-verified sources
+* 331c6d7  SA-009 checkpoint 1: technology architecture audit, capability contract proposal, synthetic-stack analytical reference
+* 28e2376  SA-009: record directive (verified multi-technology passive extraction)
+| * c749d8b  (origin/main, origin/HEAD) Update README.md
+|/  
+* d30580c  (origin/sa008-release) Publication metadata: Apache-2.0 licence, notices, citation (no production code change)
+* b8f73fc  0.5.0rc5: Scientific Assessor review of rc4 (corrections and evidence)
+* 13dd87f  0.5.0rc4: corrections after the rc3 user acceptance failure
+* 172f889  0.5.0rc3 documentation: root-cause analysis, continuous session evidence, revised acceptance test, install instructions
+* b7ad2b9  0.5.0rc3 release correction: macro import fix, layout awareness, guided configuration, field display
+* a2456bd  Visualisation correction: validated per-layer current vectors (threshold, ideal patches excluded, documented length), log scale with explicit zero, layer summary; reference-case tests; reproduction of the user's field display
+* 5020fa5  0.5.0rc2: live layout check (dialog follows the current layout, per-marker conductor overlaps, guided conductor choice), technology scope note; acceptance test and guides updated; GUI evidence
+
+## AFTER (local develop, rc6-config-hardening, main)
+* ece818c  (develop) docs: record repository consolidation directive and update status
+*   4f5a0a4  Merge accepted SA-010 pilot closeout (ac100a0) into develop
+|\  
+| * ac100a0  (origin/sa010-physics-ml-optimisation, sa010-physics-ml-optimisation) Workspace migration: verification report, assessor decisions and evidence
+| * f944257  SA-010 pilot closeout: errata, reconstructed records, separate review package
+| * b36e0df  Byte-integrity policy: .gitattributes disables line-ending conversion
+| * 76593fa  docs: preserve SA-012 directive, directive index and SA-020 vision
+| * e49fba8  SA-010 pilot review package (ZIP with SHA-256 manifest)
+| * dba2ecd  SA-010 pilot: NG200 evidence, pilot report, figures, summaries and review-package script
+| * 44ee46b  SA-010: record the assessor's additional pilot discussion directive
+| * 112474a  SA-010 pilot: work directory outside the OneDrive-synchronised project (PEOC_SA010_WORK); disk guard 4 GB at start, 3 GB per solve with per-solve scratch cleanup
+| * 5269264  SA-010 pilot NG50 evidence; disk guard and per-solve scratch cleanup for NG200
+| * b6e91c8  SA-010 pilot: Eref2 external in its exact original geometry (regenerated in its SA-006 family, hash-checked); analytic replay results
+| * 127ef2c  SA-010 pilot: methods A/B/C on the common family, isolated GP service, offline GP validation, amended preregistration (frozen before the electrical pilot)
+| * 1858293  SA-010 pilot: freeze the offline 60/20/20 split manifest (grouped by geometry, seed 20261203) before any model fit
+| * 682b1aa  SA-010: record the Checkpoint 1 assessor decision
+| * 20a33d9  SA-010 checkpoint 1: optimiser audit, historical archive inventory, analytical reference, common design space, preregistration
+| * ffc2568  SA-010: record SA-009 final acceptance and the SA-010 directive
+| | *   0b4017f  (rc6-config-hardening) Merge pre-SA-010 integration baseline into rc6-config-hardening
+| | |\  
+| |_|/  
+|/| |   
+* | | d240202  Byte-integrity policy: .gitattributes disables line-ending conversion
+* | |   eac9363  Merge academic main (c749d8b) into develop
+|\ \ \  
+| |/ /  
+|/| |   
+| * | c749d8b  (origin/main, origin/HEAD, main) Update README.md
+|  /  
+| * 5752b26  (origin/rc6-config-hardening) rc6 configuration hardening: total number checks, staged profile import, typed source metadata, post-dialog export re-check
+|/  
+* 6959fc6  (origin/sa009-corrections) STATUS: SA-009-C1 corrections complete, awaiting assessor review
+* 77ea1a2  SA-009-C1 review package (manifest with SHA-256)
+* c2819d9  SA-009-C1: corrections report, complete-suite evidence (631 passed + 8 subtests, 0 failed, 0 skipped), LF endings restored
+* 8b683ee  SA-009-C1: GUI session evidence (10 steps: no fallback, digest refusals, between-tick edit, missing snapshot, stale exports, atomic settings, EM text; scripted, not mouse-driven)
+* 3038aa5  SA-009-C1: restore original LF line endings of two fixture scripts (content change only: overwrite guard)
+* 0c790af  SA-009-C1: fixture writers never overwrite existing original fixtures (GDS timestamps); originals restored
+* 92b4cdc  SA-009-C1 C1.5: corrected labels and wording, asymmetric via-array case; before/after findings
+* 7bf47ff  SA-009-C1 C1.3/C1.4: fail-closed stale-result checks and exports; atomic settings; EM reporting per profile
+* 5315cb8  SA-009-C1 C1.1/C1.2: canonical integer layer identity, total profile validation, no implicit technology fallback
+* cdf5746  SA-009-C1: record the assessor review and corrective directive
+* f3164ed  (tag: sa009-implementation, origin/sa009-multiprofile) SA-009 review package (manifest with SHA-256)
+* 193b82c  SA-009 report, user guide addendum, feasibility note, full-suite evidence (568 passed, 0 failed, 0 skipped)
+* 82444be  SA-009 test F: continuous scripted KLayout session (11 steps, screenshots, per-step log; not mouse-driven)
+* a113f7c  SA-009 test D: unrecognised two-metal layout with an imported profile; remapping identity, x3 scaling, wrong profile
+* 5ee9db3  SA-009 WP4: full geometry snapshot for stale-result protection, saved analysis settings
+* 3488fc3  SA-009 WP4: profile registry in the dialog and worker, Import profile, capability gates
+* 4a5d3e9  SA-009 WP2 test C: GF180 references vs exact and independent FVM; registry; marker collision; EM NOT_AVAILABLE for v2 profiles
+* 9d4f13d  SA-009 WP2/WP3 core: data-only profile schema peoc.technology/2, GF180MCU 1P6M TM9K profile from byte-verified sources
+* 331c6d7  SA-009 checkpoint 1: technology architecture audit, capability contract proposal, synthetic-stack analytical reference
+* 28e2376  SA-009: record directive (verified multi-technology passive extraction)

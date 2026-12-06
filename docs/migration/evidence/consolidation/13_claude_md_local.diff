@@ -1,0 +1,50 @@
+--- /c/Users/jduro/peoc_work/consolidation/claude_local_backup/CLAUDE.md	2026-12-05 12:08:35.354200100 +0100
++++ .claude/CLAUDE.md	2026-12-06 14:45:03.336408000 +0100
+@@ -15,11 +15,20 @@
+ - `IHP-Open-PDK-main/`: pinned PDK commit 5e6d592. Never modify.
+ - `third_party/ihp_sg13g2_pycell/`: vendored official PCell code. Never modify.
+ - `validation/`: pinned ngspice + PSP103 runtime, git-ignored (see `docs/runtime/BOOTSTRAP.md`)
+-- Project root holds ONLY README.md, pyproject.toml, .gitignore (a test enforces it). Never add files there.
++- Project root holds ONLY README.md, pyproject.toml, .gitignore, .gitattributes, LICENSE, NOTICE, CITATION.cff (`tests/test_source_layout.py` enforces it). Never add files there.
++- `.gitattributes` (`* -text`) freezes bytes: keep `core.autocrlf=false`, never renormalise.
++
++## Repository, branches and approval gates (docs/directives/REPOSITORY_consolidation_directive.md)
++- Active clone: `C:\GitHub\peoc-layout-toolkit` (not OneDrive). Remote `origin` = private org repo `https://github.com/PEoC-VLJ/peoc-layout-toolkit.git`.
++- `main`: reviewed academic publication/release branch; changes only by `--no-ff` merge after assessor approval. Never receives experimental SA-010 merely via develop.
++- `develop`: integration branch (SA-009-C1 + accepted SA-010). Milestone branches `saNNN-*` start from and return to it with `--no-ff`.
++- `rc6-config-hardening`: independent rc6 line without SA-010; never merge an SA-010-containing develop into it.
++- History: merges only. No rebase, squash, force push or force fetch; never move existing tags.
++- Each push, tag creation, branch deletion (local or remote), release and merge into main needs explicit approval of that action by the user/assessor in the current task. Local commits and local merges a directive authorises are fine. Never push tags implicitly (`--no-follow-tags`, explicit refspec).
+ 
+ ## Commands
+ - Single test file: `pytest <file> -x -q`
+-- Full acceptance (about 14+ min): run in background, only before commit/tag. <!-- VERIFY: exact command and Python executable -->
++- Full acceptance (about 25-40 min): `C:\Python313\python.exe -m pytest tests Testing -q -p no:cacheprovider --junitxml=<evidence>` with KLAYOUT_HOME = an empty temp folder; run in background, only before commit/tag.
+ - Runtime check: `python tools/runtime/verify_psp_runtime.py` (a missing runtime counts as FAILURE in acceptance runs, never a skip)
+ 
+ ## Scientific integrity rules (never break)
+@@ -30,7 +39,7 @@
+ - Converged total R does not prove converged local fields. Report raw peaks, flag singular/equipotential regions.
+ - MOSFET mode is nonlinear: never linearly rescale it. Passive mode may be scaled.
+ - Original GDS files are never modified (check hash before/after).
+-- No layout optimisation until a directive authorises it (SA-006 earliest).
++- No layout optimisation until a directive authorises it (SA-006 earliest). SA-010 method C stays experimental, never the production default; no new optimisation campaign without a directive.
+ - Baseline tag `v0.4.0.dev6-baseline` and earlier `sa00N-implementation` tags are never moved.
+ 
+ ## Working rules (save tokens and time)
+@@ -40,5 +49,5 @@
+ - After a change, run only the affected tests. Full suite once at the end.
+ - Use the task list: one task per work package and per acceptance test, last task = verify.
+ - Reports: each acceptance test gets PASS / PARTIAL PASS / FAIL / NOT RUN, the measured value and an evidence path. Never mark an uncompleted case PASS.
+-- Commit per work package; tag `sa00N-implementation` at the end. No remote exists: do not push.
++- Commit per work package. Propose the milestone tag at the end; create it only after explicit approval. Push only with explicit approval (see approval gates above).
+ - Final message to the user: results, restrictions, things to know. No step-by-step recap.
+--- /c/Users/jduro/peoc_work/consolidation/claude_local_backup/SKILL.md	2026-12-05 12:08:35.357199700 +0100
++++ .claude/skills/sa-milestone/SKILL.md	2026-12-06 14:45:10.570148900 +0100
+@@ -13,5 +13,5 @@
+ 6. Run long jobs in the background. Do not poll.
+ 7. At the end, run the full acceptance suite once in the background (tests/ and Testing/, runtime verification included).
+ 8. Write `docs/SA-<N>/REPORT.md` following the reports rule. Update `docs/ai/STATUS.md` (under 40 lines).
+-9. Commit, tag `sa00<N>-implementation`, do not push.
++9. Commit on the milestone branch (from `develop`). Propose the tag; create it, push or merge only after explicit approval of that action (CLAUDE.md approval gates).
+ 10. Reply with results, restrictions and things to know, not a recap of steps.
