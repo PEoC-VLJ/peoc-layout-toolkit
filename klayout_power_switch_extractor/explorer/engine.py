@@ -114,7 +114,19 @@ class ContactResponse:
             pos = np.searchsorted(keep, u_c)                        # positions of U rows in the grounded block
             ok = (pos < len(keep)) & (keep[np.minimum(pos, len(keep) - 1)] == u_c)
             t0 = time.perf_counter()
-            solve, info = factorize_spd(g[keep][:, keep])
+            gk = g[keep][:, keep].tocsc()
+            # Backward-error probe b = G_g r (r fixed pseudo-random): the production default probe (all-ones RHS)
+            # measures forward accuracy amplified by cond(G_g), which for a single-node ground on fine meshes exceeds
+            # FACTOR_RESIDUAL_TOL although the factorisation is backward stable (SA-011 CP2 finding). The ones-probe
+            # residual is still computed and reported; F is verified against M (P1) and by the bordered residual.
+            r = np.random.default_rng(12345).standard_normal(gk.shape[0])
+            solve, info = factorize_spd(gk, rhs_check=gk @ r)
+            x1 = solve(np.ones(gk.shape[0]))
+            self.stats.setdefault('grounded_factorisations', []).append(dict(
+                component=int(comp), n=int(gk.shape[0]), ordering=info['ordering'], fallback=info['fallback'],
+                backward_probe_relative_residual=float(np.linalg.norm(gk @ solve(gk @ r) - gk @ r) / np.linalg.norm(gk @ r)),
+                ones_probe_relative_residual=float(np.linalg.norm(gk @ x1 - 1.0) / math.sqrt(gk.shape[0])),
+                ones_probe_solution_inf_norm=float(np.max(np.abs(x1)))))
             self._solvers[int(comp)] = (solve, keep, rows)
             self.timings_s['factorise'] += time.perf_counter() - t0
             self.stats['factorisations'] += 1; self.stats['factor_nnz'] += int(info['factor_nnz'])

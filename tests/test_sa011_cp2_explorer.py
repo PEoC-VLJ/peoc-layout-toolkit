@@ -223,3 +223,17 @@ def test_ledger_refuses_before_exceeding(tmp_path):
         led.preflight(7 * 2 ** 30, 'test')
     d = json.loads((tmp_path / 'ledger.json').read_text())
     assert d['totals']['direct_pair_factorisations'] == 2 and any(e['kind'] == 'REFUSED' for e in d['events'])
+
+
+def test_contact_response_reports_backward_probe_and_conditioning(three):
+    """CP2 finding: the single-node grounded operator is checked with a backward-error probe b = G r; the all-ones probe
+    residual (forward accuracy x cond) is reported, never used to hide a result; F stays verified against M."""
+    sc, a, b = three
+    m = build_model(sc, [a, b], 0.104)
+    cr = en.ContactResponse(m)
+    g = cr.stats['grounded_factorisations']
+    assert len(g) == 1 and g[0]['backward_probe_relative_residual'] <= 1e-13
+    assert g[0]['ones_probe_relative_residual'] > g[0]['backward_probe_relative_residual']
+    A, B = m.candidate(a.stable_id), m.candidate(b.stable_id)
+    p, d = cr.pair(A, B), en.direct_pair(m, A, B)
+    assert abs(p['R'] - d['R']) <= 1e-10 * d['R'] and p['bordered_residual'] <= 1e-10
