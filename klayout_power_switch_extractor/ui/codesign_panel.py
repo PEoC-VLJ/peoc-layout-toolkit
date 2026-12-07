@@ -359,7 +359,7 @@ class CodesignPanel(pya.QWidget):
         if self.job is not None:
             return self.say('[!] A co-design job is already running: wait for it or press Cancel.') and False
         from ..codesign.operations import WORKER_TREE_RSS_BYTES, record
-        job = dict(kind=kind, workdir=str(self._session_dir()), profile=self.profile(), w_tot_um=250.0, l_um=0.13,
+        job = dict(dict(kind=kind, workdir=str(self._session_dir()), profile=self.profile(), w_tot_um=250.0, l_um=0.13),
                    **dict(self.job_extra, **job))
         if self._refuse_request(job):
             return False
@@ -444,7 +444,8 @@ class CodesignPanel(pya.QWidget):
         from ..codesign.operations import record
         self.last_job_record = record('end', kind=kind, status=status, limit_stop=j.limit_stop, stop=stop, memory=mem,
                                       peak_additional_tree_rss_bytes=j.peak_additional_rss, wall_s=j.elapsed(), operating_points=len(recs),
-                                      refused=(payload.get('reasons') if isinstance(payload, dict) and payload.get('refused') else None))
+                                      refused=(payload.get('reasons') if isinstance(payload, dict) and payload.get('refused') else None),
+                                      cancelled=bool(isinstance(payload, dict) and payload.get('cancelled')) or self._cancel_t is not None)
         j.cleanup()
         for w in (self.prep_btn, self.ev_btn, self.export_btn, self.field_btn):
             w.setEnabled(True)
