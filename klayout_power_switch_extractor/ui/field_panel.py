@@ -115,6 +115,7 @@ class FieldPanel(pya.QWidget):
         self.clear(restore=True)
         self.compare_owned = False                   # set by the optimiser's Compare for its own fields (rc6 G6)
         self.explorer_owned = False                  # SA-011 CP3: set by the Resistance Explorer for its selected-pair field
+        self.codesign_owned = False                  # SA-012 WP5: set by the co-design tab for a candidate's field
         self.fs, self.em, self.bottlenecks, self.context = fs, em_report, bottlenecks, context or {}
         self.reference.clear()
         for t in (fs.terminals if fs else {}):
@@ -173,6 +174,10 @@ class FieldPanel(pya.QWidget):
         if getattr(self, 'explorer_owned', False):   # SA-011 CP3: valid only while the Explorer's frozen inputs are fresh
             ex = getattr(self.dlg, 'explorer', None)
             g = 'the Resistance Explorer is not available' if ex is None else ex.verify_field('Explorer field', discard=False)
+            return ('STALE', [g]) if g else ('VALID', [])
+        if getattr(self, 'codesign_owned', False):   # SA-012 WP5: valid only while the co-design design/result is fresh
+            cd = getattr(self.dlg, 'codesign', None)
+            g = 'the co-design tab is not available' if cd is None else cd.verify_field('Co-design field', discard=False)
             return ('STALE', [g]) if g else ('VALID', [])
         if getattr(self, 'compare_owned', False):    # rc6 G6: a Compare field is valid only while its comparison is fresh
             opt = getattr(self.dlg, 'optimiser', None)
@@ -700,6 +705,12 @@ class FieldPanel(pya.QWidget):
         if getattr(self, 'explorer_owned', False):    # SA-011 CP3: Explorer fields are checked against the Explorer's frozen inputs
             ex = getattr(self.dlg, 'explorer', None)
             g = f'{action} refused: the Resistance Explorer is not available.' if ex is None else ex.verify_field(action)
+            if g:
+                self.clear(restore=True); return g
+            return None
+        if getattr(self, 'codesign_owned', False):    # SA-012 WP5: co-design fields follow the co-design freshness checks
+            cd = getattr(self.dlg, 'codesign', None)
+            g = f'{action} refused: the co-design tab is not available.' if cd is None else cd.verify_field(action)
             if g:
                 self.clear(restore=True); return g
             return None

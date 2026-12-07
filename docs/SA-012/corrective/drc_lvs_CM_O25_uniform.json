@@ -1,0 +1,82 @@
+{
+ "bundle": "CM_O25_uniform",
+ "cell": "SA12_NG50_O25x10",
+ "gds_sha256": "31d71eb0dbba265712224a81e984ef707ba8d6d0d0572d560dd6cac3f477b5c9",
+ "kind": "corrective",
+ "gds": "docs/SA-012/corrective/layouts/CM_O25_uniform.gds",
+ "drc": {
+  "rule_values": "third_party\\ihp_sg13g2_pycell\\libs.tech\\klayout\\python\\sg13g2_pycell_lib\\sg13g2_tech_mod.json",
+  "rule_values_sha256": "229029e23785f3ae58c9645d47acfe326c56f0ec41d940bf9383c7063380f9ff",
+  "gds_sha256": "31d71eb0dbba265712224a81e984ef707ba8d6d0d0572d560dd6cac3f477b5c9",
+  "cell": "SA12_NG50_O25x10",
+  "device_and_routing_violations": {},
+  "chip_level_density_fill_violations": {
+   "AFil.g": 1,
+   "GFil.g": 1,
+   "M1.j": 1,
+   "M2.j": 1,
+   "M4.j": 1,
+   "M5.j": 1,
+   "TM1.c": 1,
+   "TM2.c": 1
+  },
+  "clean_device_and_routing": true,
+  "klayout_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3",
+  "scope": "Density/fill windows (chip-level) cannot apply to an isolated device test cell; their violations are listed in chip_level_density_fill_violations and are not part of the device/routing verdict."
+ },
+ "drc_decks": {
+  "main": {
+   "deck": "third_party\\ihp_sg13g2_drc\\tech\\drc\\ihp-sg13g2.drc",
+   "deck_sha256": "22a570bfb43d564b7ce3de9d7df0795197be79f86c8a484b4959932c8dd75961",
+   "rules_checked": 560,
+   "violations": {}
+  },
+  "density": {
+   "deck": "third_party\\ihp_sg13g2_drc\\tech\\drc\\rule_decks\\density.drc",
+   "deck_sha256": "ef143b293fbbb1722f590d59cd3d942fec5bde6ae216e8a8224d46b87010f8dd",
+   "rules_checked": 23,
+   "violations": {
+    "AFil.g": 1,
+    "GFil.g": 1,
+    "M1.j": 1,
+    "M2.j": 1,
+    "M4.j": 1,
+    "M5.j": 1,
+    "TM1.c": 1,
+    "TM2.c": 1
+   }
+  },
+  "antenna": {
+   "deck": "third_party\\ihp_sg13g2_drc\\tech\\drc\\rule_decks\\antenna.drc",
+   "deck_sha256": "e3e925d918d2d4e2067751326122fd1a9be9bc3cb4fa10a8aca2fc9349975362",
+   "rules_checked": 31,
+   "violations": {}
+  }
+ },
+ "lvs": {
+  "deck": "third_party\\ihp_sg13g2\\lvs\\sg13g2.lvs",
+  "deck_sha256": "866c32c88e6e3fbf25fefaf2c19bb710cfce74645a313d91ec06ae05aa051c10",
+  "gds_sha256": "31d71eb0dbba265712224a81e984ef707ba8d6d0d0572d560dd6cac3f477b5c9",
+  "cdl": "C:\\GitHub\\peoc-layout-toolkit\\Examples\\sa012\\SA12_NG50_O25x10.cdl",
+  "cdl_sha256": "75e1e7e4e4b2eb9f4adcc06901887816d7da3d3cd52f37a6f6405da664705383",
+  "cell": "SA12_NG50_O25x10",
+  "match": true,
+  "extracted_netlist": "* Extracted by KLayout with SG13G2 LVS runset on : 07/12/2026 20:53\n\n.SUBCKT SA12_NG50_O25x10 D G S sub!\nM$1 S G D sub! sg13_lv_nmos L=0.13u W=250u AS=55p AD=55p PS=311u PD=311u\n+ rfmode=0\n.ENDS SA12_NG50_O25x10\n",
+  "options": {
+   "run_mode": "flat",
+   "disable_tap_extraction": true
+  },
+  "klayout_sha256": "d3e8d8caf863d6a5b85cb44486c5658ff0293515a6840c546616552cda0060a3"
+ },
+ "wall_s": {
+  "drc": 23.41907572746277,
+  "lvs": 4.714693784713745
+ },
+ "extracted_devices": {
+  "count": 1,
+  "parameter_sets": [
+   "{\"ad\": \"55p\", \"as\": \"55p\", \"l\": \"0.13u\", \"pd\": \"311u\", \"ps\": \"311u\", \"w\": \"250u\"}"
+  ]
+ },
+ "classification": "isolated device test cell: device/routing DRC clean; chip-level density/fill excluded (not a fabrication-ready chip)"
+}
