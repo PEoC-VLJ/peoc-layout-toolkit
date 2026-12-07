@@ -81,9 +81,64 @@
    "status": "OK",
    "t": "2026-12-07T14:38:32",
    "wall_s": 0.2338482000050135
+  },
+  {
+   "fixture": "gui",
+   "kind": "RUN_START",
+   "t": "2026-12-07T14:41:50"
+  },
+  {
+   "counter": "common_mesh_assemblies",
+   "fixture": "gui",
+   "kind": "CHARGE",
+   "mesh": null,
+   "n": 1,
+   "note": "h=0.15",
+   "t": "2026-12-07T14:41:50"
+  },
+  {
+   "counter": "direct_pair_factorisations",
+   "fixture": "gui",
+   "kind": "CHARGE",
+   "mesh": null,
+   "n": 1,
+   "note": "",
+   "t": "2026-12-07T14:41:53"
+  },
+  {
+   "counter": "production_manual_total",
+   "fixture": "gui",
+   "kind": "CHARGE",
+   "mesh": null,
+   "n": 1,
+   "note": "c6f8d80ff c0aace6f2 h=0.15",
+   "t": "2026-12-07T14:41:53"
+  },
+  {
+   "fixture": "gui",
+   "kind": "RUN_END",
+   "peak_additional_rss": 0,
+   "status": "OK",
+   "t": "2026-12-07T14:41:55",
+   "wall_s": 5.2751984000060475
   }
  ],
  "per_fixture": {
+  "gui": {
+   "mesh_levels": [
+    "h=0.15"
+   ],
+   "production_manual": 1,
+   "runs": [
+    {
+     "kind": "pair",
+     "peak_additional_rss": 0,
+     "status": "OK",
+     "wall_s": 5.2751984000060475
+    }
+   ],
+   "wall_s": 5.2751984000060475
+  },
   "layer_domain": {
    "mesh_levels": [
     "h=0.25"
@@ -106,10 +161,10 @@
  "per_mesh": {},
  "schema": "peoc.sa011.closeout_ledger/1",
  "totals": {
-  "common_mesh_assemblies": 2,
-  "direct_pair_factorisations": 3,
+  "common_mesh_assemblies": 3,
+  "direct_pair_factorisations": 4,
   "map_queries": 0,
-  "production_manual_total": 0,
-  "total_compute_seconds": 0.2338482000050135
+  "production_manual_total": 1,
+  "total_compute_seconds": 5.509046600011061
  }
 }

@@ -45,7 +45,14 @@ def _ledger(job):
     p = job.get('ledger') or os.environ.get('PEOC_EXPLORER_LEDGER')
     if not p:
         return None
-    from ..explorer.ledger import cp3_ledger
+    from ..explorer.ledger import CP3_COUNTERS, Ledger, cp3_ledger
+    try:                                    # an existing ledger keeps its own caps (e.g. the SA-011 closeout ledger)
+        import json
+        d = json.loads(Path(p).read_text(encoding='utf8'))
+        if d.get('schema') != 'peoc.sa011.cp3_ledger/1' and isinstance(d.get('caps'), dict):
+            return Ledger(p, caps=d['caps'], schema=d['schema'], counters=CP3_COUNTERS)
+    except (OSError, ValueError):
+        pass
     return cp3_ledger(p)
 
 

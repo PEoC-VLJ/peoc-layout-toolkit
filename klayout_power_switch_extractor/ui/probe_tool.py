@@ -266,6 +266,9 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def operating_point_text(self):
         """The operating point of the CURRENT inputs, and whether the shown result belongs to it."""
+        if getattr(self, '_workflow', 'manual') == 'explorer' and getattr(self, 'explorer', None) is not None:
+            from .explorer_logic import explorer_scope_line       # no inherited manual operating point or EM statement
+            return explorer_scope_line(float(qt_get(self.explorer.cur, 'value', 0.0)))
         if self._mos():
             txt = (f"MOSFET at V_DS {qt_get(self.vds, 'value', 0):.4g} V, V_GS {qt_get(self.vgs, 'value', 0):.4g} V, "
                    f"V_BS {qt_get(self.vbs, 'value', 0):.4g} V, {qt_get(self.temp, 'value', 27):.4g} \u00b0C, "
@@ -332,6 +335,12 @@ class ProbeResistanceDialog(pya.QDialog):
         self.tabs.setCurrentWidget(pages[0][0] if cur not in [w for w, _ in pages] else cur)
         for b in (self.extract_btn, self.check_btn, self.export_btn):
             b.setEnabled(mode == 'manual' and self.job is None)
+        self.details_toggle.setText('Details (coverage, numerical checks, diagnostics)' if mode == 'explorer' else
+                                    'Details (numerical checks, loss split, EM, diagnostics)')
+        try:
+            self._op_text = self.operating_point_text(); self.op_line.setText(self._op_text)
+        except Exception:
+            pass
         if mode == 'explorer':
             self.explorer.refresh_profiles(); self.explorer.refresh_source()
             self._set_head('Resistance Explorer: PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL resistance between finite candidate footprints. '

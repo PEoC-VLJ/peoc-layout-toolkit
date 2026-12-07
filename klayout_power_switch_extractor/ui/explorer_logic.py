@@ -33,6 +33,36 @@ LIMITATIONS = [
 
 
 # ================================================================================================ parsing
+def explorer_capability_text(stack):
+    """SA-011 final acceptance s.5: what the Resistance Explorer itself implements, kept apart from the general
+    capabilities of the selected profile (which belong to other workflows of the extractor)."""
+    from ..profiles.technology import capability_report
+    rep = capability_report(stack)
+    c = rep['capabilities']
+    word = dict(AVAILABLE='yes', PARTIAL='partial', NOT_AVAILABLE='no')
+    vol = c['volume_current']
+    j = ('volume current J where the profile gives a thickness' + (f" (missing: {', '.join(vol.get('missing') or [])})"
+                                                                   if vol.get('missing') else '')) if vol['status'] != 'NOT_AVAILABLE'         else 'no volume current J (the profile gives no thickness)'
+    general = (f"EM rules {word[c['em_screening']['status']]}, MOSFET model {word[c['nonlinear_device']['status']]}, "
+               f"native 2.5D {word[c['native_2p5d']['status']]}, optimisation {word[c['optimisation']['status']]}")
+    return (f"Profile {stack.profile_id} ({stack.classification}; {stack.value_set} values; digest {str(rep['digest'])[:12]}). "
+            'Silicon validation: not established.<br><b>Implemented in the Resistance Explorer:</b> passive R '
+            f'(PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL); sheet current K and {j} for a verified selected pair. '
+            '<b>Not implemented in the Explorer:</b> EM screening or signoff, MOSFET or semiconductor conduction, native 2.5D, '
+            f'optimisation.<br><i>General profile capabilities, used only by the other workflows:</i> {general}.')
+
+
+EXPLORER_SCOPE_LINE = ('<span style="color:#2e7d32"><b>Explorer scope:</b> PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL; R does not depend '
+                       'on the excitation. Selected-pair fields: {fields}. No device operating point, no semiconductor conduction '
+                       'and no EM evaluation in this workflow.</span>')
+
+
+def explorer_scope_line(current_ma):
+    f = (f'physical current {current_ma:.4g} mA from A to B' if current_ma and current_ma > 0 else
+         'normalised (1 V between A and B; not a physical operating point)')
+    return EXPLORER_SCOPE_LINE.format(fields=f)
+
+
 def _nums(part):
     return [float(x) for x in re.split(r'[,\s]+', part.strip()) if x]
 

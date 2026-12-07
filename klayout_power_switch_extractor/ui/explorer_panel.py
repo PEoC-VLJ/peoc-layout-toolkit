@@ -99,7 +99,7 @@ class ExplorerPanel(pya.QWidget):
         self.pitch = spin(0.01, 1e5, 2.0, 3); f2.addRow('Candidate pitch', self.pitch)
         self.sep = spin(0.0, 1e5, 0.0, 3); f2.addRow('Minimum separation', self.sep)
         self.roi = pya.QLineEdit(''); self.roi.setPlaceholderText('empty = whole cell; x0, y0, x1, y1 (µm)')
-        roi_row = pya.QHBoxLayout(); roi_row.addWidget(self.roi, 1)
+        roi_row = pya.QHBoxLayout(); roi_row.addWidget(self.roi, 1); self._keep.append(roi_row)
         rb = pya.QPushButton('From last ruler'); rb.clicked = lambda *_: self.roi_from_ruler(); roi_row.addWidget(rb)
         self._keep.append(rb)
         f2.addRow('Search ROI (positions only)', roi_row)
@@ -112,7 +112,7 @@ class ExplorerPanel(pya.QWidget):
         f2.addRow('Labels', self.lb)
         self.man = pya.QLineEdit(''); self.man.setPlaceholderText('Metal3:10,5,0.5; ... (conductor : x, y, side µm, optional)')
         f2.addRow('Manual candidates', self.man)
-        row = pya.QHBoxLayout()
+        row = pya.QHBoxLayout(); self._keep.append(row)       # pya deletes an unreferenced layout (buttons fall to 640x480)
         self.discover_btn = pya.QPushButton('Discover candidates (preview)'); self.discover_btn.clicked = lambda *_: self.discover()
         self.pick_btn = pya.QPushButton('Pick in layout'); self.pick_btn.setCheckable(True)
         self.pick_btn.toggled = lambda on: self.set_pick_mode(on)
@@ -145,7 +145,7 @@ class ExplorerPanel(pya.QWidget):
         f3.addRow('Current for selected-pair fields', self.cur)
         self.pf_label = pya.QLabel('Preflight: not run. Press Preflight to see the workload and the limits before computing.')
         self.pf_label.setWordWrap(True); self.pf_label.setTextFormat(pya.Qt.RichText); f3.addRow(self.pf_label)
-        row = pya.QHBoxLayout()
+        row = pya.QHBoxLayout(); self._keep.append(row)       # pya deletes an unreferenced layout (buttons fall to 640x480)
         self.pf_btn = pya.QPushButton('1. Preflight'); self.pf_btn.clicked = lambda *_: self.run_preflight()
         self.ev_btn = pya.QPushButton('2. Evaluate'); self.ev_btn.clicked = lambda *_: self.evaluate(); self.ev_btn.setEnabled(False)
         self.resume_btn = pya.QPushButton('Evaluate remaining'); self.resume_btn.clicked = lambda *_: self.evaluate(resume=True)
@@ -164,7 +164,7 @@ class ExplorerPanel(pya.QWidget):
         lay.addWidget(self.ptable)
         # ---------------------------------------------------------------- map and selection
         g4 = pya.QGroupBox('Display, selected pair and files'); f4 = pya.QFormLayout(g4)
-        row = pya.QHBoxLayout()
+        row = pya.QHBoxLayout(); self._keep.append(row)       # pya deletes an unreferenced layout (buttons fall to 640x480)
         self.map_layer = pya.QComboBox(); row.addWidget(self.map_layer, 1)
         self.log = pya.QCheckBox('log scale'); row.addWidget(self.log)
         self.draw_btn = pya.QPushButton('Draw'); self.draw_btn.clicked = lambda *_: self.draw()
@@ -173,14 +173,14 @@ class ExplorerPanel(pya.QWidget):
         f4.addRow('Layer shown', row)
         self.legend = pya.QLabel(''); self.legend.setWordWrap(True); self.legend.setTextFormat(pya.Qt.RichText); f4.addRow(self.legend)
         self.sel_label = pya.QLabel('Selected: none'); self.sel_label.setWordWrap(True); f4.addRow(self.sel_label)
-        row = pya.QHBoxLayout()
+        row = pya.QHBoxLayout(); self._keep.append(row)       # pya deletes an unreferenced layout (buttons fall to 640x480)
         self.verify_btn = pya.QPushButton('Verify selected pair (field + production)'); self.verify_btn.clicked = lambda *_: self.verify_pair()
         self.field_src = pya.QComboBox(); self.field_src.addItem('common-mesh field (Explorer)'); self.field_src.addItem('production field (manual extraction)')
         self.show_field_btn = pya.QPushButton('Show field'); self.show_field_btn.clicked = lambda *_: self.show_field()
         for w in (self.verify_btn, self.field_src, self.show_field_btn):
             row.addWidget(w)
         f4.addRow(row)
-        row = pya.QHBoxLayout()
+        row = pya.QHBoxLayout(); self._keep.append(row)       # pya deletes an unreferenced layout (buttons fall to 640x480)
         self.save_btn = pya.QPushButton('Save settings...'); self.save_btn.clicked = lambda *_: self.dlg.report(self.save_config())
         self.load_btn = pya.QPushButton('Load settings...'); self.load_btn.clicked = lambda *_: self.load_config()
         self.export_btn = pya.QPushButton('Export results...'); self.export_btn.clicked = lambda *_: self.dlg.report(self.export())
@@ -189,6 +189,7 @@ class ExplorerPanel(pya.QWidget):
             row.addWidget(w)
         f4.addRow(row)
         lay.addWidget(g4); lay.addStretch(1)
+        self._keep += [lay, g1, g2, g3, g4, f1, f2, f3, f4]     # SA-011 closeout s.5: keep every layout object alive
         self.refresh_profiles()
         for w in (self.mesh, self.side, self.pitch, self.sep):
             w.valueChanged = lambda *_: self._settings_changed()
@@ -257,7 +258,8 @@ class ExplorerPanel(pya.QWidget):
             self.layers.clear()
             self._invalidate('the technology profile was refused')
             return
-        self.tech_note.setText(self.dlg.technology_summary(st))
+        self.tech_note.setTextFormat(pya.Qt.RichText)
+        self.tech_note.setText(XL.explorer_capability_text(st))   # Explorer capabilities apart from the profile's
         prev = set(self.selected_layers()) if self.layers.count else set()
         self._block = True
         self.layers.clear()
