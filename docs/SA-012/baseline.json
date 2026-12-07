@@ -1,0 +1,57 @@
+{
+ "schema": "peoc.sa012.baseline/1",
+ "baseline_revision": "7c17b748ba1a46e06a7ca9224c4632343fa985f3",
+ "baseline_branch": "develop",
+ "branch": "sa012-joint-device-metallisation",
+ "pdk": {
+  "path": "IHP-Open-PDK-main",
+  "pinned_commit": "5e6d592",
+  "pcell_tech_json": "193f2af37d2d80ea28f88052298e91ed7650413dc6ca774cae6f8ed6a95e35ba"
+ },
+ "pcell_tree": {
+  "sha256": "7d99a424ed8f6fef6960b6a0bbe2ab30716ad5d750158d1da422688ca619a6d4",
+  "files": 104,
+  "rule": "sha256 over sorted \"relpath\\0sha256(file)\\n\" lines"
+ },
+ "canonical_profile": {
+  "path": "klayout_power_switch_extractor/profiles/canonical/ihp_sg13g2_spec_rev1p2.json",
+  "sha256": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a"
+ },
+ "psp_runtime": {
+  "manifest": "runtime/psp_ngspice_runtime_manifest.json",
+  "manifest_sha256": "a3a6f2b7e5297d3bc8a3e668f2710fb8b5e041478a5c1e98aa48fe62d2d7844f",
+  "pinned": {
+   "ngspice": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+   "osdi": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14",
+   "osdi_build_manifest": "a47e0f95549571bd613c9624f6595d272a762fc4967213d5769177b2fa5897c5"
+  },
+  "verify_exit_code": 0,
+  "verify_status": "}"
+ },
+ "historical_sources": {
+  "PS_NG50": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+  "PS_NG10": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097"
+ },
+ "sa010_archive": {
+  "path": "docs/SA-010/pilot/PS_NG50/pilot_PS_NG50.json",
+  "sha256": "7bd64f655166a672d8b726a0f8d49c97036251544b9c083ce93f4e39687a4fc1"
+ },
+ "source_files": {
+  "klayout_power_switch_extractor/optimisation/__init__.py": "0f9afd843767ae8cee4d288f55eac3bb12cc16489ed0cdec810fd4843bc80bbd",
+  "klayout_power_switch_extractor/optimisation/analytic.py": "a2d3d50d23fcd7357164cb7948ad6086ee01571be8c6b1513e9d1937762f2f58",
+  "klayout_power_switch_extractor/optimisation/capacity_proof.py": "b6ead9979aabb9b51fed43a2e51c940759fe0436efec38d228c712cbfdf6da8e",
+  "klayout_power_switch_extractor/optimisation/em_scope.py": "8ba4ff1e0692c698ac36f293961e375fb9b9fd920d0b10427523f4b487643849",
+  "klayout_power_switch_extractor/optimisation/evaluate.py": "816149172135908f161dcc62f09ceaeb8d0e828ee44ae0a67989231ed6e4dc9e",
+  "klayout_power_switch_extractor/optimisation/finger_model.py": "3ab1160d1ec0b9ab05f6ca802520d243effe5c1b8eefbcdb46953193e25cbfa4",
+  "klayout_power_switch_extractor/optimisation/geometry.py": "8ecae9826e93d1ed42931f753b0b9ea53e22246bb0be9a7e311a5ba3783fb799",
+  "klayout_power_switch_extractor/optimisation/gp_service.py": "8ba1bf1c12dc9fc57e964d6e35f6e160593a8ac5a129eeaaec9608c8f7922bf4",
+  "klayout_power_switch_extractor/optimisation/physics_reference.py": "f63dfb84b5a05ec0938e2d870709a1e432cfb23656b97903acb047abfbcb87fe",
+  "klayout_power_switch_extractor/optimisation/provenance.py": "b1c6744bc91c70fb29a9c347a1120184ad00e81eb7ac7769f0576028f0312369",
+  "klayout_power_switch_extractor/optimisation/sa010_methods.py": "ac14dc0211f9c96ca56bf3aeb03754530d979b821abf6c4bd74e045386e3eeee",
+  "klayout_power_switch_extractor/optimisation/search.py": "02206808e1654c11e6b03af72b69df5a609794e42740353dcf2bc285cc43fa4b",
+  "klayout_power_switch_extractor/optimisation/workflow.py": "183e56c6fc6af5cd023355fe4515cf20a091561829cf393d3f2b21f84c157b91",
+  "klayout_power_switch_extractor/resistance/mos_coupled.py": "c13008a902a282b3ae0a806cefab7a8b337828e24eda1929fc7550c1b0a23f03",
+  "klayout_power_switch_extractor/resistance/mos_extraction.py": "ae551c35a9163db1bacfee58278f0c12c87ad52d8dd08eae92a64fcbdd863117",
+  "tools/sa005/klayout_make_array.py": "6734d083c3c2fe9f94f301aee27d2301c8337a19229acb57fed66d4bb8511f6f"
+ }
+}
