@@ -99,17 +99,11 @@ def get_model(scope, cands, h, fixture):
 
 
 def richardson(levels):
-    """levels: [(h, R)] with h halving. Observed order from three levels; UNRESOLVED if not monotone/convergent."""
-    if len(levels) < 3:
-        return dict(status='UNRESOLVED', reason='fewer than three levels')
-    (h1, r1), (h2, r2), (h3, r3) = levels[-3:]
-    d1, d2 = r1 - r2, r2 - r3
-    if d1 == 0 or d2 == 0 or d1 * d2 <= 0 or abs(d2) >= abs(d1):
-        return dict(status='UNRESOLVED', reason='non-monotone or non-contracting sequence', differences=[d1, d2])
-    p = math.log(abs(d1 / d2)) / math.log(h1 / h2)
-    rinf = r3 + d2 / ((h2 / h3) ** p - 1)
-    return dict(status='EXTRAPOLATED', observed_order=p, R_extrapolated=rinf, differences=[d1, d2],
-                note='empirical Richardson estimate from three fixed-footprint levels; not a proven error bound')
+    """Corrected after the final passive acceptance decision (s.2): the package helper (the original inline version
+    added the correction with the wrong sign; records produced with it are kept and corrected in
+    docs/SA-011/checkpoint3/closeout_corrected_v2.json, see docs/SA-011/ERRATA.md)."""
+    from klayout_power_switch_extractor.explorer.convergence import richardson as _r
+    return _r(levels)
 
 
 def cp2_records(stage_json, fixture_key):
