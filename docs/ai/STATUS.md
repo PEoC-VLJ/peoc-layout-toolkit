@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-07 (SA-012 bounded NG50 pilot complete; stopped at the scientific pilot review gate)
+Last updated: 2026-12-07 (SA-012 corrective comparison + WP5 complete; stopped at the final SA-012 scientific review gate)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -16,15 +16,14 @@ Last updated: 2026-12-07 (SA-012 bounded NG50 pilot complete; stopped at the sci
 | SA-010 physics-guided / local-ML Metal3 optimisation | closeout ACCEPTED as bounded one-seed pilot; experimental, develop only | `sa010-pilot-closeout` (f944257) |
 | rc6 config + GUI hardening, 0.5.0rc6 | ACCEPTED as academic release candidate (not production, not silicon-validated) | `v0.5.0rc6` on main 15332ca |
 | SA-011 passive Resistance Explorer (backend M) | ACCEPTED (final passive acceptance); G PARTIAL PASS, I/J DEFERRED | `sa011-passive-implementation` (98bfc9e), develop merge 3fe316a |
-| SA-012 joint device-metallisation pilot (NG50, O50 vs O25) | AWAITING pilot review; branch sa012-joint-device-metallisation (local, not pushed) | docs/SA-012/CHECKPOINT3.md |
+| SA-012 joint device-metallisation (NG50) + WP5 co-design GUI | AWAITING final review; branch sa012-joint-device-metallisation (local, not pushed) | docs/SA-012/REPORT.md, ERRATA.md |
 
-Last full regression: 4744f6e (SA-011 CP3), 781 passed + 8 subtests, 0 failures, PSP AVAILABLE. Closeout changes were
-UI/docs/post-processing only: targeted tests (146 passed on the develop merge).
+Last full regression: c5647b5 (SA-012 final), 820 passed / 1 UNEXPLAINED transient (test_reproducible_delivery; 5/5 reruns
+pass), PSP AVAILABLE. Evidence docs/SA-012/final/.
 ## Branches and remote (private org repo github.com/PEoC-VLJ/peoc-layout-toolkit; clone C:\GitHub\peoc-layout-toolkit, autocrlf=false)
 - `main` 15332ca = --no-ff merge of rc6; tag `v0.5.0rc6`. Never merge develop into main.
 - `develop` = SA-009-C1 + SA-010 + rc6 + SA-011 (--no-ff merge 3fe316a); 18 tags.
-- `sa011-resistance-explorer` retired with `git branch -d` after ancestry check (never pushed). Backup:
-  ~/peoc_backup/peoc_repo_2026-12-07_pre_sa011_integration_98bfc9e_a203784.bundle.
+- `sa011-resistance-explorer` retired (never pushed); backup bundle in ~/peoc_backup (98bfc9e_a203784).
 - GitHub release v0.5.0rc6: private DRAFT pre-release, NOT published (owner decision).
 ## SA-011 evidence: docs/SA-011/ (REPORT.md, ERRATA.md, USER_GUIDE.md, SA-011_review.zip sha256 ae0fb9c0...9e62)
 - Restrictions: PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL; contact NOT_MODELLED; no semiconductor conduction; no Explorer EM
@@ -33,8 +32,9 @@ UI/docs/post-processing only: targeted tests (146 passed on the develop merge).
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- SA-012: pilot done (ledger 74/107); await review of CHECKPOINT3; no more evaluations, push, merge or tag.
-- WP5 (nonlinear screen) and ML deferred. Method C stays experimental.
+- SA-012: corrected per-net matched comparison done (CM_O25_taper -7.75 % vs B, ~50 % from R_ideal); WP5 tab done; await
+  final review. Corrective ledger 16/16 points used; no further evaluations, push, merge, tag or SA-013.
+- Evaluator code fingerprint changed 73756e23 -> 0559d045 (failure diagnostics) after all SA-012 evidence.
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
 - Stale ~/KLayout copy and OneDrive archive kept (retirement not authorised).
