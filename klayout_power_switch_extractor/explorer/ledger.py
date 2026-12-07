@@ -72,7 +72,7 @@ class Run:
 class Ledger:
     """path=None: in-memory (unit tests on synthetic fixtures, never charged to the CP2 campaign)."""
 
-    def __init__(self, path=None, caps=None):
+    def __init__(self, path=None, caps=None, schema='peoc.sa011.cp2_ledger/1', counters=COUNTERS):
         self.path = Path(path) if path else None
         self.caps = dict(CAPS, **(caps or {}))
         self.rss0 = rss_bytes()
@@ -80,7 +80,7 @@ class Ledger:
         if self.path and self.path.is_file():
             self.data = json.loads(self.path.read_text(encoding='utf8'))
         else:
-            self.data = dict(schema='peoc.sa011.cp2_ledger/1', caps=self.caps, totals={k: 0 for k in COUNTERS},
+            self.data = dict(schema=schema, caps=self.caps, totals={k: 0 for k in counters},
                              per_fixture={}, per_mesh={}, events=[])
         self.data['caps'] = self.caps
 
@@ -167,7 +167,7 @@ class Ledger:
     # ---------------------------------------------------------------------------------------------- runs
     def start(self, fixture):
         if self.data['totals']['total_compute_seconds'] >= self.caps['total_compute_seconds']:
-            raise BudgetExceeded('total CP2 compute budget used')
+            raise BudgetExceeded('total compute budget of this ledger used')
         self.event('RUN_START', fixture=fixture)
         return Run(self, fixture, time.perf_counter())
 
@@ -179,3 +179,21 @@ class Ledger:
         pf.setdefault('runs', []).append(dict(status=status, wall_s=el, peak_additional_rss=self.peak_additional_rss, **kw))
         self.event('RUN_END', fixture=run.fixture, status=status, wall_s=el, peak_additional_rss=self.peak_additional_rss)
         return el
+
+
+# SA-011 Checkpoint 3 (decision of 2026-12-07 on Checkpoint 2, s.7): a NEW cumulative ledger, separate from the closed CP2
+# ledger. M only: no contact-response RHS, no reduced factorisations, no refined monolithic references are authorised.
+CP3_CAPS = dict(CAPS,
+                common_mesh_assemblies=16, direct_pair_factorisations=300, production_manual_total=12,
+                production_manual_per_fixture=12, mesh_levels_per_fixture=3, map_candidates=64, map_queries=63,
+                exhaustive_candidates_max=16, exhaustive_candidates_min=2, exhaustive_pairs_per_fixture_mesh=120,
+                contact_response_rhs=0, reduced_pair_factorisations=0, refined_monolithic_references=0,
+                independent_fvm_cases=0, unique_contact_nodes_per_run=10 ** 12,
+                preflight_memory_bytes=6 * GIB, rss_additional_bytes=8 * GIB, fixture_run_seconds=30 * 60,
+                total_compute_seconds=2 * 3600)
+CP3_COUNTERS = ('common_mesh_assemblies', 'direct_pair_factorisations', 'production_manual_total', 'map_queries',
+                'total_compute_seconds')
+
+
+def cp3_ledger(path):
+    return Ledger(path, caps=CP3_CAPS, schema='peoc.sa011.cp3_ledger/1', counters=CP3_COUNTERS)
