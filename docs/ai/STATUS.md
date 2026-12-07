@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-07 (SA-011 CP3 COMPLETE = final passive SA-011 review gate: docs/SA-011/CHECKPOINT3.md, REPORT.md, SA-011_review.zip)
+Last updated: 2026-12-07 (SA-011 passive ACCEPTED and integrated into develop; SA-012 plan prepared, not executed)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -14,27 +14,26 @@ Last updated: 2026-12-07 (SA-011 CP3 COMPLETE = final passive SA-011 review gate
 | SA-008 release consolidation | accepted; rc1-rc5 | 38763aa `sa008-implementation`; `v0.5.0rc5` |
 | SA-009 multi-profile passive extraction (GF180, user profiles) | accepted with C1 | `sa009-implementation` + `sa009-c1` (6959fc6) |
 | SA-010 physics-guided / local-ML Metal3 optimisation | closeout ACCEPTED as bounded one-seed pilot; experimental, develop only | `sa010-pilot-closeout` (f944257) |
-| rc6 config + GUI hardening, 0.5.0rc6 | ACCEPTED as academic release candidate (not production, not silicon-validated; no manual group acceptance) | `v0.5.0rc6` on main 15332ca |
+| rc6 config + GUI hardening, 0.5.0rc6 | ACCEPTED as academic release candidate (not production, not silicon-validated) | `v0.5.0rc6` on main 15332ca |
+| SA-011 passive Resistance Explorer (backend M) | ACCEPTED (final passive acceptance); G PARTIAL PASS, I/J DEFERRED | `sa011-passive-implementation` (98bfc9e), develop merge 3fe316a |
 
-Last full regression: 4744f6e (SA-011 CP3), 781 passed + 8 subtests, 0 failures/errors/skips, PSP AVAILABLE (66 min).
+Last full regression: 4744f6e (SA-011 CP3), 781 passed + 8 subtests, 0 failures, PSP AVAILABLE. Closeout changes were
+UI/docs/post-processing only: targeted tests (146 passed on the develop merge).
 ## Branches and remote (private org repo github.com/PEoC-VLJ/peoc-layout-toolkit; clone C:\GitHub\peoc-layout-toolkit, autocrlf=false)
-- `main` 15332ca = --no-ff merge of rc6; tag `v0.5.0rc6` (17 tags). Never merge develop into main.
-- `develop` 1f32f73+ = SA-009-C1 + SA-010 + rc6 (--no-ff); integration branch for SA-011.
-- `rc6-config-hardening` RETIRED 2026-12-07 (ab977af, in main and develop; guarded remote delete + branch -d; backup
-  ~/peoc_backup/peoc_repo_2026-12-07_rc6_retirement_15332ca_a213f2d.bundle). Team: use main / tag v0.5.0rc6.
-- GitHub release v0.5.0rc6 is tagged and prepared as a private DRAFT pre-release (4 verified assets); NOT published
-  until the owner publishes it. Distribute the custom package, not GitHub's auto source archives (contain 1.gds).
-## rc6 evidence: docs/rc6_hardening/ (RELEASE_VERIFICATION.md, RC6_CLOSEOUT_AND_SA-011_READINESS.md, release/, integration/)
-- Package zip sha256 da087889...3481 (tools/rc6/build_release_rc6.py, verify_release_install_rc6.py). 1.gds, inverter.gds
-  + 3 derived layouts: rights UNCONFIRMED, excluded from packages, kept in the private repository.
+- `main` 15332ca = --no-ff merge of rc6; tag `v0.5.0rc6`. Never merge develop into main.
+- `develop` = SA-009-C1 + SA-010 + rc6 + SA-011 (--no-ff merge 3fe316a); 18 tags.
+- `sa011-resistance-explorer` retired with `git branch -d` after ancestry check (never pushed). Backup:
+  ~/peoc_backup/peoc_repo_2026-12-07_pre_sa011_integration_98bfc9e_a203784.bundle.
+- GitHub release v0.5.0rc6: private DRAFT pre-release, NOT published (owner decision).
+## SA-011 evidence: docs/SA-011/ (REPORT.md, ERRATA.md, USER_GUIDE.md, SA-011_review.zip sha256 ae0fb9c0...9e62)
+- Restrictions: PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL; contact NOT_MODELLED; no semiconductor conduction; no Explorer EM
+  signoff; no silicon/DRC/LVS claim; empirical ties and convergence; wrong profile undetectable; one machine.
+- Fine-mesh three-cut side pair FAILED/UNRESOLVED (factorisation acceptance; tolerance not changed).
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- SA-011: CP1, CP2 ACCEPTED; CP3 done on local branch sa011-resistance-explorer (not pushed): Explorer GUI (backend M;
-  F/S research), closeout (refined M vs FVM -0.035/-0.032 %), row H scripted sessions, WP5 proposal; docs/SA-011/
-  {CHECKPOINT3,REPORT,USER_GUIDE}.md, SA-011_review.zip; CP3 ledger 12/16 assemblies, 84/300 solves, 5/12 production.
-  STOP at the final passive SA-011 review gate: no push/merge/tag/release/SA-012/nonlinear/ML.
-- SA-012 on hold. Manual GUI acceptance no longer a gate (policy change, documented, not performed).
+- SA-012: plan in docs/SA-012/PLAN.md awaits assessor acceptance of design space and budget. No campaign before that.
+- WP5 (nonlinear screen) and ML deferred. Method C stays experimental.
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
-- Stale ~/KLayout copy and OneDrive archive kept (retirement not authorised). Method C stays experimental.
+- Stale ~/KLayout copy and OneDrive archive kept (retirement not authorised).
