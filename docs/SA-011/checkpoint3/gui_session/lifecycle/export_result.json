@@ -1,0 +1,406 @@
+{
+ "schema": "peoc.explorer_result/1",
+ "labels": [
+  "PASSIVE_LINEAR",
+  "PAIR_EQUIPOTENTIAL"
+ ],
+ "quantity": "PASSIVE_EFFECTIVE",
+ "semantics": "PAIR_EQUIPOTENTIAL",
+ "backend": "M (direct pair solve on the reusable common mesh)",
+ "scope_statement": "PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL effective resistance between two finite candidate footprints held as ideal equipotential patches (1 V / I_A on the common mesh). The ranking applies only to the declared finite candidate set, the declared footprint convention and the electrical scope of the selected profile. Not a transistor R_DS(on), not a differential resistance, not a full device on-resistance. Contact-interface resistance: NOT_MODELLED. Passive connectivity is not semiconductor connectivity. No EM, DRC/LVS or manufacturability conclusion follows from a valid candidate or a low resistance.",
+ "source": {
+  "path": "source_8521df238071f84d.gds",
+  "sha256": "363c195a631476f37e7dbd1b974e9dcab97f3bde26d3fd04755e941cc6df7cc0",
+  "cell": "PS_NG10",
+  "dbu_um": 0.001,
+  "profile_id": "ihp_sg13g2_spec_rev1p2",
+  "classification": "CANONICAL",
+  "value_set": "target",
+  "profile_digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a"
+ },
+ "configuration": {
+  "schema": "peoc.explorer_config/1",
+  "note": "Resistance Explorer SETTINGS (no result). PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL.",
+  "source": {
+   "path": "C:/GitHub/peoc-layout-toolkit/validation/sa011/cp3_gui/work/lifecycle/PS_NG10.gds",
+   "cell": "PS_NG10"
+  },
+  "profile": {
+   "key": "sg13g2:target",
+   "digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a",
+   "value_set": "target",
+   "profile_id": "ihp_sg13g2_spec_rev1p2",
+   "classification": "CANONICAL"
+  },
+  "mesh_um": 0.15,
+  "footprint": {
+   "shape": "square",
+   "side_um": 0.3,
+   "convention": "IDEAL_EQUIPOTENTIAL_PATCH"
+  },
+  "layers": [
+   "Metal3"
+  ],
+  "roi_um": [
+   -12.0,
+   -14.0,
+   18.0,
+   19.0
+  ],
+  "pitch_um": 3.0,
+  "min_separation_um": 1.5,
+  "exclusions_um": [],
+  "access_um": {
+   "A": [],
+   "B": []
+  },
+  "markers": [],
+  "labels": [],
+  "manual": [],
+  "evaluation": {
+   "mode": "exhaustive",
+   "reference": null,
+   "subset": [
+    "cdd04f5b3ad562001",
+    "c0aace6f2d93faa69"
+   ]
+  },
+  "current_ma": 0.0,
+  "tie_rel_tolerance": 0.001,
+  "limits": {
+   "mesh_nodes_max": 2000000,
+   "preflight_memory_bytes": 6442450944,
+   "worker_rss_bytes": 8589934592,
+   "run_seconds": 1800,
+   "exhaustive_candidates_max": 16,
+   "exhaustive_pairs_max": 120,
+   "map_candidates_max": 64,
+   "map_queries_max": 63,
+   "role_queries_max": 256,
+   "grid_positions_max": 200000
+  }
+ },
+ "operator_digest": "8bda87671bd679a5336779493216acffabe7551157ea4b83198b667cbfda6930",
+ "preflight": {
+  "ok": true,
+  "refusals": [],
+  "mode": "exhaustive",
+  "candidates": 24,
+  "valid_candidates": 24,
+  "candidates_in_request": 2,
+  "requested_pairs": 1,
+  "electrical_solves_max": 1,
+  "estimate": {
+   "rows": 21844,
+   "memory_bytes": 1329562368,
+   "seconds_per_pair": 0.117376,
+   "seconds_total": 0.117376,
+   "meshed_conductor_area_um2": 319.6450000000001,
+   "meshed_perimeter_um": 269.3,
+   "footprint_area_um2": 2.1600000000000006,
+   "mesh_um": 0.15,
+   "model": {
+    "K_AREA": 1.25,
+    "K_PER": 1.1,
+    "K_FOOT": 22.0,
+    "BASE_BYTES": 805306368,
+    "BYTES_PER_ROW": 24000,
+    "T0_S": 0.03,
+    "T_ROW_S": 4e-06,
+    "basis": "CP2 measured rows, M time per pair and peak working set (PS_NG50: 48,555 rows, 1.24 GB incl. method F storage)"
+   },
+   "note": "empirical estimate (not a measurement); the hard limits are enforced again during the run"
+  },
+  "limits": {
+   "mesh_nodes_max": 2000000,
+   "preflight_memory_bytes": 6442450944,
+   "worker_rss_bytes": 8589934592,
+   "run_seconds": 1800,
+   "exhaustive_candidates_max": 16,
+   "exhaustive_pairs_max": 120,
+   "map_candidates_max": 64,
+   "map_queries_max": 63,
+   "role_queries_max": 256,
+   "grid_positions_max": 200000
+  }
+ },
+ "mode": "exhaustive",
+ "reference": null,
+ "records": [
+  {
+   "a": "cdd04f5b3ad562001",
+   "b": "c0aace6f2d93faa69",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.08947805482868067,
+   "I_A": 11.175924665714426,
+   "I_B": -11.175924665711175,
+   "residual": 2.548341873473538e-15,
+   "solve_s": 0.04177560000971425,
+   "n_free": 8771,
+   "factor_nnz": 273290.0,
+   "terminal_balance": 2.9086926704821825e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 0
+  }
+ ],
+ "completion": "COMPLETE",
+ "model": {
+  "identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+  "nodes": 17857,
+  "nnz": 121025,
+  "mesh_nodes": 28550,
+  "triangles": 55238,
+  "vias": 105,
+  "candidates": 24,
+  "valid": 24,
+  "unique_contact_rows": 2130,
+  "meshed_components": 2,
+  "unmeshed_components": 2,
+  "mesh": {
+   "mesh_size_um": 0.15,
+   "mesh_size_by_layer": {}
+  },
+  "timings_s": {
+   "mesh_s": 3.02109229999769,
+   "assembly_s": 0.05807699999422766,
+   "refinement_footprints_s": 0.024750500000664033,
+   "triangulation_s": 2.7960042000049725,
+   "contraction_s": 0.19727610000700224,
+   "conformity_s": 0.1411934000061592,
+   "total_s": 3.238888100007898
+  },
+  "cache_hit": false,
+  "build_s": 3.2665293000027305
+ },
+ "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+ "candidate_validity_after_assembly": {
+  "c45269bc12fa31742": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c68c6f48dbe6f28e3": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c8f114dc204d7bd97": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cd8abf4a94c459342": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c7cad54d81a6012d8": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cdf1a5c90cbbc86b2": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c98a151cdabe360dc": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c9de22e766920364a": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c581e6cc10c162adc": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c1cb274919e222dec": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c7e2c02326cd602a1": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cdd04f5b3ad562001": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c0aace6f2d93faa69": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c53ce911758cd24e9": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cc417060d993f7649": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cdaac6e3168e1b66a": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c7646f1fce004d5a4": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c6f8d80fff76a9c38": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c173a32f685134956": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cff09c05e5895017d": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cfd34854fd56a5fd4": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "ca1ca661c0320724d": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cae58ef666a2c2390": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c363d4a6a57938cf0": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  }
+ },
+ "cancel_reason": null,
+ "peak_additional_rss_bytes": 19046400,
+ "wall_s": 3.3367607593536377,
+ "coverage": {
+  "requested_pairs": 1,
+  "attempted_classifications": 1,
+  "electrical_solves": 1,
+  "reused_from_earlier_run": 0,
+  "by_status": {
+   "OK": 1
+  },
+  "cancelled": 0,
+  "ranked": 1,
+  "not_ranked": {},
+  "complete": true
+ },
+ "rankings": [
+  {
+   "comparability": [
+    [
+     "30/0",
+     0.09,
+     ""
+    ],
+    [
+     "30/0",
+     0.09,
+     ""
+    ]
+   ],
+   "n": 1,
+   "near_tie_groups": 0,
+   "ranked": [
+    {
+     "rank": 1,
+     "a": "cdd04f5b3ad562001",
+     "b": "c0aace6f2d93faa69",
+     "R": 0.08947805482868067,
+     "tie_group": 0,
+     "order_resolved": true
+    }
+   ]
+  }
+ ],
+ "tie_rel_tolerance": 0.001,
+ "tie_basis": "empirical comparison threshold: adjacent OK values whose difference is <= tol * (R_i + R_j) form one near-tie group (order not resolved); not a certified uncertainty interval",
+ "ranking_note": "Rankings contain OK records only; refused, open, equivalent, failed and cancelled queries are listed separately and never ranked. Groups with different footprint area, layer or access set are ranked separately.",
+ "worker_peak_additional_rss_bytes": 409997312,
+ "limitations": [
+  "PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL effective resistance only; not R_DS(on), not a differential or device on-resistance.",
+  "Contact-interface resistance: NOT_MODELLED (footprints are ideal equipotential patches).",
+  "Passive connectivity is not semiconductor connectivity; OPEN means passively disconnected.",
+  "Rankings apply only to the declared finite candidate set, footprint convention and electrical scope; groups with different footprint area, layer or access set are ranked separately.",
+  "Near-tie tolerance: empirical comparison threshold, not a certified uncertainty interval.",
+  "Common-mesh vs production differences are measured differences, not proven discretisation errors.",
+  "No EM, DRC/LVS or manufacturability conclusion follows from a valid candidate or a low resistance.",
+  "Silicon validation: not established. Profile values are traceable to the selected profile only."
+ ],
+ "provenance": {
+  "release": "0.5.0rc6",
+  "klayout": "KLayout 0.30.12",
+  "source_path": "C:/GitHub/peoc-layout-toolkit/validation/sa011/cp3_gui/work/lifecycle/PS_NG10.gds",
+  "source_file_sha256": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097",
+  "analysed_copy_sha256": "363c195a631476f37e7dbd1b974e9dcab97f3bde26d3fd04755e941cc6df7cc0",
+  "cell": "PS_NG10",
+  "in_memory_edits": false,
+  "geometry_snapshot": "8521df238071f84da6e1d48d96fc2df98319dd765503512bd782fd056809b9d3",
+  "profile": {
+   "key": "sg13g2:target",
+   "digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a",
+   "profile_id": "ihp_sg13g2_spec_rev1p2",
+   "value_set": "target",
+   "classification": "CANONICAL"
+  },
+  "operator_digest": "8bda87671bd679a5336779493216acffabe7551157ea4b83198b667cbfda6930",
+  "backend": "M (direct pair solve on the reusable common mesh)",
+  "note": "the analysed geometry is a frozen copy of the layout in the view; the source GDS was not written"
+ },
+ "short_ids": {
+  "c45269bc12fa31742": "C01",
+  "c68c6f48dbe6f28e3": "C02",
+  "c8f114dc204d7bd97": "C03",
+  "cd8abf4a94c459342": "C04",
+  "c7cad54d81a6012d8": "C05",
+  "cdf1a5c90cbbc86b2": "C06",
+  "c98a151cdabe360dc": "C07",
+  "c9de22e766920364a": "C08",
+  "c581e6cc10c162adc": "C09",
+  "c1cb274919e222dec": "C10",
+  "c7e2c02326cd602a1": "C11",
+  "cdd04f5b3ad562001": "C12",
+  "c0aace6f2d93faa69": "C13",
+  "c53ce911758cd24e9": "C14",
+  "cc417060d993f7649": "C15",
+  "cdaac6e3168e1b66a": "C16",
+  "c7646f1fce004d5a4": "C17",
+  "c6f8d80fff76a9c38": "C18",
+  "c173a32f685134956": "C19",
+  "cff09c05e5895017d": "C20",
+  "cfd34854fd56a5fd4": "C21",
+  "ca1ca661c0320724d": "C22",
+  "cae58ef666a2c2390": "C23",
+  "c363d4a6a57938cf0": "C24"
+ }
+}

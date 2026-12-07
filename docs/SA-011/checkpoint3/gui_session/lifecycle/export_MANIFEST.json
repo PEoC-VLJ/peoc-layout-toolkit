@@ -1,0 +1,62 @@
+{
+ "schema": "peoc.explorer_export/1",
+ "files": {
+  "explorer_settings.json": "bf92ed6163431dfb299ea63a48bb8348cebe2a9745e8ad6a0521eeb5e561574a",
+  "candidates.json": "3187a6f2daf7c8a911373bf6e7a0aa4ec5a5af9dea8fbeb93fcb61f638343341",
+  "result.json": "3838a20d6e03ea8254b31f62bd6f77258a2f22832ababa5db6cef04f4e8fb291",
+  "pairs.csv": "c98741cca3bd7d4108002d08df43336e018efe21efbef012b9095c6c6bf99ec5",
+  "resistance_matrix.json": "57b54158039508a74be7fdc36c32a27caabb1f299e4519efc7893b89f2a99ba4"
+ },
+ "verification_status": {
+  "coverage": {
+   "requested_pairs": 1,
+   "attempted_classifications": 1,
+   "electrical_solves": 1,
+   "reused_from_earlier_run": 0,
+   "by_status": {
+    "OK": 1
+   },
+   "cancelled": 0,
+   "ranked": 1,
+   "not_ranked": {},
+   "complete": true
+  },
+  "completion": "COMPLETE",
+  "selected_pair_production": null
+ },
+ "labels": [
+  "PASSIVE_LINEAR",
+  "PAIR_EQUIPOTENTIAL"
+ ],
+ "scope_statement": "PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL effective resistance between two finite candidate footprints held as ideal equipotential patches (1 V / I_A on the common mesh). The ranking applies only to the declared finite candidate set, the declared footprint convention and the electrical scope of the selected profile. Not a transistor R_DS(on), not a differential resistance, not a full device on-resistance. Contact-interface resistance: NOT_MODELLED. Passive connectivity is not semiconductor connectivity. No EM, DRC/LVS or manufacturability conclusion follows from a valid candidate or a low resistance.",
+ "limitations": [
+  "PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL effective resistance only; not R_DS(on), not a differential or device on-resistance.",
+  "Contact-interface resistance: NOT_MODELLED (footprints are ideal equipotential patches).",
+  "Passive connectivity is not semiconductor connectivity; OPEN means passively disconnected.",
+  "Rankings apply only to the declared finite candidate set, footprint convention and electrical scope; groups with different footprint area, layer or access set are ranked separately.",
+  "Near-tie tolerance: empirical comparison threshold, not a certified uncertainty interval.",
+  "Common-mesh vs production differences are measured differences, not proven discretisation errors.",
+  "No EM, DRC/LVS or manufacturability conclusion follows from a valid candidate or a low resistance.",
+  "Silicon validation: not established. Profile values are traceable to the selected profile only."
+ ],
+ "provenance": {
+  "release": "0.5.0rc6",
+  "klayout": "KLayout 0.30.12",
+  "source_path": "C:/GitHub/peoc-layout-toolkit/validation/sa011/cp3_gui/work/lifecycle/PS_NG10.gds",
+  "source_file_sha256": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097",
+  "analysed_copy_sha256": "363c195a631476f37e7dbd1b974e9dcab97f3bde26d3fd04755e941cc6df7cc0",
+  "cell": "PS_NG10",
+  "in_memory_edits": false,
+  "geometry_snapshot": "8521df238071f84da6e1d48d96fc2df98319dd765503512bd782fd056809b9d3",
+  "profile": {
+   "key": "sg13g2:target",
+   "digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a",
+   "profile_id": "ihp_sg13g2_spec_rev1p2",
+   "value_set": "target",
+   "classification": "CANONICAL"
+  },
+  "operator_digest": "8bda87671bd679a5336779493216acffabe7551157ea4b83198b667cbfda6930",
+  "backend": "M (direct pair solve on the reusable common mesh)",
+  "note": "the analysed geometry is a frozen copy of the layout in the view; the source GDS was not written"
+ }
+}

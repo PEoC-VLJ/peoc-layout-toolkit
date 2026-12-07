@@ -1,0 +1,102 @@
+{
+ "source": "attempt1_full/session.json (recorded values only)",
+ "steps": {
+  "01_manual_extraction": {
+   "original_gate": "PASS",
+   "regraded_gate": "PASS"
+  },
+  "02_switch_to_explorer": {
+   "original_gate": "FAIL",
+   "regraded_gate": "SUPERSEDED",
+   "reason": "baseline taken after the manual overlay (script); re-run with the load-time baseline in the lifecycle phase"
+  },
+  "03_discovery_unlabelled_ps_ng10": {
+   "original_gate": "PASS",
+   "regraded_gate": "PASS"
+  },
+  "04_exhaustive_cancel_partial_resume": {
+   "original_gate": "FAIL",
+   "regraded_gate": "PASS",
+   "checks": {
+    "subset_rows": true,
+    "preflight_ok": true,
+    "requested_66": true,
+    "cancel_sent": true,
+    "cancelled_never_open": true,
+    "cancelled_not_ranked": true,
+    "resumed_complete": true,
+    "all_66": true,
+    "none_cancelled": true,
+    "refused_not_ranked": true,
+    "labels": true,
+    "scope_statement": true,
+    "open_states_separate": true
+   },
+   "status_counts": {
+    "OK": 30,
+    "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH": 36
+   },
+   "reason": "corrected criterion: OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH is the expected open state for drain-pad to source-pad pairs (recorded values unchanged)"
+  },
+  "05_reference_map": {
+   "original_gate": "FAIL",
+   "regraded_gate": "PASS",
+   "checks": {
+    "preflight_ok": true,
+    "queries": true,
+    "done": true,
+    "mode_map": true,
+    "drawn": true,
+    "legend_ohm": true,
+    "open_states_separate": true
+   },
+   "status_counts": {
+    "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH": 11,
+    "OK": 12
+   },
+   "reason": "corrected criterion: OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH is the expected open state for drain-pad to source-pad pairs (recorded values unchanged)"
+  },
+  "06_selection_table_and_layout": {
+   "original_gate": "PASS",
+   "regraded_gate": "PASS"
+  },
+  "07_pair_verification_and_field": {
+   "original_gate": "PASS",
+   "regraded_gate": "PASS"
+  },
+  "08_clear_and_layer_restore": {
+   "original_gate": "PASS",
+   "regraded_gate": "PASS"
+  },
+  "09_export_save_load": {
+   "original_gate": "ERROR",
+   "regraded_gate": "SUPERSEDED",
+   "reason": "failed or cascaded from the product defect \"map-mode settings block Discover\" (fixed); re-run in the lifecycle phase"
+  },
+  "10_completion_while_minimised": {
+   "original_gate": "FAIL",
+   "regraded_gate": "SUPERSEDED",
+   "reason": "failed or cascaded from the product defect \"map-mode settings block Discover\" (fixed); re-run in the lifecycle phase"
+  },
+  "11_stale_geometry_edit": {
+   "original_gate": "FAIL",
+   "regraded_gate": "SUPERSEDED",
+   "reason": "failed or cascaded from the product defect \"map-mode settings block Discover\" (fixed); re-run in the lifecycle phase"
+  },
+  "12_stale_profile_and_file_change": {
+   "original_gate": "FAIL",
+   "regraded_gate": "SUPERSEDED",
+   "reason": "failed or cascaded from the product defect \"map-mode settings block Discover\" (fixed); re-run in the lifecycle phase"
+  },
+  "13_back_to_manual": {
+   "original_gate": "FAIL",
+   "regraded_gate": "SUPERSEDED",
+   "reason": "failed or cascaded from the product defect \"map-mode settings block Discover\" (fixed); re-run in the lifecycle phase"
+  },
+  "14_shutdown_with_running_worker": {
+   "original_gate": "FAIL",
+   "regraded_gate": "SUPERSEDED",
+   "reason": "failed or cascaded from the product defect \"map-mode settings block Discover\" (fixed); re-run in the lifecycle phase"
+  }
+ }
+}

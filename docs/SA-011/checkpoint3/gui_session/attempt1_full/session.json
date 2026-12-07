@@ -1,0 +1,410 @@
+{
+ "schema": "peoc.sa011.cp3_gui_session/1",
+ "mouse_driven": false,
+ "hands_on_acceptance": false,
+ "note": "scripted evidence in a real KLayout GUI process; hands-on acceptance is separate and not a gate",
+ "klayout": "KLayout 0.30.12",
+ "klayout_home": "C:\\GitHub\\peoc-layout-toolkit\\validation\\sa011\\cp3_gui\\klayout_home",
+ "ledger": "C:\\GitHub\\peoc-layout-toolkit\\docs\\SA-011\\checkpoint3\\ledger.json",
+ "originals_sha256_before": {
+  "bus": "347b76fbb8bbb742cc6e28177c1a398e8ab387c9e2fd76ed288688c4ce8ac8de",
+  "ng10": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097"
+ },
+ "steps": [
+  {
+   "name": "01_manual_extraction",
+   "ok": true,
+   "result": {
+    "solved": true,
+    "explorer_available": true,
+    "gate": "PASS",
+    "R_ohm": 0.9590916492943002,
+    "headline": "Passive resistance  R = 959.1 m\u03a9   (probe A to B, mesh 0.25 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "screenshot": "01_manual_dialog.png"
+   },
+   "wall_s": 10.01
+  },
+  {
+   "name": "02_switch_to_explorer",
+   "ok": false,
+   "result": {
+    "mode": true,
+    "tabs": [
+     "Resistance Explorer",
+     "Field analysis"
+    ],
+    "manual_buttons_disabled": true,
+    "manual_result_kept": true,
+    "no_field_overlay": true,
+    "layers_restored": false,
+    "gate": "FAIL"
+   },
+   "wall_s": 0.44
+  },
+  {
+   "name": "03_discovery_unlabelled_ps_ng10",
+   "ok": true,
+   "result": {
+    "started": true,
+    "finished": true,
+    "candidates": true,
+    "all_grid": true,
+    "rejected_recorded": true,
+    "unsearched_recorded": true,
+    "table_rows": true,
+    "preview_markers": true,
+    "source_unchanged": true,
+    "stable_ids": true,
+    "gate": "PASS",
+    "counts": {
+     "accepted": 24,
+     "rejected_by_reason": {
+      "FOOTPRINT_LEAVES_ROI": 42,
+      "NOT_INSIDE_CONDUCTOR": 66
+     },
+     "by_origin": {
+      "GRID": 24
+     }
+    },
+    "unsearched": "everything outside the ROI and every unselected layer (not evaluated; not evidence of absence)",
+    "headline": "[OK] Explorer discovery: 24 candidates (24 valid). Choose the mode, press Preflight.",
+    "screenshot_view": "02_discovery_preview.png",
+    "screenshot_panel": "02_discovery_panel.png"
+   },
+   "wall_s": 5.39
+  },
+  {
+   "name": "04_exhaustive_cancel_partial_resume",
+   "ok": false,
+   "result": {
+    "subset_rows": true,
+    "preflight_ok": true,
+    "requested_66": true,
+    "cancel_sent": true,
+    "partial": {
+     "completion": "CANCELLED",
+     "cancelled": 57,
+     "ok": 5,
+     "cancelled_never_open": true,
+     "cancelled_not_ranked": true,
+     "resume_enabled": true,
+     "headline": "[!] PARTIAL Explorer result (CANCELLED: cancelled by the user): 5 OK, 57 CANCELLED (not evaluated, not OPEN). 'Evaluate remaining' completes it without re-solving."
+    },
+    "cancelled_never_open": true,
+    "cancelled_not_ranked": true,
+    "resumed_complete": true,
+    "all_66": true,
+    "none_cancelled": true,
+    "refused_not_ranked": true,
+    "disconnected_separate": false,
+    "labels": true,
+    "scope_statement": true,
+    "gate": "FAIL",
+    "preflight": {
+     "requested_pairs": 66,
+     "estimate": {
+      "rows": 21844,
+      "memory_bytes": 1329562368,
+      "seconds_per_pair": 0.117376,
+      "seconds_total": 7.746816,
+      "meshed_conductor_area_um2": 319.6450000000001,
+      "meshed_perimeter_um": 269.3,
+      "footprint_area_um2": 2.1600000000000006,
+      "mesh_um": 0.15,
+      "model": {
+       "K_AREA": 1.25,
+       "K_PER": 1.1,
+       "K_FOOT": 22.0,
+       "BASE_BYTES": 805306368,
+       "BYTES_PER_ROW": 24000,
+       "T0_S": 0.03,
+       "T_ROW_S": 4e-06,
+       "basis": "CP2 measured rows, M time per pair and peak working set (PS_NG50: 48,555 rows, 1.24 GB incl. method F storage)"
+      },
+      "note": "empirical estimate (not a measurement); the hard limits are enforced again during the run"
+     },
+     "refusals": []
+    },
+    "records_at_cancel": 66,
+    "status_counts": {
+     "OK": 30,
+     "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH": 36
+    },
+    "coverage": {
+     "requested_pairs": 66,
+     "attempted_classifications": 66,
+     "electrical_solves": 25,
+     "reused_from_earlier_run": 9,
+     "by_status": {
+      "OK": 30,
+      "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH": 36
+     },
+     "cancelled": 0,
+     "ranked": 30,
+     "not_ranked": {
+      "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH": 36
+     },
+     "complete": true
+    },
+    "near_tie_groups": [
+     3
+    ],
+    "tie_basis": "empirical comparison threshold: adjacent OK values whose difference is <= tol * (R_i + R_j) form one near-tie group (order not resolved); not a certified uncertainty interval",
+    "n_ranking_groups": 1,
+    "headline": "[OK] Explorer (PASSIVE_LINEAR / PAIR_EQUIPOTENTIAL): 30 ranked of 66 requested pairs; 25 solves. Ranking applies to the declared candidates only.",
+    "screenshot": "04_exhaustive_panel.png"
+   },
+   "wall_s": 15.4
+  },
+  {
+   "name": "05_reference_map",
+   "ok": false,
+   "result": {
+    "preflight_ok": true,
+    "queries": true,
+    "done": true,
+    "mode_map": true,
+    "drawn": true,
+    "legend_ohm": true,
+    "open_separate": false,
+    "gate": "FAIL",
+    "status_counts": {
+     "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH": 11,
+     "OK": 12
+    },
+    "markers": 24,
+    "legend": "<b>Resistance map</b> (PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL; reference C18; layer Metal3); discrete values on evaluated footprints only, no interpolation. Scale linear, 12 OK values:<br><span style=\"background:#2d2a8a\">&nbsp;&nbsp;&nbsp;&nbsp;</span> 0.08123 - 0.08915 \u03a9<br><span style=\"background:#275a8b\">&nbsp;&nbsp;&nbsp;&nbsp;</span> 0.08915 - 0.09707 \u03a9<br><span style=\"background:#228a8c\">&nbsp;&nbsp;&nbsp;&nbsp;</span> 0.09707 - 0.105 \u03a9<br><span style=\"background:#35a37e\">&nbsp;&nbsp;&nbsp;&nbsp;</span> 0.105 - 0.1129 \u03a9<br><span style=\"background:#4cb86e\">&nbsp;&nbsp;&nbsp;&nbsp;</span> 0.11",
+    "headline": "[OK] Explorer (PASSIVE_LINEAR / PAIR_EQUIPOTENTIAL): 12 ranked of 23 requested pairs; 12 solves. Ranking applies to the declared candidates only.",
+    "screenshot_view": "05_map_view.png",
+    "screenshot_panel": "05_map_panel.png"
+   },
+   "wall_s": 7.72
+  },
+  {
+   "name": "06_selection_table_and_layout",
+   "ok": true,
+   "result": {
+    "table_selects_pair": true,
+    "layout_pick_pair": true,
+    "miss_no_change": true,
+    "pick_tool_registered": true,
+    "gate": "PASS",
+    "from_table": [
+     "c6f8d80fff76a9c38",
+     "c173a32f685134956"
+    ],
+    "picked": [
+     "c6f8d80fff76a9c38",
+     "c0aace6f2d93faa69"
+    ],
+    "label": "Selected: C18 - C13  ->  OK, R = 0.102099 \u03a9"
+   },
+   "wall_s": 0.75
+  },
+  {
+   "name": "07_pair_verification_and_field",
+   "ok": true,
+   "result": {
+    "done": true,
+    "ok": true,
+    "labels": true,
+    "production_ok": true,
+    "separate": true,
+    "difference_measured": true,
+    "derived_copy_not_source": true,
+    "field_shown": true,
+    "production_field_shown": true,
+    "losses": true,
+    "gate": "PASS",
+    "common_mesh_R": 0.10209869983678072,
+    "production_R": 0.10209808472839038,
+    "measured_relative_difference": 6.024680991521173e-06,
+    "difference_note": "measured difference between two discretisations (common mesh refined around every candidate vs. production mesh with two electrodes); not by itself a proven discretisation error",
+    "field": {
+     "explorer_owned": true,
+     "fs": true,
+     "markers": 34901,
+     "current_tab": "Field analysis"
+    },
+    "field_warnings": [],
+    "fields_record": {
+     "field_id": "a34ac1ef6551ced5",
+     "physical": false,
+     "excitation": {
+      "kind": "normalised",
+      "V_AB_v": 1.0,
+      "note": "1 V numerical normalisation"
+     },
+     "raw_maxima": {
+      "8/0": {
+       "K_a_per_um": 1.5810651609486715e-07,
+       "J_a_per_um2": 3.7644408594015993e-07,
+       "flags": [
+        "SINGULARITY_NEIGHBOURHOOD"
+       ]
+      },
+      "10/0": {
+       "K_a_per_um": 3.8844455152455814e-05,
+       "J_a_per_um2": 7.927439827031798e-05,
+       "flags": [
+        "SINGULARITY_NEIGHBOURHOOD"
+       ]
+      },
+      "30/0": {
+       "K_a_per_um": 9.192780633043542,
+       "J_a_per_um2": 18.760776802129676,
+       "flags": [
+        "SINGULARITY_NEIGHBOURHOOD"
+       ]
+      }
+     },
+     "volume_current": "AVAILABLE"
+    },
+    "headline": "[OK] Selected pair: common mesh 0.102099 \u03a9; production 0.102098 \u03a9 (measured difference +6.02e-06). Press Show field."
+   },
+   "wall_s": 8.7
+  },
+  {
+   "name": "08_clear_and_layer_restore",
+   "ok": true,
+   "result": {
+    "markers_cleared": true,
+    "layers_restored": true,
+    "results_kept": true,
+    "gate": "PASS",
+    "n_layers": 21
+   },
+   "wall_s": 0.44
+  },
+  {
+   "name": "09_export_save_load",
+   "ok": false,
+   "error": "Traceback (most recent call last):\n  File \"C:\\GitHub\\peoc-layout-toolkit\\tools\\sa011\\cp3_gui_session.py\", line 60, in step\n    res = fn()\n          ^^^^\n  File \"C:\\GitHub\\peoc-layout-toolkit\\tools\\sa011\\cp3_gui_session.py\", line 340, in export_save_load\n    after_cfg = ex.config()\n                ^^^^^^^^^^^\n  File \"C:/GitHub/peoc-layout-toolkit/klayout_power_switch_extractor/ui/explorer_panel.py\", line 331, in config\n    raise ValueError('; '.join(probs))\nValueError: evaluation.reference: the stable id of the reference candidate (map mode)\n",
+   "wall_s": 0.9
+  },
+  {
+   "name": "10_completion_while_minimised",
+   "ok": false,
+   "result": {
+    "started": false,
+    "done": true,
+    "no_auto_overlay": true,
+    "minimised": true,
+    "result_kept": false,
+    "layers_untouched": true,
+    "draw_after_restore": false,
+    "gate": "FAIL",
+    "markers": 0,
+    "may_draw": false,
+    "discovery_kept": false,
+    "layers_same": true,
+    "headline": "[!] Explorer settings: evaluation.reference: the stable id of the reference candidate (map mode)",
+    "markers_after_draw": 0
+   },
+   "wall_s": 1.85
+  },
+  {
+   "name": "11_stale_geometry_edit",
+   "ok": false,
+   "result": {
+    "invalidated_on_edit": false,
+    "draw_refused": true,
+    "export_refused": true,
+    "source_unchanged": true,
+    "gate": "FAIL",
+    "headline": "[!] Explorer settings: evaluation.reference: the stable id of the reference candidate (map mode)",
+    "draw": "Draw candidates refused: no analysis input is frozen.",
+    "export": "Export refused: no Explorer candidates or results."
+   },
+   "wall_s": 1.22
+  },
+  {
+   "name": "12_stale_profile_and_file_change",
+   "ok": false,
+   "result": {
+    "discovered": false,
+    "profile_change_refused": true,
+    "file_change_refused": true,
+    "original_unchanged": true,
+    "gate": "FAIL",
+    "other_profile": "sg13g2:min",
+    "profile_refusal": "Draw refused: no analysis input is frozen.",
+    "file_refusal": "Export refused: no analysis input is frozen.",
+    "export": "Export refused: no Explorer candidates or results."
+   },
+   "wall_s": 2.69
+  },
+  {
+   "name": "13_back_to_manual",
+   "ok": false,
+   "result": {
+    "mode": true,
+    "tabs": [
+     "Extraction",
+     "Field analysis",
+     "Metal3 optimisation"
+    ],
+    "explorer_graphics_released": true,
+    "manual_result_kept": false,
+    "manual_extract_enabled": true,
+    "reuse_check": false,
+    "gate": "FAIL",
+    "headline": "Manual probes: set the terminals and press Extract."
+   },
+   "wall_s": 1.86
+  },
+  {
+   "name": "14_shutdown_with_running_worker",
+   "ok": false,
+   "result": {
+    "worker_was_running": false,
+    "job_cleared": true,
+    "gate": "FAIL",
+    "pid": null
+   },
+   "wall_s": 5.72
+  }
+ ],
+ "errors": [
+  "02_switch_to_explorer: gate FAIL",
+  "04_exhaustive_cancel_partial_resume: gate FAIL",
+  "05_reference_map: gate FAIL",
+  "09_export_save_load",
+  "10_completion_while_minimised: gate FAIL",
+  "11_stale_geometry_edit: gate FAIL",
+  "12_stale_profile_and_file_change: gate FAIL",
+  "13_back_to_manual: gate FAIL",
+  "14_shutdown_with_running_worker: gate FAIL"
+ ],
+ "worker_pid_at_shutdown": null,
+ "originals_sha256_after": {
+  "bus": "347b76fbb8bbb742cc6e28177c1a398e8ab387c9e2fd76ed288688c4ce8ac8de",
+  "ng10": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097"
+ },
+ "originals_unchanged": true,
+ "explorer_events": [
+  "12:34:34 job discover started",
+  "12:34:37 job discover ended: done",
+  "12:34:37 job preflight started",
+  "12:34:41 job preflight ended: done",
+  "12:34:41 job evaluate started",
+  "12:34:47 cancel requested: cancelled by the user",
+  "12:34:47 job evaluate ended: done",
+  "12:34:47 job evaluate started",
+  "12:34:52 job evaluate ended: done",
+  "12:34:53 job preflight started",
+  "12:34:56 job preflight ended: done",
+  "12:34:56 job evaluate started",
+  "12:35:00 job evaluate ended: done",
+  "12:35:00 map drawn: 23 entries on Metal3",
+  "12:35:00 pick at (6.000, 10.000): c0aace6f2d93faa69",
+  "12:35:01 pick at (-100.000, -100.000): no candidate",
+  "12:35:01 job pair started",
+  "12:35:06 job pair ended: done",
+  "12:35:07 field shown: common-mesh field (Explorer)",
+  "12:35:09 field shown: production field (manual extraction)",
+  "12:35:10 map drawn: 23 entries on Metal3",
+  "12:35:10 exported 7 files",
+  "12:35:11 invalidated: settings loaded"
+ ]
+}
