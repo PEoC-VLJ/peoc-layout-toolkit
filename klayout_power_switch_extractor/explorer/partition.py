@@ -70,13 +70,8 @@ class Discretisation:
 
     def element_power(self, v):
         """Per-triangle and per-via dissipation for a potential vector v (W at the given excitation)."""
-        p_tri = np.zeros(len(self.tri))
-        for blk in self._blocks:
-            ve = v[blk['tri']]
-            gx = np.einsum('ij,ij->i', blk['bx'], ve); gy = np.einsum('ij,ij->i', blk['by'], ve)
-            p_tri[blk['sel']] = blk['area'] * (gx * gx + gy * gy) / blk['rs']
-        p_via = np.array([(v[a] - v[b]) ** 2 / r for a, b, r in self.vias]) if self.vias else np.zeros(0)
-        return p_tri, p_via
+        from .operator import from_discretisation
+        return from_discretisation(self).element_power(v)
 
     def nodes_in(self, layer, ring, tol=1e-9):
         """Mesh nodes of one layer inside or on a polygon ring (closed membership)."""
@@ -148,46 +143,72 @@ def _tiny(x, y, e=1e-7):
 
 
 # ----------------------------------------------------------------------------------------------- ownership / slicing
-def assign_slices(d: Discretisation, axis='x', n_slices=1, bounds=None):
-    """Owner partition of every triangle (centroid) and via (location); each exactly once."""
+def _as_operator(d):
+    from .operator import ElementOperator, from_discretisation
+    return d if isinstance(d, ElementOperator) else from_discretisation(d)
+
+
+def assign_slices(d, axis='x', n_slices=1, bounds=None):
+    """Owner partition of every triangle (by centroid) and every via (by cut position); each exactly once.
+    d: a CP1 Discretisation or an operator.ElementOperator (real layouts)."""
+    op = _as_operator(d)
     coord = 0 if axis == 'x' else 1
-    lo, hi = bounds if bounds else (float(d.xy[:, coord].min()), float(d.xy[:, coord].max()))
+    cen = op.centroids()[:, coord]
+    vxy = op.via_xy()[:, coord] if op.vias else np.zeros(0)
+    if bounds:
+        lo, hi = bounds
+    else:
+        allc = np.concatenate([cen, vxy])
+        lo, hi = float(allc.min()), float(allc.max())
+        hi = hi + 1e-9 * max(1.0, abs(hi))
     pitch = (hi - lo) / n_slices
-    cen = d.xy[d.tri].mean(axis=1)[:, coord]
     t_own = np.clip(np.floor((cen - lo) / pitch).astype(int), 0, n_slices - 1)
-    v_own = np.array([min(n_slices - 1, max(0, int(math.floor((d.xy[a, coord] - lo) / pitch)))) for a, _, _ in d.vias],
-                     dtype=int)
+    v_own = np.clip(np.floor((vxy - lo) / pitch).astype(int), 0, n_slices - 1) if len(vxy) else np.zeros(0, int)
     return t_own, v_own
 
 
-class SpatialReduction:
-    """Exact local condensation per partition, global assembly on retained nodes, reconstruction."""
+BATCH_BYTES = 256 * 2 ** 20          # temporary dense block per condensation batch
 
-    def __init__(self, d: Discretisation, t_own, v_own, retained_extra=()):
+
+class SpatialReduction:
+    """Exact local condensation per partition, global assembly on retained nodes, reconstruction.
+
+    d: CP1 Discretisation or operator.ElementOperator. Rows of the operator are the global ids; contracted ideal nodes
+    (via-landing patches) are single rows and become interface rows automatically when their patch spans partitions,
+    so each permanent constraint is represented once."""
+
+    def __init__(self, d, t_own, v_own, retained_extra=(), batch_bytes=BATCH_BYTES):
         t0 = time.perf_counter()
-        self.d = d
-        self.full = d.operator()
-        n = len(d.xy)
+        self.d = _as_operator(d)
+        op = self.d
+        self.full = op.matrix()
+        n = op.n
+        t_own = np.asarray(t_own, int); v_own = np.asarray(v_own, int)
+        if len(t_own) != op.n_tri or len(v_own) != len(op.vias):
+            raise ContractError('ownership must assign every triangle and every via exactly once')
         self.n_parts = int(max(t_own.max(initial=0), v_own.max(initial=0))) + 1
         self.t_own, self.v_own = t_own, v_own
-        touch = [set() for _ in range(n)]
-        for e, s in enumerate(t_own):
-            for k in d.tri[e]:
-                touch[k].add(int(s))
-        for (a, b, _), s in zip(d.vias, v_own):
-            touch[a].add(int(s)); touch[b].add(int(s))
-        self.interface = np.array([k for k in range(n) if len(touch[k]) > 1], dtype=np.int64)
-        retained = set(self.interface.tolist()) | {int(k) for k in retained_extra}
-        self.retained = np.array(sorted(retained), dtype=np.int64)
+        # rows touched by each partition (vectorised): unique (row, part) pairs
+        pairs = [np.stack([b['rows'].ravel(), np.repeat(t_own[b['tid']], 3)], axis=1) for b in op.blocks]
+        if op.vias:
+            iv = np.array([[v['i'], v['j']] for v in op.vias]); pairs.append(np.stack([iv.ravel(), np.repeat(v_own, 2)], axis=1))
+        pairs = np.unique(np.concatenate(pairs), axis=0)
+        cnt = np.bincount(pairs[:, 0], minlength=n)
+        self.interface = np.flatnonzero(cnt > 1).astype(np.int64)
+        retained = np.union1d(self.interface, np.asarray(list(retained_extra), dtype=np.int64))
+        self.retained = retained.astype(np.int64)
         self.rpos = {int(k): i for i, k in enumerate(self.retained)}
-        self.parts = []
-        self.floating = []
+        self._is_ret = np.zeros(n, bool); self._is_ret[self.retained] = True
+        self.batch_bytes = batch_bytes
+        self.parts, self.floating = [], []
+        self.stats = dict(local_factorisations=0, condensation_rhs_columns=0, local_factor_nnz=0, dense_schur_bytes=0)
         rows, cols, vals = [], [], []
+        part_nodes = {s: pairs[pairs[:, 1] == s, 0] for s in range(self.n_parts)}
         for s in range(self.n_parts):
-            part = self._local(s, touch)
+            part = self._local(s, part_nodes[s])
             self.parts.append(part)
-            if part['S'] is not None:
-                bpos = np.array([self.rpos[int(k)] for k in part['b']])
+            if part['S'] is not None and len(part['b']):
+                bpos = np.searchsorted(self.retained, part['b'])
                 rr, cc = np.meshgrid(bpos, bpos, indexing='ij')
                 rows.append(rr.ravel()); cols.append(cc.ravel()); vals.append(part['S'].ravel())
         m = len(self.retained)
@@ -198,62 +219,62 @@ class SpatialReduction:
         self.timings_s = dict(reduction=time.perf_counter() - t0)
         self.ownership = self._ownership_record()
 
-    def _local(self, s, touch):
-        d = self.d
-        own_t = np.flatnonzero(self.t_own == s)
-        own_v = [k for k, o in enumerate(self.v_own) if o == s]
-        nodes = sorted(set(d.tri[own_t].ravel().tolist()) | {x for k in own_v for x in d.vias[k][:2]})
-        if not nodes:
-            return dict(s=s, b=np.zeros(0, np.int64), i=np.zeros(0, np.int64), S=None, triangles=0, vias=0)
-        nodes = np.array(nodes, dtype=np.int64)
-        loc = {int(k): q for q, k in enumerate(nodes)}
-        # local operator from OWNED contributions only
-        rows, cols, vals = [], [], []
-        for li, key in enumerate(d.layers):
-            sel = own_t[d.tri_layer[own_t] == li]
-            if len(sel):
-                r, c, v, *_ = element_matrices(d.xy, d.tri[sel], d.sheet[key])
-                rows.append(r); cols.append(c); vals.append(v)
-        for k in own_v:
-            a, b, r = d.vias[k]; g = 1.0 / r
-            rows.append(np.array([a, b, a, b])); cols.append(np.array([a, b, b, a])); vals.append(np.array([g, g, -g, -g]))
-        rr = np.array([loc[int(x)] for x in np.concatenate(rows)]); cc = np.array([loc[int(x)] for x in np.concatenate(cols)])
-        gl = sp.coo_matrix((np.concatenate(vals), (rr, cc)), shape=(len(nodes), len(nodes))).tocsr()
-        is_b = np.array([int(k) in self.rpos for k in nodes])
+    def _local(self, s, nodes):
+        op = self.d
+        own_t = self.t_own == s
+        own_v = self.v_own == s
+        nt, nv = int(own_t.sum()), int(own_v.sum())
+        if not len(nodes):
+            return dict(s=s, b=np.zeros(0, np.int64), i=np.zeros(0, np.int64), S=None, triangles=nt, vias=nv, lu=None)
+        nodes = np.asarray(nodes, dtype=np.int64)
+        gl = op.matrix(own_t, own_v)[nodes][:, nodes].tocsr()           # OWNED contributions only
+        is_b = self._is_ret[nodes]
         bi, ii = np.flatnonzero(is_b), np.flatnonzero(~is_b)
-        part = dict(s=s, b=nodes[bi], i=nodes[ii], triangles=int(len(own_t)), vias=len(own_v), G=gl, bi=bi, ii=ii,
-                    floating=np.zeros(0, np.int64))
+        part = dict(s=s, b=nodes[bi], i=nodes[ii], triangles=nt, vias=nv, G=gl, bi=bi, ii=ii, floating=np.zeros(0, np.int64))
         if len(ii):
-            # interior sub-components without any coupling to retained nodes are floating (excluded, reported)
-            ncomp, lab = csgraph.connected_components(abs(gl) > 0, directed=False)
-            b_comps = set(lab[bi].tolist())
-            float_mask = np.array([lab[q] not in b_comps for q in ii])
+            # interior sub-components without coupling to any retained node are floating (excluded, reported)
+            pat = gl.copy(); pat.data = np.abs(pat.data); pat.eliminate_zeros()
+            _, lab = csgraph.connected_components(pat, directed=False)
+            float_mask = ~np.isin(lab[ii], np.unique(lab[bi]))
             if float_mask.any():
                 part['floating'] = nodes[ii[float_mask]]
                 self.floating.extend(part['floating'].tolist())
                 ii = ii[~float_mask]; part['ii'] = ii; part['i'] = nodes[ii]
+        gbb = gl[bi][:, bi].toarray()
         if len(ii):
             gii = gl[ii][:, ii].tocsc()
-            lu = spla.splu(gii)
-            gib = gl[ii][:, bi].toarray()
-            x = lu.solve(gib)
-            S = gl[bi][:, bi].toarray() - gl[bi][:, ii] @ x
-            part.update(lu=lu, X=x, gii_nnz=int(gii.nnz), factor_nnz=int(lu.L.nnz + lu.U.nnz))
+            solve, info = factorize_spd(gii)
+            gib = gl[ii][:, bi].tocsc(); gbi = gl[bi][:, ii].tocsr()
+            step = max(1, int(self.batch_bytes // (8 * max(1, len(ii)))))
+            S = gbb.copy()
+            for c0 in range(0, len(bi), step):
+                blk = gib[:, c0:c0 + step].toarray()
+                if not blk.any():
+                    continue
+                S[:, c0:c0 + step] -= gbi @ solve(blk)
+                self.stats['condensation_rhs_columns'] += blk.shape[1]
+            S = 0.5 * (S + S.T)                                          # symmetric by construction; remove round-off
+            part.update(lu=_Solver(solve), gii_nnz=int(gii.nnz), factor_nnz=int(info['factor_nnz']), ordering=info['ordering'])
+            self.stats['local_factorisations'] += 1
+            self.stats['local_factor_nnz'] += int(info['factor_nnz'])
         else:
-            S = gl[bi][:, bi].toarray()
-            part.update(lu=None, X=None, gii_nnz=0, factor_nnz=0)
+            S = gbb
+            part.update(lu=None, gii_nnz=0, factor_nnz=0)
         part['S'] = S
+        self.stats['dense_schur_bytes'] += int(S.nbytes)
         return part
 
     def _ownership_record(self):
-        d = self.d
-        return dict(triangles=int(len(d.tri)), triangles_owned=int(sum(p['triangles'] for p in self.parts)),
-                    vias=len(d.vias), vias_owned=int(sum(p['vias'] for p in self.parts)),
+        op = self.d
+        k = self.K
+        off = k - sp.diags(k.diagonal())
+        return dict(triangles=op.n_tri, triangles_owned=int(sum(p['triangles'] for p in self.parts)),
+                    vias=len(op.vias), vias_owned=int(sum(p['vias'] for p in self.parts)),
                     partitions=self.n_parts, interface_nodes=int(len(self.interface)), retained_nodes=int(len(self.retained)),
                     interior_nodes=int(sum(len(p['i']) for p in self.parts)), floating_nodes=len(self.floating),
                     empty_partitions=int(sum(1 for p in self.parts if p['S'] is None)),
-                    reduced_nnz=int(self.K.nnz),
-                    reduced_positive_off_diagonals=int(((self.K - sp.diags(self.K.diagonal())) > 1e-300).sum() // 2))
+                    reduced_nnz=int(k.nnz), reduced_positive_off_diagonals=int((off > 1e-300).sum() // 2),
+                    max_partition_retained=int(max((len(p['b']) for p in self.parts), default=0)), **self.stats)
 
     # -------------------------------------------------------------------------------------------- RHS and recovery
     def reduce_rhs(self, f):
@@ -262,18 +283,17 @@ class SpatialReduction:
         f = np.asarray(f, dtype=float)
         if self.floating and np.any(f[self.floating]):
             raise ContractError('current injected into a floating sub-component: no steady state')
-        fr = np.array([f[int(k)] for k in self.retained], dtype=float)
+        fr = f[self.retained].astype(float)
         for p in self.parts:
             if p.get('lu') is not None and len(p['i']):
                 fi = f[p['i']]
                 if np.any(fi):
                     corr = p['G'][p['bi']][:, p['ii']] @ p['lu'].solve(fi)
-                    for q, k in enumerate(p['b']):
-                        fr[self.rpos[int(k)]] -= corr[q]
+                    fr[np.searchsorted(self.retained, p['b'])] -= corr
         return fr
 
     def recover(self, v_r, f=None):
-        v = np.full(len(self.d.xy), np.nan)
+        v = np.full(self.d.n, np.nan)
         v[self.retained] = v_r
         for p in self.parts:
             if p.get('lu') is not None and len(p['i']):
@@ -295,8 +315,9 @@ class SpatialReduction:
         return self.recover(v_r, f)
 
     # -------------------------------------------------------------------------------------------- pair solve
-    def pair_equipotential(self, nodes_a, nodes_b):
-        """Pair-specific equipotential electrodes on the reduced operator (footprint nodes must be retained)."""
+    def pair_equipotential(self, nodes_a, nodes_b, reconstruct=True):
+        """Pair-specific equipotential electrodes on the reduced operator (footprint nodes must be retained). One
+        reduced factorisation per call (solve_dirichlet on K)."""
         miss = [k for k in list(nodes_a) + list(nodes_b) if int(k) not in self.rpos]
         if miss:
             raise ContractError(f'{len(miss)} footprint nodes are not retained; add them to retained_extra')
@@ -309,10 +330,14 @@ class SpatialReduction:
         if sol.status != 'SOLVED':
             return dict(status=sol.status, R=None)
         ia = sol.terminal_currents['A']
-        v_r = np.where(sol.active, sol.potentials, np.nan)
-        v = self.recover(np.nan_to_num(v_r))
-        v[self.retained[~sol.active]] = np.nan
-        return dict(status='OK', R=1.0 / ia, I_A=ia, I_B=sol.terminal_currents['B'], v=v, active_retained=sol.active)
+        out = dict(status='OK', R=1.0 / ia, I_A=ia, I_B=sol.terminal_currents['B'], active_retained=sol.active,
+                   reduced_residual=sol.relative_residual, reduced_free=sol.n_free, timings_s=sol.timings_s)
+        if reconstruct:
+            v_r = np.where(sol.active, sol.potentials, np.nan)
+            v = self.recover(np.nan_to_num(v_r))
+            v[self.retained[~sol.active]] = np.nan
+            out['v'] = v
+        return out
 
     def slice_losses(self, v):
         """Per-partition dissipation of one solution (owned elements + owned vias)."""
@@ -323,6 +348,11 @@ class SpatialReduction:
         if len(p_via):
             np.add.at(out, self.v_own, p_via)
         return out
+
+
+class _Solver:
+    def __init__(self, solve):
+        self.solve = solve
 
 
 def checks_against_monolithic(red: SpatialReduction, nodes_a, nodes_b):
