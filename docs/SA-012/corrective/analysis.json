@@ -1,0 +1,2155 @@
+{
+ "schema": "peoc.sa012.corrective_analysis/1",
+ "rule": "SA-012 corrective analysis (post-processing only; no solve).\n\n    python tools/sa012/corrective_analysis.py  -> docs/SA-012/corrective/analysis.json (+ printed tables)\n\nPrimary family per_net_matched: A and B (exact historical incumbents; pilot records reused under the preregistered\nreuse rule, verified here from the evaluator cache identities) and the four corrected designs CM_* (per-net Metal3 equal\nto the O50 anchor in exact DBU^2). The original total-area study is reported separately (pilot analysis.json), never mixed.\n\nPaired rule (preregistered, unchanged): X improves on Y only if dF = R_fine(X) - R_fine(Y) < 0 and |dF| > s with\ns = |(R_fine - R_coarse)(X) - (R_fine - R_coarse)(Y)| (paired mesh indicator; NOT a certified error bound).\nDecomposition: dR_DS(on) = dR_ideal + dR_excess, R_ideal = equipotential-terminal compact-model resistance of the\norganisation, R_excess = R_DS(on) - R_ideal (NOT purely metal/via: it also contains the device-current redistribution\ncaused by the non-equipotential distribution).",
+ "reuse": {
+  "corrective_fingerprints": {
+   "stack": "58e6d39486b0ffcad612ecda8a5a9894ae7515cb3be75bb7f965bff8d7d537d3",
+   "runtime": {
+    "ngspice_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+    "osdi_sha256": "3d00d8fa058eeda363053c44bcaa1cba488f1e655e812ad774caa0ff3146bf14",
+    "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6"
+   },
+   "code": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428"
+  },
+  "corrective_fingerprints_unique": true,
+  "corrective_entries": 14,
+  "pilot_entries": [
+   {
+    "file": "validation/sa012/pilot/emfine/O50/cache/7d413d8f0dd1d72f774a131ac270865ee829b323d2770957be84550d0f5df251.json",
+    "label": "emfine:A_O50_uniform",
+    "h_um": 0.075,
+    "currents_a": [
+     0.00375
+    ],
+    "fingerprints_equal": true,
+    "settings_equal_except_currents": true,
+    "source_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854"
+   },
+   {
+    "file": "validation/sa012/pilot/emfine/O50/cache/d0142986300ecd625b4dc8b1acfd5b19144cb1ea915eeb2134201ddcdd1538c8.json",
+    "label": "emfine:B_O50_hist_methodC_best",
+    "h_um": 0.075,
+    "currents_a": [
+     0.00375
+    ],
+    "fingerprints_equal": true,
+    "settings_equal_except_currents": true,
+    "source_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854"
+   },
+   {
+    "file": "validation/sa012/pilot/fine/O50/cache/65ceb4a1f77c8ee8a6ca1888f76ccb950ee2c1860a914e09b2ff4cf3139ae19a.json",
+    "label": "fine:A_O50_uniform",
+    "h_um": 0.075,
+    "currents_a": [
+     0.03
+    ],
+    "fingerprints_equal": true,
+    "settings_equal_except_currents": true,
+    "source_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854"
+   },
+   {
+    "file": "validation/sa012/pilot/fine/O50/cache/7691430f1c448edc1a4293759d3ae1020382e5e7c81cc01af64fb091c1a0e133.json",
+    "label": "fine:B_O50_hist_methodC_best",
+    "h_um": 0.075,
+    "currents_a": [
+     0.03
+    ],
+    "fingerprints_equal": true,
+    "settings_equal_except_currents": true,
+    "source_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854"
+   },
+   {
+    "file": "validation/sa012/pilot/init/O50/run1/cache/6030a70ec93de71b1bc0a1f6fb0c390081b5c5e5d8e64af3e0f2dc3955640576.json",
+    "label": "A_O50_uniform",
+    "h_um": 0.15,
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "fingerprints_equal": true,
+    "settings_equal_except_currents": true,
+    "source_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854"
+   },
+   {
+    "file": "validation/sa012/pilot/init/O50/run1/cache/ee91e7821b2da2f4da27b92b4397e76377222bc603aae3fea806ae841c8b9233.json",
+    "label": "B_O50_hist_methodC_best",
+    "h_um": 0.15,
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "fingerprints_equal": true,
+    "settings_equal_except_currents": true,
+    "source_sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854"
+   }
+  ],
+  "reusable": true
+ },
+ "designs": {
+  "A_O50_uniform": {
+   "source": "pilot records (reused under the preregistered rule)",
+   "organisation": "O50",
+   "geometry_hash": "8b380b49691983fcc2322003743dfc7b003aec6bb4f858cfe178e21c7d60a8a2",
+   "coarse_30": {
+    "R_DS_on_ohm": 3.3414753371714734,
+    "R_ideal_ohm": 2.679972230094848,
+    "R_excess_ohm": 0.6615031070766255,
+    "R_energy_total_ohm": 3.3414844102237273,
+    "P_G_w": 8.165747028554548e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.721837260304855,
+     "metals": 0.350415010638391,
+     "vias": 0.2692319887012128,
+     "by_layer": {
+      "8/0": 0.007974909572368216,
+      "10/0": 0.031930481971325635,
+      "30/0": 0.3105096190946971
+     }
+    },
+    "conservation": {
+     "power_balance": 4.5063585778290753e-08,
+     "kcl": 2.6736504558205364e-08,
+     "setpoint": 8.465450562766819e-13
+    },
+    "V_DS_v": 0.10024426011505934,
+    "I": {
+     "D": 0.029999999999974603,
+     "G": 6.804789190462124e-09,
+     "B": -7.003724443358202e-11,
+     "S": -0.030000005932631253
+    },
+    "fingers": {
+     "n": 50,
+     "min_a": 0.0005959588142956678,
+     "max_a": 0.0006104031005513054,
+     "spread_relative": 0.024073811612406397,
+     "cv": 0.006120848942497697
+    },
+    "segments": 700,
+    "min_vgt_v": 0.751903,
+    "em": {
+     "status": "EM_FAIL",
+     "max_utilisation": 2.0435311069353745,
+     "by_layer": {
+      "Metal3": 2.0435311069353745,
+      "Metal1": 1.9234428400033097,
+      "Metal2": 1.6119104913649258,
+      "Via1": 0.6215505752324781,
+      "Via2": 0.856888868486852
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.0027238172066177038,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.006981560484969352,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.017564230367686375,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "coarse_low": {
+    "R_DS_on_ohm": 3.125522305409559,
+    "R_ideal_ohm": 2.501872432235993,
+    "R_excess_ohm": 0.6236498731735662,
+    "R_energy_total_ohm": 3.1262517621521986,
+    "P_G_w": 1.0257985443365425e-08,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.506618283366469,
+     "metals": 0.3504078109440265,
+     "vias": 0.2692255927076815,
+     "by_layer": {
+      "8/0": 0.00797418482477252,
+      "10/0": 0.031927712638722974,
+      "30/0": 0.310505913480531
+     }
+    },
+    "conservation": {
+     "power_balance": 2.4033259190437836e-08,
+     "kcl": 2.5014125631634843e-08,
+     "setpoint": 1.4923247822669814e-12
+    },
+    "V_DS_v": 0.011720708645303337,
+    "I": {
+     "D": 0.003750000000005596,
+     "G": 8.54832120280452e-09,
+     "B": -8.18874552778215e-12,
+     "S": -0.003750008446334871
+    },
+    "fingers": {
+     "n": 50,
+     "min_a": 7.445596246245945e-05,
+     "max_a": 7.623006355293124e-05,
+     "spread_relative": 0.0236546817702032,
+     "cv": 0.0063817474851176744
+    },
+    "segments": 700,
+    "min_vgt_v": 0.762436,
+    "em": {
+     "status": "EM_PASS_IN_DECLARED_SCOPE",
+     "max_utilisation": 0.255390678122098,
+     "by_layer": {
+      "Metal3": 0.255390678122098,
+      "Metal1": 0.24006577515811148,
+      "Metal2": 0.20124531083452576,
+      "Via1": 0.07758761281731061,
+      "Via2": 0.1071529639796594
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.00033996086014815734,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.000873565022538344,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.00219529349133959,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "fine_30": {
+    "R_DS_on_ohm": 3.343800617271242,
+    "R_ideal_ohm": 2.679972230094848,
+    "R_excess_ohm": 0.6638283871763941,
+    "R_energy_total_ohm": 3.3438096886093773,
+    "P_G_w": 8.164204321967072e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.7219890787707093,
+     "metals": 0.3528549796161478,
+     "vias": 0.2689656587209418,
+     "by_layer": {
+      "8/0": 0.008534217513153319,
+      "10/0": 0.03223381018060873,
+      "30/0": 0.3120869519223858
+     }
+    },
+    "conservation": {
+     "power_balance": 8.522740144411297e-09,
+     "kcl": 2.6707594074274122e-08,
+     "setpoint": 1.0222378499236129e-11
+    },
+    "V_DS_v": 0.1003140185191627,
+    "I": {
+     "D": 0.03000000000030667,
+     "G": 6.803503601639227e-09,
+     "B": -7.008541260425404e-11,
+     "S": -0.030000007534952883
+    },
+    "fingers": {
+     "n": 50,
+     "min_a": 0.0005959080207646927,
+     "max_a": 0.0006105052259439555,
+     "spread_relative": 0.02432867519434632,
+     "cv": 0.006177633356577261
+    },
+    "segments": 700,
+    "min_vgt_v": 0.751828,
+    "em": {
+     "status": "EM_FAIL",
+     "max_utilisation": 2.047179743462702,
+     "by_layer": {
+      "Metal3": 2.047179743462702,
+      "Metal1": 1.9236708276190322,
+      "Metal2": 1.6008534098914962,
+      "Via1": 0.6228783460123919,
+      "Via2": 0.8560749245563132
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.0028485875399312226,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.008209351188353493,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.01962177534924941,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "fine_low": {
+    "R_DS_on_ohm": 3.127711350902753,
+    "R_ideal_ohm": 2.501872432235993,
+    "R_excess_ohm": 0.6258389186667603,
+    "R_energy_total_ohm": 3.1284407915954904,
+    "P_G_w": 1.0257759741616467e-08,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.506634169766632,
+     "metals": 0.3528474893403051,
+     "vias": 0.2689592138858659,
+     "by_layer": {
+      "8/0": 0.008533422810424015,
+      "10/0": 0.03223092317945805,
+      "30/0": 0.31208314335042303
+     }
+    },
+    "conservation": {
+     "power_balance": 2.6018491638031723e-08,
+     "kcl": 2.4992221359359946e-08,
+     "setpoint": 2.9698465908722937e-13
+    },
+    "V_DS_v": 0.011728917565888808,
+    "I": {
+     "D": 0.0037500000000011136,
+     "G": 8.548133118013723e-09,
+     "B": -8.19441755772675e-12,
+     "S": -0.00375000863366086
+    },
+    "fingers": {
+     "n": 50,
+     "min_a": 7.445031546479438e-05,
+     "max_a": 7.624118938107316e-05,
+     "spread_relative": 0.023878318258240532,
+     "cv": 0.006439496769876353
+    },
+    "segments": 700,
+    "min_vgt_v": 0.762427,
+    "em": {
+     "status": "EM_PASS_IN_DECLARED_SCOPE",
+     "max_utilisation": 0.2558453006000968,
+     "by_layer": {
+      "Metal3": 0.2558453006000968,
+      "Metal1": 0.2400858954691842,
+      "Metal2": 0.1998614959829587,
+      "Via1": 0.07775146609346804,
+      "Via2": 0.10705245633613643
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.00035552116365919153,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0010244252930186382,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.002452451826480363,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "mesh_delta_ohm": 0.002325280099768623,
+   "mesh_delta_rel": 0.0006958842622303926
+  },
+  "B_O50_hist_methodC_best": {
+   "source": "pilot records (reused under the preregistered rule)",
+   "organisation": "O50",
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "coarse_30": {
+    "R_DS_on_ohm": 3.270622066512735,
+    "R_ideal_ohm": 2.679972230094848,
+    "R_excess_ohm": 0.5906498364178869,
+    "R_energy_total_ohm": 3.2706311927745966,
+    "P_G_w": 8.213635675768938e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.7172142249862703,
+     "metals": 0.2884996002563427,
+     "vias": 0.2649172147671143,
+     "by_layer": {
+      "8/0": 0.007974785829325742,
+      "10/0": 0.027470534341041034,
+      "30/0": 0.2530542800859759
+     }
+    },
+    "conservation": {
+     "power_balance": 4.6708069672772954e-08,
+     "kcl": 2.568395684719606e-08,
+     "setpoint": 1.990907438909062e-11
+    },
+    "V_DS_v": 0.09811866199342859,
+    "I": {
+     "D": 0.029999999999402727,
+     "G": 6.844696396474115e-09,
+     "B": -6.854995131058789e-11,
+     "S": -0.030000006005030312
+    },
+    "fingers": {
+     "n": 50,
+     "min_a": 0.000596836418767635,
+     "max_a": 0.0006091206886946454,
+     "spread_relative": 0.02047378425676729,
+     "cv": 0.005738842728701906
+    },
+    "segments": 700,
+    "min_vgt_v": 0.753021,
+    "em": {
+     "status": "EM_FAIL",
+     "max_utilisation": 1.919443352160197,
+     "by_layer": {
+      "Metal3": 1.571169467787101,
+      "Metal1": 1.919443352160197,
+      "Metal2": 1.4669531704283314,
+      "Via1": 0.6202591471773469,
+      "Via2": 0.7681196543439053
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.0027181534707971943,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0063880967331168105,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.013289921436151804,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "coarse_low": {
+    "R_DS_on_ohm": 3.058857201893576,
+    "R_ideal_ohm": 2.501872432235993,
+    "R_excess_ohm": 0.5569847696575829,
+    "R_energy_total_ohm": 3.0595871540115853,
+    "P_G_w": 1.0264951659511024e-08,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.506180470843159,
+     "metals": 0.28849741827521774,
+     "vias": 0.26490919436189375,
+     "by_layer": {
+      "8/0": 0.007974063123428203,
+      "10/0": 0.027470266932754242,
+      "30/0": 0.25305308821903527
+     }
+    },
+    "conservation": {
+     "power_balance": 2.3052559109204692e-08,
+     "kcl": 2.4044762278453642e-08,
+     "setpoint": 7.540264708912522e-13
+    },
+    "V_DS_v": 0.011470714507109557,
+    "I": {
+     "D": 0.0037500000000028275,
+     "G": 8.554126382925853e-09,
+     "B": -8.013784468143924e-12,
+     "S": -0.003750008455947364
+    },
+    "fingers": {
+     "n": 50,
+     "min_a": 7.460869815521223e-05,
+     "max_a": 7.606167051578163e-05,
+     "spread_relative": 0.019372965250748532,
+     "cv": 0.005929305953216069
+    },
+    "segments": 700,
+    "min_vgt_v": 0.762576,
+    "em": {
+     "status": "EM_PASS_IN_DECLARED_SCOPE",
+     "max_utilisation": 0.23954364245654766,
+     "by_layer": {
+      "Metal3": 0.19631986749705788,
+      "Metal1": 0.23954364245654766,
+      "Metal2": 0.18316354944787389,
+      "Via1": 0.07741890512318937,
+      "Via2": 0.09605378228251149
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.00033922146009583937,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0008000360013310224,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.0016609521420823566,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "fine_30": {
+    "R_DS_on_ohm": 3.2727543685174574,
+    "R_ideal_ohm": 2.679972230094848,
+    "R_excess_ohm": 0.5927821384226095,
+    "R_energy_total_ohm": 3.272763493206641,
+    "P_G_w": 8.212220265271796e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.7173517693908513,
+     "metals": 0.29068757197320505,
+     "vias": 0.2647241836991132,
+     "by_layer": {
+      "8/0": 0.008534085149953803,
+      "10/0": 0.0277772965839254,
+      "30/0": 0.25437619023932584
+     }
+    },
+    "conservation": {
+     "power_balance": 9.733831561436134e-09,
+     "kcl": 3.0619243473321315e-08,
+     "setpoint": 1.4720632120675724e-11
+    },
+    "V_DS_v": 0.0981826310540784,
+    "I": {
+     "D": 0.02999999999955838,
+     "G": 6.843516887726497e-09,
+     "B": -6.859391373715783e-11,
+     "S": -0.030000007693058894
+    },
+    "fingers": {
+     "n": 50,
+     "min_a": 0.0005968113825140505,
+     "max_a": 0.0006091933646624667,
+     "spread_relative": 0.020636636803083874,
+     "cv": 0.005781589998162331
+    },
+    "segments": 700,
+    "min_vgt_v": 0.752948,
+    "em": {
+     "status": "EM_FAIL",
+     "max_utilisation": 1.9195804146708557,
+     "by_layer": {
+      "Metal3": 1.564927693264175,
+      "Metal1": 1.9195804146708557,
+      "Metal2": 1.4573035852212606,
+      "Via1": 0.6215549589476784,
+      "Via2": 0.7674107542246472
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.00284253042291503,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.008244485413088901,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.01482954420001603,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "fine_low": {
+    "R_DS_on_ohm": 3.060865859321854,
+    "R_ideal_ohm": 2.501872432235993,
+    "R_excess_ohm": 0.558993427085861,
+    "R_energy_total_ohm": 3.061595796776704,
+    "P_G_w": 1.0264745458829493e-08,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.506194556323433,
+     "metals": 0.2906852627688325,
+     "vias": 0.2647160685460213,
+     "by_layer": {
+      "8/0": 0.008533292718974416,
+      "10/0": 0.027776982775578694,
+      "30/0": 0.25437498727427943
+     }
+    },
+    "conservation": {
+     "power_balance": 2.967783671204762e-08,
+     "kcl": 2.8645478116945673e-08,
+     "setpoint": 2.695528985204495e-11
+    },
+    "V_DS_v": 0.011478246972147553,
+    "I": {
+     "D": 0.0037499999998989175,
+     "G": 8.553954549024578e-09,
+     "B": -8.018963334237591e-12,
+     "S": -0.003750008653255294
+    },
+    "fingers": {
+     "n": 50,
+     "min_a": 7.460634921855251e-05,
+     "max_a": 7.606876199455775e-05,
+     "spread_relative": 0.019498836432077934,
+     "cv": 0.005970915753021878
+    },
+    "segments": 700,
+    "min_vgt_v": 0.762567,
+    "em": {
+     "status": "EM_PASS_IN_DECLARED_SCOPE",
+     "max_utilisation": 0.2395513559084811,
+     "by_layer": {
+      "Metal3": 0.19553729234120917,
+      "Metal1": 0.2395513559084811,
+      "Metal2": 0.18195598621157033,
+      "Via1": 0.07757840267792045,
+      "Via2": 0.09596634043647086
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.00035472961309250214,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0010289101295716232,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.0018533618946960598,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "mesh_delta_ohm": 0.002132302004722586,
+   "mesh_delta_rel": 0.0006519560992860694
+  },
+  "CM_O25_uniform": {
+   "source": "corrective campaign",
+   "organisation": "O25",
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "coarse_30": {
+    "R_DS_on_ohm": 3.0762171336012143,
+    "R_ideal_ohm": 2.5526038765715393,
+    "R_excess_ohm": 0.523613257029675,
+    "R_energy_total_ohm": 3.076226660012409,
+    "P_G_w": 8.573770075154251e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.587201456658458,
+     "metals": 0.30154942359735776,
+     "vias": 0.18747568315977084,
+     "by_layer": {
+      "8/0": 0.022244453678855393,
+      "10/0": 0.033712063073258025,
+      "30/0": 0.24559290684524432
+     }
+    },
+    "conservation": {
+     "power_balance": 3.140107416306376e-08,
+     "kcl": 2.489208229932105e-08,
+     "setpoint": 5.916563535398231e-12
+    },
+    "V_DS_v": 0.09228651400858244,
+    "I": {
+     "D": 0.030000000000177496,
+     "G": 7.144808395961877e-09,
+     "B": -6.873793464337262e-11,
+     "S": -0.03000000632948533
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.0011895004044589045,
+     "max_a": 0.0012167107434559,
+     "spread_relative": 0.022675283238012812,
+     "cv": 0.007419229230298224
+    },
+    "segments": 725,
+    "min_vgt_v": 0.769226,
+    "em": {
+     "status": "EM_FAIL",
+     "max_utilisation": 3.469326771945293,
+     "by_layer": {
+      "Metal3": 2.2958879909881773,
+      "Metal1": 3.469326771945293,
+      "Metal2": 0.9970180573687369,
+      "Via1": 0.5607685238282154,
+      "Via2": 0.6405492003018833
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.00508126096971876,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.005998263191804177,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.020959122825212534,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "coarse_low": null,
+   "fine_30": {
+    "R_DS_on_ohm": 3.0800567136334025,
+    "R_ideal_ohm": 2.5526038765715393,
+    "R_excess_ohm": 0.5274528370618632,
+    "R_energy_total_ohm": 3.0800662371068848,
+    "P_G_w": 8.571126133838369e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.5874236823577625,
+     "metals": 0.30524257081219264,
+     "vias": 0.18740004687204623,
+     "by_layer": {
+      "8/0": 0.023676281834466177,
+      "10/0": 0.03412989851635118,
+      "30/0": 0.24743639046137528
+     }
+    },
+    "conservation": {
+     "power_balance": 2.0433039608527307e-08,
+     "kcl": 2.699408568527108e-08,
+     "setpoint": 3.026282927957406e-12
+    },
+    "V_DS_v": 0.09240170140872243,
+    "I": {
+     "D": 0.02999999999990921,
+     "G": 7.1426051115319744e-09,
+     "B": -6.881962869696137e-11,
+     "S": -0.030000007883517477
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.0011894039964271891,
+     "max_a": 0.0012168728216913943,
+     "spread_relative": 0.02289068728084198,
+     "cv": 0.007501564342272843
+    },
+    "segments": 725,
+    "min_vgt_v": 0.769101,
+    "em": {
+     "status": "EM_FAIL",
+     "max_utilisation": 3.4693710385665804,
+     "by_layer": {
+      "Metal3": 2.2894184755652858,
+      "Metal1": 3.4693710385665804,
+      "Metal2": 0.9921182730987871,
+      "Via1": 0.5658606846237046,
+      "Via2": 0.6438417962039136
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.005149548658331988,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0057071693647309405,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.026701906145671223,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "fine_low": {
+    "R_DS_on_ohm": 2.8957575137716733,
+    "R_ideal_ohm": 2.3996486666222627,
+    "R_excess_ohm": 0.4961088471494106,
+    "R_energy_total_ohm": 2.896513967670823,
+    "P_G_w": 1.0637632956791987e-08,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.4038966923152922,
+     "metals": 0.3052359160237822,
+     "vias": 0.18738143434180288,
+     "by_layer": {
+      "8/0": 0.02366898667843115,
+      "10/0": 0.034137289238962,
+      "30/0": 0.24742964010638901
+     }
+    },
+    "conservation": {
+     "power_balance": 2.5896682894975126e-08,
+     "kcl": 2.5376391333213656e-08,
+     "setpoint": 3.38775304105828e-11
+    },
+    "V_DS_v": 0.010859090677011653,
+    "I": {
+     "D": 0.0037500000001270406,
+     "G": 8.864694130659989e-09,
+     "B": -8.102327138410548e-12,
+     "S": -0.003750008951880539
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.00014855037991936366,
+     "max_a": 0.00015204198776367495,
+     "spread_relative": 0.023277385022218627,
+     "cv": 0.00801143753802016
+    },
+    "segments": 725,
+    "min_vgt_v": 0.779303,
+    "em": {
+     "status": "EM_PASS_IN_DECLARED_SCOPE",
+     "max_utilisation": 0.43290462360157905,
+     "by_layer": {
+      "Metal3": 0.28613737905304837,
+      "Metal1": 0.43290462360157905,
+      "Metal2": 0.12410952735621335,
+      "Via1": 0.07063608050312459,
+      "Via2": 0.08049949485467717
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.0006424871338725304,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0007139801169728172,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.003337878510817827,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "status": {
+    "coarse": "OK",
+    "fine": "OK",
+    "low": "OK"
+   },
+   "mesh_delta_ohm": 0.0038395800321882056,
+   "mesh_delta_rel": 0.0012481498754586776
+  },
+  "CM_O25_taper": {
+   "source": "corrective campaign",
+   "organisation": "O25",
+   "geometry_hash": "5b0ed4073a7dcf31d3dd2b2faeb63a187fdeabafba517e6de76d86c345fb6aa8",
+   "coarse_30": {
+    "R_DS_on_ohm": 3.0155467505951554,
+    "R_ideal_ohm": 2.5526038765715393,
+    "R_excess_ohm": 0.4629428740236161,
+    "R_energy_total_ohm": 3.015556340077663,
+    "P_G_w": 8.630534257050847e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.582561948211655,
+     "metals": 0.25161664770570874,
+     "vias": 0.18137764852880592,
+     "by_layer": {
+      "8/0": 0.022244118934442707,
+      "10/0": 0.028090606520268974,
+      "30/0": 0.20128192225099706
+     }
+    },
+    "conservation": {
+     "power_balance": 3.171271977412071e-08,
+     "kcl": 2.4258941631886288e-08,
+     "setpoint": 1.0093777665550383e-12
+    },
+    "V_DS_v": 0.09046640251776335,
+    "I": {
+     "D": 0.029999999999969718,
+     "G": 7.192111880875707e-09,
+     "B": -6.699259158129918e-11,
+     "S": -0.030000006397320603
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.001189993801946608,
+     "max_a": 0.0012148031941937626,
+     "spread_relative": 0.02067449422136327,
+     "cv": 0.00720574607287458
+    },
+    "segments": 725,
+    "min_vgt_v": 0.770521,
+    "em": {
+     "status": "EM_FAIL",
+     "max_utilisation": 3.463931329004282,
+     "by_layer": {
+      "Metal3": 2.0055794663599786,
+      "Metal1": 3.463931329004282,
+      "Metal2": 0.9480542891918426,
+      "Via1": 0.5599239222321809,
+      "Via2": 0.5641111823239998
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.005073358933269053,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0053051181671898975,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.015656838413646294,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "coarse_low": null,
+   "fine_30": {
+    "R_DS_on_ohm": 3.0189775353304222,
+    "R_ideal_ohm": 2.5526038765715393,
+    "R_excess_ohm": 0.4663736587588829,
+    "R_energy_total_ohm": 3.0189871221063473,
+    "P_G_w": 8.628098332671974e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.5827647389302246,
+     "metals": 0.2548925310487734,
+     "vias": 0.1813299052364309,
+     "by_layer": {
+      "8/0": 0.02367588897504436,
+      "10/0": 0.028483422443595384,
+      "30/0": 0.20273321963013366
+     }
+    },
+    "conservation": {
+     "power_balance": 1.759168836453518e-08,
+     "kcl": 2.5082925096516472e-08,
+     "setpoint": 1.2944275281275472e-11
+    },
+    "V_DS_v": 0.09056932605874031,
+    "I": {
+     "D": 0.02999999999961167,
+     "G": 7.190081943893312e-09,
+     "B": -6.706741846270496e-11,
+     "S": -0.030000007875114146
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.0011898971126172075,
+     "max_a": 0.0012149445118943994,
+     "spread_relative": 0.020872832390303183,
+     "cv": 0.007288599984357146
+    },
+    "segments": 725,
+    "min_vgt_v": 0.770401,
+    "em": {
+     "status": "EM_FAIL",
+     "max_utilisation": 3.4639175341645663,
+     "by_layer": {
+      "Metal3": 2.0001853908765233,
+      "Metal1": 3.4639175341645663,
+      "Metal2": 0.9439201029414169,
+      "Via1": 0.5650012171489378,
+      "Via2": 0.5663517377173051
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.005141402092110771,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.005583564177170453,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.02154517854810944,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "fine_low": {
+    "R_DS_on_ohm": 2.8388910369228166,
+    "R_ideal_ohm": 2.3996486666222627,
+    "R_excess_ohm": 0.4392423703005539,
+    "R_energy_total_ohm": 2.839648076800047,
+    "P_G_w": 1.0645873273554262e-08,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.403449608718333,
+     "metals": 0.25488795807318226,
+     "vias": 0.18131057845763907,
+     "by_layer": {
+      "8/0": 0.023668709087053885,
+      "10/0": 0.028490980861036814,
+      "30/0": 0.20272826812509157
+     }
+    },
+    "conservation": {
+     "power_balance": 2.4104795267661744e-08,
+     "kcl": 2.3568414584042415e-08,
+     "setpoint": 2.0243991668185877e-11
+    },
+    "V_DS_v": 0.010645841388676077,
+    "I": {
+     "D": 0.003750000000075915,
+     "G": 8.871561061295219e-09,
+     "B": -7.894712457333361e-12,
+     "S": -0.0037500089521240293
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.0001487330782667468,
+     "max_a": 0.00015182550674210798,
+     "spread_relative": 0.02061618933601038,
+     "cv": 0.007788973376471518
+    },
+    "segments": 725,
+    "min_vgt_v": 0.779466,
+    "em": {
+     "status": "EM_PASS_IN_DECLARED_SCOPE",
+     "max_utilisation": 0.43228816238963297,
+     "by_layer": {
+      "Metal3": 0.24998197230308453,
+      "Metal1": 0.43228816238963297,
+      "Metal2": 0.11808522054380059,
+      "Via1": 0.07054741895249274,
+      "Via2": 0.07081185869021296
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.0006414593774052935,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0006985047597554098,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.00269333668575655,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "status": {
+    "coarse": "OK",
+    "fine": "OK",
+    "low": "OK"
+   },
+   "mesh_delta_ohm": 0.003430784735266812,
+   "mesh_delta_rel": 0.0011376990705216903
+  },
+  "CM_O25V2CAP_uniform": {
+   "source": "corrective campaign",
+   "organisation": "O25V2CAP",
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "coarse_30": {
+    "R_DS_on_ohm": 3.1707761766160805,
+    "R_ideal_ohm": 2.5526038765715393,
+    "R_excess_ohm": 0.6181723000445412,
+    "R_energy_total_ohm": 3.170785626538092,
+    "P_G_w": 8.504929810415618e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.5928803018221545,
+     "metals": 0.32726289735068026,
+     "vias": 0.2506423288582183,
+     "by_layer": {
+      "8/0": 0.022250377865456184,
+      "10/0": 0.02747923594536407,
+      "30/0": 0.27753328353986007
+     }
+    },
+    "conservation": {
+     "power_balance": 3.106707637753147e-08,
+     "kcl": 2.5611734688569093e-08,
+     "setpoint": 8.588500281329441e-12
+    },
+    "V_DS_v": 0.09512328529766545,
+    "I": {
+     "D": 0.029999999999742344,
+     "G": 7.087441508679682e-09,
+     "B": -7.086768387921673e-11,
+     "S": -0.030000006247963968
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.0011901325130447323,
+     "max_a": 0.0012155287349907978,
+     "spread_relative": 0.02116351897246329,
+     "cv": 0.007270006905435315
+    },
+    "segments": 725,
+    "min_vgt_v": 0.767769,
+    "em": {
+     "status": "EM_UNKNOWN",
+     "max_utilisation": 3.4660530117273467,
+     "by_layer": {
+      "Metal3": 2.424345418326093,
+      "Metal1": 3.4660530117273467,
+      "Metal2": 0.8789879977192064,
+      "Via1": 0.560135906869124,
+      "Via2": 0.9746047905025679
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.005076465099982226,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.008721073187559115,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.020105059907390817,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "coarse_low": null,
+   "fine_30": {
+    "R_DS_on_ohm": 3.173883485239672,
+    "R_ideal_ohm": 2.5526038765715393,
+    "R_excess_ohm": 0.6212796086681327,
+    "R_energy_total_ohm": 3.173892932731683,
+    "P_G_w": 8.502742809834985e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.5930673157711164,
+     "metals": 0.33027117008562923,
+     "vias": 0.25055452153558055,
+     "by_layer": {
+      "8/0": 0.023681776182570384,
+      "10/0": 0.02781028962379436,
+      "30/0": 0.2787791042792645
+     }
+    },
+    "conservation": {
+     "power_balance": 2.352336500270075e-08,
+     "kcl": 2.9018150039471352e-08,
+     "setpoint": 3.426240772578619e-11
+    },
+    "V_DS_v": 0.0952165045604525,
+    "I": {
+     "D": 0.03000000000102787,
+     "G": 7.08561900819582e-09,
+     "B": -7.093575377461138e-11,
+     "S": -0.030000007886255856
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.0011900361908537694,
+     "max_a": 0.0012156827670721246,
+     "spread_relative": 0.021372146371123737,
+     "cv": 0.007351484893674628
+    },
+    "segments": 725,
+    "min_vgt_v": 0.767659,
+    "em": {
+     "status": "EM_UNKNOWN",
+     "max_utilisation": 3.466076801504019,
+     "by_layer": {
+      "Metal3": 2.4263654157369063,
+      "Metal1": 3.466076801504019,
+      "Metal2": 0.876437168398389,
+      "Via1": 0.565228176600506,
+      "Via2": 0.9759709847529408
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.0051448327474751835,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0057236782548595565,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.03340749192817822,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "fine_low": {
+    "R_DS_on_ohm": 2.984466480139794,
+    "R_ideal_ohm": 2.3996486666222627,
+    "R_excess_ohm": 0.5848178135175313,
+    "R_energy_total_ohm": 2.985222227235957,
+    "P_G_w": 1.0627693539794203e-08,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.404421400671561,
+     "metals": 0.3302664366410398,
+     "vias": 0.2505344730416407,
+     "by_layer": {
+      "8/0": 0.02367432719295091,
+      "10/0": 0.027816179669943115,
+      "30/0": 0.27877592977814575
+     }
+    },
+    "conservation": {
+     "power_balance": 2.7843242832200465e-08,
+     "kcl": 2.73271066388168e-08,
+     "setpoint": 9.717227023031683e-12
+    },
+    "V_DS_v": 0.011191749300415475,
+    "I": {
+     "D": 0.0037499999999635603,
+     "G": 8.856411283161836e-09,
+     "B": -8.352925884959376e-12,
+     "S": -0.003750008950498812
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.00014871804773747174,
+     "max_a": 0.00015191006275621554,
+     "spread_relative": 0.021280099529492138,
+     "cv": 0.007875841830205156
+    },
+    "segments": 725,
+    "min_vgt_v": 0.779123,
+    "em": {
+     "status": "EM_UNKNOWN",
+     "max_utilisation": 0.4325304601251418,
+     "by_layer": {
+      "Metal3": 0.30331993301820726,
+      "Metal1": 0.4325304601251418,
+      "Metal2": 0.10965028657885068,
+      "Via1": 0.07055933110687505,
+      "Via2": 0.12202195709886787
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.0006419166022309654,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0007158033443373143,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.004176169848890045,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "status": {
+    "coarse": "OK",
+    "fine": "OK",
+    "low": "OK"
+   },
+   "mesh_delta_ohm": 0.0031073086235915426,
+   "mesh_delta_rel": 0.0009799835909287448
+  },
+  "CM_O25V2CAP_taper": {
+   "source": "corrective campaign",
+   "organisation": "O25V2CAP",
+   "geometry_hash": "d929f333ec708812e27f5db6d418fc5b77330aa0b5578b96b843e6c1e3534d75",
+   "coarse_30": {
+    "R_DS_on_ohm": 3.1032844173856255,
+    "R_ideal_ohm": 2.5526038765715393,
+    "R_excess_ohm": 0.5506805408140862,
+    "R_energy_total_ohm": 3.1032939352089293,
+    "P_G_w": 8.56604097342062e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.5878257165318286,
+     "metals": 0.27175580346916706,
+     "vias": 0.24371231933833357,
+     "by_layer": {
+      "8/0": 0.022249817429936283,
+      "10/0": 0.023541561221239918,
+      "30/0": 0.22596442481799084
+     }
+    },
+    "conservation": {
+     "power_balance": 3.089285187813644e-08,
+     "kcl": 2.4528532829092413e-08,
+     "setpoint": 1.3350431871117507e-12
+    },
+    "V_DS_v": 0.09309853252144447,
+    "I": {
+     "D": 0.029999999999959948,
+     "G": 7.138367477850516e-09,
+     "B": -6.897558274422807e-11,
+     "S": -0.030000006333495702
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.001189646156598608,
+     "max_a": 0.0012139972984258173,
+     "spread_relative": 0.020292618842545403,
+     "cv": 0.007183585489316628
+    },
+    "segments": 725,
+    "min_vgt_v": 0.769164,
+    "em": {
+     "status": "EM_UNKNOWN",
+     "max_utilisation": 3.461715197185318,
+     "by_layer": {
+      "Metal3": 1.804572012501556,
+      "Metal1": 3.461715197185318,
+      "Metal2": 0.8557059664018842,
+      "Via1": 0.5594456596868771,
+      "Via2": 0.8759185279025189
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.0050701119211683816,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.007781255120774152,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.014895313339935313,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "coarse_low": null,
+   "fine_30": {
+    "R_DS_on_ohm": 3.1061393259465238,
+    "R_ideal_ohm": 2.5526038765715393,
+    "R_excess_ohm": 0.5535354493749844,
+    "R_energy_total_ohm": 3.1061488414952327,
+    "P_G_w": 8.563993838042737e-09,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.587999015655344,
+     "metals": 0.2744894423177705,
+     "vias": 0.24366044426376782,
+     "by_layer": {
+      "8/0": 0.02368116442122468,
+      "10/0": 0.02386380904444282,
+      "30/0": 0.226944468852103
+     }
+    },
+    "conservation": {
+     "power_balance": 1.955529252944586e-08,
+     "kcl": 2.594996341367758e-08,
+     "setpoint": 1.2228181430392246e-11
+    },
+    "V_DS_v": 0.09318417977953518,
+    "I": {
+     "D": 0.030000000000366844,
+     "G": 7.136661531702282e-09,
+     "B": -6.903889235911813e-11,
+     "S": -0.03000000784648859
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.001189516121310112,
+     "max_a": 0.0012141386760379691,
+     "spread_relative": 0.02051879523100924,
+     "cv": 0.007266612056014587
+    },
+    "segments": 725,
+    "min_vgt_v": 0.769057,
+    "em": {
+     "status": "EM_UNKNOWN",
+     "max_utilisation": 3.4617034405547304,
+     "by_layer": {
+      "Metal3": 1.8022156528689004,
+      "Metal1": 3.4617034405547304,
+      "Metal2": 0.8537226116720134,
+      "Via1": 0.5645266593676795,
+      "Via2": 0.8771489326563228
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.005138323441840939,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.00513066852247185,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.027128170829803448,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "fine_low": {
+    "R_DS_on_ohm": 2.9213124220949522,
+    "R_ideal_ohm": 2.3996486666222627,
+    "R_excess_ohm": 0.5216637554726895,
+    "R_energy_total_ohm": 2.922068802797986,
+    "P_G_w": 1.0636603636413055e-08,
+    "P_B_w": -0.0,
+    "R_equivalent_ohm": {
+     "devices": 2.4039432406681214,
+     "metals": 0.2744857023237609,
+     "vias": 0.2436399326281392,
+     "by_layer": {
+      "8/0": 0.02367384886087097,
+      "10/0": 0.023869387494771903,
+      "30/0": 0.22694246596811807
+     }
+    },
+    "conservation": {
+     "power_balance": 2.4921389320154724e-08,
+     "kcl": 2.4390625352865743e-08,
+     "setpoint": 1.2936873794444637e-11
+    },
+    "V_DS_v": 0.010954921582714348,
+    "I": {
+     "D": 0.0037499999999514866,
+     "G": 8.863836363677546e-09,
+     "B": -8.128257960704484e-12,
+     "S": -0.0037500089471246556
+    },
+    "fingers": {
+     "n": 25,
+     "min_a": 0.00014874799970330074,
+     "max_a": 0.00015174075980472956,
+     "spread_relative": 0.01995173350982495,
+     "cv": 0.007791872667611069
+    },
+    "segments": 725,
+    "min_vgt_v": 0.779298,
+    "em": {
+     "status": "EM_UNKNOWN",
+     "max_utilisation": 0.4320482426281045,
+     "by_layer": {
+      "Metal3": 0.2252440094795189,
+      "Metal1": 0.4320482426281045,
+      "Metal2": 0.10680572020632875,
+      "Via1": 0.07047128068609819,
+      "Via2": 0.10966690848933697
+     }
+    },
+    "raw_peak_K_a_per_um": {
+     "8/0": {
+      "value": 0.0006411025241805041,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "10/0": {
+      "value": 0.0006416816910496146,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     },
+     "30/0": {
+      "value": 0.003391281245033295,
+      "flags": [
+       "SINGULARITY_NEIGHBOURHOOD"
+      ]
+     }
+    }
+   },
+   "status": {
+    "coarse": "OK",
+    "fine": "OK",
+    "low": "OK"
+   },
+   "mesh_delta_ohm": 0.002854908560898206,
+   "mesh_delta_rel": 0.0009199635537445631
+  }
+ },
+ "paired": {
+  "CM_O25_uniform vs A_O50_uniform": {
+   "d_fine_ohm": -0.2637439036378395,
+   "d_fine_rel": -0.07887548745447377,
+   "d_coarse_ohm": -0.2652582035702591,
+   "sensitivity_indicator_ohm": 0.0015142999324195827,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": -0.12736835352330855,
+   "d_R_excess_ohm": -0.13637555011453095,
+   "share_from_R_ideal": 0.4829243511091907,
+   "share_from_R_excess": 0.5170756488908094,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.13456539641294674,
+    "metals": -0.047612408803955175,
+    "vias": -0.08156561184889558
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.0646505614610105,
+    "10/0": 0.0018960883357424518,
+    "8/0": 0.015142064321312858
+   }
+  },
+  "CM_O25_uniform vs B_O50_hist_methodC_best": {
+   "d_fine_ohm": -0.19269765488405488,
+   "d_fine_rel": -0.058879351514347235,
+   "d_coarse_ohm": -0.1944049329115205,
+   "sensitivity_indicator_ohm": 0.0017072780274656196,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": -0.12736835352330855,
+   "d_R_excess_ohm": -0.06532930136074633,
+   "share_from_R_ideal": 0.6609751094269694,
+   "share_from_R_excess": 0.33902489057303065,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.12992808703308878,
+    "metals": 0.014554998838987587,
+    "vias": -0.07732413682706699
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.006939799777950562,
+    "10/0": 0.006352601932425782,
+    "8/0": 0.015142196684512374
+   }
+  },
+  "CM_O25_taper vs A_O50_uniform": {
+   "d_fine_ohm": -0.32482308194081977,
+   "d_fine_rel": -0.09714188108676661,
+   "d_coarse_ohm": -0.32592858657631796,
+   "sensitivity_indicator_ohm": 0.001105504635498189,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": -0.12736835352330855,
+   "d_R_excess_ohm": -0.19745472841751122,
+   "share_from_R_ideal": 0.3921160798126842,
+   "share_from_R_excess": 0.6078839201873157,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.13922433984048466,
+    "metals": -0.0979624485673744,
+    "vias": -0.08763575348451091
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.10935373229225212,
+    "10/0": -0.003750387737013347,
+    "8/0": 0.015141671461891042
+   }
+  },
+  "CM_O25_taper vs B_O50_hist_methodC_best": {
+   "d_fine_ohm": -0.25377683318703514,
+   "d_fine_rel": -0.07754227925818792,
+   "d_coarse_ohm": -0.25507531591757937,
+   "sensitivity_indicator_ohm": 0.001298482730544226,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": -0.12736835352330855,
+   "d_R_excess_ohm": -0.1264084796637266,
+   "share_from_R_ideal": 0.5018911770777644,
+   "share_from_R_excess": 0.4981088229222355,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.1345870304606267,
+    "metals": -0.03579504092443164,
+    "vias": -0.08339427846268233
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.05164297060919218,
+    "10/0": 0.0007061258596699829,
+    "8/0": 0.015141803825090557
+   }
+  },
+  "CM_O25V2CAP_uniform vs A_O50_uniform": {
+   "d_fine_ohm": -0.16991713203157,
+   "d_fine_rel": -0.050815569311735274,
+   "d_coarse_ohm": -0.17069916055539291,
+   "sensitivity_indicator_ohm": 0.0007820285238229197,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": -0.12736835352330855,
+   "d_R_excess_ohm": -0.04254877850826144,
+   "share_from_R_ideal": 0.7495910035701636,
+   "share_from_R_excess": 0.25040899642983633,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.1289217629995929,
+    "metals": -0.022583809530518584,
+    "vias": -0.018411137185361248
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.03330784764312128,
+    "10/0": -0.004423520556814373,
+    "8/0": 0.015147558669417065
+   }
+  },
+  "CM_O25V2CAP_uniform vs B_O50_hist_methodC_best": {
+   "d_fine_ohm": -0.09887088327778537,
+   "d_fine_rel": -0.03021029754902548,
+   "d_coarse_ohm": -0.09984588989665433,
+   "sensitivity_indicator_ohm": 0.0009750066188689566,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": -0.12736835352330855,
+   "d_R_excess_ohm": 0.028497470245523182,
+   "share_from_R_ideal": 1.2882291459403405,
+   "share_from_R_excess": -0.2882291459403406,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.12428445361973495,
+    "metals": 0.03958359811242418,
+    "vias": -0.01416966216353266
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": 0.02440291403993866,
+    "10/0": 3.299303986895735e-05,
+    "8/0": 0.015147691032616581
+   }
+  },
+  "CM_O25V2CAP_taper vs A_O50_uniform": {
+   "d_fine_ohm": -0.23766129132471825,
+   "d_fine_rel": -0.07107519811353623,
+   "d_coarse_ohm": -0.23819091978584783,
+   "sensitivity_indicator_ohm": 0.0005296284611295832,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": -0.12736835352330855,
+   "d_R_excess_ohm": -0.1102929378014097,
+   "share_from_R_ideal": 0.5359238469729776,
+   "share_from_R_excess": 0.4640761530270224,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.1339900631153652,
+    "metals": -0.07836553729837731,
+    "vias": -0.025305214457173986
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.08514248307028277,
+    "10/0": -0.00837000113616591,
+    "8/0": 0.015146946908071363
+   }
+  },
+  "CM_O25V2CAP_taper vs B_O50_hist_methodC_best": {
+   "d_fine_ohm": -0.16661504257093362,
+   "d_fine_rel": -0.050909730401310097,
+   "d_coarse_ohm": -0.16733764912710924,
+   "sensitivity_indicator_ohm": 0.0007226065561756201,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": -0.12736835352330855,
+   "d_R_excess_ohm": -0.03924668904762507,
+   "share_from_R_ideal": 0.7644469044209112,
+   "share_from_R_excess": 0.23555309557908877,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.12935275373550725,
+    "metals": -0.016198129655434546,
+    "vias": -0.021063739435345397
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.02743172138722283,
+    "10/0": -0.00391348753948258,
+    "8/0": 0.015147079271270878
+   }
+  },
+  "CM_O25_taper vs CM_O25_uniform": {
+   "d_fine_ohm": -0.061079178302980264,
+   "d_fine_rel": -0.01983053689648719,
+   "d_coarse_ohm": -0.06067038300605887,
+   "sensitivity_indicator_ohm": 0.0004087952969213937,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": 0.0,
+   "d_R_excess_ohm": -0.061079178302980264,
+   "share_from_R_ideal": -0.0,
+   "share_from_R_excess": 1.0,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.0046589434275379205,
+    "metals": -0.05035003976341923,
+    "vias": -0.006070141635615339
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.04470317083124162,
+    "10/0": -0.005646476072755799,
+    "8/0": -3.928594218167991e-07
+   }
+  },
+  "CM_O25V2CAP_taper vs CM_O25V2CAP_uniform": {
+   "d_fine_ohm": -0.06774415929314825,
+   "d_fine_rel": -0.021344248964461476,
+   "d_coarse_ohm": -0.06749175923045492,
+   "sensitivity_indicator_ohm": 0.0002524000626933365,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": 0.0,
+   "d_R_excess_ohm": -0.06774415929314825,
+   "share_from_R_ideal": -0.0,
+   "share_from_R_excess": 1.0,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.005068300115772306,
+    "metals": -0.055781727767858724,
+    "vias": -0.0068940772718127374
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.05183463542716149,
+    "10/0": -0.003946480579351538,
+    "8/0": -6.117613457028159e-07
+   }
+  },
+  "CM_O25V2CAP_uniform vs CM_O25_uniform": {
+   "d_fine_ohm": 0.09382677160626951,
+   "d_fine_rel": 0.030462676609479163,
+   "d_coarse_ohm": 0.09455904301486617,
+   "sensitivity_indicator_ohm": 0.0007322714085966631,
+   "verdict": "WORSE",
+   "d_R_ideal_ohm": 0.0,
+   "d_R_excess_ohm": 0.09382677160626951,
+   "share_from_R_ideal": 0.0,
+   "share_from_R_excess": 1.0,
+   "d_energy_equivalent_ohm": {
+    "devices": 0.005643633413353832,
+    "metals": 0.02502859927343659,
+    "vias": 0.06315447466353433
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": 0.03134271381788922,
+    "10/0": -0.0063196088925568245,
+    "8/0": 5.494348104206903e-06
+   }
+  },
+  "CM_O25V2CAP_taper vs CM_O25_taper": {
+   "d_fine_ohm": 0.08716179061610152,
+   "d_fine_rel": 0.028871294865916185,
+   "d_coarse_ohm": 0.08773766679047013,
+   "sensitivity_indicator_ohm": 0.0005758761743686058,
+   "verdict": "WORSE",
+   "d_R_ideal_ohm": 0.0,
+   "d_R_excess_ohm": 0.08716179061610152,
+   "share_from_R_ideal": 0.0,
+   "share_from_R_excess": 1.0,
+   "d_energy_equivalent_ohm": {
+    "devices": 0.005234276725119447,
+    "metals": 0.019596911268997097,
+    "vias": 0.06233053902733693
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": 0.02421124922196935,
+    "10/0": -0.004619613399152563,
+    "8/0": 5.275446180320886e-06
+   }
+  },
+  "B_O50_hist_methodC_best vs A_O50_uniform": {
+   "d_fine_ohm": -0.07104624875378462,
+   "d_fine_rel": -0.021247154626032386,
+   "d_coarse_ohm": -0.07085327065873859,
+   "sensitivity_indicator_ohm": 0.0001929780950460369,
+   "verdict": "IMPROVES",
+   "d_R_ideal_ohm": 0.0,
+   "d_R_excess_ohm": -0.07104624875378462,
+   "share_from_R_ideal": -0.0,
+   "share_from_R_excess": 1.0,
+   "d_energy_equivalent_ohm": {
+    "devices": -0.004637309379857957,
+    "metals": -0.06216740764294276,
+    "vias": -0.004241475021828589
+   },
+   "d_energy_by_layer_ohm": {
+    "30/0": -0.05771076168305994,
+    "10/0": -0.00445651359668333,
+    "8/0": -1.3236319951551168e-07
+   }
+  }
+ },
+ "resistance_ranking_fine_30mA": [
+  [
+   "CM_O25_taper",
+   3.0189775353304222
+  ],
+  [
+   "CM_O25_uniform",
+   3.0800567136334025
+  ],
+  [
+   "CM_O25V2CAP_taper",
+   3.1061393259465238
+  ],
+  [
+   "CM_O25V2CAP_uniform",
+   3.173883485239672
+  ],
+  [
+   "B_O50_hist_methodC_best",
+   3.2727543685174574
+  ],
+  [
+   "A_O50_uniform",
+   3.343800617271242
+  ]
+ ],
+ "resistance_ranking_coarse_30mA": [
+  [
+   "CM_O25_taper",
+   3.0155467505951554
+  ],
+  [
+   "CM_O25_uniform",
+   3.0762171336012143
+  ],
+  [
+   "CM_O25V2CAP_taper",
+   3.1032844173856255
+  ],
+  [
+   "CM_O25V2CAP_uniform",
+   3.1707761766160805
+  ],
+  [
+   "B_O50_hist_methodC_best",
+   3.270622066512735
+  ],
+  [
+   "A_O50_uniform",
+   3.3414753371714734
+  ]
+ ],
+ "em_screen_low_current": {
+  "A_O50_uniform": {
+   "basis": "fine 3.75 mA",
+   "status": "EM_PASS_IN_DECLARED_SCOPE",
+   "max_utilisation": 0.2558453006000968,
+   "by_layer": {
+    "Metal3": 0.2558453006000968,
+    "Metal1": 0.2400858954691842,
+    "Metal2": 0.1998614959829587,
+    "Via1": 0.07775146609346804,
+    "Via2": 0.10705245633613643
+   },
+   "status_30mA": "EM_FAIL"
+  },
+  "B_O50_hist_methodC_best": {
+   "basis": "fine 3.75 mA",
+   "status": "EM_PASS_IN_DECLARED_SCOPE",
+   "max_utilisation": 0.2395513559084811,
+   "by_layer": {
+    "Metal3": 0.19553729234120917,
+    "Metal1": 0.2395513559084811,
+    "Metal2": 0.18195598621157033,
+    "Via1": 0.07757840267792045,
+    "Via2": 0.09596634043647086
+   },
+   "status_30mA": "EM_FAIL"
+  },
+  "CM_O25_uniform": {
+   "basis": "fine 3.75 mA",
+   "status": "EM_PASS_IN_DECLARED_SCOPE",
+   "max_utilisation": 0.43290462360157905,
+   "by_layer": {
+    "Metal3": 0.28613737905304837,
+    "Metal1": 0.43290462360157905,
+    "Metal2": 0.12410952735621335,
+    "Via1": 0.07063608050312459,
+    "Via2": 0.08049949485467717
+   },
+   "status_30mA": "EM_FAIL"
+  },
+  "CM_O25_taper": {
+   "basis": "fine 3.75 mA",
+   "status": "EM_PASS_IN_DECLARED_SCOPE",
+   "max_utilisation": 0.43228816238963297,
+   "by_layer": {
+    "Metal3": 0.24998197230308453,
+    "Metal1": 0.43228816238963297,
+    "Metal2": 0.11808522054380059,
+    "Via1": 0.07054741895249274,
+    "Via2": 0.07081185869021296
+   },
+   "status_30mA": "EM_FAIL"
+  },
+  "CM_O25V2CAP_uniform": {
+   "basis": "fine 3.75 mA",
+   "status": "EM_UNKNOWN",
+   "max_utilisation": 0.4325304601251418,
+   "by_layer": {
+    "Metal3": 0.30331993301820726,
+    "Metal1": 0.4325304601251418,
+    "Metal2": 0.10965028657885068,
+    "Via1": 0.07055933110687505,
+    "Via2": 0.12202195709886787
+   },
+   "status_30mA": "EM_UNKNOWN"
+  },
+  "CM_O25V2CAP_taper": {
+   "basis": "fine 3.75 mA",
+   "status": "EM_UNKNOWN",
+   "max_utilisation": 0.4320482426281045,
+   "by_layer": {
+    "Metal3": 0.2252440094795189,
+    "Metal1": 0.4320482426281045,
+    "Metal2": 0.10680572020632875,
+    "Via1": 0.07047128068609819,
+    "Via2": 0.10966690848933697
+   },
+   "status_30mA": "EM_UNKNOWN"
+  }
+ },
+ "numerics": {
+  "per_design": {
+   "A_O50_uniform": {
+    "fine": {
+     "power_balance": 8.522740144411297e-09,
+     "kcl": 2.6707594074274122e-08,
+     "setpoint": 1.0222378499236129e-11
+    },
+    "low": {
+     "power_balance": 2.6018491638031723e-08,
+     "kcl": 2.4992221359359946e-08,
+     "setpoint": 2.9698465908722937e-13
+    },
+    "coarse": {
+     "power_balance": 4.5063585778290753e-08,
+     "kcl": 2.6736504558205364e-08,
+     "setpoint": 8.465450562766819e-13
+    }
+   },
+   "B_O50_hist_methodC_best": {
+    "fine": {
+     "power_balance": 9.733831561436134e-09,
+     "kcl": 3.0619243473321315e-08,
+     "setpoint": 1.4720632120675724e-11
+    },
+    "low": {
+     "power_balance": 2.967783671204762e-08,
+     "kcl": 2.8645478116945673e-08,
+     "setpoint": 2.695528985204495e-11
+    },
+    "coarse": {
+     "power_balance": 4.6708069672772954e-08,
+     "kcl": 2.568395684719606e-08,
+     "setpoint": 1.990907438909062e-11
+    }
+   },
+   "CM_O25_uniform": {
+    "fine": {
+     "power_balance": 2.0433039608527307e-08,
+     "kcl": 2.699408568527108e-08,
+     "setpoint": 3.026282927957406e-12
+    },
+    "low": {
+     "power_balance": 2.5896682894975126e-08,
+     "kcl": 2.5376391333213656e-08,
+     "setpoint": 3.38775304105828e-11
+    },
+    "coarse": {
+     "power_balance": 3.140107416306376e-08,
+     "kcl": 2.489208229932105e-08,
+     "setpoint": 5.916563535398231e-12
+    }
+   },
+   "CM_O25_taper": {
+    "fine": {
+     "power_balance": 1.759168836453518e-08,
+     "kcl": 2.5082925096516472e-08,
+     "setpoint": 1.2944275281275472e-11
+    },
+    "low": {
+     "power_balance": 2.4104795267661744e-08,
+     "kcl": 2.3568414584042415e-08,
+     "setpoint": 2.0243991668185877e-11
+    },
+    "coarse": {
+     "power_balance": 3.171271977412071e-08,
+     "kcl": 2.4258941631886288e-08,
+     "setpoint": 1.0093777665550383e-12
+    }
+   },
+   "CM_O25V2CAP_uniform": {
+    "fine": {
+     "power_balance": 2.352336500270075e-08,
+     "kcl": 2.9018150039471352e-08,
+     "setpoint": 3.426240772578619e-11
+    },
+    "low": {
+     "power_balance": 2.7843242832200465e-08,
+     "kcl": 2.73271066388168e-08,
+     "setpoint": 9.717227023031683e-12
+    },
+    "coarse": {
+     "power_balance": 3.106707637753147e-08,
+     "kcl": 2.5611734688569093e-08,
+     "setpoint": 8.588500281329441e-12
+    }
+   },
+   "CM_O25V2CAP_taper": {
+    "fine": {
+     "power_balance": 1.955529252944586e-08,
+     "kcl": 2.594996341367758e-08,
+     "setpoint": 1.2228181430392246e-11
+    },
+    "low": {
+     "power_balance": 2.4921389320154724e-08,
+     "kcl": 2.4390625352865743e-08,
+     "setpoint": 1.2936873794444637e-11
+    },
+    "coarse": {
+     "power_balance": 3.089285187813644e-08,
+     "kcl": 2.4528532829092413e-08,
+     "setpoint": 1.3350431871117507e-12
+    }
+   }
+  },
+  "worst_abs": 4.6708069672772954e-08
+ },
+ "segmentation": {
+  "best_corrected_design": "CM_O25_taper",
+  "rows": {
+   "B_O50_hist_methodC_best@1um": {
+    "source": "pilot",
+    "R_ohm": 3.265426702633518,
+    "k": 5,
+    "segment_length_um": 1.0,
+    "R_contacts_ohm": 3.270622066512735,
+    "rel_vs_contacts": -0.0015884941071030445
+   },
+   "B_O50_hist_methodC_best@2.5um": {
+    "source": "pilot",
+    "R_ohm": 3.263819939735366,
+    "k": 2,
+    "segment_length_um": 2.5,
+    "R_contacts_ohm": 3.270622066512735,
+    "rel_vs_contacts": -0.0020797654510480434
+   },
+   "CM_O25_taper@1um": {
+    "source": "corrective",
+    "R_ohm": 3.0005331725066036,
+    "k": 10,
+    "segment_length_um": 1.0,
+    "R_contacts_ohm": 3.0155467505951554,
+    "rel_vs_contacts": -0.00497872503073904
+   },
+   "CM_O25_taper@2.5um": {
+    "source": "corrective",
+    "R_ohm": 2.9957479368874957,
+    "k": 4,
+    "segment_length_um": 2.5,
+    "R_contacts_ohm": 3.0155467505951554,
+    "rel_vs_contacts": -0.006565580090493461
+   }
+  },
+  "paired_best_minus_B": {
+   "1um": {
+    "d_ohm": -0.26489353012691463,
+    "d_rel": -0.08112064800391383
+   },
+   "2.5um": {
+    "d_ohm": -0.26807200284787047,
+    "d_rel": -0.0821344338222304
+   },
+   "contacts": {
+    "d_ohm": -0.25507531591757937,
+    "d_rel": -0.07798984741442494
+   }
+  },
+  "note": "bracket only: contact-row segmentation gives the highest R but is NOT a demonstrated conservative bound"
+ },
+ "R_ideal_ohm": {
+  "O50": 2.679972230094848,
+  "O25": 2.5526038765715393
+ },
+ "total_area_original_study": "docs/SA-012/pilot/analysis.json (separate family; not re-ranked here)",
+ "ledger": {
+  "totals": {
+   "coarse_primary": 4,
+   "fine_primary": 4,
+   "fine_low": 4,
+   "segmentation": 2,
+   "gui_electrical": 0,
+   "psp_reference": 4,
+   "drc_lvs_bundles": 4
+  },
+  "caps": {
+   "coarse_primary": 4,
+   "fine_primary": 4,
+   "fine_low": 4,
+   "segmentation": 2,
+   "gui_electrical": 2,
+   "operating_points_total": 16,
+   "psp_reference": 4,
+   "drc_lvs_bundles": 6,
+   "campaign_wall_s": 7200.0,
+   "attempt_wall_s": 1800.0,
+   "min_available_memory_bytes": 2000000000.0,
+   "min_free_disk_bytes": 3000000000.0
+  },
+  "campaign_wall_s": 2068.1110343933105,
+  "operating_points_total": 14,
+  "events": 22
+ }
+}
