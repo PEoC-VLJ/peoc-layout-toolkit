@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-07 (SA-011 CP2 COMPLETE, awaiting assessor review: docs/SA-011/CHECKPOINT2.md; 23fa1ac, 6686a6d)
+Last updated: 2026-12-07 (SA-011 CP3 COMPLETE = final passive SA-011 review gate: docs/SA-011/CHECKPOINT3.md, REPORT.md, SA-011_review.zip)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -16,8 +16,7 @@ Last updated: 2026-12-07 (SA-011 CP2 COMPLETE, awaiting assessor review: docs/SA
 | SA-010 physics-guided / local-ML Metal3 optimisation | closeout ACCEPTED as bounded one-seed pilot; experimental, develop only | `sa010-pilot-closeout` (f944257) |
 | rc6 config + GUI hardening, 0.5.0rc6 | ACCEPTED as academic release candidate (not production, not silicon-validated; no manual group acceptance) | `v0.5.0rc6` on main 15332ca |
 
-Last full regression: a705418 (rc6), 698 passed + 8 subtests, 0 failures/errors/skips, PSP AVAILABLE (55 min).
-develop after rc6 merge (1f32f73): targeted 142 passed (rc6 GUI + SA-010 + SA-006 + version); no full run on develop.
+Last full regression: 4744f6e (SA-011 CP3), 781 passed + 8 subtests, 0 failures/errors/skips, PSP AVAILABLE (66 min).
 ## Branches and remote (private org repo github.com/PEoC-VLJ/peoc-layout-toolkit; clone C:\GitHub\peoc-layout-toolkit, autocrlf=false)
 - `main` 15332ca = --no-ff merge of rc6; tag `v0.5.0rc6` (17 tags). Never merge develop into main.
 - `develop` 1f32f73+ = SA-009-C1 + SA-010 + rc6 (--no-ff); integration branch for SA-011.
@@ -31,9 +30,10 @@ develop after rc6 merge (1f32f73): targeted 142 passed (rc6 GUI + SA-010 + SA-00
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- SA-011: CP1 ACCEPTED; CP2 done on local branch sa011-resistance-explorer (not pushed): report docs/SA-011/CHECKPOINT2.md,
-  evidence docs/SA-011/checkpoint2/ (ledger nearly exhausted: RHS 24788/25000, assemblies 21/24, refined refs 3/3).
-  Recommended backend M; F opt-in; S research only. STOP at CP2 review gate; no push/merge/tag/GUI/PSP/ML.
+- SA-011: CP1, CP2 ACCEPTED; CP3 done on local branch sa011-resistance-explorer (not pushed): Explorer GUI (backend M;
+  F/S research), closeout (refined M vs FVM -0.035/-0.032 %), row H scripted sessions, WP5 proposal; docs/SA-011/
+  {CHECKPOINT3,REPORT,USER_GUIDE}.md, SA-011_review.zip; CP3 ledger 12/16 assemblies, 84/300 solves, 5/12 production.
+  STOP at the final passive SA-011 review gate: no push/merge/tag/release/SA-012/nonlinear/ML.
 - SA-012 on hold. Manual GUI acceptance no longer a gate (policy change, documented, not performed).
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
