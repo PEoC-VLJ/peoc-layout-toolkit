@@ -21,17 +21,20 @@ class BudgetExceeded(RuntimeError):
 
 
 class Ledger:
-    def __init__(self, data, path=PATH):
-        self.data, self.path = data, Path(path)
+    PATH, SCHEMA, CAPS, OPS = PATH, SCHEMA, CAPS, OP_CATEGORIES
+    OTHER = ('drc_lvs_bundles_initial', 'drc_lvs_bundles_finalist')
+    DECISION = 'docs/directives/SA-012_plan_acceptance.md s.5, s.9'
+
+    def __init__(self, data, path=None):
+        self.data, self.path = data, Path(path or self.PATH)
 
     @classmethod
-    def open(cls, path=PATH):
-        p = Path(path)
+    def open(cls, path=None):
+        p = Path(path or cls.PATH)
         if p.is_file():
             d = json.loads(p.read_text(encoding='utf8'))
         else:
-            d = dict(schema=SCHEMA, decision='docs/directives/SA-012_plan_acceptance.md s.5, s.9', caps=CAPS,
-                     totals={k: 0 for k in OP_CATEGORIES + ('drc_lvs_bundles_initial', 'drc_lvs_bundles_finalist')},
+            d = dict(schema=cls.SCHEMA, decision=cls.DECISION, caps=cls.CAPS, totals={k: 0 for k in cls.OPS + cls.OTHER},
                      operating_points_total=0, cache_hits=0, campaign_wall_s=0.0, events=[])
         return cls(d, p)
 
@@ -41,7 +44,7 @@ class Ledger:
 
     def remaining(self, cat):
         r = self.data['caps'][cat] - self.data['totals'][cat]
-        if cat in OP_CATEGORIES:
+        if cat in self.OPS:
             r = min(r, self.data['caps']['operating_points_total'] - self.data['operating_points_total'])
         return r
 
@@ -50,10 +53,10 @@ class Ledger:
             raise KeyError(cat)
         if self.remaining(cat) < n:
             raise BudgetExceeded(f'{cat}: {n} requested, {self.remaining(cat)} left ({label})')
-        if cat in OP_CATEGORIES and self.data['campaign_wall_s'] >= self.data['caps']['campaign_wall_s']:
+        if cat in self.OPS and self.data['campaign_wall_s'] >= self.data['caps']['campaign_wall_s']:
             raise BudgetExceeded(f'campaign wall-time ceiling reached ({label})')
         self.data['totals'][cat] += n
-        if cat in OP_CATEGORIES:
+        if cat in self.OPS:
             self.data['operating_points_total'] += n
         self.data['events'].append(dict(t=time.strftime('%Y-%m-%dT%H:%M:%S'), category=cat, n=n, label=label, status='CHARGED', **info))
         self.save()
@@ -63,7 +66,7 @@ class Ledger:
         """Attach the outcome (status, wall_s, peak_rss, iterations, ...) to a charged event; wall time accumulates once."""
         ev = self.data['events'][idx]
         ev.update(info)
-        if 'wall_s' in info and ev['category'] in OP_CATEGORIES and not ev.get('_wall_counted'):
+        if 'wall_s' in info and ev['category'] in self.OPS and not ev.get('_wall_counted'):
             self.data['campaign_wall_s'] += float(info['wall_s'] or 0.0) / max(1, int(ev.get('shared_by', 1)))
             ev['_wall_counted'] = True
         self.save()
@@ -75,3 +78,16 @@ class Ledger:
 
     def close_charge(self):
         self.save()
+
+
+class CorrectiveLedger(Ledger):
+    """Separate ledger of the corrective campaign (docs/directives/SA-012_pilot_assessment.md s.7). The original pilot
+    ledger (docs/SA-012/ledger.json) is closed at 74/107 and never rewritten."""
+    PATH = ROOT / 'docs/SA-012/corrective/ledger.json'
+    SCHEMA = 'peoc.sa012.corrective_ledger/1'
+    OPS = ('coarse_primary', 'fine_primary', 'fine_low', 'segmentation', 'gui_electrical')
+    OTHER = ('psp_reference', 'drc_lvs_bundles')
+    CAPS = dict(coarse_primary=4, fine_primary=4, fine_low=4, segmentation=2, gui_electrical=2, operating_points_total=16,
+                psp_reference=4, drc_lvs_bundles=6, campaign_wall_s=2 * 3600.0, attempt_wall_s=1800.0,
+                min_available_memory_bytes=2e9, min_free_disk_bytes=3e9)
+    DECISION = 'docs/directives/SA-012_pilot_assessment.md s.7'

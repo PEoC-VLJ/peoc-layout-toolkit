@@ -33,11 +33,12 @@ def devices(netlist_text):
     return out
 
 
-def bundle(name, gds, cdl, kind='initial', cell=None):
+def bundle(name, gds, cdl, kind='initial', cell=None, charge=True):
     cell = cell or name                                   # top cell of the GDS (= CDL subckt); name labels the bundle
-    evid = EVID if kind == 'initial' else ROOT / 'docs/SA-012/checkpoint3'
-    led = Ledger.open()
-    led.charge('drc_lvs_bundles_' + kind, 1, f'{name}')
+    evid = dict(initial=EVID, finalist=ROOT / 'docs/SA-012/checkpoint3', corrective=ROOT / 'docs/SA-012/corrective')[kind]
+    if charge:                                            # the corrective campaign charges its own ledger (caller)
+        led = Ledger.open()
+        led.charge('drc_lvs_bundles_' + kind, 1, f'{name}')
     t0 = time.time(); d = run_drc(gds, cell, WORK / name / 'drc', timeout=3600); t_drc = time.time() - t0
     t0 = time.time(); l = run_lvs(gds, cdl, cell, WORK / name / 'lvs', timeout=3600); t_lvs = time.time() - t0
     ext = l.get('extracted_netlist')
@@ -52,7 +53,6 @@ def bundle(name, gds, cdl, kind='initial', cell=None):
                                'device/routing DRC violations present') + '; chip-level density/fill excluded (not a fabrication-ready chip)')
     evid.mkdir(parents=True, exist_ok=True)
     (evid / f'drc_lvs_{name}.json').write_text(json.dumps(rec, indent=1, default=str) + '\n', encoding='utf8', newline='\n')
-    led.close_charge()
     print(name, 'DRC clean' if d['clean_device_and_routing'] else d['device_and_routing_violations'], 'LVS', l['match'],
           rec['extracted_devices'], round(t_drc), round(t_lvs), flush=True)
     return rec

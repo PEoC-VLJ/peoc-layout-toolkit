@@ -1,0 +1,2125 @@
+{
+ "schema": "peoc.sa012.corrective_contract/1",
+ "decision": "docs/directives/SA-012_pilot_assessment.md s.3",
+ "written_before": "any corrective electrical evaluation",
+ "targets": {
+  "per_net_metal3_dbu2": {
+   "D": 328295000,
+   "S": 328295000
+  },
+  "per_net_metal3_um2": {
+   "D": 328.29499999999996,
+   "S": 328.29499999999996
+  },
+  "dbu_um": 0.001,
+  "grid_um": 0.005,
+  "source": "union of the anchor PS_NG50.gds Metal3 polygons connected to each pad (integer DBU^2), not a report value"
+ },
+ "construction": {
+  "module": "klayout_power_switch_extractor/optimisation/exact_area.py",
+  "family": "20 equal pad-relative stations per net, independent S/D profiles, stage 1 (header heights only), H in [max(1.0, Via2 floor), 9.0] um",
+  "exact_repair": "one repair station split into two grid-width sub-steps differing by 5 nm; residual 0 DBU^2",
+  "uniform": "h = header target / WA per net (single 5 nm jog for exactness)",
+  "taper": "KKT optimum of sum Q_i/h_i for a uniformly loaded one-ended collector, per net, with the Via2 floors (analytic.station_optimum), error-diffusion snapping"
+ },
+ "invariants": [
+  "non-Metal3 layers and texts XOR-empty vs the organisation source (frozen lower-layer resources)",
+  "pads, stripes, Via2 count unchanged",
+  "Via2 enclosure Vn.c and end-cap Vn.c1",
+  "inside routing envelope",
+  "5 nm grid, Manhattan",
+  "two nets, no floating metal, no short",
+  "Metal3 width/space/notch/area prefilter",
+  "per-net Metal3 area == target exactly (DBU^2)"
+ ],
+ "reuse_rule": "A and B pilot records are reused only if geometry hash, candidate GDS sha256, evaluation settings, operating point and stack/runtime/code fingerprints match the corrective evaluator",
+ "attempt_plan": {
+  "coarse_primary": [
+   "CM_O25_uniform",
+   "CM_O25_taper",
+   "CM_O25V2CAP_uniform",
+   "CM_O25V2CAP_taper"
+  ],
+  "fine_primary": [
+   "CM_O25_uniform",
+   "CM_O25_taper",
+   "CM_O25V2CAP_uniform",
+   "CM_O25V2CAP_taper"
+  ],
+  "fine_low": [
+   "CM_O25_uniform",
+   "CM_O25_taper",
+   "CM_O25V2CAP_uniform",
+   "CM_O25V2CAP_taper"
+  ],
+  "segmentation": "best corrected design (fine 30 mA) at 1.0 and 2.5 um per segment, h 0.15, paired with the pilot B records at the same settings",
+  "psp_reference": [
+   "O50 per-finger equipotential",
+   "O25 per-finger equipotential",
+   "O50 aggregate w=250u ng=50",
+   "O25 aggregate w=250u ng=25"
+  ],
+  "drc_lvs_bundles": [
+   "CM_O25_uniform",
+   "CM_O25_taper",
+   "CM_O25V2CAP_uniform",
+   "CM_O25V2CAP_taper"
+  ],
+  "gui_electrical": "<= 2 (WP5 native verification)"
+ },
+ "caps": {
+  "coarse_primary": 4,
+  "fine_primary": 4,
+  "fine_low": 4,
+  "segmentation": 2,
+  "gui_electrical": 2,
+  "operating_points_total": 16,
+  "psp_reference": 4,
+  "drc_lvs_bundles": 6,
+  "campaign_wall_s": 7200.0,
+  "attempt_wall_s": 1800.0,
+  "min_available_memory_bytes": 2000000000.0,
+  "min_free_disk_bytes": 3000000000.0
+ },
+ "sources_sha256": {
+  "O25": "e26ccbbcd502b55b4d4fcdc3ce6e1f761ce592c25134b72b44ea55a63a8ec643",
+  "O25V2CAP": "8eff90c201210a36590aafe17be39cfb581ad6dba26681c5474e9b81e8d5bee5",
+  "O50": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854"
+ },
+ "designs": {
+  "CM_O25_uniform": {
+   "organisation": "O25",
+   "kind": "uniform",
+   "status": "GENERATED",
+   "reasons": [],
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "requested_heights_um": {
+    "S": [
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805
+    ],
+    "D": [
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419
+    ]
+   },
+   "drawn_heights_um": {
+    "S": [
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.9,
+     3.895,
+     3.895,
+     3.895,
+     3.89
+    ],
+    "D": [
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.1,
+     6.105,
+     6.105,
+     6.105,
+     6.105
+    ]
+   },
+   "repair_jog": {
+    "S": {
+     "station": 20,
+     "width_dbu": 1000,
+     "base_height_dbu": 3890,
+     "high_height_dbu": 3895
+    },
+    "D": {
+     "station": 20,
+     "width_dbu": 550,
+     "base_height_dbu": 6105,
+     "high_height_dbu": 6110
+    }
+   },
+   "header_steps": {
+    "S": [
+     [
+      0.0,
+      1.55,
+      3.895
+     ],
+     [
+      1.55,
+      3.1,
+      3.895
+     ],
+     [
+      3.1,
+      4.65,
+      3.895
+     ],
+     [
+      4.65,
+      6.2,
+      3.895
+     ],
+     [
+      6.2,
+      7.75,
+      3.895
+     ],
+     [
+      7.75,
+      9.3,
+      3.895
+     ],
+     [
+      9.3,
+      10.85,
+      3.895
+     ],
+     [
+      10.85,
+      12.4,
+      3.895
+     ],
+     [
+      12.4,
+      13.95,
+      3.895
+     ],
+     [
+      13.95,
+      15.5,
+      3.895
+     ],
+     [
+      15.5,
+      17.05,
+      3.895
+     ],
+     [
+      17.05,
+      18.6,
+      3.895
+     ],
+     [
+      18.6,
+      20.15,
+      3.895
+     ],
+     [
+      20.15,
+      21.7,
+      3.895
+     ],
+     [
+      21.7,
+      23.25,
+      3.895
+     ],
+     [
+      23.25,
+      24.8,
+      3.9
+     ],
+     [
+      24.8,
+      26.35,
+      3.895
+     ],
+     [
+      26.35,
+      27.9,
+      3.895
+     ],
+     [
+      27.9,
+      29.45,
+      3.895
+     ],
+     [
+      29.45,
+      30.0,
+      3.89
+     ],
+     [
+      30.0,
+      31.0,
+      3.895
+     ]
+    ],
+    "D": [
+     [
+      0.0,
+      0.55,
+      6.11
+     ],
+     [
+      0.55,
+      1.55,
+      6.105
+     ],
+     [
+      1.55,
+      3.1,
+      6.105
+     ],
+     [
+      3.1,
+      4.65,
+      6.105
+     ],
+     [
+      4.65,
+      6.2,
+      6.105
+     ],
+     [
+      6.2,
+      7.75,
+      6.1
+     ],
+     [
+      7.75,
+      9.3,
+      6.105
+     ],
+     [
+      9.3,
+      10.85,
+      6.105
+     ],
+     [
+      10.85,
+      12.4,
+      6.105
+     ],
+     [
+      12.4,
+      13.95,
+      6.105
+     ],
+     [
+      13.95,
+      15.5,
+      6.105
+     ],
+     [
+      15.5,
+      17.05,
+      6.105
+     ],
+     [
+      17.05,
+      18.6,
+      6.105
+     ],
+     [
+      18.6,
+      20.15,
+      6.105
+     ],
+     [
+      20.15,
+      21.7,
+      6.105
+     ],
+     [
+      21.7,
+      23.25,
+      6.105
+     ],
+     [
+      23.25,
+      24.8,
+      6.105
+     ],
+     [
+      24.8,
+      26.35,
+      6.105
+     ],
+     [
+      26.35,
+      27.9,
+      6.105
+     ],
+     [
+      27.9,
+      29.45,
+      6.105
+     ],
+     [
+      29.45,
+      31.0,
+      6.105
+     ]
+    ]
+   },
+   "header_targets_dbu2": {
+    "S": 120750000,
+    "D": 189250000
+   },
+   "via2_landing_floor_um": {
+    "S": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "D": [
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0,
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0,
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0,
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0,
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0
+    ]
+   },
+   "via2_cuts_in_header_band": {
+    "S": 0,
+    "D": 120
+   },
+   "area_by_net_um2": {
+    "D": 328.29499999999996,
+    "S": 328.29499999999996
+   },
+   "area_error_by_net_dbu2": {
+    "S": 0,
+    "D": 0
+   },
+   "gds": "docs/SA-012/corrective/layouts/CM_O25_uniform.gds",
+   "gds_sha256": "31d71eb0dbba265712224a81e984ef707ba8d6d0d0572d560dd6cac3f477b5c9",
+   "invariants": {
+    "source_unchanged": {
+     "ok": true,
+     "detail": null
+    },
+    "dbu": {
+     "ok": true,
+     "detail": 0.001
+    },
+    "single_top_cell": {
+     "ok": true,
+     "detail": "SA12_NG50_O25x10"
+    },
+    "non_metal3_xor_empty": {
+     "ok": true,
+     "detail": "all non-Metal3 layers and texts identical"
+    },
+    "instances_identical": {
+     "ok": true,
+     "detail": 6
+    },
+    "grid_5nm": {
+     "ok": true,
+     "detail": []
+    },
+    "manhattan": {
+     "ok": true,
+     "detail": null
+    },
+    "via2_count": {
+     "ok": true,
+     "detail": 600
+    },
+    "via2_enclosure_Vn.c": {
+     "ok": true,
+     "detail": 0
+    },
+    "via2_endcap_Vn.c1": {
+     "ok": true,
+     "detail": 0
+    },
+    "protected_pads_and_stripes_present": {
+     "ok": true,
+     "detail": null
+    },
+    "inside_routing_envelope": {
+     "ok": true,
+     "detail": 0.0
+    },
+    "pads_unchanged": {
+     "ok": true,
+     "detail": null
+    },
+    "two_nets_no_floating_metal": {
+     "ok": true,
+     "detail": 2
+    },
+    "no_short": {
+     "ok": true,
+     "detail": {
+      "S": 0,
+      "D": 1
+     }
+    },
+    "stripes_on_own_net": {
+     "ok": true,
+     "detail": null
+    },
+    "prefilter_Mn.a_width": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_space_0.24_(>=Mn.b,Mn.e)": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_notch_Mn.b": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_no_width_above_10um_(Mn.f)": {
+     "ok": true,
+     "detail": 0.0
+    },
+    "prefilter_Mn.d_area": {
+     "ok": true,
+     "detail": []
+    },
+    "per_net_area_budget": {
+     "ok": true,
+     "detail": {
+      "area_um2": {
+       "D": 328.29499999999996,
+       "S": 328.29499999999996
+      },
+      "error_um2": {
+       "D": 0.0,
+       "S": 0.0
+      },
+      "tol_um2": 0.0038750010000000016
+     }
+    }
+   },
+   "invariants_ok": true,
+   "per_net_area_from_gds_dbu2": {
+    "D": 328295000,
+    "S": 328295000
+   },
+   "exact_match_from_gds": {
+    "D": true,
+    "S": true
+   },
+   "bbox_um": "(-11.5,-13;42.5,18)",
+   "cell": "SA12_NG50_O25x10"
+  },
+  "CM_O25_taper": {
+   "organisation": "O25",
+   "kind": "taper",
+   "status": "GENERATED",
+   "reasons": [],
+   "geometry_hash": "5b0ed4073a7dcf31d3dd2b2faeb63a187fdeabafba517e6de76d86c345fb6aa8",
+   "requested_heights_um": {
+    "S": [
+     7.468973250083987,
+     7.086035171445843,
+     6.703102146324991,
+     6.320175093284537,
+     5.9372551678437375,
+     5.554343844146267,
+     5.171443032900538,
+     4.788555255885003,
+     4.405683911425987,
+     4.02283369140923,
+     3.6400112613400126,
+     3.257226419706272,
+     2.8744941830500323,
+     2.491838790963399,
+     2.109302065735695,
+     1.7269628662740062,
+     1.3449896546320714,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "D": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     8.61515912007841,
+     7.926329738611211,
+     7.237538362434054,
+     6.548796983554036,
+     5.860123230572728,
+     5.1715441199683925,
+     4.483103261542281,
+     3.7948758983808846,
+     3.107003906686162,
+     2.419790368979063,
+     1.8800000000000001,
+     1.0525092027411356,
+     1.0
+    ]
+   },
+   "drawn_heights_um": {
+    "S": [
+     7.47,
+     7.085,
+     6.705,
+     6.32,
+     5.935,
+     5.555,
+     5.17,
+     4.79,
+     4.405,
+     4.025,
+     3.64,
+     3.255,
+     2.875,
+     2.49,
+     2.11,
+     1.73,
+     1.34,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "D": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     8.615,
+     7.925,
+     7.24,
+     6.55,
+     5.86,
+     5.17,
+     4.485,
+     3.79,
+     3.11,
+     2.42,
+     1.88,
+     1.05,
+     1.0
+    ]
+   },
+   "repair_jog": {
+    "S": {
+     "station": 17,
+     "width_dbu": 1000,
+     "base_height_dbu": 1340,
+     "high_height_dbu": 1345
+    },
+    "D": {
+     "station": 19,
+     "width_dbu": 550,
+     "base_height_dbu": 1050,
+     "high_height_dbu": 1055
+    }
+   },
+   "header_steps": {
+    "S": [
+     [
+      0.0,
+      1.55,
+      7.47
+     ],
+     [
+      1.55,
+      3.1,
+      7.085
+     ],
+     [
+      3.1,
+      4.65,
+      6.705
+     ],
+     [
+      4.65,
+      6.2,
+      6.32
+     ],
+     [
+      6.2,
+      7.75,
+      5.935
+     ],
+     [
+      7.75,
+      9.3,
+      5.555
+     ],
+     [
+      9.3,
+      10.85,
+      5.17
+     ],
+     [
+      10.85,
+      12.4,
+      4.79
+     ],
+     [
+      12.4,
+      13.95,
+      4.405
+     ],
+     [
+      13.95,
+      15.5,
+      4.025
+     ],
+     [
+      15.5,
+      17.05,
+      3.64
+     ],
+     [
+      17.05,
+      18.6,
+      3.255
+     ],
+     [
+      18.6,
+      20.15,
+      2.875
+     ],
+     [
+      20.15,
+      21.7,
+      2.49
+     ],
+     [
+      21.7,
+      23.25,
+      2.11
+     ],
+     [
+      23.25,
+      24.8,
+      1.73
+     ],
+     [
+      24.8,
+      25.35,
+      1.34
+     ],
+     [
+      25.35,
+      26.35,
+      1.345
+     ],
+     [
+      26.35,
+      27.9,
+      1.0
+     ],
+     [
+      27.9,
+      29.45,
+      1.0
+     ],
+     [
+      29.45,
+      31.0,
+      1.0
+     ]
+    ],
+    "D": [
+     [
+      0.0,
+      1.55,
+      1.0
+     ],
+     [
+      1.55,
+      2.1,
+      1.055
+     ],
+     [
+      2.1,
+      3.1,
+      1.05
+     ],
+     [
+      3.1,
+      4.65,
+      1.88
+     ],
+     [
+      4.65,
+      6.2,
+      2.42
+     ],
+     [
+      6.2,
+      7.75,
+      3.11
+     ],
+     [
+      7.75,
+      9.3,
+      3.79
+     ],
+     [
+      9.3,
+      10.85,
+      4.485
+     ],
+     [
+      10.85,
+      12.4,
+      5.17
+     ],
+     [
+      12.4,
+      13.95,
+      5.86
+     ],
+     [
+      13.95,
+      15.5,
+      6.55
+     ],
+     [
+      15.5,
+      17.05,
+      7.24
+     ],
+     [
+      17.05,
+      18.6,
+      7.925
+     ],
+     [
+      18.6,
+      20.15,
+      8.615
+     ],
+     [
+      20.15,
+      21.7,
+      9.0
+     ],
+     [
+      21.7,
+      23.25,
+      9.0
+     ],
+     [
+      23.25,
+      24.8,
+      9.0
+     ],
+     [
+      24.8,
+      26.35,
+      9.0
+     ],
+     [
+      26.35,
+      27.9,
+      9.0
+     ],
+     [
+      27.9,
+      29.45,
+      9.0
+     ],
+     [
+      29.45,
+      31.0,
+      9.0
+     ]
+    ]
+   },
+   "header_targets_dbu2": {
+    "S": 120750000,
+    "D": 189250000
+   },
+   "via2_landing_floor_um": {
+    "S": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "D": [
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0,
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0,
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0,
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0,
+     1.8800000000000001,
+     1.8800000000000001,
+     0.0,
+     0.0
+    ]
+   },
+   "via2_cuts_in_header_band": {
+    "S": 0,
+    "D": 120
+   },
+   "area_by_net_um2": {
+    "D": 328.29499999999996,
+    "S": 328.29499999999996
+   },
+   "area_error_by_net_dbu2": {
+    "S": 0,
+    "D": 0
+   },
+   "gds": "docs/SA-012/corrective/layouts/CM_O25_taper.gds",
+   "gds_sha256": "b666aebfa576a01cbcf5f9421e747019f1c5bf9da3ea5ccd5e81f8c1feb7f8d2",
+   "invariants": {
+    "source_unchanged": {
+     "ok": true,
+     "detail": null
+    },
+    "dbu": {
+     "ok": true,
+     "detail": 0.001
+    },
+    "single_top_cell": {
+     "ok": true,
+     "detail": "SA12_NG50_O25x10"
+    },
+    "non_metal3_xor_empty": {
+     "ok": true,
+     "detail": "all non-Metal3 layers and texts identical"
+    },
+    "instances_identical": {
+     "ok": true,
+     "detail": 6
+    },
+    "grid_5nm": {
+     "ok": true,
+     "detail": []
+    },
+    "manhattan": {
+     "ok": true,
+     "detail": null
+    },
+    "via2_count": {
+     "ok": true,
+     "detail": 600
+    },
+    "via2_enclosure_Vn.c": {
+     "ok": true,
+     "detail": 0
+    },
+    "via2_endcap_Vn.c1": {
+     "ok": true,
+     "detail": 0
+    },
+    "protected_pads_and_stripes_present": {
+     "ok": true,
+     "detail": null
+    },
+    "inside_routing_envelope": {
+     "ok": true,
+     "detail": 0.0
+    },
+    "pads_unchanged": {
+     "ok": true,
+     "detail": null
+    },
+    "two_nets_no_floating_metal": {
+     "ok": true,
+     "detail": 2
+    },
+    "no_short": {
+     "ok": true,
+     "detail": {
+      "S": 0,
+      "D": 1
+     }
+    },
+    "stripes_on_own_net": {
+     "ok": true,
+     "detail": null
+    },
+    "prefilter_Mn.a_width": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_space_0.24_(>=Mn.b,Mn.e)": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_notch_Mn.b": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_no_width_above_10um_(Mn.f)": {
+     "ok": true,
+     "detail": 0.0
+    },
+    "prefilter_Mn.d_area": {
+     "ok": true,
+     "detail": []
+    },
+    "per_net_area_budget": {
+     "ok": true,
+     "detail": {
+      "area_um2": {
+       "D": 328.29499999999996,
+       "S": 328.29499999999996
+      },
+      "error_um2": {
+       "D": 0.0,
+       "S": 0.0
+      },
+      "tol_um2": 0.0038750010000000016
+     }
+    }
+   },
+   "invariants_ok": true,
+   "per_net_area_from_gds_dbu2": {
+    "D": 328295000,
+    "S": 328295000
+   },
+   "exact_match_from_gds": {
+    "D": true,
+    "S": true
+   },
+   "bbox_um": "(-11.5,-13;42.5,18)",
+   "cell": "SA12_NG50_O25x10"
+  },
+  "CM_O25V2CAP_uniform": {
+   "organisation": "O25V2CAP",
+   "kind": "uniform",
+   "status": "GENERATED",
+   "reasons": [],
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "requested_heights_um": {
+    "S": [
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805,
+     3.8951612903225805
+    ],
+    "D": [
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419,
+     6.104838709677419
+    ]
+   },
+   "drawn_heights_um": {
+    "S": [
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.895,
+     3.9,
+     3.895,
+     3.895,
+     3.895,
+     3.89
+    ],
+    "D": [
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.105,
+     6.1,
+     6.105,
+     6.105,
+     6.105,
+     6.105
+    ]
+   },
+   "repair_jog": {
+    "S": {
+     "station": 20,
+     "width_dbu": 1000,
+     "base_height_dbu": 3890,
+     "high_height_dbu": 3895
+    },
+    "D": {
+     "station": 20,
+     "width_dbu": 550,
+     "base_height_dbu": 6105,
+     "high_height_dbu": 6110
+    }
+   },
+   "header_steps": {
+    "S": [
+     [
+      0.0,
+      1.55,
+      3.895
+     ],
+     [
+      1.55,
+      3.1,
+      3.895
+     ],
+     [
+      3.1,
+      4.65,
+      3.895
+     ],
+     [
+      4.65,
+      6.2,
+      3.895
+     ],
+     [
+      6.2,
+      7.75,
+      3.895
+     ],
+     [
+      7.75,
+      9.3,
+      3.895
+     ],
+     [
+      9.3,
+      10.85,
+      3.895
+     ],
+     [
+      10.85,
+      12.4,
+      3.895
+     ],
+     [
+      12.4,
+      13.95,
+      3.895
+     ],
+     [
+      13.95,
+      15.5,
+      3.895
+     ],
+     [
+      15.5,
+      17.05,
+      3.895
+     ],
+     [
+      17.05,
+      18.6,
+      3.895
+     ],
+     [
+      18.6,
+      20.15,
+      3.895
+     ],
+     [
+      20.15,
+      21.7,
+      3.895
+     ],
+     [
+      21.7,
+      23.25,
+      3.895
+     ],
+     [
+      23.25,
+      24.8,
+      3.9
+     ],
+     [
+      24.8,
+      26.35,
+      3.895
+     ],
+     [
+      26.35,
+      27.9,
+      3.895
+     ],
+     [
+      27.9,
+      29.45,
+      3.895
+     ],
+     [
+      29.45,
+      30.0,
+      3.89
+     ],
+     [
+      30.0,
+      31.0,
+      3.895
+     ]
+    ],
+    "D": [
+     [
+      0.0,
+      0.55,
+      6.11
+     ],
+     [
+      0.55,
+      1.55,
+      6.105
+     ],
+     [
+      1.55,
+      3.1,
+      6.105
+     ],
+     [
+      3.1,
+      4.65,
+      6.105
+     ],
+     [
+      4.65,
+      6.2,
+      6.105
+     ],
+     [
+      6.2,
+      7.75,
+      6.1
+     ],
+     [
+      7.75,
+      9.3,
+      6.105
+     ],
+     [
+      9.3,
+      10.85,
+      6.105
+     ],
+     [
+      10.85,
+      12.4,
+      6.105
+     ],
+     [
+      12.4,
+      13.95,
+      6.105
+     ],
+     [
+      13.95,
+      15.5,
+      6.105
+     ],
+     [
+      15.5,
+      17.05,
+      6.105
+     ],
+     [
+      17.05,
+      18.6,
+      6.105
+     ],
+     [
+      18.6,
+      20.15,
+      6.105
+     ],
+     [
+      20.15,
+      21.7,
+      6.105
+     ],
+     [
+      21.7,
+      23.25,
+      6.105
+     ],
+     [
+      23.25,
+      24.8,
+      6.105
+     ],
+     [
+      24.8,
+      26.35,
+      6.105
+     ],
+     [
+      26.35,
+      27.9,
+      6.105
+     ],
+     [
+      27.9,
+      29.45,
+      6.105
+     ],
+     [
+      29.45,
+      31.0,
+      6.105
+     ]
+    ]
+   },
+   "header_targets_dbu2": {
+    "S": 120750000,
+    "D": 189250000
+   },
+   "via2_landing_floor_um": {
+    "S": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "D": [
+     0.68,
+     0.68,
+     0.0,
+     0.0,
+     0.68,
+     0.68,
+     0.0,
+     0.0,
+     0.68,
+     0.68,
+     0.0,
+     0.0,
+     0.68,
+     0.68,
+     0.0,
+     0.0,
+     0.68,
+     0.68,
+     0.0,
+     0.0
+    ]
+   },
+   "via2_cuts_in_header_band": {
+    "S": 0,
+    "D": 60
+   },
+   "area_by_net_um2": {
+    "D": 328.29499999999996,
+    "S": 328.29499999999996
+   },
+   "area_error_by_net_dbu2": {
+    "S": 0,
+    "D": 0
+   },
+   "gds": "docs/SA-012/corrective/layouts/CM_O25V2CAP_uniform.gds",
+   "gds_sha256": "bd51e020c325c486a0917e03aaf176b6d17e912e3fc72c81d25eac2813fe1305",
+   "invariants": {
+    "source_unchanged": {
+     "ok": true,
+     "detail": null
+    },
+    "dbu": {
+     "ok": true,
+     "detail": 0.001
+    },
+    "single_top_cell": {
+     "ok": true,
+     "detail": "SA12_NG50_O25x10_V2CAP"
+    },
+    "non_metal3_xor_empty": {
+     "ok": true,
+     "detail": "all non-Metal3 layers and texts identical"
+    },
+    "instances_identical": {
+     "ok": true,
+     "detail": 6
+    },
+    "grid_5nm": {
+     "ok": true,
+     "detail": []
+    },
+    "manhattan": {
+     "ok": true,
+     "detail": null
+    },
+    "via2_count": {
+     "ok": true,
+     "detail": 300
+    },
+    "via2_enclosure_Vn.c": {
+     "ok": true,
+     "detail": 0
+    },
+    "via2_endcap_Vn.c1": {
+     "ok": true,
+     "detail": 0
+    },
+    "protected_pads_and_stripes_present": {
+     "ok": true,
+     "detail": null
+    },
+    "inside_routing_envelope": {
+     "ok": true,
+     "detail": 0.0
+    },
+    "pads_unchanged": {
+     "ok": true,
+     "detail": null
+    },
+    "two_nets_no_floating_metal": {
+     "ok": true,
+     "detail": 2
+    },
+    "no_short": {
+     "ok": true,
+     "detail": {
+      "S": 0,
+      "D": 1
+     }
+    },
+    "stripes_on_own_net": {
+     "ok": true,
+     "detail": null
+    },
+    "prefilter_Mn.a_width": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_space_0.24_(>=Mn.b,Mn.e)": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_notch_Mn.b": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_no_width_above_10um_(Mn.f)": {
+     "ok": true,
+     "detail": 0.0
+    },
+    "prefilter_Mn.d_area": {
+     "ok": true,
+     "detail": []
+    },
+    "per_net_area_budget": {
+     "ok": true,
+     "detail": {
+      "area_um2": {
+       "D": 328.29499999999996,
+       "S": 328.29499999999996
+      },
+      "error_um2": {
+       "D": 0.0,
+       "S": 0.0
+      },
+      "tol_um2": 0.0038750010000000016
+     }
+    }
+   },
+   "invariants_ok": true,
+   "per_net_area_from_gds_dbu2": {
+    "D": 328295000,
+    "S": 328295000
+   },
+   "exact_match_from_gds": {
+    "D": true,
+    "S": true
+   },
+   "bbox_um": "(-11.5,-13;42.5,18)",
+   "cell": "SA12_NG50_O25x10_V2CAP"
+  },
+  "CM_O25V2CAP_taper": {
+   "organisation": "O25V2CAP",
+   "kind": "taper",
+   "status": "GENERATED",
+   "reasons": [],
+   "geometry_hash": "d929f333ec708812e27f5db6d418fc5b77330aa0b5578b96b843e6c1e3534d75",
+   "requested_heights_um": {
+    "S": [
+     7.468973250083987,
+     7.086035171445843,
+     6.703102146324991,
+     6.320175093284537,
+     5.9372551678437375,
+     5.554343844146267,
+     5.171443032900538,
+     4.788555255885003,
+     4.405683911425987,
+     4.02283369140923,
+     3.6400112613400126,
+     3.257226419706272,
+     2.8744941830500323,
+     2.491838790963399,
+     2.109302065735695,
+     1.7269628662740062,
+     1.3449896546320714,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "D": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     8.636861245623631,
+     7.946296659790793,
+     7.255770174985703,
+     6.565293813424075,
+     5.874885248115034,
+     5.184571563593042,
+     4.494396479515172,
+     3.8044354285099633,
+     3.1148306441744165,
+     2.4258859725133393,
+     1.738386423942825,
+     1.055160539360346,
+     1.0
+    ]
+   },
+   "drawn_heights_um": {
+    "S": [
+     7.47,
+     7.085,
+     6.705,
+     6.32,
+     5.935,
+     5.555,
+     5.17,
+     4.79,
+     4.405,
+     4.025,
+     3.64,
+     3.255,
+     2.875,
+     2.49,
+     2.11,
+     1.73,
+     1.34,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "D": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     8.635,
+     7.95,
+     7.255,
+     6.565,
+     5.875,
+     5.185,
+     4.495,
+     3.805,
+     3.11,
+     2.43,
+     1.735,
+     1.055,
+     1.0
+    ]
+   },
+   "repair_jog": {
+    "S": {
+     "station": 17,
+     "width_dbu": 1000,
+     "base_height_dbu": 1340,
+     "high_height_dbu": 1345
+    },
+    "D": {
+     "station": 19,
+     "width_dbu": 550,
+     "base_height_dbu": 1055,
+     "high_height_dbu": 1060
+    }
+   },
+   "header_steps": {
+    "S": [
+     [
+      0.0,
+      1.55,
+      7.47
+     ],
+     [
+      1.55,
+      3.1,
+      7.085
+     ],
+     [
+      3.1,
+      4.65,
+      6.705
+     ],
+     [
+      4.65,
+      6.2,
+      6.32
+     ],
+     [
+      6.2,
+      7.75,
+      5.935
+     ],
+     [
+      7.75,
+      9.3,
+      5.555
+     ],
+     [
+      9.3,
+      10.85,
+      5.17
+     ],
+     [
+      10.85,
+      12.4,
+      4.79
+     ],
+     [
+      12.4,
+      13.95,
+      4.405
+     ],
+     [
+      13.95,
+      15.5,
+      4.025
+     ],
+     [
+      15.5,
+      17.05,
+      3.64
+     ],
+     [
+      17.05,
+      18.6,
+      3.255
+     ],
+     [
+      18.6,
+      20.15,
+      2.875
+     ],
+     [
+      20.15,
+      21.7,
+      2.49
+     ],
+     [
+      21.7,
+      23.25,
+      2.11
+     ],
+     [
+      23.25,
+      24.8,
+      1.73
+     ],
+     [
+      24.8,
+      25.35,
+      1.34
+     ],
+     [
+      25.35,
+      26.35,
+      1.345
+     ],
+     [
+      26.35,
+      27.9,
+      1.0
+     ],
+     [
+      27.9,
+      29.45,
+      1.0
+     ],
+     [
+      29.45,
+      31.0,
+      1.0
+     ]
+    ],
+    "D": [
+     [
+      0.0,
+      1.55,
+      1.0
+     ],
+     [
+      1.55,
+      2.1,
+      1.06
+     ],
+     [
+      2.1,
+      3.1,
+      1.055
+     ],
+     [
+      3.1,
+      4.65,
+      1.735
+     ],
+     [
+      4.65,
+      6.2,
+      2.43
+     ],
+     [
+      6.2,
+      7.75,
+      3.11
+     ],
+     [
+      7.75,
+      9.3,
+      3.805
+     ],
+     [
+      9.3,
+      10.85,
+      4.495
+     ],
+     [
+      10.85,
+      12.4,
+      5.185
+     ],
+     [
+      12.4,
+      13.95,
+      5.875
+     ],
+     [
+      13.95,
+      15.5,
+      6.565
+     ],
+     [
+      15.5,
+      17.05,
+      7.255
+     ],
+     [
+      17.05,
+      18.6,
+      7.95
+     ],
+     [
+      18.6,
+      20.15,
+      8.635
+     ],
+     [
+      20.15,
+      21.7,
+      9.0
+     ],
+     [
+      21.7,
+      23.25,
+      9.0
+     ],
+     [
+      23.25,
+      24.8,
+      9.0
+     ],
+     [
+      24.8,
+      26.35,
+      9.0
+     ],
+     [
+      26.35,
+      27.9,
+      9.0
+     ],
+     [
+      27.9,
+      29.45,
+      9.0
+     ],
+     [
+      29.45,
+      31.0,
+      9.0
+     ]
+    ]
+   },
+   "header_targets_dbu2": {
+    "S": 120750000,
+    "D": 189250000
+   },
+   "via2_landing_floor_um": {
+    "S": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "D": [
+     0.68,
+     0.68,
+     0.0,
+     0.0,
+     0.68,
+     0.68,
+     0.0,
+     0.0,
+     0.68,
+     0.68,
+     0.0,
+     0.0,
+     0.68,
+     0.68,
+     0.0,
+     0.0,
+     0.68,
+     0.68,
+     0.0,
+     0.0
+    ]
+   },
+   "via2_cuts_in_header_band": {
+    "S": 0,
+    "D": 60
+   },
+   "area_by_net_um2": {
+    "D": 328.29499999999996,
+    "S": 328.29499999999996
+   },
+   "area_error_by_net_dbu2": {
+    "S": 0,
+    "D": 0
+   },
+   "gds": "docs/SA-012/corrective/layouts/CM_O25V2CAP_taper.gds",
+   "gds_sha256": "270d8967d3c1844fec4c6b402c73ab5181b56bbf06b358cfb6d7fbb35f30d176",
+   "invariants": {
+    "source_unchanged": {
+     "ok": true,
+     "detail": null
+    },
+    "dbu": {
+     "ok": true,
+     "detail": 0.001
+    },
+    "single_top_cell": {
+     "ok": true,
+     "detail": "SA12_NG50_O25x10_V2CAP"
+    },
+    "non_metal3_xor_empty": {
+     "ok": true,
+     "detail": "all non-Metal3 layers and texts identical"
+    },
+    "instances_identical": {
+     "ok": true,
+     "detail": 6
+    },
+    "grid_5nm": {
+     "ok": true,
+     "detail": []
+    },
+    "manhattan": {
+     "ok": true,
+     "detail": null
+    },
+    "via2_count": {
+     "ok": true,
+     "detail": 300
+    },
+    "via2_enclosure_Vn.c": {
+     "ok": true,
+     "detail": 0
+    },
+    "via2_endcap_Vn.c1": {
+     "ok": true,
+     "detail": 0
+    },
+    "protected_pads_and_stripes_present": {
+     "ok": true,
+     "detail": null
+    },
+    "inside_routing_envelope": {
+     "ok": true,
+     "detail": 0.0
+    },
+    "pads_unchanged": {
+     "ok": true,
+     "detail": null
+    },
+    "two_nets_no_floating_metal": {
+     "ok": true,
+     "detail": 2
+    },
+    "no_short": {
+     "ok": true,
+     "detail": {
+      "S": 0,
+      "D": 1
+     }
+    },
+    "stripes_on_own_net": {
+     "ok": true,
+     "detail": null
+    },
+    "prefilter_Mn.a_width": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_space_0.24_(>=Mn.b,Mn.e)": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_notch_Mn.b": {
+     "ok": true,
+     "detail": 0
+    },
+    "prefilter_no_width_above_10um_(Mn.f)": {
+     "ok": true,
+     "detail": 0.0
+    },
+    "prefilter_Mn.d_area": {
+     "ok": true,
+     "detail": []
+    },
+    "per_net_area_budget": {
+     "ok": true,
+     "detail": {
+      "area_um2": {
+       "D": 328.29499999999996,
+       "S": 328.29499999999996
+      },
+      "error_um2": {
+       "D": 0.0,
+       "S": 0.0
+      },
+      "tol_um2": 0.0038750010000000016
+     }
+    }
+   },
+   "invariants_ok": true,
+   "per_net_area_from_gds_dbu2": {
+    "D": 328295000,
+    "S": 328295000
+   },
+   "exact_match_from_gds": {
+    "D": true,
+    "S": true
+   },
+   "bbox_um": "(-11.5,-13;42.5,18)",
+   "cell": "SA12_NG50_O25x10_V2CAP"
+  }
+ },
+ "representable": true,
+ "sources_unchanged": {
+  "O25": true,
+  "O25V2CAP": true,
+  "O50": true
+ }
+}
