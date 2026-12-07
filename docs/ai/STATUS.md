@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-07 (SA-011 CP1 ACCEPTED (c0c8df0, 3a8efd4); CP2 authorised and in progress on sa011-resistance-explorer)
+Last updated: 2026-12-07 (SA-011 CP2 COMPLETE, awaiting assessor review: docs/SA-011/CHECKPOINT2.md; 23fa1ac, 6686a6d)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -31,9 +31,9 @@ develop after rc6 merge (1f32f73): targeted 142 passed (rc6 GUI + SA-010 + SA-00
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- SA-011: directive docs/directives/SA-011.md (sha256 a67af7c9...c862). CP1 ACCEPTED (synthetic scope) and CP2
-  AUTHORISED by SA-011_checkpoint1_acceptance_and_checkpoint2.md: real-layout passive explorer, methods M/F/S, P1-P8,
-  hard resource ledger, NG50 map conditional, no NG200+, PSP, GUI, ML, push, merge or tag. Stop at CP2 review gate.
+- SA-011: CP1 ACCEPTED; CP2 done on local branch sa011-resistance-explorer (not pushed): report docs/SA-011/CHECKPOINT2.md,
+  evidence docs/SA-011/checkpoint2/ (ledger nearly exhausted: RHS 24788/25000, assemblies 21/24, refined refs 3/3).
+  Recommended backend M; F opt-in; S research only. STOP at CP2 review gate; no push/merge/tag/GUI/PSP/ML.
 - SA-012 on hold. Manual GUI acceptance no longer a gate (policy change, documented, not performed).
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
