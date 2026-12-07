@@ -40,6 +40,7 @@ SOURCES = dict(O50=ROOT / 'Examples/sa005_benchmarks/PS_NG50.gds', O25=ROOT / 'E
                O25V2CAP=ROOT / 'Examples/sa012/SA12_NG50_O25x10_V2CAP.gds')
 SA010 = ROOT / 'docs/SA-010/pilot/PS_NG50/pilot_PS_NG50.json'
 MIN_FREE_SOLVE = 3e9
+MIN_AVAIL_MEM = 2e9                      # peak RSS per attempt about 0.3 GB (smoke/init)
 SETTINGS = EvalSettings(currents_a=(I_REF, I_LOW), h_um=H_COARSE, timeout_s=TIMEOUT_S)
 
 
@@ -104,6 +105,9 @@ class Runner:
             return self.ev.evaluate(cand, settings=settings, family=family, label=label)
         if shutil.disk_usage(self.ev.workdir).free < MIN_FREE_SOLVE:
             raise RuntimeError('less than 3 GB free before a solve: stopped')
+        import psutil
+        if psutil.virtual_memory().available < MIN_AVAIL_MEM:       # actual available memory, not the nominal 24 GB ceiling
+            raise RuntimeError(f'less than {MIN_AVAIL_MEM / 1e9:g} GB available memory before a solve: stopped')
         idx = [L.charge(c, 1, label, geometry_hash=cand.geometry_hash, shared_by=len(self.cats)) for c in self.cats]
         t0 = time.time()
         try:
@@ -305,9 +309,9 @@ def phase_fine():
     out = load('fine') or dict(phase='fine', settings=st.to_json(), rows={})
     seen = set()
     for label, key, struct, cand in _fine_list():
-        if cand.geometry_hash in seen or label in out['rows']:
-            continue
-        seen.add(cand.geometry_hash)
+        if (key, cand.geometry_hash) in seen or label in out['rows']:     # geometry_hash covers the generated Metal3 only:
+            continue                                                       # O25 and O25V2CAP share it, so dedup per organisation
+        seen.add((key, cand.geometry_hash))
         run = Runner(struct, st, WORK / 'fine' / key, ('fine_primary',))
         try:
             rec = run(cand, f'fine:{label}')

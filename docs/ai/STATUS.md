@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-07 (SA-011 passive ACCEPTED and integrated into develop; SA-012 plan prepared, not executed)
+Last updated: 2026-12-07 (SA-012 bounded NG50 pilot complete; stopped at the scientific pilot review gate)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -16,6 +16,7 @@ Last updated: 2026-12-07 (SA-011 passive ACCEPTED and integrated into develop; S
 | SA-010 physics-guided / local-ML Metal3 optimisation | closeout ACCEPTED as bounded one-seed pilot; experimental, develop only | `sa010-pilot-closeout` (f944257) |
 | rc6 config + GUI hardening, 0.5.0rc6 | ACCEPTED as academic release candidate (not production, not silicon-validated) | `v0.5.0rc6` on main 15332ca |
 | SA-011 passive Resistance Explorer (backend M) | ACCEPTED (final passive acceptance); G PARTIAL PASS, I/J DEFERRED | `sa011-passive-implementation` (98bfc9e), develop merge 3fe316a |
+| SA-012 joint device-metallisation pilot (NG50, O50 vs O25) | AWAITING pilot review; branch sa012-joint-device-metallisation (local, not pushed) | docs/SA-012/CHECKPOINT3.md |
 
 Last full regression: 4744f6e (SA-011 CP3), 781 passed + 8 subtests, 0 failures, PSP AVAILABLE. Closeout changes were
 UI/docs/post-processing only: targeted tests (146 passed on the develop merge).
@@ -32,7 +33,7 @@ UI/docs/post-processing only: targeted tests (146 passed on the develop merge).
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- SA-012: plan in docs/SA-012/PLAN.md awaits assessor acceptance of design space and budget. No campaign before that.
+- SA-012: pilot done (ledger 74/107); await review of CHECKPOINT3; no more evaluations, push, merge or tag.
 - WP5 (nonlinear screen) and ML deferred. Method C stays experimental.
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.

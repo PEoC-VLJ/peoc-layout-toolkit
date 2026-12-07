@@ -33,23 +33,25 @@ def devices(netlist_text):
     return out
 
 
-def bundle(name, gds, cdl, kind='initial'):
+def bundle(name, gds, cdl, kind='initial', cell=None):
+    cell = cell or name                                   # top cell of the GDS (= CDL subckt); name labels the bundle
+    evid = EVID if kind == 'initial' else ROOT / 'docs/SA-012/checkpoint3'
     led = Ledger.open()
     led.charge('drc_lvs_bundles_' + kind, 1, f'{name}')
-    t0 = time.time(); d = run_drc(gds, name, WORK / name / 'drc', timeout=3600); t_drc = time.time() - t0
-    t0 = time.time(); l = run_lvs(gds, cdl, name, WORK / name / 'lvs', timeout=3600); t_lvs = time.time() - t0
+    t0 = time.time(); d = run_drc(gds, cell, WORK / name / 'drc', timeout=3600); t_drc = time.time() - t0
+    t0 = time.time(); l = run_lvs(gds, cdl, cell, WORK / name / 'lvs', timeout=3600); t_lvs = time.time() - t0
     ext = l.get('extracted_netlist')
     txt = ext if ext and '\n' in ext else (Path(ext).read_text(errors='replace') if ext and Path(ext).is_file() else '')
     devs = devices(txt)
-    rec = dict(cell=name, kind=kind, gds=str(Path(gds).relative_to(ROOT)).replace('\\', '/'),
+    rec = dict(bundle=name, cell=cell, gds_sha256=__import__('hashlib').sha256(Path(gds).read_bytes()).hexdigest(), kind=kind, gds=str(Path(gds).relative_to(ROOT)).replace('\\', '/'),
                drc={k: v for k, v in d.items() if k not in ('main', 'density', 'antenna')},
                drc_decks={k: {kk: vv for kk, vv in d[k].items() if kk != 'report'} for k in ('main', 'density', 'antenna')},
                lvs={k: v for k, v in l.items() if k != 'report'}, wall_s=dict(drc=t_drc, lvs=t_lvs),
                extracted_devices=dict(count=len(devs), parameter_sets=sorted({json.dumps({k: v for k, v in p.items() if k in ('w', 'l', 'ng', 'm', 'nf', 'as', 'ad', 'ps', 'pd')}, sort_keys=True) for p in devs})),
                classification=('isolated device test cell: device/routing DRC clean' if d['clean_device_and_routing'] else
                                'device/routing DRC violations present') + '; chip-level density/fill excluded (not a fabrication-ready chip)')
-    EVID.mkdir(parents=True, exist_ok=True)
-    (EVID / f'drc_lvs_{name}.json').write_text(json.dumps(rec, indent=1, default=str) + '\n', encoding='utf8', newline='\n')
+    evid.mkdir(parents=True, exist_ok=True)
+    (evid / f'drc_lvs_{name}.json').write_text(json.dumps(rec, indent=1, default=str) + '\n', encoding='utf8', newline='\n')
     led.close_charge()
     print(name, 'DRC clean' if d['clean_device_and_routing'] else d['device_and_routing_violations'], 'LVS', l['match'],
           rec['extracted_devices'], round(t_drc), round(t_lvs), flush=True)
