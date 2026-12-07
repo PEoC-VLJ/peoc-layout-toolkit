@@ -1,0 +1,3775 @@
+{
+ "note": "The committed summaries (docs/SA-012/corrective/{coarse,fine,low}.json, pilot/{init,fine,emfine}.json) keep only the EM status, utilisation and coverage. The raw cache records under validation/sa012 (git-ignored) also hold the per-class counts (required Metal3 sections PASS/FAIL/UNKNOWN, other-layer PASS/FAIL/UNRESOLVED, vias). This script copies those counts, keyed by record label, current and mesh, into docs/SA-012/em_counts.json, so that known violations are reported together with unresolved checks (final decision s.2). Nothing is recomputed.",
+ "records": {
+  "A_O50_uniform_repeat|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1545,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "8b380b49691983fcc2322003743dfc7b003aec6bb4f858cfe178e21c7d60a8a2",
+   "label": "A_O50_uniform_repeat",
+   "max_utilisation": 0.255390678122098,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/repeat/cache/6030a70ec93de71b1bc0a1f6fb0c390081b5c5e5d8e64af3e0f2dc3955640576.json",
+   "source_sha256": "717d12b774232a033651eab53e0a652fbfd07dd8d8011ea2909a6d7fbba91386"
+  },
+  "A_O50_uniform_repeat|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 30,
+     "PASS": 36
+    },
+    "other_layers": {
+     "FAIL": 624,
+     "PASS": 921,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "8b380b49691983fcc2322003743dfc7b003aec6bb4f858cfe178e21c7d60a8a2",
+   "label": "A_O50_uniform_repeat",
+   "max_utilisation": 2.0435311069353745,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 30,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/repeat/cache/6030a70ec93de71b1bc0a1f6fb0c390081b5c5e5d8e64af3e0f2dc3955640576.json",
+   "source_sha256": "717d12b774232a033651eab53e0a652fbfd07dd8d8011ea2909a6d7fbba91386"
+  },
+  "A_O50_uniform|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1545,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "8b380b49691983fcc2322003743dfc7b003aec6bb4f858cfe178e21c7d60a8a2",
+   "label": "A_O50_uniform",
+   "max_utilisation": 0.255390678122098,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/run1/cache/6030a70ec93de71b1bc0a1f6fb0c390081b5c5e5d8e64af3e0f2dc3955640576.json",
+   "source_sha256": "c83a0eb37ef2c9ba516efc0860a9adc01c503d9b57d534d897710cdb2bbacd7d"
+  },
+  "A_O50_uniform|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 30,
+     "PASS": 36
+    },
+    "other_layers": {
+     "FAIL": 624,
+     "PASS": 921,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "8b380b49691983fcc2322003743dfc7b003aec6bb4f858cfe178e21c7d60a8a2",
+   "label": "A_O50_uniform",
+   "max_utilisation": 2.0435311069353745,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 30,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/run1/cache/6030a70ec93de71b1bc0a1f6fb0c390081b5c5e5d8e64af3e0f2dc3955640576.json",
+   "source_sha256": "c83a0eb37ef2c9ba516efc0860a9adc01c503d9b57d534d897710cdb2bbacd7d"
+  },
+  "B_O50_hist_methodB_best|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1545,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "674231a89e7864e063f8de2c8feccee55584d69a1ca004956f4e8407c0092f33",
+   "label": "B_O50_hist_methodB_best",
+   "max_utilisation": 0.23957300227283324,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/run1/cache/0ea240dac104ac6adcb4f1f5f5bd177872fd670ef3b3185bd07878709ea438c3.json",
+   "source_sha256": "9e91bc5e65811614494d8463dc2d18114e03a2d4a9b12a6972ec79485ea366a8"
+  },
+  "B_O50_hist_methodB_best|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 42,
+     "PASS": 24
+    },
+    "other_layers": {
+     "FAIL": 596,
+     "PASS": 949,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "674231a89e7864e063f8de2c8feccee55584d69a1ca004956f4e8407c0092f33",
+   "label": "B_O50_hist_methodB_best",
+   "max_utilisation": 1.9196706434779387,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 42,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/run1/cache/0ea240dac104ac6adcb4f1f5f5bd177872fd670ef3b3185bd07878709ea438c3.json",
+   "source_sha256": "9e91bc5e65811614494d8463dc2d18114e03a2d4a9b12a6972ec79485ea366a8"
+  },
+  "B_O50_hist_methodC_best|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1545,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "label": "B_O50_hist_methodC_best",
+   "max_utilisation": 0.23954364245654766,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/run1/cache/ee91e7821b2da2f4da27b92b4397e76377222bc603aae3fea806ae841c8b9233.json",
+   "source_sha256": "4c28c8e57f6cda2fd7349ad0de33ca315e23f715b07814c5580b8e2c15e8e37f"
+  },
+  "B_O50_hist_methodC_best|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 42,
+     "PASS": 24
+    },
+    "other_layers": {
+     "FAIL": 596,
+     "PASS": 949,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "label": "B_O50_hist_methodC_best",
+   "max_utilisation": 1.919443352160197,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 42,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/run1/cache/ee91e7821b2da2f4da27b92b4397e76377222bc603aae3fea806ae841c8b9233.json",
+   "source_sha256": "4c28c8e57f6cda2fd7349ad0de33ca315e23f715b07814c5580b8e2c15e8e37f"
+  },
+  "C_O25V2CAP_uniform|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 61,
+     "UNKNOWN": 5
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 660
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 61,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 5
+   },
+   "em_status": "EM_UNKNOWN",
+   "geometry_hash": "7975704260cf15020bb4116e7c601a6f50a8ca279b788953d41fcdb492dbf8a8",
+   "label": "C_O25V2CAP_uniform",
+   "max_utilisation": 0.43230421346174136,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O25V2CAP/run1/cache/587351c02bf412bff567f59658e9ebf20f36621b7cb7d485a4b4b23f44362adb.json",
+   "source_sha256": "be68b60a31c8b5eaa51358ebb4fee8b0946f6ca4d5d23ae6176306232ea7ba9b"
+  },
+  "C_O25V2CAP_uniform|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 28,
+     "PASS": 33,
+     "UNKNOWN": 5
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "FAIL": 2,
+     "PASS": 658
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 61,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 5
+   },
+   "em_status": "EM_UNKNOWN",
+   "geometry_hash": "7975704260cf15020bb4116e7c601a6f50a8ca279b788953d41fcdb492dbf8a8",
+   "label": "C_O25V2CAP_uniform",
+   "max_utilisation": 3.455728991167973,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 28,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O25V2CAP/run1/cache/587351c02bf412bff567f59658e9ebf20f36621b7cb7d485a4b4b23f44362adb.json",
+   "source_sha256": "be68b60a31c8b5eaa51358ebb4fee8b0946f6ca4d5d23ae6176306232ea7ba9b"
+  },
+  "C_O25_uniform|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "7975704260cf15020bb4116e7c601a6f50a8ca279b788953d41fcdb492dbf8a8",
+   "label": "C_O25_uniform",
+   "max_utilisation": 0.4328265155691269,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/58650a1e2bfa3b2f7c3f0da12cebf47645108a150062390694bbcc003b53ef6e.json",
+   "source_sha256": "7274963c76964f7e21c857e7bac80fcd6c0778f00facb6dcd095cd5f8b976cdc"
+  },
+  "C_O25_uniform|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 29,
+     "PASS": 37
+    },
+    "other_layers": {
+     "FAIL": 722,
+     "PASS": 915,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "7975704260cf15020bb4116e7c601a6f50a8ca279b788953d41fcdb492dbf8a8",
+   "label": "C_O25_uniform",
+   "max_utilisation": 3.4591087651472914,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 29,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/58650a1e2bfa3b2f7c3f0da12cebf47645108a150062390694bbcc003b53ef6e.json",
+   "source_sha256": "7274963c76964f7e21c857e7bac80fcd6c0778f00facb6dcd095cd5f8b976cdc"
+  },
+  "D_O25_analytic_taper|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "0c78039090b47706a6b110621b1ca0bf9af47c229b1b0179224c9c3503457f5b",
+   "label": "D_O25_analytic_taper",
+   "max_utilisation": 0.43228263052783517,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/aa133e9a877494c1d4ece750ce3bcca4485b0e5ff706d2a3c2ec7a9b8028a2ab.json",
+   "source_sha256": "474b900c72790fa6393d1f3103a2d5cdecf241f734fc394f5f9d88eb2cf71fba"
+  },
+  "D_O25_analytic_taper|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "0c78039090b47706a6b110621b1ca0bf9af47c229b1b0179224c9c3503457f5b",
+   "label": "D_O25_analytic_taper",
+   "max_utilisation": 3.455578326731053,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/aa133e9a877494c1d4ece750ce3bcca4485b0e5ff706d2a3c2ec7a9b8028a2ab.json",
+   "source_sha256": "474b900c72790fa6393d1f3103a2d5cdecf241f734fc394f5f9d88eb2cf71fba"
+  },
+  "O50_analytic_taper|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1545,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "40e67a1cd1665b19d25e13a855208e8689c31a686f22d5cc061a754a4578bc6e",
+   "label": "O50_analytic_taper",
+   "max_utilisation": 0.2396297763369402,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/run1/cache/739912a2e97bac83ec9aa57172ada4e3275093f1cf2d30b770b6950771bc49d1.json",
+   "source_sha256": "54979fc763552fb5459ba7656f8157a8fb53077f3200c9be822a953ce525a763"
+  },
+  "O50_analytic_taper|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 40,
+     "PASS": 26
+    },
+    "other_layers": {
+     "FAIL": 582,
+     "PASS": 963,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "40e67a1cd1665b19d25e13a855208e8689c31a686f22d5cc061a754a4578bc6e",
+   "label": "O50_analytic_taper",
+   "max_utilisation": 1.9200281569843147,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 40,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/init/O50/run1/cache/739912a2e97bac83ec9aa57172ada4e3275093f1cf2d30b770b6950771bc49d1.json",
+   "source_sha256": "54979fc763552fb5459ba7656f8157a8fb53077f3200c9be822a953ce525a763"
+  },
+  "coarse:CM_O25V2CAP_taper|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 28,
+     "PASS": 35,
+     "UNKNOWN": 5
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 660
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 63,
+    "metal3_required": 68,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 5
+   },
+   "em_status": "EM_UNKNOWN",
+   "geometry_hash": "d929f333ec708812e27f5db6d418fc5b77330aa0b5578b96b843e6c1e3534d75",
+   "label": "coarse:CM_O25V2CAP_taper",
+   "max_utilisation": 3.461715197185318,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 28,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/coarse/O25V2CAP/cache/a3c51278565b7c3c1b359856f09e77b0c381ce5f1af40c1c7852f21c16897f86.json",
+   "source_sha256": "9c7cf7eb79f5f4bc49a5f6c2c8576d629851771be67aca32b4cbafb9165839ca"
+  },
+  "coarse:CM_O25V2CAP_uniform|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 28,
+     "PASS": 37,
+     "UNKNOWN": 5
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 660
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 65,
+    "metal3_required": 70,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 5
+   },
+   "em_status": "EM_UNKNOWN",
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "label": "coarse:CM_O25V2CAP_uniform",
+   "max_utilisation": 3.4660530117273467,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 28,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/coarse/O25V2CAP/cache/ac2d23d65c1b9b1e04e41dcadd7a34a3aa8c4f611719442516374bebfe99caeb.json",
+   "source_sha256": "3db27b1f386eb67d84d31f556532b2644ac35d08030d4db727c68765b0decf23"
+  },
+  "coarse:CM_O25_taper|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 27,
+     "PASS": 41
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 68,
+    "metal3_required": 68,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "5b0ed4073a7dcf31d3dd2b2faeb63a187fdeabafba517e6de76d86c345fb6aa8",
+   "label": "coarse:CM_O25_taper",
+   "max_utilisation": 3.463931329004282,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 27,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/coarse/O25/cache/7fc8e0f993426495d794330297f41ff4cca84b0e97284eeb684ce7dbf3e7d9b5.json",
+   "source_sha256": "69b5139852f2fa9af146bf5ad2511b0c5636cd07ed7c6f280617bd8ad16fce61"
+  },
+  "coarse:CM_O25_uniform|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 22,
+     "PASS": 48
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 70,
+    "metal3_required": 70,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "label": "coarse:CM_O25_uniform",
+   "max_utilisation": 3.469326771945293,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 22,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/coarse/O25/cache/291684da78eee550bcd1cb3573c40b8569f3d53b56e734dd50d3948f185cafe6.json",
+   "source_sha256": "202438a6d8bc4ede26d05b7227d98fec992e9d27967dc9b5eafe31e023e39200"
+  },
+  "emfine:A_O50_uniform|0.00375|0.075": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1545,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "8b380b49691983fcc2322003743dfc7b003aec6bb4f858cfe178e21c7d60a8a2",
+   "label": "emfine:A_O50_uniform",
+   "max_utilisation": 0.2558453006000968,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/emfine/O50/cache/7d413d8f0dd1d72f774a131ac270865ee829b323d2770957be84550d0f5df251.json",
+   "source_sha256": "29179036a1e37f3436712d191dcd7dd79808d7a06896a15a78daaf9e69413b2b"
+  },
+  "emfine:B_O50_hist_methodC_best|0.00375|0.075": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1545,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "label": "emfine:B_O50_hist_methodC_best",
+   "max_utilisation": 0.2395513559084811,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/emfine/O50/cache/d0142986300ecd625b4dc8b1acfd5b19144cb1ea915eeb2134201ddcdd1538c8.json",
+   "source_sha256": "c76b8ecf7789854c1334ef294a6a5d459b7933d9d3235753d1302ba61f9f440b"
+  },
+  "emfine:C_O25_uniform|0.00375|0.075": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "7975704260cf15020bb4116e7c601a6f50a8ca279b788953d41fcdb492dbf8a8",
+   "label": "emfine:C_O25_uniform",
+   "max_utilisation": 0.4328316000947965,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/emfine/O25/cache/e7efd2d31cc919f45dac36dbbbe32f113c0542e7cc61a2ece91af139dfb3e6d0.json",
+   "source_sha256": "b24be559f90ba4c950a77df0b47f489ad49dc816e810b5cd9ac6be241c4757f7"
+  },
+  "emfine:E_O25_methodB_best|0.00375|0.075": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+   "label": "emfine:E_O25_methodB_best",
+   "max_utilisation": 0.4322297206776848,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/emfine/O25/cache/600e7db92fbdd0e62cd2535fde1d3248ba15fb92e60bde5601d3bb262542a291.json",
+   "source_sha256": "09cec1e6153c3976cf19352aebf7379cc6604267a19c068341104e1bdb4854b7"
+  },
+  "fine:A_O50_uniform|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 30,
+     "PASS": 36
+    },
+    "other_layers": {
+     "FAIL": 621,
+     "PASS": 924,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "8b380b49691983fcc2322003743dfc7b003aec6bb4f858cfe178e21c7d60a8a2",
+   "label": "fine:A_O50_uniform",
+   "max_utilisation": 2.047179743462702,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 30,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/fine/O50/cache/65ceb4a1f77c8ee8a6ca1888f76ccb950ee2c1860a914e09b2ff4cf3139ae19a.json",
+   "source_sha256": "46e497dc681dc308c6db9fb4433a8f599ad64c46d36e2e6dd3fbac2edc24055a"
+  },
+  "fine:B_O50_hist_methodB_best|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 44,
+     "PASS": 22
+    },
+    "other_layers": {
+     "FAIL": 596,
+     "PASS": 949,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "674231a89e7864e063f8de2c8feccee55584d69a1ca004956f4e8407c0092f33",
+   "label": "fine:B_O50_hist_methodB_best",
+   "max_utilisation": 1.9198133272795417,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 44,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/fine/O50/cache/498f873d3560adae3c034b78a5e6e4254f31d33979e7125fa625c0d0e59377ac.json",
+   "source_sha256": "52ebebbe7aff3b7e4aac7d58958f4e1b41c51c36f95e46af4c928666550456e9"
+  },
+  "fine:B_O50_hist_methodC_best|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 44,
+     "PASS": 22
+    },
+    "other_layers": {
+     "FAIL": 593,
+     "PASS": 952,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "label": "fine:B_O50_hist_methodC_best",
+   "max_utilisation": 1.9195804146708557,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 44,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/fine/O50/cache/7691430f1c448edc1a4293759d3ae1020382e5e7c81cc01af64fb091c1a0e133.json",
+   "source_sha256": "2372c5172aff2adf23b84abb098d33cb393b23445d73557933fb8faefa197117"
+  },
+  "fine:CM_O25V2CAP_taper|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 28,
+     "PASS": 35,
+     "UNKNOWN": 5
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 660
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 63,
+    "metal3_required": 68,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 5
+   },
+   "em_status": "EM_UNKNOWN",
+   "geometry_hash": "d929f333ec708812e27f5db6d418fc5b77330aa0b5578b96b843e6c1e3534d75",
+   "label": "fine:CM_O25V2CAP_taper",
+   "max_utilisation": 3.4617034405547304,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 28,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/fine/O25V2CAP/cache/abadafcc683fce014478e3fa8197a1b5afd7a1d6acdfac72e9011e8ede723bae.json",
+   "source_sha256": "c8c90ced08b46545ae7a933413d042b9e9fcf4cf8c92f24fb5c974a23bf7b613"
+  },
+  "fine:CM_O25V2CAP_uniform|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 28,
+     "PASS": 37,
+     "UNKNOWN": 5
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 660
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 65,
+    "metal3_required": 70,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 5
+   },
+   "em_status": "EM_UNKNOWN",
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "label": "fine:CM_O25V2CAP_uniform",
+   "max_utilisation": 3.466076801504019,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 28,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/fine/O25V2CAP/cache/845985d7187f22ec28a8f0cb618cc3648007cdf5de25a7378014aece96039c28.json",
+   "source_sha256": "d364f80f749364aa5eb5b63a48b6b196c66246cdd62513af534c69e0c7c2c442"
+  },
+  "fine:CM_O25_taper|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 27,
+     "PASS": 41
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 68,
+    "metal3_required": 68,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "5b0ed4073a7dcf31d3dd2b2faeb63a187fdeabafba517e6de76d86c345fb6aa8",
+   "label": "fine:CM_O25_taper",
+   "max_utilisation": 3.4639175341645663,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 27,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/fine/O25/cache/ff4512e49dabba0c16f398414d70d8ed6fe40ef5cfe168f1d8027d4fbcce31a6.json",
+   "source_sha256": "4f393638f8e78c1365eb1caf896e90ee0a214d8cd0804895cef6d24bc291d20d"
+  },
+  "fine:CM_O25_uniform|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 22,
+     "PASS": 48
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 70,
+    "metal3_required": 70,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "label": "fine:CM_O25_uniform",
+   "max_utilisation": 3.4693710385665804,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 22,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/fine/O25/cache/8a05100e80e89c62b9efb1134b97c7d2b9bdf7f73acd0cfd7324b6d2ac43397e.json",
+   "source_sha256": "dc8b07fb070bd489ec934335020d0ea4e683a9c8385fb20460070d4c30978dc1"
+  },
+  "fine:C_O25V2CAP_uniform|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 28,
+     "PASS": 33,
+     "UNKNOWN": 5
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "FAIL": 3,
+     "PASS": 657
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 61,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 5
+   },
+   "em_status": "EM_UNKNOWN",
+   "geometry_hash": "7975704260cf15020bb4116e7c601a6f50a8ca279b788953d41fcdb492dbf8a8",
+   "label": "fine:C_O25V2CAP_uniform",
+   "max_utilisation": 3.455683304212031,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 28,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/fine/O25V2CAP/cache/f51c99397848a4f95114589ae22160edb905312a820ade0cbed0370e9a43a81f.json",
+   "source_sha256": "b885df7d85acb3f0bca1fc0fe5047efd05691a9c44682c1e127a0aafc791085f"
+  },
+  "fine:C_O25_uniform|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 29,
+     "PASS": 37
+    },
+    "other_layers": {
+     "FAIL": 722,
+     "PASS": 915,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "7975704260cf15020bb4116e7c601a6f50a8ca279b788953d41fcdb492dbf8a8",
+   "label": "fine:C_O25_uniform",
+   "max_utilisation": 3.4591808047991304,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 29,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/fine/O25/cache/5d13da9e86e346a39f4bf7150b4b35ac6b4c7f6e418256d007587183cdbed582.json",
+   "source_sha256": "081b26ce2e402a9383aed1c5c9f59407b94bb456fff3952d7c218801cfe02ffd"
+  },
+  "fine:D_O25_analytic_taper|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "0c78039090b47706a6b110621b1ca0bf9af47c229b1b0179224c9c3503457f5b",
+   "label": "fine:D_O25_analytic_taper",
+   "max_utilisation": 3.4555585511844473,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/fine/O25/cache/24a2ceff57928ceba096951f658c976ed8b988e2bc2286af24edafd3efaf138f.json",
+   "source_sha256": "5fba76f74547a6921b660e4c95ed7f13684c4ebba0532e330b038a3218f0c6c6"
+  },
+  "fine:E_O25_methodB_best|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+   "label": "fine:E_O25_methodB_best",
+   "max_utilisation": 3.4551857486470796,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/fine/O25/cache/bbadb5afd5e06033f1142c666680528399bbf9c5a29021ca192e8d472bcd7aec.json",
+   "source_sha256": "bfbaf0d999572c6b045fe71ede3099e46642528e642f2d1e4573007b7c55bdab"
+  },
+  "fine:O50_analytic_taper|0.03|0.075": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 40,
+     "PASS": 26
+    },
+    "other_layers": {
+     "FAIL": 580,
+     "PASS": 965,
+     "UNRESOLVED": 1614
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1614,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "40e67a1cd1665b19d25e13a855208e8689c31a686f22d5cc061a754a4578bc6e",
+   "label": "fine:O50_analytic_taper",
+   "max_utilisation": 1.9201800608244108,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 40,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/fine/O50/cache/763a6452751aa426c88b0526329b0b20a9fe7209fc33aadfc51d8144506998af.json",
+   "source_sha256": "f3f33e4cbe6d4ec312fda502974a587908a0acbd96aa106710acb1f58d80f305"
+  },
+  "low:CM_O25V2CAP_taper|0.00375|0.075": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 63,
+     "UNKNOWN": 5
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 660
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 63,
+    "metal3_required": 68,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 5
+   },
+   "em_status": "EM_UNKNOWN",
+   "geometry_hash": "d929f333ec708812e27f5db6d418fc5b77330aa0b5578b96b843e6c1e3534d75",
+   "label": "low:CM_O25V2CAP_taper",
+   "max_utilisation": 0.4320482426281045,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/low/O25V2CAP/cache/658d1af2b9d11b1d9123c044ff91706a51a9ad4c88cf2869cba7c1941a9f7936.json",
+   "source_sha256": "dfcff1a0e360fc4b000f6992f898e7916acb080c7adab6cc29e3705b453066a8"
+  },
+  "low:CM_O25V2CAP_uniform|0.00375|0.075": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 65,
+     "UNKNOWN": 5
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 660
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 65,
+    "metal3_required": 70,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 5
+   },
+   "em_status": "EM_UNKNOWN",
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "label": "low:CM_O25V2CAP_uniform",
+   "max_utilisation": 0.4325304601251418,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/low/O25V2CAP/cache/5d9a8da21cdd11b5348b144a1c30a3e4979945f915cc0013b432d99d26334df4.json",
+   "source_sha256": "63cd207a4973cb4f72e3cc0336e5c86282ad93db24b3dac20dfc9f42c91aa137"
+  },
+  "low:CM_O25_taper|0.00375|0.075": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 68
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 68,
+    "metal3_required": 68,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "5b0ed4073a7dcf31d3dd2b2faeb63a187fdeabafba517e6de76d86c345fb6aa8",
+   "label": "low:CM_O25_taper",
+   "max_utilisation": 0.43228816238963297,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/low/O25/cache/f64ac54e9182809537e4053f624ef0b1b4ff9535cc975901d0b984cc23eb0b15.json",
+   "source_sha256": "e750924e9718d2767fe42af7d95a75e5045b05218cbd431df5d77108126d8218"
+  },
+  "low:CM_O25_uniform|0.00375|0.075": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 70
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 70,
+    "metal3_required": 70,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "f9f498ef0db23dcd4fe6d927b9f5864a59ef61dfb9178ccb1e3d49ea35c2dc63",
+   "label": "low:CM_O25_uniform",
+   "max_utilisation": 0.43290462360157905,
+   "mesh_h_um": 0.075,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.075,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/low/O25/cache/882ea3ff737752544e5e583c5fcbbfd4442502df7cdeed5d6f436877d06bc2dd.json",
+   "source_sha256": "84d051d3464168b3a1c0758287e51ae17b58fe8c46140f1d1682cd3b83cf6678"
+  },
+  "search:B:ext e_far+ L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 56
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 56,
+    "metal3_required": 56,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "a15cd88a0ec9df71bdb9b194d2fed539928deef0b4fe7954a90a79940313be02",
+   "label": "search:B:ext e_far+ L0",
+   "max_utilisation": 0.43247573341513845,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/0d94daee87222fda0ae770c65b9bc3d289fec6e32ab48450f76140bec52ead46.json",
+   "source_sha256": "8d37890cea8b68defd67b2bc723bf2933fa76a651b916b5c797111633b85728e"
+  },
+  "search:B:ext e_far+ L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 25,
+     "PASS": 31
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 56,
+    "metal3_required": 56,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "a15cd88a0ec9df71bdb9b194d2fed539928deef0b4fe7954a90a79940313be02",
+   "label": "search:B:ext e_far+ L0",
+   "max_utilisation": 3.456846392844805,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 25,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/0d94daee87222fda0ae770c65b9bc3d289fec6e32ab48450f76140bec52ead46.json",
+   "source_sha256": "8d37890cea8b68defd67b2bc723bf2933fa76a651b916b5c797111633b85728e"
+  },
+  "search:B:ext e_mid+ L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 52
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 52,
+    "metal3_required": 52,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "2f3e7feb729cd031e12ad2555928c1c1b1f8f26e6996a0d87705f0af1eabb45e",
+   "label": "search:B:ext e_mid+ L0",
+   "max_utilisation": 0.43224922725221787,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/5dbfee68facbd013eaccb801a6bacfa8fc1b93d118468e441027fe2c2430f3c1.json",
+   "source_sha256": "5a54dc051b2e4be8329e279c70607186ccbf03d8ec8170e6884b8d82d24d5dfa"
+  },
+  "search:B:ext e_mid+ L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 17,
+     "PASS": 35
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 52,
+    "metal3_required": 52,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "2f3e7feb729cd031e12ad2555928c1c1b1f8f26e6996a0d87705f0af1eabb45e",
+   "label": "search:B:ext e_mid+ L0",
+   "max_utilisation": 3.455134601960977,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 17,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/5dbfee68facbd013eaccb801a6bacfa8fc1b93d118468e441027fe2c2430f3c1.json",
+   "source_sha256": "5a54dc051b2e4be8329e279c70607186ccbf03d8ec8170e6884b8d82d24d5dfa"
+  },
+  "search:B:ext e_near+ L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 62
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 62,
+    "metal3_required": 62,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "685be8c0316c19765a98a836e28ddbc19b9337e92049553b4d9c47eefa46490a",
+   "label": "search:B:ext e_near+ L0",
+   "max_utilisation": 0.4322382449883376,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/23013183a24e4948311136d888eced16176065b27580d25da745626c82b6dd9b.json",
+   "source_sha256": "5c33ebf96a4036a630edb64309e5d413abd1187478004522e9a4cf0dd14393d0"
+  },
+  "search:B:ext e_near+ L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 15,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 62,
+    "metal3_required": 62,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "685be8c0316c19765a98a836e28ddbc19b9337e92049553b4d9c47eefa46490a",
+   "label": "search:B:ext e_near+ L0",
+   "max_utilisation": 3.4551889785387018,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 15,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/23013183a24e4948311136d888eced16176065b27580d25da745626c82b6dd9b.json",
+   "source_sha256": "5c33ebf96a4036a630edb64309e5d413abd1187478004522e9a4cf0dd14393d0"
+  },
+  "search:B:transfer h3+h14 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "70cdd854f4e263db6b9443aa125da11856124f98b35218c02b620af7bf1c3e3a",
+   "label": "search:B:transfer h3+h14 L0",
+   "max_utilisation": 0.43224072742592284,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/16b862e4fff96e482c752c985204a2945f63dd919d979ac5afc1f4ad03f180c4.json",
+   "source_sha256": "afdbf91809f7a7c2f7eb01185c43c8133280170df03ab63145ea933bc0393279"
+  },
+  "search:B:transfer h3+h14 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "70cdd854f4e263db6b9443aa125da11856124f98b35218c02b620af7bf1c3e3a",
+   "label": "search:B:transfer h3+h14 L0",
+   "max_utilisation": 3.455225905784334,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/16b862e4fff96e482c752c985204a2945f63dd919d979ac5afc1f4ad03f180c4.json",
+   "source_sha256": "afdbf91809f7a7c2f7eb01185c43c8133280170df03ab63145ea933bc0393279"
+  },
+  "search:B:transfer h3+h15 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+   "label": "search:B:transfer h3+h15 L0",
+   "max_utilisation": 0.43223827152874655,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/461c836907d6522c08d70df5137b5295b0357b26029177d2e192184de27332b4.json",
+   "source_sha256": "a55cb19e66bd35478714d3a07cc5485345ec10074dacbaa05d500e8485b13aaf"
+  },
+  "search:B:transfer h3+h15 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+   "label": "search:B:transfer h3+h15 L0",
+   "max_utilisation": 3.455210270007858,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/461c836907d6522c08d70df5137b5295b0357b26029177d2e192184de27332b4.json",
+   "source_sha256": "a55cb19e66bd35478714d3a07cc5485345ec10074dacbaa05d500e8485b13aaf"
+  },
+  "search:B:transfer h4+h10 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "6ce1f2ec9f637a303d74b738d0bbd4dea50a1cb516d342575841b315d81c3a7d",
+   "label": "search:B:transfer h4+h10 L0",
+   "max_utilisation": 0.43228582758189854,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/3108552df81fceb7a06cf1238f1ae2af09eb7f4bf02df1f4972efbfbe403acf1.json",
+   "source_sha256": "6043bcd7b9cf2e98c8e23cb029feaca65bed368a62e555e50a107e660c34ecf2"
+  },
+  "search:B:transfer h4+h10 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "6ce1f2ec9f637a303d74b738d0bbd4dea50a1cb516d342575841b315d81c3a7d",
+   "label": "search:B:transfer h4+h10 L0",
+   "max_utilisation": 3.455540030796808,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/3108552df81fceb7a06cf1238f1ae2af09eb7f4bf02df1f4972efbfbe403acf1.json",
+   "source_sha256": "6043bcd7b9cf2e98c8e23cb029feaca65bed368a62e555e50a107e660c34ecf2"
+  },
+  "search:B:transfer h4+h14 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "84aa012a53c9c7ad9b55d5318cb5a6764fd1db0efca54498abc1b59e6799e547",
+   "label": "search:B:transfer h4+h14 L0",
+   "max_utilisation": 0.43223986630522054,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/e39bc3c7a5e096f1e2a77614c24754b0ff4a33dd6979226bc18c12abbbfbcbb8.json",
+   "source_sha256": "6afa4dcc859f0fc6dd653e341c324d813c70a74fc02f78b23bfe30cd669dbce8"
+  },
+  "search:B:transfer h4+h14 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "84aa012a53c9c7ad9b55d5318cb5a6764fd1db0efca54498abc1b59e6799e547",
+   "label": "search:B:transfer h4+h14 L0",
+   "max_utilisation": 3.4552208521111067,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/e39bc3c7a5e096f1e2a77614c24754b0ff4a33dd6979226bc18c12abbbfbcbb8.json",
+   "source_sha256": "6afa4dcc859f0fc6dd653e341c324d813c70a74fc02f78b23bfe30cd669dbce8"
+  },
+  "search:B:transfer h4+h15 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "222324ed71c764f3e02da35c93cc5c9c51da024908bc26664a17ba996cbcae2b",
+   "label": "search:B:transfer h4+h15 L0",
+   "max_utilisation": 0.43223740965376173,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/bd11ea2e53a45ed9217d25f98e9b515c3d48f692c4632bc687cb7d2287612712.json",
+   "source_sha256": "d7ee9860ff29666ef4ba88ab56ce3ced6d34359b0a67d35b9c24f9893d3f93d0"
+  },
+  "search:B:transfer h4+h15 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "222324ed71c764f3e02da35c93cc5c9c51da024908bc26664a17ba996cbcae2b",
+   "label": "search:B:transfer h4+h15 L0",
+   "max_utilisation": 3.4552052130298643,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/bd11ea2e53a45ed9217d25f98e9b515c3d48f692c4632bc687cb7d2287612712.json",
+   "source_sha256": "d7ee9860ff29666ef4ba88ab56ce3ced6d34359b0a67d35b9c24f9893d3f93d0"
+  },
+  "search:B:transfer h4+h16 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "52bc34e1ab80fe678f6b0549410c6ba084333cc6a70d1f96b0c12cfe5f24d64c",
+   "label": "search:B:transfer h4+h16 L0",
+   "max_utilisation": 0.4322401552359566,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/06cfb846f7768da20cba0f2878c47f06636a138143465a514dd0cf3627de2b11.json",
+   "source_sha256": "d601911a10ac54622a36f0a983dcbf65a85a343f778529b13b33bdc619598a49"
+  },
+  "search:B:transfer h4+h16 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "52bc34e1ab80fe678f6b0549410c6ba084333cc6a70d1f96b0c12cfe5f24d64c",
+   "label": "search:B:transfer h4+h16 L0",
+   "max_utilisation": 3.4552186477308044,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/06cfb846f7768da20cba0f2878c47f06636a138143465a514dd0cf3627de2b11.json",
+   "source_sha256": "d601911a10ac54622a36f0a983dcbf65a85a343f778529b13b33bdc619598a49"
+  },
+  "search:B:transfer h5+h10 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "e376d661bc5baba35c30789673595c6e4550434236712973faa371e692970bda",
+   "label": "search:B:transfer h5+h10 L0",
+   "max_utilisation": 0.4322854687981608,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/13c41ff3569c8170fe3e4e22ba6cebcf154e2d094a0253b621a0f056b471342a.json",
+   "source_sha256": "c202c16a8c9b7f0266203625b1b11537b8437bde201eac2f59d5abffaf376587"
+  },
+  "search:B:transfer h5+h10 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "e376d661bc5baba35c30789673595c6e4550434236712973faa371e692970bda",
+   "label": "search:B:transfer h5+h10 L0",
+   "max_utilisation": 3.4555384322718825,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/13c41ff3569c8170fe3e4e22ba6cebcf154e2d094a0253b621a0f056b471342a.json",
+   "source_sha256": "c202c16a8c9b7f0266203625b1b11537b8437bde201eac2f59d5abffaf376587"
+  },
+  "search:B:transfer h5+h14 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "c620e964407a34f320c1f2a5032841302d7b1ec542b0ac00f4e9be79abd2647d",
+   "label": "search:B:transfer h5+h14 L0",
+   "max_utilisation": 0.4322394631123866,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/27fe856b3b434f51f2a63ec490db6da249f9dceaad1b113cba360a0ba195938b.json",
+   "source_sha256": "7ba2f8536227b338daba9b2d17ef856b2ae5582080ebf4b67c1769ee53f8dde5"
+  },
+  "search:B:transfer h5+h14 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "c620e964407a34f320c1f2a5032841302d7b1ec542b0ac00f4e9be79abd2647d",
+   "label": "search:B:transfer h5+h14 L0",
+   "max_utilisation": 3.45521899281558,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/27fe856b3b434f51f2a63ec490db6da249f9dceaad1b113cba360a0ba195938b.json",
+   "source_sha256": "7ba2f8536227b338daba9b2d17ef856b2ae5582080ebf4b67c1769ee53f8dde5"
+  },
+  "search:B:transfer h5+h15 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "f7ce810ead2a11c3abd9d7bc790ecf22f50201da9462d653c652991e672c11b8",
+   "label": "search:B:transfer h5+h15 L0",
+   "max_utilisation": 0.43223700542597476,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/f0801ba5b947a6da961a8b05ba16a23c5258cad6807253d07da8b9c71ea3b2cd.json",
+   "source_sha256": "8e3dc763b08020cd2b092444484899dc63b55af33e87038f799b458b46ba4af0"
+  },
+  "search:B:transfer h5+h15 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "f7ce810ead2a11c3abd9d7bc790ecf22f50201da9462d653c652991e672c11b8",
+   "label": "search:B:transfer h5+h15 L0",
+   "max_utilisation": 3.4552033494465975,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/f0801ba5b947a6da961a8b05ba16a23c5258cad6807253d07da8b9c71ea3b2cd.json",
+   "source_sha256": "8e3dc763b08020cd2b092444484899dc63b55af33e87038f799b458b46ba4af0"
+  },
+  "search:B:transfer h5+h16 L0|0.00375|0.15": {
+   "I_target_a": 0.00375,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "PASS": 66
+    },
+    "other_layers": {
+     "PASS": 1637,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_PASS_IN_DECLARED_SCOPE",
+   "geometry_hash": "309e9fd8828dc901ba23b36614e1865c07c8f4bd71bee8d21af9289a4242e325",
+   "label": "search:B:transfer h5+h16 L0",
+   "max_utilisation": 0.4322397521358174,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 0,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/dcd9d8b9bc9570861e200df8952dd4cb1989cae968138e1fde81e836e4e75169.json",
+   "source_sha256": "d4fac2d769a73ceb34f08424c816a3fc64550d1422ed49a1e4cf589dcd67d543"
+  },
+  "search:B:transfer h5+h16 L0|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 720,
+     "PASS": 917,
+     "UNRESOLVED": 1795
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 1795,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "309e9fd8828dc901ba23b36614e1865c07c8f4bd71bee8d21af9289a4242e325",
+   "label": "search:B:transfer h5+h16 L0",
+   "max_utilisation": 3.4552167921340553,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03,
+     0.00375
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/search/O25_methodB/cache/dcd9d8b9bc9570861e200df8952dd4cb1989cae968138e1fde81e836e4e75169.json",
+   "source_sha256": "d4fac2d769a73ceb34f08424c816a3fc64550d1422ed49a1e4cf589dcd67d543"
+  },
+  "seg:B_O50_hist_methodC_best@1um|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 42,
+     "PASS": 24
+    },
+    "other_layers": {
+     "FAIL": 301,
+     "PASS": 474,
+     "UNRESOLVED": 2384
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 2384,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "label": "seg:B_O50_hist_methodC_best@1um",
+   "max_utilisation": 2.0153607528016275,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 42,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "5",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/seg/O50_5/cache/a181d53d313822cc4b896cbce42399df423a4ae7291b9b557119248eaefe5ea2.json",
+   "source_sha256": "caa4b8ca9fdafa9ba9d4c6441e28d3facc540404e981173dfcddb5ad9bdafa33"
+  },
+  "seg:B_O50_hist_methodC_best@2.5um|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 42,
+     "PASS": 24
+    },
+    "other_layers": {
+     "FAIL": 191,
+     "PASS": 309,
+     "UNRESOLVED": 2659
+    },
+    "vias": {
+     "PASS": 575
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 2659,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "label": "seg:B_O50_hist_methodC_best@2.5um",
+   "max_utilisation": 1.679425483415366,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 42,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "2",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/seg/O50_2/cache/4ac552cb2cf9c5f5b2df2e8865896f3865ec6e5b03b7e78b1d6ce78238bedf50.json",
+   "source_sha256": "780b8013f12b6715a1cdcd43868ccc592ec16b7f6bdf598e089857e5e52ff92f"
+  },
+  "seg:CM_O25_taper@1um|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 27,
+     "PASS": 41
+    },
+    "other_layers": {
+     "FAIL": 260,
+     "PASS": 522,
+     "UNRESOLVED": 2650
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 68,
+    "metal3_required": 68,
+    "other_layer_unresolved_excluded": 2650,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "5b0ed4073a7dcf31d3dd2b2faeb63a187fdeabafba517e6de76d86c345fb6aa8",
+   "label": "seg:CM_O25_taper@1um",
+   "max_utilisation": 3.3486776545969206,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 27,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "10",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/seg/O25_10/cache/d8efc59e88f7f3e18d2fbd935d840adfe93eb404d2bb5db030b4b0bef90f08ef.json",
+   "source_sha256": "7f9e653b03a0453779323707da727e4b7387917f596f370decbcb32641cd654a"
+  },
+  "seg:CM_O25_taper@2.5um|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 27,
+     "PASS": 41
+    },
+    "other_layers": {
+     "FAIL": 100,
+     "PASS": 412,
+     "UNRESOLVED": 2920
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 68,
+    "metal3_required": 68,
+    "other_layer_unresolved_excluded": 2920,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "5b0ed4073a7dcf31d3dd2b2faeb63a187fdeabafba517e6de76d86c345fb6aa8",
+   "label": "seg:CM_O25_taper@2.5um",
+   "max_utilisation": 3.3489343859023415,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 27,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "4",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/corrective/seg/O25_4/cache/b77fc57f579afc0853ad69285d0081be8dd8f0f322084b1ded7975eaa7f27f93.json",
+   "source_sha256": "afb4f138d0dabfed2dee577e95ca9ac37609993483daa38402babd85a4be8cf6"
+  },
+  "seg:E_O25_methodB_best@1um|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 260,
+     "PASS": 522,
+     "UNRESOLVED": 2650
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 2650,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+   "label": "seg:E_O25_methodB_best@1um",
+   "max_utilisation": 3.3402100579791534,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "10",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/seg/O25_10/cache/470a70bf3eebdfbc9db45c7b85bfb38e232957d20661da3c8a55960cecd45ef4.json",
+   "source_sha256": "535766167b7a5ca3c1bad78c142edc9403ae5e3796650f913bc880cf73e76f64"
+  },
+  "seg:E_O25_methodB_best@2.5um|0.03|0.15": {
+   "I_target_a": 0.03,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 19,
+     "PASS": 47
+    },
+    "other_layers": {
+     "FAIL": 100,
+     "PASS": 412,
+     "UNRESOLVED": 2920
+    },
+    "vias": {
+     "PASS": 960
+    }
+   },
+   "coverage": {
+    "junction_regions": 12,
+    "metal3_evaluable": 66,
+    "metal3_required": 66,
+    "other_layer_unresolved_excluded": 2920,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+   "label": "seg:E_O25_methodB_best@2.5um",
+   "max_utilisation": 3.340453580328368,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 19,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.03
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "4",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/seg/O25_4/cache/8d82a61eabb29db800d4f154c99b27a0d894e10e91b1cf434bb0b251a9f7e7e9.json",
+   "source_sha256": "5f8283b0b62f4c6eef3913703c5b2095663653e443678d9e82c4c163425049d1"
+  },
+  "smoke:PS_NG10|0.006|0.15": {
+   "I_target_a": 0.006,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 2,
+     "PASS": 8
+    },
+    "other_layers": {
+     "FAIL": 99,
+     "PASS": 174,
+     "UNRESOLVED": 306
+    },
+    "vias": {
+     "PASS": 105
+    }
+   },
+   "coverage": {
+    "junction_regions": 4,
+    "metal3_evaluable": 10,
+    "metal3_required": 10,
+    "other_layer_unresolved_excluded": 306,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "0c74ab75aab8f13e8d8471da140dd53378cb8a93ad89e4d05b68cc4235670639",
+   "label": "smoke:PS_NG10",
+   "max_utilisation": 1.9126703143009711,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 2,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.006
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/smoke/PS_NG10/cache/e51cfd7ffaf3b194966ddfe00cd91e0d7a983eae11625c7d961b13482771b2a4.json",
+   "source_sha256": "ef03cabd2a41bea45f48ccdb76df1a9bf5558a8ac6d408fc8d617024ed2a5415"
+  },
+  "smoke:SA12_NG10_O5x10|0.006|0.15": {
+   "I_target_a": 0.006,
+   "code_fingerprint": "73756e23abd969787d5ec18c68214b7418faba9101a96d61c55d6fd1b7361428",
+   "counts": {
+    "metal3_required": {
+     "FAIL": 1,
+     "PASS": 9
+    },
+    "other_layers": {
+     "FAIL": 144,
+     "PASS": 105,
+     "UNRESOLVED": 333
+    },
+    "vias": {
+     "PASS": 132
+    }
+   },
+   "coverage": {
+    "junction_regions": 4,
+    "metal3_evaluable": 10,
+    "metal3_required": 10,
+    "other_layer_unresolved_excluded": 333,
+    "unknown_required": 0
+   },
+   "em_status": "EM_FAIL",
+   "geometry_hash": "58c299a8387a741d9e649416b0e53f3f23bef517953053b38d1e91c426428cd4",
+   "label": "smoke:SA12_NG10_O5x10",
+   "max_utilisation": 3.4518696542470226,
+   "mesh_h_um": 0.15,
+   "metal3_failures": 1,
+   "settings": {
+    "backend": "partitioned",
+    "beol_temperature_model": "reference",
+    "corner": "mos_tt",
+    "currents_a": [
+     0.006
+    ],
+    "em_pitch_um": 0.1,
+    "fixed_voltages_v": [],
+    "h_um": 0.15,
+    "local_points": 0,
+    "mesh_size_by_layer": [],
+    "segments": "contacts",
+    "temperature_c": 27.0,
+    "timeout_s": 1800.0,
+    "vbs_v": 0.0,
+    "vgs_v": 1.2
+   },
+   "source": "validation/sa012/pilot/smoke/SA12_NG10_O5x10/cache/f78e7073fc77bacc8aa91cdac9370b3da4ca4cdc5af8f3a2225f1bfb540e74b0.json",
+   "source_sha256": "ed9774b5fecfead91ab80b7bf0ababb08e95d846d240f70e256a2523c21ea4b0"
+  }
+ },
+ "schema": "peoc.sa012.em_counts/1"
+}

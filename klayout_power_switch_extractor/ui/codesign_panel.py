@@ -35,9 +35,41 @@ ORGS = ('O25', 'O25V2CAP')
 
 
 class BackgroundCodesign(BackgroundExplorer):
-    """One running co-design worker (same lifecycle, limits, cancellation and process-tree stop as the Explorer worker)."""
+    """One running co-design worker (same lifecycle, limits, cancellation and process-tree stop as the Explorer worker).
+
+    Memory: the additional resident memory of the worker's whole process tree (the KLayout batch worker and its ngspice
+    children) is sampled on EVERY poll, not only when a limit is set (SA-012 final s.3 F4: the earlier monitor sampled
+    nothing without a memory limit and reported 0)."""
     WORKER = 'codesign_worker.py'
     PREFIX = 'peoc_codesign_job_'
+
+    def __init__(self, *a, **k):
+        self.rss_samples = 0
+        super().__init__(*a, **k)
+
+    def _additional_rss(self):
+        from ..codesign.operations import tree_rss_bytes
+        try:
+            base = int(Path(self.job['rss0']).read_text(encoding='utf8'))
+        except Exception:
+            return 0                                    # the worker has not recorded its baseline yet: no sample
+        cur = tree_rss_bytes(self.proc.pid)
+        if not cur:
+            return 0
+        self.rss_samples += 1
+        add = max(0, cur - base)
+        self.peak_additional_rss = max(self.peak_additional_rss, add)
+        return add
+
+    def _limit(self):
+        self._additional_rss()                          # always sampled
+        return super()._limit()
+
+    def memory_text(self):
+        if not self.rss_samples:
+            return 'not sampled (the worker ended before its memory could be read)'
+        return (f'{self.peak_additional_rss / 2 ** 20:.0f} MiB peak additional memory of the worker process tree '
+                f'({self.rss_samples} samples, every {CodesignPanel.POLL_MS} ms; limit {self.limits.get("worker_rss_bytes", 0) / 2 ** 30:.0f} GiB)')
 
 
 def _table(headers, height=None):
@@ -72,20 +104,25 @@ class CodesignPanel(pya.QWidget):
         self.results = {}; self.result_ctx = None
         self.accepted = None
         self.field_owner = None                     # (design name, point index) of the field shown in Field analysis
-        self.views = {}; self.events = []; self.ledger = True
+        self.views = {}; self.events = []
+        self.accounting = 'operational'             # SA-012 final F1: never the closed campaign ledger unless chosen explicitly
         self.worker_options = {}
+        self.job_extra = {}                          # test hook (e.g. evaluator='stub' with PEOC_CODESIGN_ALLOW_STUB=1)
+        self.last_job_record = None
         self._session = None
         self._timer = pya.QTimer(self); self._timer.setInterval(self.POLL_MS); self._timer.timeout = lambda *_: self.poll()
         lay = pya.QVBoxLayout(self)
         scope = pya.QLabel(P.SCOPE); scope.setWordWrap(True); scope.setStyleSheet('color: #52514e')
         lay.addWidget(scope)
+        self.scope_lab = pya.QLabel(''); self.scope_lab.setWordWrap(True); self.scope_lab.setStyleSheet('color: #0d47a1')
+        lay.addWidget(self.scope_lab)
         # ---------------------------------------------------------------- device and budgets
         g1 = pya.QGroupBox('Device family, legality and budgets'); f1 = pya.QFormLayout(g1)
-        self.w_tot = pya.QDoubleSpinBox(); self.w_tot.setRange(10, 1000); self.w_tot.setDecimals(3); self.w_tot.setValue(250.0)
-        self.w_tot.setSuffix(' µm'); f1.addRow('Target total width W_tot', self.w_tot)
+        self.w_tot = pya.QLabel('250 µm (fixed: the verified family; other widths are not generated or evaluated)')
+        f1.addRow('Total width W_tot', self.w_tot)
         self.l_lab = pya.QLabel('0.13 µm (fixed; L sweeps are not part of this workflow)'); f1.addRow('Gate length L', self.l_lab)
         self.env_lab = pya.QLabel(''); self.env_lab.setWordWrap(True); f1.addRow('Envelope / reference planes', self.env_lab)
-        self.legal = _table(['N_f', 'W_f (µm)', 'status', 'verified source', 'reasons'], 150); f1.addRow('Finger organisations', self.legal)
+        self.legal = _table(['N_f', 'W_f (µm)', 'status', 'verified source', 'reasons'], 150); f1.addRow('Finger organisations (W_tot = 250 µm)', self.legal)
         self.budget_lab = pya.QLabel(''); self.budget_lab.setWordWrap(True); f1.addRow('Metal3 budgets', self.budget_lab)
         self.res = _table(['org', 'Metal1 µm² (Δ O50)', 'Metal2 µm² (Δ O50)', 'Metal3 µm²', 'Cont (Δ)', 'Via1 (Δ)', 'Via2 (Δ)', 'bbox'], 95)
         f1.addRow('Lower-layer resources', self.res)
@@ -121,6 +158,12 @@ class CodesignPanel(pya.QWidget):
         f3.addRow('Mesh', self.mesh)
         self.timeout = pya.QSpinBox(); self.timeout.setRange(60, 1800); self.timeout.setValue(1800); self.timeout.setSuffix(' s')
         f3.addRow('Time limit per operating point', self.timeout)
+        from ..codesign.operations import MODES
+        self.acct = pya.QComboBox()
+        for k in ('operational', 'scientific_verification'):
+            self.acct.addItem(MODES[k])
+        self.acct.currentIndexChanged = lambda *_: self._set_accounting()
+        f3.addRow('Accounting', self.acct)
         row3 = pya.QHBoxLayout()
         self.ev_btn = pya.QPushButton('Evaluate selected designs'); self.ev_btn.clicked = lambda *_: self.evaluate()
         self.cancel_btn = pya.QPushButton('Cancel'); self.cancel_btn.setEnabled(False); self.cancel_btn.clicked = lambda *_: self.cancel()
@@ -128,7 +171,7 @@ class CodesignPanel(pya.QWidget):
         f3.addRow('', row3)
         self.progress = pya.QLabel('Idle.'); self.progress.setWordWrap(True); f3.addRow('Progress', self.progress)
         self.rtable = _table(['design', 'I (mA)', 'h (µm)', 'status', 'R_DS(on) Ω', 'R_ideal Ω', 'R_excess Ω', 'setpoint', 'KCL',
-                              'P balance', 'EM', 'wall s'], 110)
+                              'P balance', 'EM (status, known violations, unresolved)', 'wall s', 'provenance'], 110)
         f3.addRow('Evaluations of this session', self.rtable)
         lay.addWidget(g3)
         # ---------------------------------------------------------------- rankings
@@ -147,8 +190,13 @@ class CodesignPanel(pya.QWidget):
         rowa = pya.QHBoxLayout()
         self.acc_btn = pya.QPushButton('Load accepted SA-012 results (no solve)'); self.acc_btn.clicked = lambda *_: self.load_accepted()
         rowa.addWidget(self.acc_btn); f4.addRow('', rowa)
-        self.rank = _table(['rank', 'design', 'R_DS(on) Ω @ 30 mA', 'h (µm)', 'DRC/LVS'], 130); f4.addRow('Resistance', self.rank)
-        self.emrank = _table(['rank', 'design', 'EM status (3.75 mA)', 'max utilisation'], 110); f4.addRow('Scoped EM', self.emrank)
+        self.rank = _table(['rank', 'design', 'source', 'R_DS(on) Ω', 'I (mA)', 'h (µm)', 'DRC/LVS'], 130)
+        f4.addRow('Resistance', self.rank)
+        self.emrank = _table(['rank', 'design', 'source', 'I (mA)', 'h (µm)', 'EM status', 'max utilisation',
+                              'known violations / unresolved'], 110)
+        f4.addRow('Scoped EM', self.emrank)
+        self.em30 = pya.QPlainTextEdit(); self.em30.setReadOnly(True); self.em30.setMaximumHeight(90)
+        f4.addRow('EM at 30 mA (same mesh)', self.em30)
         self.paired = pya.QPlainTextEdit(); self.paired.setReadOnly(True); self.paired.setMaximumHeight(90)
         f4.addRow('Paired vs A and B', self.paired)
         lay.addWidget(g4)
@@ -185,7 +233,8 @@ class CodesignPanel(pya.QWidget):
         """Legality, budgets and resources computed in process (geometry only, fast)."""
         from ..codesign import contract, family
         try:
-            _fill(self.legal, P.legality_rows(family.enumerate_organisations(qt_get(self.w_tot, 'value', 250.0), family.FAMILY['l_um'])))
+            _fill(self.legal, P.legality_rows(family.enumerate_organisations()))
+            self.scope_lab.setText(P.scope_text(self.profile(), self.active_profile_id()))
             self.budget_lab.setText(P.budget_text(contract.budgets()))
             _fill(self.res, P.resource_rows(contract.organisation_resources()))
             F = family.FAMILY
@@ -194,6 +243,29 @@ class CodesignPanel(pya.QWidget):
                                  f"reference planes = the anchor's D/S Metal3 pads and G/B Metal2 pads (fixed). Feed: {F['feed']}")
         except Exception as exc:
             self.say(f'[!] Co-design tables could not be computed: {type(exc).__name__}: {exc}')
+
+    @staticmethod
+    def profile():
+        from ..codesign.scope import canonical_profile
+        return canonical_profile()
+
+    def active_profile_id(self):
+        st = getattr(self.dlg, '_stack', None)
+        return getattr(st, 'profile_id', None)
+
+    def _set_accounting(self):
+        self.accounting = ('operational', 'scientific_verification')[min(1, qt_int(self.acct, 'currentIndex'))]
+        self.log_event(f'accounting mode: {self.accounting}')
+        return self.accounting
+
+    def _refuse_request(self, job):
+        """Same backend-boundary check as the worker (codesign.scope), applied before a worker starts."""
+        from ..codesign.scope import check
+        why = check(job, allow_stub=os.environ.get('PEOC_CODESIGN_ALLOW_STUB') == '1')
+        if why:
+            self.log_event(f"request refused: {'; '.join(why)}")
+            return self.say(f"[!] {job['kind'].capitalize()} refused (outside the verified scope): {'; '.join(why)}.")
+        return None
 
     @staticmethod
     def _checked(item):
@@ -255,21 +327,54 @@ class CodesignPanel(pya.QWidget):
             shown = False
         if not shown:
             why.append('the candidate layout is no longer shown in its own view')
+        else:
+            why += self._view_geometry_stale(v, d)
         return f"{action} refused: {'; '.join(why)}." if why else None
+
+    @staticmethod
+    def _view_geometry_stale(v, d):
+        """In-memory check of the candidate shown in view v against the prepared candidate snapshot (unsaved edits included)."""
+        try:
+            cv = v.active_cellview()
+            return P.view_stale(d, cv.layout(), cv.cell)
+        except Exception as exc:
+            return [f'the candidate geometry in the view could not be read ({type(exc).__name__})']
+
+    def _open_candidate_views_stale(self, name, d):
+        """Reasons from every still-open view of this candidate (an export must not suggest that edited geometry is exported)."""
+        v = self.views.get(name)
+        try:
+            if v is None or v._destroyed():
+                return []
+            cv = v.active_cellview()
+            if not (cv is not None and cv.is_valid() and os.path.normcase(os.path.abspath(cv.filename())) ==
+                    os.path.normcase(os.path.abspath(d['gds']))):
+                return []
+        except Exception:
+            return []
+        return self._view_geometry_stale(v, d)
 
     # ============================================================================================ jobs
     def _start(self, kind, **job):
         if self.job is not None:
             return self.say('[!] A co-design job is already running: wait for it or press Cancel.') and False
-        job = dict(kind=kind, workdir=str(self._session_dir()), **job)
+        from ..codesign.operations import WORKER_TREE_RSS_BYTES, record
+        job = dict(kind=kind, workdir=str(self._session_dir()), profile=self.profile(), w_tot_um=250.0, l_um=0.13,
+                   **dict(self.job_extra, **job))
+        if self._refuse_request(job):
+            return False
         n = max(1, len(job.get('names') or []) * len(job.get('currents_a') or []))
         lim = dict(run_seconds=int(job.get('timeout_s', 1800)) * n + 600) if kind == 'evaluate' else dict(run_seconds=1800)
+        lim['worker_rss_bytes'] = WORKER_TREE_RSS_BYTES
         try:
             self.job = BackgroundCodesign(job, limits=lim, **self.worker_options)
         except Exception as exc:
             self.job = None
             return self.say(f'[!] The co-design worker was not started: {type(exc).__name__}: {str(exc)[:200]}') and False
         self.job_kind = kind; self._cancel_t = None
+        self.last_job_record = record('start', kind=kind, accounting=job.get('accounting', 'operational'), names=job.get('names'),
+                                      currents_a=job.get('currents_a'), h_um=job.get('h_um'), evaluator=job.get('evaluator', 'fem_psp'),
+                                      job_dir=str(self.job.dir), limits=lim)
         self.job_ctx = dict(t0=time.time(), context=P.context((self.prepared or {}).get('designs')),
                             designs=dict((self.prepared or {}).get('designs') or {}), names=job.get('names'))
         for w in (self.prep_btn, self.ev_btn, self.export_btn, self.field_btn):
@@ -284,7 +389,7 @@ class CodesignPanel(pya.QWidget):
         if not orgs:
             return self.say('[!] Prepare: select at least one verified organisation.')
         self._invalidate('new preparation')
-        return self._start('prepare', organisations=orgs, w_tot_um=qt_get(self.w_tot, 'value', 250.0))
+        return self._start('prepare', organisations=orgs)
 
     def evaluate(self):
         g = self.verify('Evaluate')
@@ -298,8 +403,16 @@ class CodesignPanel(pya.QWidget):
         cur = self.selected_currents()
         if not cur:
             return self.say('[!] Evaluate: select at least one drain current.')
+        from ..codesign.operations import accounting_refusal, preflight
+        g = accounting_refusal(self.accounting, len(names) * len(cur))
+        if g:                                           # scientific mode with the closed ledger: nothing starts
+            self.log_event(g)
+            return self.say('[!] ' + g)
+        why, _ = preflight(self._session_dir())
+        if why:
+            return self.say(f"[!] Evaluate refused (resource safeguard): {'; '.join(why)}.")
         return self._start('evaluate', designs=self.prepared['designs'], names=names, currents_a=cur, h_um=self.mesh_h(),
-                           timeout_s=float(qt_int(self.timeout, 'value', 1800)), ledger=bool(self.ledger),
+                           timeout_s=float(qt_int(self.timeout, 'value', 1800)), accounting=self.accounting,
                            ledger_category='gui_electrical')
 
     def cancel(self, why='cancelled by the user'):
@@ -326,19 +439,26 @@ class CodesignPanel(pya.QWidget):
         kind, ctx = self.job_kind, self.job_ctx
         recs = j.records() if kind == 'evaluate' else []
         self.job = None; self.job_kind = None; self._timer.stop()
-        rss, stop = j.peak_additional_rss, j.stop_report
+        stop = j.stop_report
+        mem = j.memory_text()
+        from ..codesign.operations import record
+        self.last_job_record = record('end', kind=kind, status=status, limit_stop=j.limit_stop, stop=stop, memory=mem,
+                                      peak_additional_tree_rss_bytes=j.peak_additional_rss, wall_s=j.elapsed(), operating_points=len(recs),
+                                      refused=(payload.get('reasons') if isinstance(payload, dict) and payload.get('refused') else None))
         j.cleanup()
         for w in (self.prep_btn, self.ev_btn, self.export_btn, self.field_btn):
             w.setEnabled(True)
         self.cancel_btn.setEnabled(False)
         self.log_event(f'job {kind} ended: {status}')
-        mem = f'{rss / 2 ** 20:.0f} MiB' if rss else 'not recorded'      # the RSS monitor may not see this worker's memory
-        self.progress.setText(f'{kind} ended: {status} (peak additional worker memory: {mem}).')
+        self.progress.setText(f'{kind} ended: {status} ({mem}).')
         if status != 'done':
             self.say(f'[!] Co-design {kind} failed or was stopped; {len(recs)} operating points had completed.')
             if hasattr(self.dlg, 'output'):
                 self.dlg.output.setPlainText(f'Co-design {kind} failed:\n{str(payload)[-3000:]}' + (f'\nStop report: {stop}' if stop else ''))
             return 'failed'
+        if payload.get('refused'):                      # backend boundary (codesign.scope): nothing generated or evaluated
+            return self.say(f"[!] Co-design {kind} refused by the worker (outside the verified scope): "
+                            f"{'; '.join(payload.get('reasons') or [])}.") and 'refused'
         if kind == 'prepare':
             return self._apply_prepare(payload, ctx)
         return self._apply_evaluation(payload, ctx)
@@ -381,23 +501,30 @@ class CodesignPanel(pya.QWidget):
 
     # ============================================================================================ rankings
     def records(self):
-        """Ranking records: the accepted SA-012 payload (if loaded) plus this session's fresh evaluations (per_net_matched)."""
-        from ..codesign.payloads import _row
+        """Ranking records: the accepted SA-012 payload (ARCHIVED, if loaded) plus this session's evaluations (SESSION), each with
+        its own operating point, mesh, EM points and provenance. STUB points carry no resistance and are never ranked."""
+        from ..codesign.payloads import _row, known_violations
         recs = [dict(r) for r in ((self.accepted or {}).get('records') or [])]
-        h = MESHES[qt_int(self.rank_mesh, 'currentIndex')][0]
         for name, r in self.results.items():
-            pts = {(round(p.get('I_target_a', 0), 6), p.get('mesh_h_um')): p for p in r.get('points') or [] if p.get('eval_status') == 'OK'}
-            hi = pts.get((0.03, h)); lo = pts.get((0.00375, h))
-            if hi is None and lo is None:
+            ok = [p for p in r.get('points') or [] if p.get('eval_status') == 'OK']
+            if not ok:
                 continue
+            by = {(round(p.get('I_target_a', 0), 6), p.get('mesh_h_um')): p for p in ok}
+            ems = [dict(I_a=round(p.get('I_target_a', 0), 6), h_um=p.get('mesh_h_um'), status=(p.get('em') or {}).get('status'),
+                        max_utilisation=(p.get('em') or {}).get('max_utilisation'), violations=known_violations((p.get('em') or {}).get('counts')))
+                   for p in ok if (p.get('em') or {}).get('status')]
+            fp = {((p.get('provenance') or {}).get('fingerprints') or {}).get('code') for p in ok}
             row = _row(name + ' (session)', 'per_net_matched', self.prepared['designs'][name]['organisation'],
-                       coarse=hi if h == 0.15 else None, fine=hi if h == 0.075 else None, low=lo,
-                       validation=r.get('verification'), geometry_hash=r.get('geometry_hash'), note='evaluated in this session')
+                       coarse=by.get((0.03, 0.15)), fine=by.get((0.03, 0.075)), validation=r.get('verification'),
+                       geometry_hash=r.get('geometry_hash'), note='evaluated in this session', em_points=ems,
+                       source='SESSION (evaluated in this session)',
+                       provenance=dict(code_fingerprints=sorted(str(x) for x in fp), profile=(self.prepared or {}).get('profile')))
             recs.append(row)
         return recs
 
     def show_rankings(self):
         from ..codesign import ranking
+        from ..codesign.payloads import em_text
         fam = ('per_net_matched', 'total_area_original')[qt_int(self.fam, 'currentIndex')]
         h = MESHES[qt_int(self.rank_mesh, 'currentIndex')][0]
         recs = self.records()
@@ -410,8 +537,17 @@ class CodesignPanel(pya.QWidget):
             _fill(self.rank, P.ranking_rows(ranking.resistance_ranking(rr, fam, h)))
         except ValueError as exc:
             _fill(self.rank, []); self.say(f'[!] {exc}')
-        _fill(self.emrank, P.em_rows(ranking.em_ranking(recs, fam)))
-        self.paired.setPlainText(P.paired_text(recs, fam) + ('\n(original total-area study: shown separately, NOT the primary contract)'
+        _fill(self.emrank, P.em_rows(ranking.em_ranking(recs, fam, h_um=h, current_a=0.00375)))
+        hi = []
+        for r in recs:
+            if r['family'] != fam:
+                continue
+            e = ranking.em_point(r, 0.03, h)
+            hi.append(f"{r['name']} [{'ARCHIVED' if str(r.get('source', '')).startswith('ARCHIVED') else 'SESSION'}]: "
+                      + (em_text(e) if e else 'NOT_AVAILABLE_AT_THIS_MESH'))
+        nl = chr(10)
+        self.em30.setPlainText(f'30 mA, h = {h:g} µm (EM_FAIL / EM_UNKNOWN are never ranked):' + nl + nl.join(hi))
+        self.paired.setPlainText(P.paired_text(recs, fam) + (nl + '(original total-area study: shown separately, NOT the primary contract)'
                                                              if fam == 'total_area_original' else ''))
         return fam
 
@@ -483,6 +619,10 @@ class CodesignPanel(pya.QWidget):
             alive = False
         if not alive:
             v = self._open_view(d['gds'], name)
+        why = self._view_geometry_stale(v, d)          # F3: the displayed candidate must be the evaluated geometry
+        if why:
+            self.log_event(f"show field refused: {'; '.join(why)}")
+            return self.say(f"[!] Show field refused: {'; '.join(why)}. Close the edited view (or undo the edits) and try again.")
         f = self.dlg.fields
         f.set_field(fs, pt.get('_em_screen'), None, dict(gds_sha256=d['gds_sha256'], inputs_key=None))
         f.codesign_owned = True
@@ -497,8 +637,9 @@ class CodesignPanel(pya.QWidget):
         finally:
             f._explicit_view = False; self.dlg.view = src
         self.log_event(f'field shown: {name} point {k}')
-        return self.say(f"Field of {name} at {pt.get('I_target_a', 0) * 1e3:.4g} mA (h {pt.get('mesh_h_um')} µm) shown on the "
-                        'candidate view; it is re-verified before every redraw and export.', head=False)
+        lab = f" [{pt['field_label']}]" if pt.get('field_label') else ''
+        return self.say(f"Field of {name} at {pt.get('I_target_a', 0) * 1e3:.4g} mA (h {pt.get('mesh_h_um')} µm){lab} shown on the "
+                        'candidate view; it is re-verified (files and in-memory geometry) before every redraw and export.', head=False)
 
     def _release_field(self):
         f = getattr(self.dlg, 'fields', None)
@@ -523,6 +664,12 @@ class CodesignPanel(pya.QWidget):
             return g
         name = names[0]
         d = self.prepared['designs'][name]
+        if (d.get('verification') or {}).get('status') != 'VERIFIED':
+            return self.say(f"[!] Export refused: {name} is not VERIFIED ({(d.get('verification') or {}).get('reason', '-')}).")
+        vs = self._open_candidate_views_stale(name, d)
+        if vs:
+            return self.say(f"[!] Export refused: {'; '.join(vs)}. The export copies the evaluated file bytes; close the edited "
+                            'view or undo the edits first.')
         r = self.results.get(name)
         if r is not None and P.result_stale(d, r):
             return self.say(f"[!] Export refused: the stored result of {name} does not belong to the prepared design.")
@@ -533,11 +680,17 @@ class CodesignPanel(pya.QWidget):
             g = self.verify('Export')                   # the file dialog ran an event loop: check again
             if g:
                 return g
+            vs = self._open_candidate_views_stale(name, d)
+            if vs:
+                return self.say(f"[!] Export refused: {'; '.join(vs)}.")
         summ = None
         if r is not None:
             summ = [{k: v for k, v in p.items() if not k.startswith('_')} for p in r.get('points') or []]
         try:
-            man = export_candidate(d, target, result=summ, profile_digest=self.prep_ctx.get('profile_digest'))
+            man = export_candidate(d, target, result=summ, profile_digest=self.prep_ctx.get('profile_digest'),
+                                   provenance=dict(profile=(self.prepared or {}).get('profile'), source=d.get('identity'),
+                                                   solver=[p.get('provenance') for p in (summ or [])] or 'not evaluated in this session',
+                                                   snapshot=d.get('snapshot')))
         except ExportRefused as exc:
             return self.say(f'[!] Export refused: {exc}')
         self.log_event(f'exported {name} -> {target}')

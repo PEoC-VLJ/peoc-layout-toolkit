@@ -17,6 +17,45 @@ SCOPE = ('Device + Metal3 co-design of the verified SG13G2 LV NMOS PS_NG50 gener
          'FEM-PSP extraction (official PSP103, mos_tt, 27 C, V_GS 1.2 V, V_BS 0). Arbitrary imported layouts are NOT '
          'regenerable here. EM is a scoped screen, not a reliability sign-off. No silicon, fabrication, efficiency or '
          'dynamic claim.')
+SNAPSHOT_LAYERS = ('1/0', '5/0', '6/0', '8/0', '10/0', '19/0', '29/0', '30/0', '9000/0', '9001/0', '9002/0', '9003/0')
+
+
+def scope_text(profile=None, active=None):
+    """Visible scope: fixed device, the bound canonical profile and (if different) the dialog's active profile."""
+    from .family import FAMILY
+    from .scope import CURRENTS_A, MESHES_UM, ORGANISATIONS, PROFILE_ID, VALUE_SET
+    pr = profile or {}
+    t = (f"Fixed scope: {FAMILY['id']}, W_tot = {FAMILY['w_tot_um']:g} um and L = {FAMILY['l_um']:g} um (not adjustable); "
+         f"organisations {', '.join(ORGANISATIONS)} (uniform / legal taper); currents {', '.join(f'{c * 1e3:g}' for c in CURRENTS_A)} mA; "
+         f"meshes h = {', '.join(f'{m:g}' for m in MESHES_UM)} um. Profile: bound to {PROFILE_ID} ('{VALUE_SET}' values, digest "
+         f"{str(pr.get('digest'))[:12]}); the technology selector of the other workflows is not used here.")
+    if active and active != PROFILE_ID:
+        t += f' The active profile of the dialog ({active}) is NOT used by this workflow.'
+    return t
+
+
+def view_stale(design, layout, cell):
+    """Reasons the in-memory candidate layout differs from the prepared candidate geometry (empty = identical). Unsaved
+    edits that leave the geometry identical (edit + undo) are valid; any difference or an unreadable snapshot is not."""
+    from ..ui.geometry_snapshot import snapshot
+    ref = (design or {}).get('snapshot') or {}
+    if not ref.get('snapshot'):
+        return ['no geometry snapshot was recorded for this candidate (prepare again)']
+    why = []
+    if cell is None or layout is None:
+        return ['the candidate cell is not available in the view']
+    if cell.name != ref.get('cell'):
+        why.append(f"the view shows cell {cell.name!r}, not the candidate cell {ref.get('cell')!r}")
+    if abs(layout.dbu - (ref.get('dbu') or 0)) > 1e-15:
+        why.append('the database unit differs from the candidate')
+    cur = snapshot(layout, cell, SNAPSHOT_LAYERS)
+    if cur is None:
+        why.append('the in-memory geometry could not be read (fail closed)')
+    elif cur != ref['snapshot']:
+        why.append('the in-memory candidate geometry differs from the evaluated candidate (unsaved or foreign edit)')
+    return why
+
+
 FAMILY_TEXT = dict(per_net_matched='Per-net matched (primary contract: S and D Metal3 each equal to the O50 anchor)',
                    total_area_original='Original total-area study (SEPARATE: total Metal3 equal, per-net reallocated)')
 
@@ -110,29 +149,54 @@ def design_rows(designs):
     for name, d in designs.items():
         v = (d.get('verification') or {}).get('status', '-')
         err = d.get('area_error_dbu2') or {}
-        out.append([name, d.get('kind'), d.get('status'), (d.get('geometry_hash') or '')[:12], (d.get('gds_sha256') or '')[:12],
+        out.append([name, d.get('kind'), d.get('status'), d.get('geometry_hash') or '-', d.get('gds_sha256') or '-',
                     f"S {err.get('S', '-')} / D {err.get('D', '-')}", v])
     return out
 
 
+def _em_cell(p):
+    from .payloads import em_text, known_violations
+    e = p.get('em') or {}
+    if not e.get('status'):
+        return '-'
+    return em_text(dict(status=e['status'], violations=known_violations(e.get('counts'))))
+
+
+def _prov(p):
+    pv = p.get('provenance') or {}
+    fp = (pv.get('fingerprints') or {}).get('code')
+    return f"SESSION; {pv.get('evaluator', '-')}; code {str(fp)[:8]}; {pv.get('accounting', '-')}"
+
+
 def result_rows(results):
+    """Session evaluations: operating point, mesh, status, resistances, numerics, EM with known violations, provenance."""
     out = []
     for name, r in results.items():
         for p in r.get('points') or []:
             out.append([name, f"{p.get('I_target_a', 0) * 1e3:.4g}", p.get('mesh_h_um'), p.get('eval_status') or p.get('status'),
                         _f(p.get('R_DS_on_ohm')), _f(p.get('R_ideal_ohm')), _f(p.get('R_excess_ohm')),
                         _e(p.get('setpoint_relative_error')), _e(p.get('kcl_max_relative')), _e(p.get('power_balance_relative')),
-                        (p.get('em') or {}).get('status', '-'), f"{p.get('wall_s') or 0:.0f}"])
+                        _em_cell(p), f"{p.get('wall_s') or 0:.0f}", _prov(p)])
     return out
 
 
+def _src(r):
+    s = r.get('source') or ''
+    return 'ARCHIVED' if s.startswith('ARCHIVED') else ('SESSION' if s.startswith('SESSION') else (s or '-'))
+
+
 def ranking_rows(rank):
-    return [[r['rank'], r['name'], _f(r['R_ohm']), r.get('mesh_h_um'), (r.get('validation') or {}).get('status', '-')] for r in rank]
+    return [[r['rank'], r['name'], _src(r), _f(r['R_ohm']), f"{(r.get('I_a') or 0.03) * 1e3:g}", r.get('mesh_h_um'),
+             (r.get('validation') or {}).get('status', '-')] for r in rank]
 
 
 def em_rows(rank):
-    return [[r['rank'] if r['rank'] is not None else 'not ranked', r['name'], r['em_status'],
-             '-' if r.get('max_utilisation') is None else f"{r['max_utilisation']:.3f}"] for r in rank]
+    from .payloads import em_text
+    return [[r['rank'] if r['rank'] is not None else 'not ranked', r['name'], _src(r),
+             '-' if r.get('I_a') is None else f"{r['I_a'] * 1e3:g}", '-' if r.get('h_um') is None else r['h_um'],
+             r['em_status'], '-' if r.get('max_utilisation') is None else f"{r['max_utilisation']:.3f}",
+             em_text(dict(status=r['em_status'], violations=r.get('violations'))) if r.get('violations') else '-']
+            for r in rank]
 
 
 def paired_text(records, family):

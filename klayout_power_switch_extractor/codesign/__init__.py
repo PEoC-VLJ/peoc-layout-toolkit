@@ -6,4 +6,6 @@ imported layouts are never treated as regenerable PCell families.
 
 Modules: family (legality, verified organisations), contract (per-net Metal3 budgets, resource tables), designs (uniform /
 analytical taper with exact per-net matching), job (worker: prepare, matched-current evaluation), ranking (separate
-resistance and scoped EM rankings), export (non-destructive GDS + manifest), payloads (accepted SA-012 records)."""
+resistance and scoped EM rankings, one mesh and operating point at a time), export (non-destructive GDS + manifest),
+payloads (accepted SA-012 records, labelled ARCHIVED), scope (backend boundary of the verified family), operations
+(operational vs scientific accounting, resource safeguards, job records)."""

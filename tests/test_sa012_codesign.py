@@ -73,7 +73,7 @@ def test_rankings_separate_and_fail_closed():
     r = ranking.resistance_ranking(recs, 'per_net_matched', 0.075)
     assert [x['name'] for x in r] == ['x']                                 # other family never mixed in
     em = ranking.em_ranking(recs, 'per_net_matched')
-    assert em[0] == dict(rank=1, name='y', em_status='EM_PASS_IN_DECLARED_SCOPE', max_utilisation=0.4)
+    assert {k: em[0][k] for k in ('rank', 'name', 'em_status', 'max_utilisation')} ==         dict(rank=1, name='y', em_status='EM_PASS_IN_DECLARED_SCOPE', max_utilisation=0.4)
     assert em[1]['rank'] is None and em[1]['em_status'] == 'EM_UNKNOWN'    # UNKNOWN listed, never ranked or shown as pass
 
 
