@@ -1,0 +1,1574 @@
+{
+ "schema": "peoc.sa011.cp3_closeout/1",
+ "directive": "docs/directives/SA-011_checkpoint2_acceptance_and_checkpoint3.md",
+ "method": "M (direct pair solve on the common mesh) only",
+ "labels": [
+  "PASSIVE_LINEAR",
+  "PAIR_EQUIPOTENTIAL"
+ ],
+ "contact_interface": "NOT_MODELLED",
+ "gds_sha256_before": {
+  "three": "aa21898902e8c186d2ae69e2cd0238c726727905574f22704dab4f2d81773abc",
+  "lpath": "b609cc281aa917db253217b1b5e599b369824b876033e16afad29741fd23113f",
+  "bus_sg13g2": "347b76fbb8bbb742cc6e28177c1a398e8ab387c9e2fd76ed288688c4ce8ac8de",
+  "bus_synthetic": "603710ac0c4061eee751c0d9224fb4c2de1c826685738ab3c5c90eff96b2c9df"
+ },
+ "C1_l_path": {
+  "fixture": "Examples/sa009/gf180/l_path_metaltop.gds",
+  "candidates": {
+   "A": {
+    "layer": [
+     53,
+     0
+    ],
+    "footprint": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.78
+     ],
+     [
+      0.52,
+      0.78
+     ],
+     [
+      0.52,
+      0.0
+     ]
+    ],
+    "origin": "MANUAL"
+   },
+   "B": {
+    "layer": [
+     53,
+     0
+    ],
+    "footprint": [
+     [
+      4.16,
+      4.68
+     ],
+     [
+      4.16,
+      5.2
+     ],
+     [
+      5.2,
+      5.2
+     ],
+     [
+      5.2,
+      4.68
+     ]
+    ],
+    "origin": "MANUAL"
+   },
+   "x1": {
+    "layer": [
+     53,
+     0
+    ],
+    "footprint": [
+     [
+      2.47,
+      0.26
+     ],
+     [
+      2.73,
+      0.26
+     ],
+     [
+      2.73,
+      0.52
+     ],
+     [
+      2.47,
+      0.52
+     ]
+    ],
+    "origin": "USER"
+   },
+   "x2": {
+    "layer": [
+     53,
+     0
+    ],
+    "footprint": [
+     [
+      4.55,
+      2.47
+     ],
+     [
+      4.81,
+      2.47
+     ],
+     [
+      4.81,
+      2.73
+     ],
+     [
+      4.55,
+      2.73
+     ]
+    ],
+    "origin": "USER"
+   }
+  },
+  "pairs": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "x1"
+   ],
+   [
+    "A",
+    "x2"
+   ],
+   [
+    "B",
+    "x1"
+   ],
+   [
+    "B",
+    "x2"
+   ],
+   [
+    "x1",
+    "x2"
+   ]
+  ],
+  "levels": {
+   "0.104": {
+    "h_um": 0.104,
+    "results": {
+     "A-B": {
+      "status": "OK",
+      "R": 0.35895253139927485,
+      "residual": 3.4834667143581883e-15,
+      "reused": true
+     },
+     "A-x1": {
+      "status": "OK",
+      "R": 0.10260814050850518,
+      "residual": 1.2706507493527894e-15,
+      "reused": true
+     },
+     "A-x2": {
+      "status": "OK",
+      "R": 0.27768440613234374,
+      "residual": 2.6899259139652337e-15,
+      "reused": true
+     },
+     "B-x1": {
+      "status": "OK",
+      "R": 0.24822736141761542,
+      "residual": 3.0834372173057146e-15,
+      "reused": true
+     },
+     "B-x2": {
+      "status": "OK",
+      "R": 0.07873196217195277,
+      "residual": 1.5468514896962497e-15,
+      "reused": true
+     },
+     "x1-x2": {
+      "status": "OK",
+      "R": 0.16695923615065647,
+      "residual": 1.4431830245763523e-15,
+      "reused": true
+     }
+    },
+    "source": "REUSED from CP2 method-M records (h = 0.104 um, same candidate set); not re-solved"
+   },
+   "0.052": {
+    "h_um": 0.052,
+    "results": {
+     "A-B": {
+      "status": "OK",
+      "R": 0.3593306272899474,
+      "residual": 4.991686630575515e-15,
+      "n_free": 4099,
+      "time_s": 0.05100079999829177
+     },
+     "A-x1": {
+      "status": "OK",
+      "R": 0.10288687066850856,
+      "residual": 2.4636705542268248e-15,
+      "n_free": 7138,
+      "time_s": 0.07537929998943582
+     },
+     "A-x2": {
+      "status": "OK",
+      "R": 0.278337581486481,
+      "residual": 4.434466969940218e-15,
+      "n_free": 7138,
+      "time_s": 0.07188970000424888
+     },
+     "B-x1": {
+      "status": "OK",
+      "R": 0.24888417962555628,
+      "residual": 4.058166429455176e-15,
+      "n_free": 6324,
+      "time_s": 0.08023189999221358
+     },
+     "B-x2": {
+      "status": "OK",
+      "R": 0.07900688986530853,
+      "residual": 2.1483753542950826e-15,
+      "n_free": 6324,
+      "time_s": 0.06890739999653306
+     },
+     "x1-x2": {
+      "status": "OK",
+      "R": 0.16789113382170956,
+      "residual": 1.3768673860834808e-15,
+      "n_free": 9363,
+      "time_s": 0.09873279999010265
+     }
+    },
+    "model": {
+     "identity": "7dfc6d507944a36dff80c50e2ff7a196082b6774e0befabfcaad6d2a1e4ed271",
+     "nodes": 10347,
+     "nnz": 71097,
+     "mesh_nodes": 10347,
+     "triangles": 20029,
+     "vias": 0,
+     "candidates": 4,
+     "valid": 4,
+     "unique_contact_rows": 7232,
+     "meshed_components": 1,
+     "unmeshed_components": 0,
+     "mesh": {
+      "mesh_size_um": 0.052,
+      "mesh_size_by_layer": {}
+     },
+     "timings_s": {
+      "mesh_s": 0.7362160999909975,
+      "assembly_s": 0.04707309999503195,
+      "refinement_footprints_s": 0.0023284000053536147,
+      "triangulation_s": 0.7126553999987664,
+      "contraction_s": 0.012677200007601641,
+      "conformity_s": 1.0650255999935325,
+      "total_s": 1.8724217999988468
+     },
+     "cache_hit": false,
+     "wall_s": 1.9016921000002185
+    }
+   },
+   "0.026": {
+    "h_um": 0.026,
+    "results": {
+     "A-B": {
+      "status": "OK",
+      "R": 0.35950003307334477,
+      "residual": 6.5915829108187e-15,
+      "n_free": 15494,
+      "time_s": 0.2187915999966208
+     },
+     "A-x1": {
+      "status": "OK",
+      "R": 0.10303420244896024,
+      "residual": 2.9145163293852487e-15,
+      "n_free": 27533,
+      "time_s": 0.33502829998906236
+     },
+     "A-x2": {
+      "status": "OK",
+      "R": 0.27861537159268823,
+      "residual": 5.631501066241119e-15,
+      "n_free": 27533,
+      "time_s": 0.32657689999905415
+     },
+     "B-x1": {
+      "status": "OK",
+      "R": 0.24920091938504985,
+      "residual": 5.721189546758706e-15,
+      "n_free": 24204,
+      "time_s": 0.2988113999890629
+     },
+     "B-x2": {
+      "status": "OK",
+      "R": 0.07911526005516484,
+      "residual": 2.8802443361855886e-15,
+      "n_free": 24204,
+      "time_s": 0.2965544999897247
+     },
+     "x1-x2": {
+      "status": "OK",
+      "R": 0.1683162579015943,
+      "residual": 2.4367819232948537e-15,
+      "n_free": 36243,
+      "time_s": 0.4102985999925295
+     }
+    },
+    "model": {
+     "identity": "1e1104f69bc03e1526c2ca9b2f6ce62a0474e2ada4de69f45f7f1350c39afc13",
+     "nodes": 39887,
+     "nnz": 276557,
+     "mesh_nodes": 39887,
+     "triangles": 78449,
+     "vias": 0,
+     "candidates": 4,
+     "valid": 4,
+     "unique_contact_rows": 28037,
+     "meshed_components": 1,
+     "unmeshed_components": 0,
+     "mesh": {
+      "mesh_size_um": 0.026,
+      "mesh_size_by_layer": {}
+     },
+     "timings_s": {
+      "mesh_s": 2.643088799988618,
+      "assembly_s": 0.17901950000668876,
+      "refinement_footprints_s": 0.002195600012782961,
+      "triangulation_s": 2.5686461000004783,
+      "contraction_s": 0.03534800000488758,
+      "conformity_s": 4.4672291000024416,
+      "total_s": 7.3251578000054
+     },
+     "cache_hit": false,
+     "wall_s": 7.369136099994648
+    }
+   }
+  },
+  "fvm": {
+   "levels": [
+    {
+     "d_um": 0.065,
+     "R_ohm": 0.360041332899015,
+     "unknowns": 1824,
+     "cut_currents_at_I_a": []
+    },
+    {
+     "d_um": 0.0325,
+     "R_ohm": 0.359781881949253,
+     "unknowns": 7296,
+     "cut_currents_at_I_a": []
+    },
+    {
+     "d_um": 0.01625,
+     "R_ohm": 0.35968031466804656,
+     "unknowns": 29184,
+     "cut_currents_at_I_a": []
+    },
+    {
+     "d_um": 0.008125,
+     "R_ohm": 0.35964033580274685,
+     "unknowns": 116736,
+     "cut_currents_at_I_a": []
+    }
+   ],
+   "richardson_R": 0.3596143843369213,
+   "observed_order": 1.3451262979749576,
+   "explorer_levels": [
+    [
+     0.104,
+     0.3589525313992799
+    ]
+   ],
+   "explorer_finest_vs_fvm_richardson_rel": -0.0018404517907750998,
+   "explorer_finest_vs_fvm_finest_rel": -0.0019124784819581056,
+   "note": "explorer at one mesh level (refined-reference cap exhausted); common mesh WITH the unused candidates",
+   "explorer_BA_only_vs_fvm_richardson_rel": -0.0018404541792063054
+  },
+  "sequences": {
+   "A-B": {
+    "levels": [
+     [
+      0.104,
+      0.35895253139927485
+     ],
+     [
+      0.052,
+      0.3593306272899474
+     ],
+     [
+      0.026,
+      0.35950003307334477
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 1.1582690413779282,
+     "R_extrapolated": 0.3593625166389379,
+     "differences": [
+      -0.00037809589067255844,
+      -0.00016940578339735834
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    },
+    "vs_fvm": {
+     "fvm_richardson_R": 0.3596143843369213,
+     "per_level_rel": {
+      "0.104": -0.0018404517907891467,
+      "0.052": -0.0007890592238046129,
+      "0.026": -0.0003179830077913993
+     },
+     "finest_rel": -0.0003179830077913993,
+     "extrapolated_rel": -0.0007003827125763153,
+     "target_abs_rel": 0.005,
+     "finest_within_target": true,
+     "extrapolated_within_target": true,
+     "note": "FVM is an independent finite-volume discretisation of the same idealised terminals (cited reference); agreement is a numerical consistency check, not silicon validation"
+    }
+   },
+   "A-x1": {
+    "levels": [
+     [
+      0.104,
+      0.10260814050850518
+     ],
+     [
+      0.052,
+      0.10288687066850856
+     ],
+     [
+      0.026,
+      0.10303420244896024
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 0.9198004548141812,
+     "R_extrapolated": 0.1028690051793659,
+     "differences": [
+      -0.00027873016000337647,
+      -0.00014733178045167605
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    }
+   },
+   "A-x2": {
+    "levels": [
+     [
+      0.104,
+      0.27768440613234374
+     ],
+     [
+      0.052,
+      0.278337581486481
+     ],
+     [
+      0.026,
+      0.27861537159268823
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 1.2334751385025917,
+     "R_extrapolated": 0.2784098031972009,
+     "differences": [
+      -0.0006531753541372809,
+      -0.0002777901062072097
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    }
+   },
+   "B-x1": {
+    "levels": [
+     [
+      0.104,
+      0.24822736141761542
+     ],
+     [
+      0.052,
+      0.24888417962555628
+     ],
+     [
+      0.026,
+      0.24920091938504985
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 1.0521961448642503,
+     "R_extrapolated": 0.2489059166417061,
+     "differences": [
+      -0.0006568182079408624,
+      -0.0003167397594935617
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    }
+   },
+   "B-x2": {
+    "levels": [
+     [
+      0.104,
+      0.07873196217195277
+     ],
+     [
+      0.052,
+      0.07900688986530853
+     ],
+     [
+      0.026,
+      0.07911526005516484
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 1.3430842771798335,
+     "R_extrapolated": 0.07904474928379313,
+     "differences": [
+      -0.00027492769335575595,
+      -0.00010837018985630775
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    }
+   },
+   "x1-x2": {
+    "levels": [
+     [
+      0.104,
+      0.16695923615065647
+     ],
+     [
+      0.052,
+      0.16789113382170956
+     ],
+     [
+      0.026,
+      0.1683162579015943
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 1.1322875670239991,
+     "R_extrapolated": 0.16795962826175617,
+     "differences": [
+      -0.0009318976710530891,
+      -0.00042512407988473666
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    }
+   }
+  }
+ },
+ "C3_footprint_sensitivity": {
+  "fixture": "Examples/sa009/gf180/asymmetric_three_cuts.gds",
+  "terminals": "squares centred on the CP2 marker centres: Metal5 (0.26, 0.26), MetalTop (12.22, 0.26); side 0.52 = the CP2 marker footprint",
+  "sizes_um": [
+   0.26,
+   0.39,
+   0.52
+  ],
+  "levels_um": [
+   0.052,
+   0.026
+  ],
+  "R": {
+   "0.26|0.052": {
+    "size_um": 0.26,
+    "h_um": 0.052,
+    "status": "OK",
+    "R": 2.29829475530048,
+    "residual": 2.8791381783634102e-15,
+    "nodes": 5681,
+    "cache_hit": false
+   },
+   "0.26|0.026": {
+    "size_um": 0.26,
+    "h_um": 0.026,
+    "status": "OK",
+    "R": 2.2994662651914983,
+    "residual": 7.95831122090125e-15,
+    "nodes": 21497,
+    "cache_hit": false
+   },
+   "0.39|0.052": {
+    "size_um": 0.39,
+    "h_um": 0.052,
+    "status": "OK",
+    "R": 2.278274029304591,
+    "residual": 1.2489574369861423e-15,
+    "nodes": 6872,
+    "cache_hit": false
+   },
+   "0.39|0.026": {
+    "size_um": 0.39,
+    "h_um": 0.026,
+    "status": "OK",
+    "R": 2.279328210105064,
+    "residual": 6.100376518273598e-15,
+    "nodes": 25964,
+    "cache_hit": false
+   },
+   "0.52|0.052": {
+    "size_um": 0.52,
+    "h_um": 0.052,
+    "status": "OK",
+    "R": 2.2611672021929747,
+    "residual": 1.1388008128119909e-14,
+    "nodes": 8054,
+    "cache_hit": false
+   },
+   "0.52|0.026": {
+    "size_um": 0.52,
+    "h_um": 0.026,
+    "status": "OK",
+    "R": 2.261955823276646,
+    "residual": 2.5384474866706555e-14,
+    "nodes": 30936,
+    "cache_hit": false
+   }
+  },
+  "analysis": {
+   "contact_size_effect": {
+    "0.052": {
+     "R": [
+      2.29829475530048,
+      2.278274029304591,
+      2.2611672021929747
+     ],
+     "rel_change_0p26_to_0p52": -0.016419640737534855,
+     "rel_change_0p39_to_0p52": -0.007565485248072427
+    },
+    "0.026": {
+     "R": [
+      2.2994662651914983,
+      2.279328210105064,
+      2.261955823276646
+     ],
+     "rel_change_0p26_to_0p52": -0.016583189436704022,
+     "rel_change_0p39_to_0p52": -0.0076802502726391305
+    }
+   },
+   "mesh_effect": {
+    "0.26": {
+     "R": [
+      2.29829475530048,
+      2.2994662651914983
+     ],
+     "rel_change_h0052_to_h0026": -0.0005094703535129031
+    },
+    "0.39": {
+     "R": [
+      2.278274029304591,
+      2.279328210105064
+     ],
+     "rel_change_h0052_to_h0026": -0.00046249627227864485
+    },
+    "0.52": {
+     "R": [
+      2.2611672021929747,
+      2.261955823276646
+     ],
+     "rel_change_h0052_to_h0026": -0.0003486456612263904
+    }
+   },
+   "separation": {
+    "max_contact_size_effect": 0.016583189436704022,
+    "max_mesh_effect": 0.0005094703535129031,
+    "note": "contact-size effect = same h, different footprint (a property of the idealised equipotential terminal definition, NOT a discretisation error); mesh effect = same footprint, h halved (an empirical discretisation indicator, not a proven bound)"
+   }
+  }
+ },
+ "history": [
+  {
+   "rerun": [
+    "C1_three_cut",
+    "C4_unknown_thickness",
+    "C5_fail_closed"
+   ],
+   "previous": {
+    "C1_three_cut": "FAILED",
+    "C4_unknown_thickness": "OK",
+    "C5_fail_closed": "recorded"
+   }
+  }
+ ],
+ "C1_three_cut": {
+  "fixture": "Examples/sa009/gf180/asymmetric_three_cuts.gds",
+  "candidates": {
+   "A": {
+    "layer": [
+     81,
+     0
+    ],
+    "footprint": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.52
+     ],
+     [
+      0.52,
+      0.52
+     ],
+     [
+      0.52,
+      0.0
+     ]
+    ],
+    "origin": "MANUAL"
+   },
+   "B": {
+    "layer": [
+     53,
+     0
+    ],
+    "footprint": [
+     [
+      11.96,
+      0.0
+     ],
+     [
+      11.96,
+      0.52
+     ],
+     [
+      12.48,
+      0.52
+     ],
+     [
+      12.48,
+      0.0
+     ]
+    ],
+    "origin": "MANUAL"
+   },
+   "m5_2.6": {
+    "layer": [
+     81,
+     0
+    ],
+    "footprint": [
+     [
+      2.47,
+      0.13
+     ],
+     [
+      2.73,
+      0.13
+     ],
+     [
+      2.73,
+      0.39
+     ],
+     [
+      2.47,
+      0.39
+     ]
+    ],
+    "origin": "USER"
+   },
+   "m5_3.9": {
+    "layer": [
+     81,
+     0
+    ],
+    "footprint": [
+     [
+      3.77,
+      0.13
+     ],
+     [
+      4.03,
+      0.13
+     ],
+     [
+      4.03,
+      0.39
+     ],
+     [
+      3.77,
+      0.39
+     ]
+    ],
+    "origin": "USER"
+   },
+   "m5_6.5": {
+    "layer": [
+     81,
+     0
+    ],
+    "footprint": [
+     [
+      6.37,
+      0.13
+     ],
+     [
+      6.63,
+      0.13
+     ],
+     [
+      6.63,
+      0.39
+     ],
+     [
+      6.37,
+      0.39
+     ]
+    ],
+    "origin": "USER"
+   },
+   "m5_7.8": {
+    "layer": [
+     81,
+     0
+    ],
+    "footprint": [
+     [
+      7.67,
+      0.13
+     ],
+     [
+      7.93,
+      0.13
+     ],
+     [
+      7.93,
+      0.39
+     ],
+     [
+      7.67,
+      0.39
+     ]
+    ],
+    "origin": "USER"
+   },
+   "top_3.9": {
+    "layer": [
+     53,
+     0
+    ],
+    "footprint": [
+     [
+      3.77,
+      0.13
+     ],
+     [
+      4.03,
+      0.13
+     ],
+     [
+      4.03,
+      0.39
+     ],
+     [
+      3.77,
+      0.39
+     ]
+    ],
+    "origin": "USER"
+   },
+   "top_6.5": {
+    "layer": [
+     53,
+     0
+    ],
+    "footprint": [
+     [
+      6.37,
+      0.13
+     ],
+     [
+      6.63,
+      0.13
+     ],
+     [
+      6.63,
+      0.39
+     ],
+     [
+      6.37,
+      0.39
+     ]
+    ],
+    "origin": "USER"
+   },
+   "top_9.1": {
+    "layer": [
+     53,
+     0
+    ],
+    "footprint": [
+     [
+      8.97,
+      0.13
+     ],
+     [
+      9.23,
+      0.13
+     ],
+     [
+      9.23,
+      0.39
+     ],
+     [
+      8.97,
+      0.39
+     ]
+    ],
+    "origin": "USER"
+   }
+  },
+  "pairs": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "top_9.1"
+   ],
+   [
+    "m5_2.6",
+    "B"
+   ],
+   [
+    "m5_3.9",
+    "top_6.5"
+   ],
+   [
+    "m5_6.5",
+    "top_3.9"
+   ]
+  ],
+  "levels": {
+   "0.104": {
+    "h_um": 0.104,
+    "results": {
+     "A-B": {
+      "status": "OK",
+      "R": 2.258959881571963,
+      "residual": 1.442589301775107e-14,
+      "reused": true
+     },
+     "A-top_9.1": {
+      "status": "OK",
+      "R": 2.1484667183908424,
+      "residual": 1.717412135240741e-14,
+      "reused": true
+     },
+     "m5_2.6-B": {
+      "status": "OK",
+      "R": 2.094290262302408,
+      "residual": 8.01908098954165e-15,
+      "reused": true
+     },
+     "m5_3.9-top_6.5": {
+      "status": "OK",
+      "R": 1.8394959259271342,
+      "residual": 3.615850125592828e-15,
+      "reused": true
+     },
+     "m5_6.5-top_3.9": {
+      "status": "OK",
+      "R": 1.836897027020044,
+      "residual": 4.193424298638409e-15,
+      "reused": true
+     }
+    },
+    "source": "REUSED from CP2 method-M records (h = 0.104 um, same candidate set); not re-solved"
+   },
+   "0.052": {
+    "h_um": 0.052,
+    "results": {
+     "A-B": {
+      "status": "OK",
+      "R": 2.261167202193093,
+      "residual": 1.167316454877828e-14,
+      "n_free": 7677,
+      "time_s": 0.03560699999798089
+     },
+     "A-top_9.1": {
+      "status": "OK",
+      "R": 2.1503983643046043,
+      "residual": 1.0489764931313106e-14,
+      "n_free": 9002,
+      "time_s": 0.03594439999142196
+     },
+     "m5_2.6-B": {
+      "status": "OK",
+      "R": 2.096136111927999,
+      "residual": 5.133616433219499e-15,
+      "n_free": 8871,
+      "time_s": 0.037157099999603815
+     },
+     "m5_3.9-top_6.5": {
+      "status": "OK",
+      "R": 1.8409974771452635,
+      "residual": 5.057983838263109e-15,
+      "n_free": 10221,
+      "time_s": 0.04583650000859052
+     },
+     "m5_6.5-top_3.9": {
+      "status": "OK",
+      "R": 1.838619482661144,
+      "residual": 4.738317116378982e-15,
+      "n_free": 10196,
+      "time_s": 0.045888900000136346
+     }
+    },
+    "model": {
+     "identity": "31d90ca7afec77aedcf67ad76c659613b8a8bb5489fce4e4a2805028a61e7781",
+     "nodes": 11149,
+     "nnz": 75733,
+     "mesh_nodes": 13926,
+     "triangles": 26706,
+     "vias": 3,
+     "candidates": 9,
+     "valid": 9,
+     "unique_contact_rows": 6747,
+     "meshed_components": 1,
+     "unmeshed_components": 0,
+     "mesh": {
+      "mesh_size_um": 0.052,
+      "mesh_size_by_layer": {}
+     },
+     "timings_s": {
+      "mesh_s": 1.298298599998816,
+      "assembly_s": 0.07583630000590347,
+      "refinement_footprints_s": 0.0050362000038148835,
+      "triangulation_s": 1.2542154999973718,
+      "contraction_s": 0.026965700002619997,
+      "conformity_s": 1.0777662000036798,
+      "total_s": 2.4764674000034574
+     },
+     "cache_hit": true,
+     "wall_s": 0.009405400007381104
+    }
+   },
+   "0.026": {
+    "h_um": 0.026,
+    "results": {
+     "A-B": {
+      "status": "OK",
+      "R": 2.2619558232882597,
+      "residual": 1.6124068894560994e-14,
+      "n_free": 28902,
+      "time_s": 0.15691779999178834
+     },
+     "A-top_9.1": {
+      "status": "OK",
+      "R": 2.15109584706296,
+      "residual": 1.5364082385441765e-14,
+      "n_free": 34112,
+      "time_s": 0.18460379999305587
+     },
+     "m5_2.6-B": {
+      "status": "OK",
+      "R": 2.0967519171057516,
+      "residual": 1.3785851925332352e-14,
+      "n_free": 33660,
+      "time_s": 0.17672039999160916
+     },
+     "m5_3.9-top_6.5": {
+      "status": "OK",
+      "R": 1.8415219715164173,
+      "residual": 1.3096758733604361e-14,
+      "n_free": 38951,
+      "time_s": 0.20934859999397304
+     },
+     "m5_6.5-top_3.9": {
+      "status": "FAILED",
+      "R": null,
+      "reason": "ArithmeticError: no-pivot symmetric LU rejected (relative residual 1.456e-10); partial-pivot LU also failed (relative residual 1.556e-10)",
+      "note": "charged to the ledger; the factorisation residual tolerance (1e-10) was not relaxed"
+     }
+    },
+    "model": {
+     "identity": "f17c7a9d406d90bb519b596e3c051ae296246028969ab8aeedc04594e2f0cda8",
+     "nodes": 42444,
+     "nnz": 292502,
+     "mesh_nodes": 52948,
+     "triangles": 103610,
+     "vias": 3,
+     "candidates": 9,
+     "valid": 9,
+     "unique_contact_rows": 25864,
+     "meshed_components": 1,
+     "unmeshed_components": 0,
+     "mesh": {
+      "mesh_size_um": 0.026,
+      "mesh_size_by_layer": {}
+     },
+     "timings_s": {
+      "mesh_s": 3.0115755000006175,
+      "assembly_s": 0.2627781000046525,
+      "refinement_footprints_s": 0.004527199998847209,
+      "triangulation_s": 2.888858000005712,
+      "contraction_s": 0.06285320001188666,
+      "conformity_s": 4.373987499988289,
+      "total_s": 7.680539499997394
+     },
+     "cache_hit": true,
+     "wall_s": 0.02180479999515228
+    }
+   }
+  },
+  "fvm": {
+   "levels": [
+    {
+     "d_um": 0.065,
+     "R_ohm": 2.265677876213276,
+     "unknowns": 2662,
+     "cut_currents_at_I_a": [
+      0.0003793793871237731,
+      0.00031067205667135403,
+      0.00030994855620630003
+     ]
+    },
+    {
+     "d_um": 0.0325,
+     "R_ohm": 2.2639154308034897,
+     "unknowns": 10630,
+     "cut_currents_at_I_a": [
+      0.0003793144223142551,
+      0.00031070866493559414,
+      0.00030997691275024176
+     ]
+    },
+    {
+     "d_um": 0.01625,
+     "R_ohm": 2.2632068298097012,
+     "unknowns": 42502,
+     "cut_currents_at_I_a": [
+      0.00037928803949491453,
+      0.00031072352917257756,
+      0.00030998843130448423
+     ]
+    },
+    {
+     "d_um": 0.008125,
+     "R_ohm": 2.2629251487655866,
+     "unknowns": 169990,
+     "cut_currents_at_I_a": [
+      0.00037927751026805667,
+      0.0003107294608691062,
+      0.0003099930286401298
+     ]
+    }
+   ],
+   "richardson_R": 2.2627392961000594,
+   "observed_order": 1.3309110087879046,
+   "explorer_levels": [
+    [
+     0.104,
+     2.2589598815654783
+    ]
+   ],
+   "explorer_finest_vs_fvm_richardson_rel": -0.0016702828032796736,
+   "explorer_finest_vs_fvm_finest_rel": -0.0017522750154910292,
+   "note": "explorer at one mesh level (refined-reference cap exhausted); common mesh WITH the unused candidates",
+   "explorer_BA_only_vs_fvm_richardson_rel": -0.00167028280052985,
+   "per_cut": [
+    {
+     "cut_center_um": [
+      1.17,
+      0.26
+     ],
+     "explorer_current_a": 0.0003791199300608025,
+     "fvm_current_a": 0.00037927751026805667,
+     "diff_rel_to_I": -0.00015758020725418175,
+     "same_sign": true
+    },
+    {
+     "cut_center_um": [
+      5.33,
+      0.26
+     ],
+     "explorer_current_a": 0.000310828118755545,
+     "fvm_current_a": 0.0003107294608691062,
+     "diff_rel_to_I": 9.86578864387651e-05,
+     "same_sign": true
+    },
+    {
+     "cut_center_um": [
+      11.309999999999999,
+      0.26
+     ],
+     "explorer_current_a": 0.0003100519511840064,
+     "fvm_current_a": 0.0003099930286401298,
+     "diff_rel_to_I": 5.892254387656953e-05,
+     "same_sign": true
+    }
+   ],
+   "per_cut_max_abs_diff_rel_to_I": 0.00015758020725418175,
+   "per_cut_sum_explorer_vs_I_rel": 3.539391002504999e-13
+  },
+  "sequences": {
+   "A-B": {
+    "levels": [
+     [
+      0.104,
+      2.258959881571963
+     ],
+     [
+      0.052,
+      2.261167202193093
+     ],
+     [
+      0.026,
+      2.2619558232882597
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 1.4848919940491634,
+     "R_extrapolated": 2.2615174477052977,
+     "differences": [
+      -0.002207320621129938,
+      -0.0007886210951668637
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    },
+    "vs_fvm": {
+     "fvm_richardson_R": 2.2627392961000594,
+     "per_level_rel": {
+      "0.104": -0.0016702828004138593,
+      "0.052": -0.0006947746519787471,
+      "0.026": -0.00034624970413076023
+     },
+     "finest_rel": -0.00034624970413076023,
+     "extrapolated_rel": -0.0005399863770729611,
+     "target_abs_rel": 0.005,
+     "finest_within_target": true,
+     "extrapolated_within_target": true,
+     "note": "FVM is an independent finite-volume discretisation of the same idealised terminals (cited reference); agreement is a numerical consistency check, not silicon validation"
+    }
+   },
+   "A-top_9.1": {
+    "levels": [
+     [
+      0.104,
+      2.1484667183908424
+     ],
+     [
+      0.052,
+      2.1503983643046043
+     ],
+     [
+      0.026,
+      2.15109584706296
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 1.4696012014587365,
+     "R_extrapolated": 2.150701667252882,
+     "differences": [
+      -0.0019316459137619368,
+      -0.0006974827583556831
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    }
+   },
+   "m5_2.6-B": {
+    "levels": [
+     [
+      0.104,
+      2.094290262302408
+     ],
+     [
+      0.052,
+      2.096136111927999
+     ],
+     [
+      0.026,
+      2.0967519171057516
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 1.5837391239723952,
+     "R_extrapolated": 2.096443622541589,
+     "differences": [
+      -0.0018458496255910894,
+      -0.0006158051777527263
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    }
+   },
+   "m5_3.9-top_6.5": {
+    "levels": [
+     [
+      0.104,
+      1.8394959259271342
+     ],
+     [
+      0.052,
+      1.8409974771452635
+     ],
+     [
+      0.026,
+      1.8415219715164173
+     ]
+    ],
+    "richardson": {
+     "status": "EXTRAPOLATED",
+     "observed_order": 1.5174544912006684,
+     "R_extrapolated": 1.841240417432616,
+     "differences": [
+      -0.0015015512181293378,
+      -0.0005244943711537609
+     ],
+     "note": "empirical Richardson estimate from three fixed-footprint levels; not a proven error bound"
+    }
+   },
+   "m5_6.5-top_3.9": {
+    "levels": [
+     [
+      0.104,
+      1.836897027020044
+     ],
+     [
+      0.052,
+      1.838619482661144
+     ]
+    ],
+    "richardson": {
+     "status": "UNRESOLVED",
+     "reason": "fewer than three levels"
+    }
+   }
+  }
+ },
+ "C4_unknown_thickness": {
+  "profile": "Examples/sa009/synthetic_two_metal_profile.json",
+  "profile_id": "synthetic_two_metal_sa009",
+  "capability_report": {
+   "profile_id": "synthetic_two_metal_sa009",
+   "validation_state": "SYNTHETIC",
+   "value_set": "nominal",
+   "silicon_validation": "NOT_ESTABLISHED",
+   "capabilities": {
+    "passive_extraction": {
+     "status": "AVAILABLE",
+     "layers": 2,
+     "vias": 1
+    },
+    "sheet_current": {
+     "status": "AVAILABLE"
+    },
+    "volume_current": {
+     "status": "PARTIAL",
+     "missing": [
+      "UpperMetal"
+     ],
+     "reason": "thickness missing for some layers"
+    },
+    "native_2p5d": {
+     "status": "NOT_AVAILABLE",
+     "reason": "the profile gives no elevation"
+    },
+    "em_screening": {
+     "status": "NOT_AVAILABLE",
+     "reason": "the profile defines no EM rules",
+     "contact": "NOT_MODELLED"
+    },
+    "nonlinear_device": {
+     "status": "NOT_AVAILABLE",
+     "reason": "no implemented and verified device-model binding for this profile"
+    },
+    "optimisation": {
+     "status": "NOT_AVAILABLE",
+     "reason": "no implemented and verified design-space family for this profile"
+    }
+   },
+   "digest": "0eb64f8f09b9d0154ddcb10439e088da834c0a85ef530c0491b9de2938c19f80"
+  },
+  "thickness_um": {
+   "LowerMetal": 0.5,
+   "UpperMetal": null
+  },
+  "status": "OK",
+  "labels": [
+   "PASSIVE_LINEAR",
+   "PAIR_EQUIPOTENTIAL"
+  ],
+  "R_common_mesh": 0.38381511776439314,
+  "production": {
+   "status": "OK",
+   "wall_s": 0.49897069999133237,
+   "note": "production manual extraction (probe_extraction) with the same footprints, layers, profile and mesh size on its own mesh (only these two footprints seed it)",
+   "R_ohm": 0.3838151177643775,
+   "triangles": 11048,
+   "kcl": 1.7044815237649112e-14,
+   "measured_relative_difference": 4.078563850844646e-14,
+   "difference_note": "measured difference between two discretisations (common mesh refined around every candidate vs. production mesh with two electrodes); not by itself a proven discretisation error"
+  },
+  "fields": {
+   "field_id": "e60d9a7ccdcbe9f7",
+   "physical": true,
+   "excitation": {
+    "kind": "current",
+    "I_A_a": 0.001,
+    "V_AB_v": 0.00038381511776467315,
+    "scale_from_1V": 0.00038381511776467315
+   },
+   "raw_maxima": {
+    "211/0": {
+     "K_a_per_um": 0.0003281714812306193,
+     "J_a_per_um2": 0.0006563429624612386,
+     "flags": [
+      "SINGULARITY_NEIGHBOURHOOD"
+     ]
+    },
+    "213/0": {
+     "K_a_per_um": 0.0007382257291046846,
+     "J_a_per_um2": null,
+     "flags": [
+      "SINGULARITY_NEIGHBOURHOOD"
+     ]
+    }
+   },
+   "volume_current": "NOT_AVAILABLE for layers without a documented thickness (sheet current K stays available)"
+  },
+  "raw_maxima": {
+   "211/0": {
+    "K_a_per_um": 0.0003281714812306193,
+    "J_a_per_um2": 0.0006563429624612386
+   },
+   "213/0": {
+    "K_a_per_um": 0.0007382257291046846,
+    "J_a_per_um2": null
+   }
+  },
+  "conclusion": "Passive R and sheet current density K are reported; volume current density J is NOT_AVAILABLE on conductors without a thickness in the imported profile (never estimated)"
+ },
+ "C5_fail_closed": {
+  "cases": [
+   {
+    "case": "layer not a conductor of the selected profile",
+    "outcome": "REFUSED",
+    "problems": [
+     "layers: 'LowerMetal' is not a conductor of profile ihp_sg13g2_spec_rev1p2"
+    ]
+   },
+   {
+    "case": "marker conductor not in the profile",
+    "outcome": "REFUSED",
+    "problems": [
+     "markers[0]: [\"layer/datatype\", conductor] (got ['9000/0', 'MetalTop'])"
+    ]
+   },
+   {
+    "case": "unknown profile selection",
+    "outcome": "REFUSED",
+    "exception": "ValueError: value_set must be target, min or max"
+   },
+   {
+    "case": "unknown technology",
+    "outcome": "REFUSED",
+    "exception": "ProfileError: profile key 'no_such_pdk:target' needs a full profile specification (path and digest)"
+   },
+   {
+    "case": "raised resource limit",
+    "outcome": "REFUSED",
+    "problems": [
+     "limits.mesh_nodes_max: must be > 0 and <= 2000000 (the authorised bound; it can only be lowered)"
+    ]
+   },
+   {
+    "case": "settings file of another schema",
+    "outcome": "REFUSED",
+    "problems": [
+     "not a Resistance Explorer settings file (peoc.explorer_config/1)"
+    ]
+   },
+   {
+    "case": "imported profile without conductors",
+    "outcome": "REFUSED",
+    "exception": "ProfileError: synthetic_two_metal_sa009: conductors: a non-empty list is required; cut Cut12: lower conductor 'LowerMetal' is not defined; cut Cut12: upper conductor 'UpperMetal' is not defined"
+   },
+   {
+    "case": "valid configuration (control)",
+    "outcome": "ACCEPTED",
+    "problems": []
+   }
+  ],
+  "wrong_profile_demo": {
+   "profiles": {
+    "SG13G2 target (correct)": {
+     "layer_ids": {
+      "Metal2": "10/0",
+      "Metal3": "30/0"
+     },
+     "sheet_resistance_ohm_sq": {
+      "Metal2": 0.088,
+      "Metal3": 0.088
+     },
+     "accepted": 2,
+     "rejected": {
+      "FOOTPRINT_LEAVES_ROI": 26,
+      "NOT_INSIDE_CONDUCTOR": 26
+     },
+     "candidate_ids": [
+      "cdc093da26d2f7d3d",
+      "ceff759320139f9f1"
+     ],
+     "profile_digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a"
+    },
+    "GF180 (wrong, other layer IDs)": {
+     "layer_ids": {
+      "Metal2": "36/0",
+      "Metal3": "42/0"
+     },
+     "sheet_resistance_ohm_sq": {
+      "Metal2": 0.09,
+      "Metal3": 0.09
+     },
+     "accepted": 0,
+     "rejected": {
+      "FOOTPRINT_LEAVES_ROI": 26,
+      "NOT_INSIDE_CONDUCTOR": 28
+     },
+     "candidate_ids": [],
+     "profile_digest": "025b3acfade0b12e1a383b688342628e0e1a508bef1b4f6c8097595d6a7890ae"
+    },
+    "SG13G2 max (wrong value set, same layer IDs)": {
+     "layer_ids": {
+      "Metal2": "10/0",
+      "Metal3": "30/0"
+     },
+     "sheet_resistance_ohm_sq": {
+      "Metal2": 0.103,
+      "Metal3": 0.103
+     },
+     "accepted": 2,
+     "rejected": {
+      "FOOTPRINT_LEAVES_ROI": 26,
+      "NOT_INSIDE_CONDUCTOR": 26
+     },
+     "candidate_ids": [
+      "cdc093da26d2f7d3d",
+      "ceff759320139f9f1"
+     ],
+     "profile_digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a"
+    }
+   },
+   "shared_layer_ids_sg13g2_gf180": [],
+   "note_gf180": "The GF180 layer IDs differ from SG13G2 for these conductors, so no candidates are found (fail-closed by accident of numbering). With compatible layer IDs a wrong profile is NOT detectable from the layout alone.",
+   "compatible_ids_undetectable": true,
+   "note_compatible": "SG13G2 \"max\" value set vs \"target\": identical layer IDs, identical discovered candidates (same stable IDs), different sheet resistances. Nothing in the layout reveals the wrong selection: a wrong profile or value set with compatible layer IDs is NOT detectable; the profile id, value set and digest are recorded in every result and export for review."
+  },
+  "all_invalid_refused": true,
+  "control_accepted": true
+ },
+ "gds_sha256_after": {
+  "three": "aa21898902e8c186d2ae69e2cd0238c726727905574f22704dab4f2d81773abc",
+  "lpath": "b609cc281aa917db253217b1b5e599b369824b876033e16afad29741fd23113f",
+  "bus_sg13g2": "347b76fbb8bbb742cc6e28177c1a398e8ab387c9e2fd76ed288688c4ce8ac8de",
+  "bus_synthetic": "603710ac0c4061eee751c0d9224fb4c2de1c826685738ab3c5c90eff96b2c9df"
+ },
+ "gds_unchanged": true,
+ "wall_s": 2.0872466000000713,
+ "ledger_totals": {
+  "common_mesh_assemblies": 10,
+  "direct_pair_factorisations": 40,
+  "map_queries": 0,
+  "production_manual_total": 2,
+  "total_compute_seconds": 30.70329180000408
+ }
+}
