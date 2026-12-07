@@ -23,13 +23,21 @@ At the top of the window, set **Workflow** to *Resistance Explorer*. The default
 - Switching removes the overlays of the mode you leave and restores the layer display.
 - Settings and results of both modes are kept. They are checked again before any reuse.
 - The manual Extract, Check and Export buttons are disabled while the Explorer is active.
+- The line under the status shows the **Explorer scope**: PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL, R independent of the
+  excitation, no device operating point, no semiconductor conduction and no EM evaluation. The manual-mode operating
+  point does not apply here.
+- The profile note lists what the Explorer implements: passive R, plus sheet current K and volume current J where the
+  profile gives a thickness. It lists separately the general profile capabilities (EM rules, MOSFET model, 2.5D,
+  optimisation), which only the other workflows use. **The Explorer gives no EM screening or signoff.**
+- The panel scrolls. Configuration, Discover and Preflight, the candidate table, mode and reference, Evaluate and
+  Cancel, the pair table, Draw, Verify, Save, Load and Export are all in the scroll area (`closeout/gui_usability/`).
 
 ## 2. Scope and configuration (group A)
 
 | Control | Meaning |
 |---|---|
 | Technology profile / value set | A registered profile (canonical SG13G2 Rev. 1.2, verified GF180MCU, or an imported profile). A profile that fails validation blocks discovery: nothing is substituted. |
-| Conductor layers searched | The layers on which candidates are placed. Only these layers and their vias are meshed. |
+| Conductor layers searched | The layers on which candidates are placed. This filter does **not** limit the electrical problem: every conductor layer and cut of the profile is meshed in the connected components that hold a candidate, so parallel paths through other layers and vias are always included (`closeout/layer_domain.json`; correction of an earlier statement, `ERRATA.md` E3). |
 | Mesh (µm) | Common-mesh target size. Footprints are refined locally. |
 | Footprint side (µm) | Finite square contact footprint (ideal equipotential patch). Footprint size changes R. This is a modelling choice, not a mesh error (section 8). |
 | Pitch, min. separation | Grid generation and spacing between accepted candidates. |

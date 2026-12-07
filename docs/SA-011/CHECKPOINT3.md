@@ -193,6 +193,11 @@ GDS hashes were unchanged before and after.
 | GF180 asymmetric three-cut, A–B (9 candidates on the common mesh) | 2.258960 | 2.261167 | 2.261956 | 1.48 | 2.261517 | **−0.035 %** | **−0.054 %** | PASS |
 | GF180 L-path (re-entrant), A–B (4 candidates) | 0.358953 | 0.359331 | 0.359500 | 1.16 | 0.359363 | **−0.032 %** | **−0.070 %** | PASS |
 
+> **Erratum E1 (final passive acceptance s.2, `ERRATA.md`).** The *Richardson R* and *Extrapolated vs FVM* columns
+> above used the wrong correction sign. They are kept here as submitted. Corrected values
+> (`checkpoint3/closeout_corrected_v2.json`): three-cut 2.2623942 Ω, **−0.0153 %**; L-path 0.3596375 Ω, **+0.0064 %**.
+> The raw values, the observed orders, the finest-level comparisons and the verdicts are unchanged.
+
 **Other pairs**
 - These have no FVM reference; they are internal refinement only.
 - Three-cut: A–top_9.1, m5_2.6–B and m5_3.9–top_6.5 are monotone, with Richardson estimates (`closeout.json`).
@@ -305,7 +310,7 @@ Verdict: PASS, with this documented limitation.
 | A — Baseline | **PASS** | **Full regression of `tests/` and `Testing/` on the final implementation commit** (section 8); no tag moved; production modules unchanged except the GUI integration of decision s.3 |
 | B — Analytical networks | PASS | CP1 N1–N6 |
 | C — Exact slicing | PASS | CP1 R1–R9, CP2 P1/P2 (S stays research code) |
-| D — Physical contacts and independent reference | **PASS** | **Refined M study: three-cut −0.035 % (finest) / −0.054 % (extrapolated), L-path −0.032 % / −0.070 % vs FVM (≤ 0.5 %); footprint sensitivity 1.66 % size vs 0.051 % mesh**; per-cut currents (CP2) |
+| D — Physical contacts and independent reference | **PASS** | **Refined M study: three-cut −0.035 % (finest) / −0.054 % (extrapolated; corrected −0.0153 %, ERRATA E1), L-path −0.032 % / −0.070 % (corrected +0.0064 %) vs FVM (≤ 0.5 %); footprint sensitivity 1.66 % size vs 0.051 % mesh**; per-cut currents (CP2) |
 | E — Generality and refusal | **PASS** | SG13G2, GF180 and imported fixtures; **unknown thickness (J NOT_AVAILABLE, K and R available), capability report, 7/7 fail-closed selections, wrong-profile limitation documented**; OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH reused |
 | F — Candidate coverage and ranking | PASS | CP2 pilots + **GUI exhaustive (66 pairs) and map with refused pairs never ranked, CANCELLED never OPEN** |
 | G — Performance | **PARTIAL PASS** | **Preflight model calibrated (1.10–1.27); streaming cancel and resume measured in the worker and the GUI; CP2 accounting corrected (NG50 full-M runtime an extrapolation).** No speed-up claim; timings from one machine |
