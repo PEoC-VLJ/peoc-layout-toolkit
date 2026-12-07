@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-06 (rc6 closeout: v0.5.0rc6 released privately; SA-011 Checkpoint 1 plan submitted)
+Last updated: 2026-12-07 (rc6 closeout ACCEPTED; v0.5.0rc6 tagged, private release still a DRAFT; SA-011 Checkpoint 1 started)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -21,19 +21,19 @@ develop after rc6 merge (1f32f73): targeted 142 passed (rc6 GUI + SA-010 + SA-00
 ## Branches and remote (private org repo github.com/PEoC-VLJ/peoc-layout-toolkit; clone C:\GitHub\peoc-layout-toolkit, autocrlf=false)
 - `main` 15332ca = --no-ff merge of rc6; tag `v0.5.0rc6` (17 tags). Never merge develop into main.
 - `develop` 1f32f73+ = SA-009-C1 + SA-010 + rc6 (--no-ff); integration branch for SA-011.
-- `rc6-config-hardening` ab977af pushed; retirement deferred until the assessor reviews the closeout evidence.
-- Private GitHub release v0.5.0rc6 prepared as a DRAFT pre-release with 4 verified assets (owner publishes).
+- `rc6-config-hardening` RETIRED 2026-12-07 (ab977af, in main and develop; guarded remote delete + branch -d; backup
+  ~/peoc_backup/peoc_repo_2026-12-07_rc6_retirement_15332ca_a213f2d.bundle). Team: use main / tag v0.5.0rc6.
+- GitHub release v0.5.0rc6 is tagged and prepared as a private DRAFT pre-release (4 verified assets); NOT published
+  until the owner publishes it. Distribute the custom package, not GitHub's auto source archives (contain 1.gds).
 ## rc6 evidence: docs/rc6_hardening/ (RELEASE_VERIFICATION.md, RC6_CLOSEOUT_AND_SA-011_READINESS.md, release/, integration/)
-- Package peoc-layout-toolkit-0.5.0rc6.zip sha256 da087889...3481; built by tools/rc6/build_release_rc6.py
-  (git-ignored output validation/rc6/release/); install/rollback verified by tools/rc6/verify_release_install_rc6.py.
-- 1.gds, inverter.gds (+3 derived layouts incl. sa002_demo/drain_bus_probes.gds) rights UNCONFIRMED: excluded from
-  packages, kept in the repository. Repository stays private.
+- Package zip sha256 da087889...3481 (tools/rc6/build_release_rc6.py, verify_release_install_rc6.py). 1.gds, inverter.gds
+  + 3 derived layouts: rights UNCONFIRMED, excluded from packages, kept in the private repository.
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- SA-011 Resistance Explorer: Checkpoint 1 plan docs/SA-011/CHECKPOINT1_PLAN.md awaits review. Original SA-011
-  directive text NOT FOUND locally: obtain it as docs/directives/SA-011.md and reconcile before implementing.
-  Branch sa011-resistance-explorer from develop after approval. No optimisation campaign.
+- SA-011 Checkpoint 1 AUTHORISED (docs/directives/SA-011.md original, sha256 a67af7c9...c862, + amendments
+  SA-011_checkpoint1_and_rc6_closeout_acceptance.md). Local branch sa011-resistance-explorer; no push/merge without
+  authorisation; no NG10-200 campaign, PSP, GUI or ML in CP1.
 - SA-012 on hold. Manual GUI acceptance no longer a gate (policy change, documented, not performed).
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
