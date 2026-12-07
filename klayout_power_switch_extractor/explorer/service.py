@@ -162,8 +162,10 @@ def validate_config(cfg, stack=None):
     ev = cfg.get('evaluation') if isinstance(cfg.get('evaluation'), dict) else {}
     if ev.get('mode') not in ('exhaustive', 'role', 'map'):
         P.append('evaluation.mode: "exhaustive", "role" or "map"')
-    if ev.get('mode') == 'map' and not isinstance(ev.get('reference'), str):
-        P.append('evaluation.reference: the stable id of the reference candidate (map mode)')
+    if ev.get('reference') is not None and not isinstance(ev.get('reference'), str):
+        # null is allowed: before discovery no candidate exists yet (the reference is chosen afterwards); preflight and
+        # evaluation refuse a map request without a reference of the current candidate set (requested_pairs)
+        P.append('evaluation.reference: null or the stable id of the reference candidate (map mode)')
     if ev.get('subset') is not None and not (isinstance(ev['subset'], list) and all(isinstance(x, str) for x in ev['subset'])):
         P.append('evaluation.subset: null or a list of candidate stable ids')
     lim = cfg.get('limits') if isinstance(cfg.get('limits'), dict) else {}

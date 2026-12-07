@@ -57,12 +57,17 @@ def test_config_validation_refuses_bad_values_and_raised_limits():
     c = sv.default_config()
     assert sv.validate_config(c, SG) == []
     bad = dict(c, mesh_um=-1, pitch_um=float('nan'), layers=['NotALayer'], markers=[['9000', 'Metal3']],
-               evaluation=dict(mode='map', reference=None, subset=None), limits=dict(mesh_nodes_max=10 ** 9, bogus=1))
+               evaluation=dict(mode='map', reference=7, subset=None), limits=dict(mesh_nodes_max=10 ** 9, bogus=1))
     p = sv.validate_config(bad, SG)
     text = ' | '.join(p)
     for k in ('mesh_um', 'pitch_um', 'NotALayer', 'markers[0]', 'evaluation.reference', 'limits.mesh_nodes_max', 'limits.bogus'):
         assert k in text
     assert sv.validate_config(dict(c, limits=dict(mesh_nodes_max=1000)), SG) == []       # lowering is allowed
+    # map mode before discovery: no reference can exist yet (CP3 GUI session: a loaded map-mode settings file must not block
+    # Discover); the request itself is refused without a reference of the current candidate set
+    assert sv.validate_config(dict(c, evaluation=dict(mode='map', reference=None, subset=None)), SG) == []
+    with pytest.raises(ValueError, match='reference'):
+        sv.requested_pairs({}, 'map', reference=None)
     assert sv.validate_config({'schema': 'other'}) and sv.validate_config(None)
 
 
