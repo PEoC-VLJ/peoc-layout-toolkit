@@ -20,13 +20,13 @@
   "fine_primary": 4,
   "fine_low": 4,
   "segmentation": 2,
-  "gui_electrical": 0,
+  "gui_electrical": 2,
   "psp_reference": 4,
   "drc_lvs_bundles": 4
  },
- "operating_points_total": 14,
+ "operating_points_total": 16,
  "cache_hits": 0,
- "campaign_wall_s": 2068.1110343933105,
+ "campaign_wall_s": 2247.1142273235323,
  "events": [
   {
    "t": "2026-12-07T20:53:15",
@@ -386,6 +386,33 @@
    "R_ohm": 2.9957479368874957,
    "error": null,
    "iterations": "NOT_RECORDED (not exposed by the accepted evaluator interface)",
+   "_wall_counted": true
+  },
+  {
+   "t": "2026-12-07T21:31:12",
+   "category": "gui_electrical",
+   "n": 1,
+   "label": "gui:CM_O25_taper@30mA",
+   "status": "OK",
+   "geometry_hash": "5b0ed4073a7dcf31d3dd2b2faeb63a187fdeabafba517e6de76d86c345fb6aa8",
+   "wall_s": 160.97319293022156,
+   "peak_rss_bytes": null,
+   "R_ohm": 3.01554675059809,
+   "iterations": "NOT_RECORDED",
+   "_wall_counted": true
+  },
+  {
+   "t": "2026-12-07T21:35:11",
+   "category": "gui_electrical",
+   "n": 1,
+   "label": "gui:CM_O25V2CAP_taper@30mA",
+   "status": "ABORTED_BY_CANCEL",
+   "geometry_hash": "d929f333ec708812e27f5db6d418fc5b77330aa0b5578b96b843e6c1e3534d75",
+   "wall_s": 18.03,
+   "peak_rss_bytes": null,
+   "R_ohm": null,
+   "iterations": "NOT_RECORDED",
+   "note": "cancelled during the solve in the scripted GUI session; worker process tree ended after the grace period; no result. Outcome annotated after the session (the session script checked for a missing status key, but charge() sets CHARGED); wall_s = whole session step (upper bound for the aborted attempt).",
    "_wall_counted": true
   }
  ]

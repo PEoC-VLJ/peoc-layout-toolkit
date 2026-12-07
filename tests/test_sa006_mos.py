@@ -27,8 +27,7 @@ def _why(r):
     import json as _json
     keep = {k: r.get(k) for k in ('status', 'prepare_status', 'failure_stage', 'diagnostics', 'point_diagnostics', 'failure_context')}
     keep['points'] = [{k: p.get(k) for k in ('status', 'diagnostics', 'setpoint_relative_error')} for p in r.get('points') or []]
-    return _json.dumps(keep, default=str)[:6000] + ('
-' + r['traceback'][-3000:] if r.get('traceback') else '')
+    return _json.dumps(keep, default=str)[:6000] + (chr(10) + r['traceback'][-3000:] if r.get('traceback') else '')
 
 
 def test_candidate_resolved_with_actual_psp_and_conservation(ng10):

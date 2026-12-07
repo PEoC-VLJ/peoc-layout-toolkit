@@ -225,8 +225,9 @@ class CodesignPanel(pya.QWidget):
         if not why:
             return None
         msg = f"[!] {action} refused: {'; '.join(why)}."
-        if discard:
-            self._invalidate(msg)
+        if not discard:
+            return msg
+        self._invalidate(msg)
         return self.say(msg + ' The prepared designs and their results were discarded: press Prepare designs again.')
 
     def _invalidate(self, why):
@@ -331,7 +332,8 @@ class CodesignPanel(pya.QWidget):
             w.setEnabled(True)
         self.cancel_btn.setEnabled(False)
         self.log_event(f'job {kind} ended: {status}')
-        self.progress.setText(f'{kind} ended: {status} (peak additional worker memory {rss / 2 ** 20:.0f} MiB).')
+        mem = f'{rss / 2 ** 20:.0f} MiB' if rss else 'not recorded'      # the RSS monitor may not see this worker's memory
+        self.progress.setText(f'{kind} ended: {status} (peak additional worker memory: {mem}).')
         if status != 'done':
             self.say(f'[!] Co-design {kind} failed or was stopped; {len(recs)} operating points had completed.')
             if hasattr(self.dlg, 'output'):

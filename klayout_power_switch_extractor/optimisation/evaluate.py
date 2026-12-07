@@ -181,6 +181,32 @@ def _peak_rss():
         return None
 
 
+
+def _failure_context(workdir, prep=None):
+    """Diagnostic snapshot attached to failed evaluations only (SA-012 s.9: diagnostic capture; acceptance unchanged)."""
+    import shutil as _sh
+    ctx = dict(time=time.strftime('%Y-%m-%dT%H:%M:%S'), workdir=str(workdir))
+    try:
+        import psutil
+        ctx['available_memory_bytes'] = psutil.virtual_memory().available
+    except Exception as exc:                                  # pragma: no cover
+        ctx['available_memory_bytes'] = f'unavailable: {exc}'
+    try:
+        ctx['free_disk_bytes'] = _sh.disk_usage(str(workdir)).free
+    except OSError as exc:                                    # pragma: no cover
+        ctx['free_disk_bytes'] = f'unavailable: {exc}'
+    if prep is not None:
+        ctx['prepare'] = {k: prep.get(k) for k in ('status', 'diagnostics', 'warnings', 'timings_s', 'lvs')}
+    logs = []
+    for pat in ('**/*.log', '**/ngspice*.out', '**/*.err'):
+        for f in sorted(Path(workdir).glob(pat), key=lambda q: q.stat().st_mtime)[-3:]:
+            try:
+                logs.append(dict(path=str(f), tail=f.read_text(errors='replace')[-2000:]))
+            except OSError:
+                pass
+    ctx['log_tails'] = logs[-5:]
+    return ctx
+
 class Evaluator:
     def __init__(self, struct, settings, workdir, *, stack=None, runtime=None, cache=None, gate=None, body=None, keep=False):
         from ..profiles.canonical import load_canonical
@@ -268,7 +294,8 @@ class Evaluator:
             out['prepare_status'] = prep['status']
             if prep['status'] != 'PREPARED':
                 out.update(status='RESOURCE_LIMIT' if prep['status'] in ('MESH_RESOURCE_LIMIT', 'RESOURCE_LIMIT', 'EXCESSIVE_PORTS')
-                           else 'EVALUATION_FAILED', diagnostics=prep['diagnostics'])
+                           else 'EVALUATION_FAILED', diagnostics=prep['diagnostics'], failure_stage='prepare',
+                           failure_context=_failure_context(self.workdir, prep))
                 return out
             out['mesh'] = dict(triangles=prep['numerics']['triangles'], h_um=settings.h_um, segments=len(x.problem.fingers))
             desc = desc or em_scope.describe(self.struct, cand)
@@ -303,7 +330,12 @@ class Evaluator:
             if self.keep:
                 out['_extraction'] = x
         except Exception as exc:
-            out.update(status='EVALUATION_FAILED', diagnostics=[f'{type(exc).__name__}: {exc}'], traceback=traceback.format_exc())
+            out.update(status='EVALUATION_FAILED', diagnostics=[f'{type(exc).__name__}: {exc}'], traceback=traceback.format_exc(),
+                       failure_stage='exception', failure_context=_failure_context(self.workdir))
+        if out.get('status') not in (None, 'OK', 'TARGET_UNREACHABLE', 'PARTIAL', 'CANCELLED') and 'failure_context' not in out:
+            out['failure_stage'] = 'solve'
+            out['failure_context'] = _failure_context(self.workdir)
+            out['point_diagnostics'] = [dict(status=p_.get('status'), diagnostics=p_.get('diagnostics')) for p_ in out.get('points', [])]
         return out
 
     def evaluate_source(self, gds, *, settings=None, label=''):

@@ -264,7 +264,7 @@ def cancel_during_solve():
     led = ledger()
     evs = [i for i, e in enumerate(led.data['events']) if e.get('category') == 'gui_electrical']
     last = evs[-1] if evs else None
-    if last is not None and 'status' not in led.data['events'][last]:
+    if last is not None and led.data['events'][last].get('status') == 'CHARGED':
         led.complete(last, status='ABORTED_BY_CANCEL', note='cancelled during the solve; worker process tree ended after the grace '
                      'period (no result)', iterations='NOT_RECORDED')
     led1 = dict(ledger().data['totals'])
