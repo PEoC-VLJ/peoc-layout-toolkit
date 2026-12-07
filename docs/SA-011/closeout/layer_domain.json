@@ -1,0 +1,103 @@
+{
+ "schema": "peoc.sa011.closeout_layer_domain/1",
+ "decision": "docs/directives/SA-011_final_passive_acceptance.md s.4",
+ "profile": "sg13g2:target",
+ "mesh_um": 0.25,
+ "fixtures": {
+  "two_layer_parallel.gds": "5b9f85e13c00ce2925cbe18dea271637b01a25691bfd6472ca8c0575762396d8",
+  "metal1_only.gds": "57a37f1c4d5cc088327c11e2e5b6f951dddc7d721379865bf945dfda13a7746b"
+ },
+ "filter_metal1": {
+  "layers_searched": [
+   "Metal1"
+  ],
+  "candidates": [
+   "c07eecf04b0462273",
+   "c5175f893564600f2"
+  ],
+  "origins": [
+   "USER",
+   "USER"
+  ],
+  "operator_identity": "4617f3dfb66b75ddf0c9dbc54c7a51271b12bd45085f65467093d75a4a00a565",
+  "cache_hit": false,
+  "meshed": [
+   "10/0:0",
+   "8/0:0"
+  ],
+  "nodes": 1072,
+  "vias": 12,
+  "pair_class": "VALID_DISTINCT",
+  "status": "OK",
+  "R": 1.4066397812312001,
+  "residual": 2.5241760897334662e-15
+ },
+ "filter_metal1_metal2": {
+  "layers_searched": [
+   "Metal1",
+   "Metal2"
+  ],
+  "candidates": [
+   "c07eecf04b0462273",
+   "c5175f893564600f2"
+  ],
+  "origins": [
+   "USER",
+   "USER"
+  ],
+  "operator_identity": "4617f3dfb66b75ddf0c9dbc54c7a51271b12bd45085f65467093d75a4a00a565",
+  "cache_hit": true,
+  "meshed": [
+   "10/0:0",
+   "8/0:0"
+  ],
+  "nodes": 1072,
+  "vias": 12,
+  "pair_class": "VALID_DISTINCT",
+  "status": "OK",
+  "R": 1.4066397812312001,
+  "residual": 2.5241760897334662e-15
+ },
+ "reference_metal1_only_layout": {
+  "layers_searched": [
+   "Metal1"
+  ],
+  "candidates": [
+   "c2edf40ed31ab8640",
+   "cdf0b6e96bc986605"
+  ],
+  "origins": [
+   "USER",
+   "USER"
+  ],
+  "operator_identity": "6f00f77cbf7cb7601e92086ea447d8070c9eb6d57af12812eb0d4e780987896c",
+  "cache_hit": false,
+  "meshed": [
+   "8/0:0"
+  ],
+  "nodes": 579,
+  "vias": 0,
+  "pair_class": "VALID_DISTINCT",
+  "status": "OK",
+  "R": 2.0393593093976983,
+  "residual": 1.1543502719984626e-15
+ },
+ "checks": {
+  "same_candidates": true,
+  "same_operator_identity": true,
+  "same_R": true,
+  "rel_diff_filter": 0.0,
+  "parallel_path_included": true,
+  "R_ratio_full_over_metal1_only": 0.6897459289048163
+ },
+ "analytic_metal1_only_estimate_ohm": 2.09,
+ "conclusion": "The candidate-search layer filter only selects where candidates are generated. The electrical domain is every conductor island of every profile layer, joined by every profile cut, in the components that hold a candidate; the filter does not change the operator or R. The user guide statement \"only these layers and their vias are meshed\" was a documentation error.",
+ "wall_s": 0.23539289999462198,
+ "ledger_totals": {
+  "common_mesh_assemblies": 2,
+  "direct_pair_factorisations": 3,
+  "production_manual_total": 0,
+  "map_queries": 0,
+  "total_compute_seconds": 0.2338482000050135
+ }
+}
