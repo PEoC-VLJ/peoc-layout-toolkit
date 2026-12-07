@@ -1,0 +1,240 @@
+{
+ "schema": "peoc.sa011.cp3_gui_session/1",
+ "phase": "lifecycle",
+ "mouse_driven": false,
+ "hands_on_acceptance": false,
+ "note": "scripted evidence in a real KLayout GUI process; hands-on acceptance is separate and not a gate",
+ "klayout": "KLayout 0.30.12",
+ "klayout_home": "C:\\GitHub\\peoc-layout-toolkit\\validation\\sa011\\cp3_gui\\klayout_home_lifecycle",
+ "ledger": "C:\\GitHub\\peoc-layout-toolkit\\docs\\SA-011\\checkpoint3\\ledger.json",
+ "originals_sha256_before": {
+  "bus": "347b76fbb8bbb742cc6e28177c1a398e8ab387c9e2fd76ed288688c4ce8ac8de",
+  "ng10": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097"
+ },
+ "steps": [
+  {
+   "name": "01_manual_extraction",
+   "ok": true,
+   "result": {
+    "solved": true,
+    "explorer_available": true,
+    "gate": "PASS",
+    "R_ohm": 0.9590916492943002,
+    "headline": "Passive resistance  R = 959.1 m\u03a9   (probe A to B, mesh 0.25 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "screenshot": "01_manual_dialog.png"
+   },
+   "wall_s": 8.62
+  },
+  {
+   "name": "02_switch_to_explorer",
+   "ok": true,
+   "result": {
+    "mode": true,
+    "tabs": [
+     "Resistance Explorer",
+     "Field analysis"
+    ],
+    "manual_buttons_disabled": true,
+    "manual_result_kept": true,
+    "no_field_overlay": true,
+    "layers_restored": true,
+    "back_to_manual": true,
+    "manual_result_after_round_trip": true,
+    "reuse_check_after_round_trip": true,
+    "explorer_again": true,
+    "gate": "PASS",
+    "manual_overlay_markers_before": 5233
+   },
+   "wall_s": 1.26
+  },
+  {
+   "name": "03_discovery_unlabelled_ps_ng10",
+   "ok": true,
+   "result": {
+    "started": true,
+    "finished": true,
+    "candidates": true,
+    "all_grid": true,
+    "rejected_recorded": true,
+    "unsearched_recorded": true,
+    "table_rows": true,
+    "preview_markers": true,
+    "source_unchanged": true,
+    "stable_ids": true,
+    "gate": "PASS",
+    "counts": {
+     "accepted": 24,
+     "rejected_by_reason": {
+      "FOOTPRINT_LEAVES_ROI": 42,
+      "NOT_INSIDE_CONDUCTOR": 66
+     },
+     "by_origin": {
+      "GRID": 24
+     }
+    },
+    "unsearched": "everything outside the ROI and every unselected layer (not evaluated; not evidence of absence)",
+    "headline": "[OK] Explorer discovery: 24 candidates (24 valid). Choose the mode, press Preflight.",
+    "screenshot_view": "02_discovery_preview.png",
+    "screenshot_panel": "02_discovery_panel.png"
+   },
+   "wall_s": 33.7
+  },
+  {
+   "name": "04b_small_exhaustive_for_export",
+   "ok": true,
+   "result": {
+    "done": true,
+    "complete": true,
+    "one_pair": true,
+    "gate": "PASS",
+    "records": [
+     {
+      "status": "OK",
+      "R": 0.08947805482868067,
+      "residual": 2.548341873473538e-15
+     }
+    ]
+   },
+   "wall_s": 11.3
+  },
+  {
+   "name": "09_export_save_load",
+   "ok": true,
+   "result": {
+    "exported": true,
+    "files": [
+     "MANIFEST.json",
+     "candidates.json",
+     "explorer_settings.json",
+     "pairs.csv",
+     "resistance_matrix.json",
+     "result.json"
+    ],
+    "manifest_sha": true,
+    "saved": true,
+    "bad_refused": true,
+    "loaded": true,
+    "round_trip": true,
+    "discover_after_loading_map_settings": true,
+    "map_reference_restored": true,
+    "gate": "PASS",
+    "export_message": "Explorer export written to C:/GitHub/peoc-layout-toolkit/validation/sa011/cp3_gui/work/lifecycle/export: MANIFEST.json, candidates.json, explorer_settings.json, pairs.csv, resistance_matrix.json, result.json",
+    "save_message": "Resistance Explorer settings saved to C:/GitHub/peoc-layout-toolkit/validation/sa011/cp3_gui/work/lifecycle/explorer_settings.json (settings only; no result).",
+    "load_head": "[OK] Explorer settings loaded (settings only; press Discover).",
+    "manual_settings_check": true
+   },
+   "wall_s": 4.37
+  },
+  {
+   "name": "10_completion_while_minimised",
+   "ok": true,
+   "result": {
+    "started": true,
+    "done": true,
+    "no_auto_overlay": true,
+    "minimised": true,
+    "result_kept": true,
+    "layers_untouched": true,
+    "draw_after_restore": true,
+    "gate": "PASS",
+    "markers": 0,
+    "may_draw": false,
+    "discovery_kept": true,
+    "layers_same": true,
+    "headline": "[OK] Explorer discovery: 24 candidates (24 valid). Choose the mode, press Preflight.",
+    "markers_after_draw": 24
+   },
+   "wall_s": 4.72
+  },
+  {
+   "name": "11_stale_geometry_edit",
+   "ok": true,
+   "result": {
+    "invalidated_on_edit": true,
+    "draw_refused": true,
+    "export_refused": true,
+    "source_unchanged": true,
+    "gate": "PASS",
+    "headline": "[!] Resistance Explorer: the solve-relevant geometry changed (unsaved edit). Candidates, results and overlays were cleared; press Discover again.",
+    "draw": "Draw candidates refused: no analysis input is frozen.",
+    "export": "Export refused: no Explorer candidates or results."
+   },
+   "wall_s": 1.23
+  },
+  {
+   "name": "12_stale_profile_and_file_change",
+   "ok": true,
+   "result": {
+    "discovered": true,
+    "profile_change_refused": true,
+    "file_change_refused": true,
+    "original_unchanged": true,
+    "gate": "PASS",
+    "other_profile": "sg13g2:min",
+    "profile_refusal": "Draw refused: no analysis input is frozen.",
+    "file_refusal": "Export refused: the layout file on disk changed.",
+    "export": "Export refused: the layout file on disk changed."
+   },
+   "wall_s": 8.45
+  },
+  {
+   "name": "13_back_to_manual",
+   "ok": true,
+   "result": {
+    "mode": true,
+    "tabs": [
+     "Extraction",
+     "Field analysis",
+     "Metal3 optimisation"
+    ],
+    "explorer_graphics_released": true,
+    "manual_extract_enabled": true,
+    "gate": "PASS",
+    "headline": "Manual probes: set the terminals and press Extract.",
+    "manual_result_after_layout_switches": false,
+    "note": "unchanged rc6 manual behaviour: selecting another layout clears the manual result; the mode round trip on the same layout keeps it (step 02)"
+   },
+   "wall_s": 1.83
+  },
+  {
+   "name": "14_shutdown_with_running_worker",
+   "ok": true,
+   "result": {
+    "worker_was_running": true,
+    "job_cleared": true,
+    "gate": "PASS",
+    "pid": 40080
+   },
+   "wall_s": 6.61
+  }
+ ],
+ "errors": [],
+ "worker_pid_at_shutdown": 40080,
+ "originals_sha256_after": {
+  "bus": "347b76fbb8bbb742cc6e28177c1a398e8ab387c9e2fd76ed288688c4ce8ac8de",
+  "ng10": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097"
+ },
+ "originals_unchanged": true,
+ "explorer_events": [
+  "12:37:55 job discover started",
+  "12:38:26 job discover ended: done",
+  "12:38:26 job preflight started",
+  "12:38:30 job preflight ended: done",
+  "12:38:30 job evaluate started",
+  "12:38:37 job evaluate ended: done",
+  "12:38:38 exported 6 files",
+  "12:38:38 invalidated: settings loaded",
+  "12:38:38 job discover started",
+  "12:38:42 job discover ended: done",
+  "12:38:42 job discover started",
+  "12:38:45 job discover ended: done",
+  "12:38:47 invalidated: the solve-relevant geometry changed (unsaved edit)",
+  "12:38:50 job discover started",
+  "12:38:52 job discover ended: done",
+  "12:38:52 invalidated: mesh, footprint, layer, ROI, marker, label or candidate settings changed",
+  "12:38:53 job discover started",
+  "12:38:56 job discover ended: done",
+  "12:38:56 invalidated: the layout file on disk changed",
+  "12:39:02 job discover started"
+ ]
+}

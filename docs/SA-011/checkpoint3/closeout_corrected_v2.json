@@ -1,0 +1,333 @@
+{
+ "schema": "peoc.sa011.cp3_closeout_corrected/2",
+ "supersedes_derived_fields_of": {
+  "path": "docs/SA-011/checkpoint3/closeout.json",
+  "sha256": "f15e5041241745148101cb875cb8fd2a779afbc591fcf4f130144272d57fe396",
+  "first_commit": "0e21694"
+ },
+ "decision": "docs/directives/SA-011_final_passive_acceptance.md s.2",
+ "formula": "p = log(|(R_c - R_m)/(R_m - R_f)|)/log(r); R_inf = R_f + (R_f - R_m)/(r**p - 1)",
+ "erratum": "the original post-processing added (R_medium - R_fine)/(2**p - 1) to R_fine (wrong sign); observed orders and every raw resistance are unaffected",
+ "electrical_rerun": false,
+ "cases": {
+  "C1_three_cut": {
+   "fixture": "Examples/sa009/gf180/asymmetric_three_cuts.gds",
+   "sequences": {
+    "A-B": {
+     "levels": [
+      [
+       0.104,
+       2.258959881571963
+      ],
+      [
+       0.052,
+       2.261167202193093
+      ],
+      [
+       0.026,
+       2.2619558232882597
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.4848919940491634,
+      "R_extrapolated": 2.2615174477052977
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.4848919940491634,
+      "R_extrapolated": 2.2623941988712217,
+      "reason": null
+     },
+     "vs_fvm": {
+      "fvm_richardson_R": 2.2627392961000594,
+      "finest_rel": -0.00034624970413076023,
+      "extrapolated_rel_original": -0.0005399863770729611,
+      "extrapolated_rel_corrected": -0.00015251303118855947,
+      "target_abs_rel": 0.005,
+      "extrapolated_within_target": true
+     }
+    },
+    "A-top_9.1": {
+     "levels": [
+      [
+       0.104,
+       2.1484667183908424
+      ],
+      [
+       0.052,
+       2.1503983643046043
+      ],
+      [
+       0.026,
+       2.15109584706296
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.4696012014587365,
+      "R_extrapolated": 2.150701667252882
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.4696012014587365,
+      "R_extrapolated": 2.151490026873038,
+      "reason": null
+     }
+    },
+    "m5_2.6-B": {
+     "levels": [
+      [
+       0.104,
+       2.094290262302408
+      ],
+      [
+       0.052,
+       2.096136111927999
+      ],
+      [
+       0.026,
+       2.0967519171057516
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.5837391239723952,
+      "R_extrapolated": 2.096443622541589
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.5837391239723952,
+      "R_extrapolated": 2.0970602116699144,
+      "reason": null
+     }
+    },
+    "m5_3.9-top_6.5": {
+     "levels": [
+      [
+       0.104,
+       1.8394959259271342
+      ],
+      [
+       0.052,
+       1.8409974771452635
+      ],
+      [
+       0.026,
+       1.8415219715164173
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.5174544912006684,
+      "R_extrapolated": 1.841240417432616
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.5174544912006684,
+      "R_extrapolated": 1.8418035256002185,
+      "reason": null
+     }
+    },
+    "m5_6.5-top_3.9": {
+     "levels": [
+      [
+       0.104,
+       1.836897027020044
+      ],
+      [
+       0.052,
+       1.838619482661144
+      ]
+     ],
+     "original": {
+      "status": "UNRESOLVED",
+      "observed_order": null,
+      "R_extrapolated": null
+     },
+     "corrected": {
+      "status": "UNRESOLVED",
+      "observed_order": null,
+      "R_extrapolated": null,
+      "reason": "fewer than three levels"
+     }
+    }
+   }
+  },
+  "C1_l_path": {
+   "fixture": "Examples/sa009/gf180/l_path_metaltop.gds",
+   "sequences": {
+    "A-B": {
+     "levels": [
+      [
+       0.104,
+       0.35895253139927485
+      ],
+      [
+       0.052,
+       0.3593306272899474
+      ],
+      [
+       0.026,
+       0.35950003307334477
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.1582690413779282,
+      "R_extrapolated": 0.3593625166389379
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.1582690413779282,
+      "R_extrapolated": 0.3596375495077516,
+      "reason": null
+     },
+     "vs_fvm": {
+      "fvm_richardson_R": 0.3596143843369213,
+      "finest_rel": -0.0003179830077913993,
+      "extrapolated_rel_original": -0.0007003827125763153,
+      "extrapolated_rel_corrected": 6.441669699351674e-05,
+      "target_abs_rel": 0.005,
+      "extrapolated_within_target": true
+     }
+    },
+    "A-x1": {
+     "levels": [
+      [
+       0.104,
+       0.10260814050850518
+      ],
+      [
+       0.052,
+       0.10288687066850856
+      ],
+      [
+       0.026,
+       0.10303420244896024
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 0.9198004548141812,
+      "R_extrapolated": 0.1028690051793659
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 0.9198004548141812,
+      "R_extrapolated": 0.10319939971855457,
+      "reason": null
+     }
+    },
+    "A-x2": {
+     "levels": [
+      [
+       0.104,
+       0.27768440613234374
+      ],
+      [
+       0.052,
+       0.278337581486481
+      ],
+      [
+       0.026,
+       0.27861537159268823
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.2334751385025917,
+      "R_extrapolated": 0.2784098031972009
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.2334751385025917,
+      "R_extrapolated": 0.2788209399881756,
+      "reason": null
+     }
+    },
+    "B-x1": {
+     "levels": [
+      [
+       0.104,
+       0.24822736141761542
+      ],
+      [
+       0.052,
+       0.24888417962555628
+      ],
+      [
+       0.026,
+       0.24920091938504985
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.0521961448642503,
+      "R_extrapolated": 0.2489059166417061
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.0521961448642503,
+      "R_extrapolated": 0.24949592212839358,
+      "reason": null
+     }
+    },
+    "B-x2": {
+     "levels": [
+      [
+       0.104,
+       0.07873196217195277
+      ],
+      [
+       0.052,
+       0.07900688986530853
+      ],
+      [
+       0.026,
+       0.07911526005516484
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.3430842771798335,
+      "R_extrapolated": 0.07904474928379313
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.3430842771798335,
+      "R_extrapolated": 0.07918577082653655,
+      "reason": null
+     }
+    },
+    "x1-x2": {
+     "levels": [
+      [
+       0.104,
+       0.16695923615065647
+      ],
+      [
+       0.052,
+       0.16789113382170956
+      ],
+      [
+       0.026,
+       0.1683162579015943
+      ]
+     ],
+     "original": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.1322875670239991,
+      "R_extrapolated": 0.16795962826175617
+     },
+     "corrected": {
+      "status": "EXTRAPOLATED",
+      "observed_order": 1.1322875670239991,
+      "R_extrapolated": 0.16867288754143242,
+      "reason": null
+     }
+    }
+   }
+  }
+ }
+}

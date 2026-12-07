@@ -1,0 +1,573 @@
+{
+ "cost": {
+  "candidates": 12,
+  "fixture": "L-bend with hole h=0.125 um, 1356 nodes",
+  "methods": {
+   "repeated_manual": {
+    "assemblies": 1,
+    "factorisations": 66,
+    "rhs_solves": 66,
+    "time_s": 0.2796263999916846
+   },
+   "reusable_footprint_schur": {
+    "bordered_systems": 66,
+    "cached_columns": 300,
+    "factorisations": 1,
+    "footprint_nodes_total": 300,
+    "max_bordered_condition": 2533.761940907416,
+    "max_rel_dev_vs_manual": 1.400758364441743e-13,
+    "rhs_solves": 300,
+    "time_s": 0.11533980000240263
+   },
+   "spatial_reduction": {
+    "local_factorisations": 4,
+    "max_rel_dev_vs_manual": 2.852980070624254e-13,
+    "reduced_factorisations": 66,
+    "reduced_nnz": 55408,
+    "reduction_time_s": 0.032668600004399195,
+    "retained_nodes": 350,
+    "time_s": 0.3414508999994723
+   }
+  },
+  "note": "timings are single small runs on a constructed fixture; indicative only, not a benchmark",
+  "pairs": 66,
+  "semantics": "PAIR_EQUIPOTENTIAL on one common mesh containing all footprints"
+ },
+ "environment": {
+  "machine_epsilon": 2.220446049250313e-16,
+  "numpy": "2.4.6",
+  "python": "3.13.2",
+  "scipy": "1.18.1"
+ },
+ "nodal": {
+  "parallel_2_and_4_ohm": {
+   "R": 1.3333333333333335,
+   "exact": 1.3333333333333333,
+   "route_2ohm_edge": 2.0,
+   "slice_contributions": [
+    0.8888888888888888,
+    0.4444444444444444
+   ]
+  },
+  "unused_electrode_fem_strip": {
+   "R_all_candidates_shorted": 0.399999999999995,
+   "R_pair_equipotential": 0.5000000000000029,
+   "exact": 0.5,
+   "exact_shorted": 0.4
+  },
+  "unused_electrode_nodal": {
+   "R_all_candidates_shorted": 1.3333333333333333,
+   "R_pair_equipotential": 1.4999999999999998,
+   "exact": 1.5,
+   "exact_shorted": 1.3333333333333333
+  }
+ },
+ "reduction": [
+  {
+   "I_A": 1.999999999999967,
+   "K_vs_dense_schur_rel_fro": 0.0,
+   "R_exact_ohm": 0.5,
+   "R_exact_rel_error": 1.6653345369377348e-14,
+   "R_monolithic_ohm": 0.5000000000000029,
+   "R_reduced_ohm": 0.5000000000000083,
+   "R_rel_discrepancy": 1.0880185641326471e-14,
+   "absolute_floor_kcl_A": 8.881784197001252e-15,
+   "axis": "x",
+   "case": "strip_10x2_h0.5",
+   "energy_residual_relative": 1.6542323066915107e-14,
+   "grounded_condition_number_2norm": 2408.4819150730104,
+   "kcl_free_node_normalised": 5.32907051820084e-15,
+   "nodes": 105,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 0,
+    "interior_nodes": 95,
+    "partitions": 1,
+    "reduced_nnz": 100,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 10,
+    "triangles": 160,
+    "triangles_owned": 160,
+    "vias": 0,
+    "vias_owned": 0
+   },
+   "potential_max_abs_diff_V": 3.1086244689504383e-15,
+   "reduction_time_s": 0.0015406000020448118,
+   "slice_loss_over_I2_ohm": [
+    0.5000000000000164
+   ],
+   "slices": 1,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 1.9999999999999905,
+   "K_vs_dense_schur_rel_fro": 0.0,
+   "R_exact_ohm": 0.5,
+   "R_exact_rel_error": 4.884981308350689e-15,
+   "R_monolithic_ohm": 0.5000000000000029,
+   "R_reduced_ohm": 0.5000000000000024,
+   "R_rel_discrepancy": 8.881784197001201e-16,
+   "absolute_floor_kcl_A": 8.881784197001252e-15,
+   "axis": "x",
+   "case": "strip_10x2_h0.5",
+   "energy_residual_relative": 4.773959005888196e-15,
+   "grounded_condition_number_2norm": 2408.4819150730104,
+   "kcl_free_node_normalised": 4.4408920985006475e-15,
+   "nodes": 105,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 5,
+    "interior_nodes": 90,
+    "partitions": 2,
+    "reduced_nnz": 175,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 15,
+    "triangles": 160,
+    "triangles_owned": 160,
+    "vias": 0,
+    "vias_owned": 0
+   },
+   "potential_max_abs_diff_V": 1.2212453270876722e-15,
+   "reduction_time_s": 0.0022443999914685264,
+   "slice_loss_over_I2_ohm": [
+    0.2500000000000021,
+    0.25000000000000305
+   ],
+   "slices": 2,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 2.0000000000000244,
+   "K_vs_dense_schur_rel_fro": 4.728606977115176e-17,
+   "R_exact_ohm": 0.5,
+   "R_exact_rel_error": 1.2212453270876722e-14,
+   "R_monolithic_ohm": 0.5000000000000029,
+   "R_reduced_ohm": 0.4999999999999939,
+   "R_rel_discrepancy": 1.7985612998927432e-14,
+   "absolute_floor_kcl_A": 8.881784197001252e-15,
+   "axis": "x",
+   "case": "strip_10x2_h0.5",
+   "energy_residual_relative": 1.2212453270876572e-14,
+   "grounded_condition_number_2norm": 2408.4819150730104,
+   "kcl_free_node_normalised": 7.105427357600915e-15,
+   "nodes": 105,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 15,
+    "interior_nodes": 80,
+    "partitions": 4,
+    "reduced_nnz": 325,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 25,
+    "triangles": 160,
+    "triangles_owned": 160,
+    "vias": 0,
+    "vias_owned": 0
+   },
+   "potential_max_abs_diff_V": 3.885780586188048e-15,
+   "reduction_time_s": 0.0034927000087918714,
+   "slice_loss_over_I2_ohm": [
+    0.12499999999999895,
+    0.12499999999999731,
+    0.12499999999999598,
+    0.12499999999999538
+   ],
+   "slices": 4,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 2.0000000000000298,
+   "K_vs_dense_schur_rel_fro": 4.584296331643967e-18,
+   "R_exact_ohm": 0.5,
+   "R_exact_rel_error": 1.4876988529977098e-14,
+   "R_monolithic_ohm": 0.5000000000000029,
+   "R_reduced_ohm": 0.49999999999999256,
+   "R_rel_discrepancy": 2.0650148258027792e-14,
+   "absolute_floor_kcl_A": 8.881784197001252e-15,
+   "axis": "x",
+   "case": "strip_10x2_h0.5",
+   "energy_residual_relative": 1.4876988529976877e-14,
+   "grounded_condition_number_2norm": 2408.4819150730104,
+   "kcl_free_node_normalised": 5.3290705182006725e-15,
+   "nodes": 105,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 47,
+    "interior_nodes": 48,
+    "partitions": 8,
+    "reduced_nnz": 1021,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 57,
+    "triangles": 160,
+    "triangles_owned": 160,
+    "vias": 0,
+    "vias_owned": 0
+   },
+   "potential_max_abs_diff_V": 3.9968028886505635e-15,
+   "reduction_time_s": 0.00569240000913851,
+   "slice_loss_over_I2_ohm": [
+    0.06249999999999942,
+    0.06249999999999904,
+    0.06249999999999854,
+    0.06249999999999843,
+    0.06249999999999767,
+    0.062499999999997516,
+    0.06249999999999719,
+    0.062499999999997155
+   ],
+   "slices": 8,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 1.8939321091553498,
+   "K_vs_dense_schur_rel_fro": 0.0,
+   "R_monolithic_ohm": 0.5280020308890508,
+   "R_reduced_ohm": 0.5280020308890465,
+   "R_rel_discrepancy": 8.200479435178436e-15,
+   "absolute_floor_kcl_A": 1.0092936587501423e-14,
+   "axis": "x",
+   "case": "two_layer_strip_vias",
+   "energy_residual_relative": 2.8254840565957773e-14,
+   "grounded_condition_number_2norm": 4874.807740653427,
+   "kcl_free_node_normalised": 4.6896000939349e-15,
+   "nodes": 150,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 0,
+    "interior_nodes": 140,
+    "partitions": 1,
+    "reduced_nnz": 100,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 10,
+    "triangles": 224,
+    "triangles_owned": 224,
+    "vias": 10,
+    "vias_owned": 10
+   },
+   "potential_max_abs_diff_V": 1.0769163338864018e-14,
+   "reduction_time_s": 0.0024473999947076663,
+   "slice_loss_over_I2_ohm": [
+    0.5280020308890614
+   ],
+   "slices": 1,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 1.8939321091553423,
+   "K_vs_dense_schur_rel_fro": 1.320645348055868e-16,
+   "R_monolithic_ohm": 0.5280020308890508,
+   "R_reduced_ohm": 0.5280020308890486,
+   "R_rel_discrepancy": 4.2053740693222746e-15,
+   "absolute_floor_kcl_A": 1.0092936587501423e-14,
+   "axis": "x",
+   "case": "two_layer_strip_vias",
+   "energy_residual_relative": 3.235824064815094e-14,
+   "grounded_condition_number_2norm": 4874.807740653427,
+   "kcl_free_node_normalised": 6.565440131508886e-15,
+   "nodes": 150,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 10,
+    "interior_nodes": 130,
+    "partitions": 2,
+    "reduced_nnz": 350,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 20,
+    "triangles": 224,
+    "triangles_owned": 224,
+    "vias": 10,
+    "vias_owned": 10
+   },
+   "potential_max_abs_diff_V": 9.769962616701378e-15,
+   "reduction_time_s": 0.0029236999980639666,
+   "slice_loss_over_I2_ohm": [
+    0.2640010154445178,
+    0.2640010154445476
+   ],
+   "slices": 2,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 1.8939321091553745,
+   "K_vs_dense_schur_rel_fro": 1.0953780635108191e-16,
+   "R_monolithic_ohm": 0.5280020308890508,
+   "R_reduced_ohm": 0.5280020308890396,
+   "R_rel_discrepancy": 2.1237139050077487e-14,
+   "absolute_floor_kcl_A": 1.0092936587501423e-14,
+   "axis": "x",
+   "case": "two_layer_strip_vias",
+   "energy_residual_relative": 1.524120030528823e-14,
+   "grounded_condition_number_2norm": 4874.807740653427,
+   "kcl_free_node_normalised": 4.330552586742953e-15,
+   "nodes": 150,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 26,
+    "interior_nodes": 114,
+    "partitions": 3,
+    "reduced_nnz": 986,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 36,
+    "triangles": 224,
+    "triangles_owned": 224,
+    "vias": 10,
+    "vias_owned": 10
+   },
+   "potential_max_abs_diff_V": 2.4091839634365897e-14,
+   "reduction_time_s": 0.0032909000001382083,
+   "slice_loss_over_I2_ohm": [
+    0.18526300483932953,
+    0.14622528093532022,
+    0.19651374511439798
+   ],
+   "slices": 3,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 1.8939321091553394,
+   "K_vs_dense_schur_rel_fro": 7.613032618802083e-17,
+   "R_monolithic_ohm": 0.5280020308890508,
+   "R_reduced_ohm": 0.5280020308890494,
+   "R_rel_discrepancy": 2.7334931450594785e-15,
+   "absolute_floor_kcl_A": 1.0092936587501423e-14,
+   "axis": "x",
+   "case": "two_layer_strip_vias",
+   "energy_residual_relative": 3.388236067867984e-14,
+   "grounded_condition_number_2norm": 4874.807740653427,
+   "kcl_free_node_normalised": 2.8137600563609556e-15,
+   "nodes": 150,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 65,
+    "interior_nodes": 75,
+    "partitions": 10,
+    "reduced_nnz": 1625,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 75,
+    "triangles": 224,
+    "triangles_owned": 224,
+    "vias": 10,
+    "vias_owned": 10
+   },
+   "potential_max_abs_diff_V": 2.2537527399890678e-14,
+   "reduction_time_s": 0.007311299996217713,
+   "slice_loss_over_I2_ohm": [
+    0.0550000000805306,
+    0.055000016214890285,
+    0.055003921034966013,
+    0.05400617700133785,
+    0.044990901112795745,
+    0.0449909011127963,
+    0.04500730118095908,
+    0.06400279685535801,
+    0.05500001621489633,
+    0.055000000080537084
+   ],
+   "slices": 10,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 2.224299897129496,
+   "K_vs_dense_schur_rel_fro": 1.4495700974114e-17,
+   "R_monolithic_ohm": 0.4495796638261187,
+   "R_reduced_ohm": 0.44957966382614156,
+   "R_rel_discrepancy": 5.0871060564971976e-14,
+   "absolute_floor_kcl_A": 8.881784197001252e-15,
+   "axis": "x",
+   "case": "L_hole_h0.25_patch_across_slices",
+   "energy_residual_relative": 1.776915951291551e-14,
+   "grounded_condition_number_2norm": 10024.835718070079,
+   "kcl_free_node_normalised": 5.5902973748498236e-15,
+   "nodes": 366,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 9,
+    "interior_nodes": 321,
+    "partitions": 2,
+    "reduced_nnz": 1539,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 45,
+    "triangles": 624,
+    "triangles_owned": 624,
+    "vias": 0,
+    "vias_owned": 0
+   },
+   "potential_max_abs_diff_V": 1.27675647831893e-14,
+   "reduction_time_s": 0.0042357000056654215,
+   "slice_loss_over_I2_ohm": [
+    0.17080556624730533,
+    0.2787740975788444
+   ],
+   "slices": 2,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 2.2242998971295016,
+   "K_vs_dense_schur_rel_fro": 6.465050354140145e-17,
+   "R_monolithic_ohm": 0.4495796638261187,
+   "R_reduced_ohm": 0.4495796638261404,
+   "R_rel_discrepancy": 4.8278118157534085e-14,
+   "absolute_floor_kcl_A": 8.881784197001252e-15,
+   "axis": "x",
+   "case": "L_hole_h0.25_patch_across_slices",
+   "energy_residual_relative": 1.5373317780836976e-14,
+   "grounded_condition_number_2norm": 10024.835718070079,
+   "kcl_free_node_normalised": 5.590297374849809e-15,
+   "nodes": 366,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 42,
+    "interior_nodes": 291,
+    "partitions": 4,
+    "reduced_nnz": 3257,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 75,
+    "triangles": 624,
+    "triangles_owned": 624,
+    "vias": 0,
+    "vias_owned": 0
+   },
+   "potential_max_abs_diff_V": 1.4654943925052066e-14,
+   "reduction_time_s": 0.008859399997163564,
+   "slice_loss_over_I2_ohm": [
+    0.07656585026665272,
+    0.09423971598065073,
+    0.1295796882608174,
+    0.1491944093180265
+   ],
+   "slices": 4,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 2.1071273740106466,
+   "K_vs_dense_schur_rel_fro": 6.163835727861176e-17,
+   "R_monolithic_ohm": 0.47457975836390376,
+   "R_reduced_ohm": 0.47457975836393235,
+   "R_rel_discrepancy": 6.023906915595114e-14,
+   "absolute_floor_kcl_A": 8.881784197001252e-15,
+   "axis": "x",
+   "case": "L_hole_island_floating",
+   "energy_residual_relative": 2.6976735987542062e-14,
+   "grounded_condition_number_2norm": 10024.835718070079,
+   "kcl_free_node_normalised": 5.0581379976641365e-15,
+   "nodes": 391,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 25,
+    "interface_nodes": 9,
+    "interior_nodes": 339,
+    "partitions": 2,
+    "reduced_nnz": 567,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 27,
+    "triangles": 656,
+    "triangles_owned": 656,
+    "vias": 0,
+    "vias_owned": 0
+   },
+   "potential_max_abs_diff_V": 1.3988810110276972e-14,
+   "reduction_time_s": 0.006624700006796047,
+   "slice_loss_over_I2_ohm": [
+    0.17080556552986842,
+    0.30377419283407714
+   ],
+   "slices": 2,
+   "verdict_same_mesh": "PASS"
+  },
+  {
+   "I_A": 0.6245519716289061,
+   "K_vs_dense_schur_rel_fro": 5.607086883982857e-17,
+   "R_monolithic_ohm": 1.6011477754071124,
+   "R_reduced_ohm": 1.6011477754075143,
+   "R_rel_discrepancy": 2.5100789638989957e-13,
+   "absolute_floor_kcl_A": 8.881784197001252e-15,
+   "axis": "x",
+   "case": "U_current_return",
+   "energy_residual_relative": 5.155130265645837e-15,
+   "grounded_condition_number_2norm": 19574.69531525988,
+   "kcl_free_node_normalised": 1.990946861214944e-14,
+   "nodes": 345,
+   "ownership": {
+    "empty_partitions": 0,
+    "floating_nodes": 0,
+    "interface_nodes": 30,
+    "interior_nodes": 305,
+    "partitions": 4,
+    "reduced_nnz": 1000,
+    "reduced_positive_off_diagonals": 0,
+    "retained_nodes": 40,
+    "triangles": 544,
+    "triangles_owned": 544,
+    "vias": 0,
+    "vias_owned": 0
+   },
+   "potential_max_abs_diff_V": 4.973799150320701e-14,
+   "reduction_time_s": 0.00829919999523554,
+   "slice_loss_over_I2_ohm": [
+    0.4000000000000039,
+    0.4000000001200734,
+    0.4000189314975513,
+    0.40112884378989383
+   ],
+   "slices": 4,
+   "verdict_same_mesh": "PASS"
+  }
+ ],
+ "refinement": {
+  "case": "L-bend with hole, edge electrodes; no analytical value; nested refinement; no order claimed",
+  "monotone_increasing": true,
+  "sequence": [
+   {
+    "R_ohm": 0.47457975836390376,
+    "h_um": 0.25,
+    "nodes": 366,
+    "rel_diff_to_h0.03125": 0.008570151816651057,
+    "solve_s": 0.00294319998647552,
+    "verdict_0p5pct": "FAIL"
+   },
+   {
+    "R_ohm": 0.4771273992475985,
+    "h_um": 0.125,
+    "nodes": 1356,
+    "rel_diff_to_h0.03125": 0.0032479542934048017,
+    "solve_s": 0.006585300012375228,
+    "verdict_0p5pct": "PASS"
+   },
+   {
+    "R_ohm": 0.4782295740611319,
+    "h_um": 0.0625,
+    "nodes": 5208,
+    "rel_diff_to_h0.03125": 0.0009454350881607956,
+    "solve_s": 0.024107700010063127,
+    "verdict_0p5pct": "PASS"
+   },
+   {
+    "R_ohm": 0.47868213694947975,
+    "h_um": 0.03125,
+    "nodes": 20400,
+    "rel_diff_to_h0.03125": 0.0,
+    "solve_s": 0.09972779999952763,
+    "verdict_0p5pct": "REFERENCE"
+   }
+  ]
+ },
+ "schema": "sa011-checkpoint1-evidence-1",
+ "targets": {
+  "energy": 1e-06,
+  "kcl": 1e-06,
+  "refined_reference": 0.005,
+  "same_mesh_R": 1e-08,
+  "well_conditioned_analytical": 1e-10
+ },
+ "wall_time_s": 1.2238557000091532
+}

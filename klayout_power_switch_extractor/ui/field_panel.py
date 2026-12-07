@@ -114,6 +114,7 @@ class FieldPanel(pya.QWidget):
     def set_field(self, fs, em_report=None, bottlenecks=None, context=None):
         self.clear(restore=True)
         self.compare_owned = False                   # set by the optimiser's Compare for its own fields (rc6 G6)
+        self.explorer_owned = False                  # SA-011 CP3: set by the Resistance Explorer for its selected-pair field
         self.fs, self.em, self.bottlenecks, self.context = fs, em_report, bottlenecks, context or {}
         self.reference.clear()
         for t in (fs.terminals if fs else {}):
@@ -169,6 +170,10 @@ class FieldPanel(pya.QWidget):
     def _valid(self):
         if self.fs is None or self.state is None:
             return 'NO_FIELD', ['no field drawn']
+        if getattr(self, 'explorer_owned', False):   # SA-011 CP3: valid only while the Explorer's frozen inputs are fresh
+            ex = getattr(self.dlg, 'explorer', None)
+            g = 'the Resistance Explorer is not available' if ex is None else ex.verify_field('Explorer field', discard=False)
+            return ('STALE', [g]) if g else ('VALID', [])
         if getattr(self, 'compare_owned', False):    # rc6 G6: a Compare field is valid only while its comparison is fresh
             opt = getattr(self.dlg, 'optimiser', None)
             if opt is None or not any(d.get('fs') is self.fs for d in (opt.compare_data or [])):
@@ -692,6 +697,12 @@ class FieldPanel(pya.QWidget):
         """SA-009-C1: fresh validity check immediately before an export (independent of the watcher). A field shown by the
         optimiser's Compare is a separate, labelled analysis of files on disk and is not the current extraction."""
         opt = getattr(self.dlg, 'optimiser', None)
+        if getattr(self, 'explorer_owned', False):    # SA-011 CP3: Explorer fields are checked against the Explorer's frozen inputs
+            ex = getattr(self.dlg, 'explorer', None)
+            g = f'{action} refused: the Resistance Explorer is not available.' if ex is None else ex.verify_field(action)
+            if g:
+                self.clear(restore=True); return g
+            return None
         if getattr(self, 'compare_owned', False):     # rc6 G6: Compare fields are checked against their own comparison context
             if opt is None or not any(d.get('fs') is self.fs for d in (getattr(opt, 'compare_data', None) or [])):
                 self.clear(restore=True)
