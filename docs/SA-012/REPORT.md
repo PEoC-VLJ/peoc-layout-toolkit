@@ -403,3 +403,19 @@ git-ignored validation/sa012, PDK and runtime copies excluded). Privacy and cred
 - False positives only otherwise (`publicKeyToken` in Windows executable manifests of excluded virtual environments).
 - The archive builder (tools/sa012/package_closeout.py) refuses to write if any archived text file matches.
 - Not published anywhere public: the repository is the private organisation repository; no GitHub release.
+
+## 14. Integration (directive s.7; evidence docs/SA-012/closeout/integration/)
+| Step | Result | Evidence |
+|---|---|---|
+| Local and remote refs before | PASS: origin develop 7c17b74 = local, main 15332ca, 18 tags identical locally and remotely, no `sa012-joint-codesign` anywhere; remote refs unchanged between recording and merge | remote_refs_before.txt, tags_before.txt |
+| Pre-integration bundle | PASS: develop, main, the SA-012 branch (1e272b8) and 18 tags; `git bundle verify` okay; SHA-256 1fb210f9…e8c1, kept in the user's backup folder | bundle.txt |
+| `--no-ff` merge into develop | PASS: a558c97, parents 7c17b74 and 1e272b8, no conflicts; merged tree identical to the closeout commit | `git show a558c97` |
+| Interaction tests on a558c97 | PASS: 188 passed, 0 failed/errors/skipped, 634 s (SA-010, SA-011, SA-012, delivery, release, source layout; isolated basetemp, empty KLAYOUT_HOME) | interaction_tests_console.log, interaction_tests_junit.xml |
+| Annotated tag `sa012-joint-codesign` | PASS: collision check clean; tag object 8ec18ff on the accepted closeout commit 1e272b8 | remote_refs_after.txt |
+| Push | PASS: `develop` 7c17b74..a558c97 and the explicit tag only (`--no-follow-tags`, explicit refspecs) | remote_refs_after.txt |
+| After the push | PASS: 18 existing tags unchanged locally and remotely; main 15332ca and `v0.5.0rc6` unchanged; 1e272b8 reachable from origin/develop | remote_refs_after.txt |
+| Branch deletion | PASS: local `git branch -d sa012-joint-device-metallisation` (never pushed; no remote branch) | — |
+
+Not done (forbidden by the decision): no merge into main, no release tag, no GitHub Release, no public source publication;
+the rc6 line is unchanged. The integration evidence and this section were committed on develop after the merge, so the
+tagged closeout commit does not contain them.
