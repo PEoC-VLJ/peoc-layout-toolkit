@@ -1,0 +1,355 @@
+{
+ "phase": "capacity",
+ "proofs": {
+  "O50": {
+   "maximal_union_hash": "7e196c43c7e3b5596a8afd08143bc8eb02287fc9eb34c0ee39a4499685597ed0",
+   "source": "Examples\\sa005_benchmarks\\PS_NG50.gds",
+   "bounds": {
+    "30mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": true,
+       "via2_cuts": 300,
+       "outside_stripes": 0,
+       "under_pads": 0,
+       "in_header_bands": 0,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 4.88,
+       "y_c1_um": 5.325
+      },
+      "T4_topology": {
+       "ok": true,
+       "layouts": [
+        {
+         "layout": "source",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 2.74,
+         "c2_width_um": 5.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 129.87176
+        },
+        {
+         "layout": "maximal admissible union (stage 2)",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 4.39,
+         "c2_width_um": 9.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 152.31986
+        }
+       ]
+      },
+      "T5_widths_and_rule": {
+       "ok": true,
+       "w_C1_max_um": 4.389999999999999,
+       "w_C2_max_um": 9.0,
+       "w_last_drain_stripe_um": 2.7399999999999984,
+       "e_max_um": 1.6500000000000001,
+       "rule": "JMAXM3",
+       "rule_value_mA_per_um": 2.0,
+       "applies_when": "drawn width > 0.3 um",
+       "same_rule_at_min_and_max": true
+      }
+     },
+     "status": "INFEASIBLE_PROVEN",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 1.1202378640776698,
+     "explanation": "|I_D| >= 30 mA exceeds the Metal3 capacity 26.78 mA of the two drain-side sections (JMAXM3, 2.0 mA/um): every Metal3 shape of this family (stage 2) violates the Metal3 EM limit at this current (ratio 1.12)."
+    },
+    "3.75mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": true,
+       "via2_cuts": 300,
+       "outside_stripes": 0,
+       "under_pads": 0,
+       "in_header_bands": 0,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 4.88,
+       "y_c1_um": 5.325
+      },
+      "T4_topology": {
+       "ok": true,
+       "layouts": [
+        {
+         "layout": "source",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 2.74,
+         "c2_width_um": 5.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 129.87176
+        },
+        {
+         "layout": "maximal admissible union (stage 2)",
+         "ok": true,
+         "x_c_um": 26.490000000000002,
+         "y_c1_um": 5.325,
+         "c1_width_um": 4.39,
+         "c2_width_um": 9.0,
+         "c2_intervals": 1,
+         "c2_single_header_chord": true,
+         "via2_in_omega": 0,
+         "via2_on_cuts": 0,
+         "omega_area_um2": 152.31986
+        }
+       ]
+      },
+      "T5_widths_and_rule": {
+       "ok": true,
+       "w_C1_max_um": 4.389999999999999,
+       "w_C2_max_um": 9.0,
+       "w_last_drain_stripe_um": 2.7399999999999984,
+       "e_max_um": 1.6500000000000001,
+       "rule": "JMAXM3",
+       "rule_value_mA_per_um": 2.0,
+       "applies_when": "drawn width > 0.3 um",
+       "same_rule_at_min_and_max": true
+      }
+     },
+     "status": "NOT_DECIDED_BY_BOUND",
+     "capacity_a": 0.026779999999999998,
+     "ratio": 0.14002973300970872,
+     "explanation": "|I_D| = 3.75 mA does not exceed the capacity bound 26.78 mA: the bound does not decide EM feasibility (a non-exceeded bound never proves feasibility)."
+    }
+   }
+  },
+  "O25": {
+   "maximal_union_hash": "87402a4ab5a66e85ed057bc88934d3a0f72f1d1cd8e3879bf54b3dbee3c4d925",
+   "source": "Examples\\sa012\\SA12_NG50_O25x10.gds",
+   "bounds": {
+    "30mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": false,
+       "via2_cuts": 600,
+       "outside_stripes": 120,
+       "under_pads": 0,
+       "in_header_bands": 120,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 7.91,
+       "y_c1_um": 6.575
+      }
+     },
+     "status": "UNSUPPORTED",
+     "reason": "precondition(s) T3_via2_and_chord_placement not met on the source geometry",
+     "explanation": "No capacity proof: precondition(s) T3_via2_and_chord_placement not met on the source geometry. This says nothing about EM feasibility either way."
+    },
+    "3.75mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": false,
+       "via2_cuts": 600,
+       "outside_stripes": 120,
+       "under_pads": 0,
+       "in_header_bands": 120,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 7.91,
+       "y_c1_um": 6.575
+      }
+     },
+     "status": "UNSUPPORTED",
+     "reason": "precondition(s) T3_via2_and_chord_placement not met on the source geometry",
+     "explanation": "No capacity proof: precondition(s) T3_via2_and_chord_placement not met on the source geometry. This says nothing about EM feasibility either way."
+    }
+   }
+  },
+  "O25V2CAP": {
+   "maximal_union_hash": "87402a4ab5a66e85ed057bc88934d3a0f72f1d1cd8e3879bf54b3dbee3c4d925",
+   "source": "Examples\\sa012\\SA12_NG50_O25x10_V2CAP.gds",
+   "bounds": {
+    "30mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": false,
+       "via2_cuts": 300,
+       "outside_stripes": 60,
+       "under_pads": 0,
+       "in_header_bands": 60,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 8.0,
+       "y_c1_um": 6.575
+      }
+     },
+     "status": "UNSUPPORTED",
+     "reason": "precondition(s) T3_via2_and_chord_placement not met on the source geometry",
+     "explanation": "No capacity proof: precondition(s) T3_via2_and_chord_placement not met on the source geometry. This says nothing about EM feasibility either way."
+    },
+    "3.75mA": {
+     "scope": "Metal3 sections C1, C2 of the drain net; every design of the declared family (stage, H in [H_MIN, H_MAX], extensions in [0, e_max], fixed pads/stripes/vias/lower layers); not a reliability statement",
+     "preconditions": {
+      "T1_no_upper_metal_path": {
+       "ok": true,
+       "shapes": {
+        "Metal4": 0,
+        "Metal5": 0,
+        "TopMetal1": 0,
+        "TopMetal2": 0,
+        "TopVia1": 0,
+        "TopVia2": 0,
+        "Via3": 0,
+        "Via4": 0
+       }
+      },
+      "T2_drain_injection_metal3_only": {
+       "ok": true,
+       "marker": "9000/0",
+       "marker_shapes": 1,
+       "inside_D_pad": true,
+       "overlap_lower_conductors_um2": {
+        "Metal1": 0.0,
+        "Metal2": 0.0
+       }
+      },
+      "T3_via2_and_chord_placement": {
+       "ok": false,
+       "via2_cuts": 300,
+       "outside_stripes": 60,
+       "under_pads": 0,
+       "in_header_bands": 60,
+       "pad_adjacent_drain_stripe_ok": true,
+       "last_stripe_top_via_um": 8.0,
+       "y_c1_um": 6.575
+      }
+     },
+     "status": "UNSUPPORTED",
+     "reason": "precondition(s) T3_via2_and_chord_placement not met on the source geometry",
+     "explanation": "No capacity proof: precondition(s) T3_via2_and_chord_placement not met on the source geometry. This says nothing about EM feasibility either way."
+    }
+   }
+  }
+ }
+}

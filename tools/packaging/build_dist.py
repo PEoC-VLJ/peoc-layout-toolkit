@@ -29,6 +29,7 @@ for _folder in ("", "src", "klayout_power_switch_extractor", "tools/packaging", 
 
 import argparse
 import fnmatch
+import os
 import re
 import sys
 import zipfile
@@ -253,6 +254,19 @@ def verify_distribution(zip_path):
                 archive_size_bytes=Path(zip_path).stat().st_size,verified=True)
 
 
+def _write_diagnostics(out, target, t_mkdir):
+    """Existence of the output folder and its parents, folder listing and elapsed time since the folder was created."""
+    import time as _time
+    chain=[]
+    for p in [out,*list(out.parents)[:4]]:
+        try: chain.append(f"{p} exists={p.exists()} is_dir={p.is_dir()}")
+        except OSError as e: chain.append(f"{p} stat failed: {e}")
+    try: listing=sorted(x.name for x in out.iterdir())[:20] if out.is_dir() else 'n/a'
+    except OSError as e: listing=f'listing failed: {e}'
+    return (f"target={target}; target_exists={target.exists()}; seconds_since_mkdir={_time.time()-t_mkdir:.1f}; "
+            f"folders=[{'; '.join(chain)}]; listing={listing}; pid={os.getpid()}")
+
+
 def build_distribution(root_dir=None, output_dir=None, version=None, verify=True, verbose=True):
     import hashlib,json
     root=Path(root_dir).resolve() if root_dir else _PROJECT_ROOT
@@ -260,6 +274,7 @@ def build_distribution(root_dir=None, output_dir=None, version=None, verify=True
     ver=version or get_version(root)
     if not re.fullmatch(r"[A-Za-z0-9_.-]+",ver): raise ValueError("Invalid version")
     out.mkdir(parents=True,exist_ok=True)
+    import time as _time; t_mkdir=_time.time()
     target=out/f"klayout-power-switch-extractor-v{ver}.zip"
     contents={n:p.read_bytes() for p,n in collect_distribution_files(root)}
     # A flat installable ZIP uses flat Python module paths; projection is idempotent.
@@ -278,7 +293,12 @@ def build_distribution(root_dir=None, output_dir=None, version=None, verify=True
     data=buffer.getvalue()
     if target.exists() and target.read_bytes()!=data:
         raise FileExistsError(f"Refusing to overwrite different release: {target}; choose a new version/output directory")
-    if not target.exists(): target.write_bytes(data)
+    if not target.exists():
+        try:
+            target.write_bytes(data)
+        except OSError as exc:  # SA-012 final s.4: diagnose (never suppress) a failed release write
+            raise type(exc)(exc.errno, f"{exc.strerror}; release write diagnostics: {_write_diagnostics(out, target, t_mkdir)}",
+                            str(target)) from exc
     if verify: verify_distribution(target)
     target.with_suffix(".zip.sha256").write_text(hashlib.sha256(data).hexdigest()+"  "+target.name+"\n",encoding="ascii")
     if verbose: print(f"Verified release: {target}")

@@ -132,11 +132,13 @@ class BackgroundExplorer:
     """One running Explorer worker. The GUI polls `poll()` from a QTimer and reads streamed records with `records()`."""
 
     GRACE_S = 5.0
+    WORKER = 'explorer_worker.py'          # entry script (the co-design worker reuses this class with its own script)
+    PREFIX = 'peoc_explorer_job_'
 
     def __init__(self, job, exe=None, limits=None, argv=None):
         import subprocess
         from .extraction_job import klayout_executable
-        self.dir = Path(tempfile.mkdtemp(prefix='peoc_explorer_job_'))
+        self.dir = Path(tempfile.mkdtemp(prefix=self.PREFIX))
         job = dict(job, result=str(self.dir / 'result.pkl'), error=str(self.dir / 'error.txt'), status=str(self.dir / 'status.txt'),
                    cancel=str(self.dir / 'cancel'), records=str(self.dir / 'records.jsonl'), rss0=str(self.dir / 'rss0.txt'),
                    workdir=job.get('workdir') or str(self.dir))
@@ -151,7 +153,7 @@ class BackgroundExplorer:
                 env.pop(k, None)
         flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
         self.t0 = time.time()
-        cmd = argv or [exe or klayout_executable(), '-b', '-r', str(Path(__file__).with_name('explorer_worker.py'))]
+        cmd = argv or [exe or klayout_executable(), '-b', '-r', str(Path(__file__).with_name(self.WORKER))]
         self.proc = subprocess.Popen(cmd, env=env, cwd=str(self.dir), stdout=open(self.dir / 'worker.log', 'w'),
                                      stderr=subprocess.STDOUT, creationflags=flags)
 

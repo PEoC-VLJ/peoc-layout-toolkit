@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-07 (SA-011 passive ACCEPTED and integrated into develop; SA-012 plan prepared, not executed)
+Last updated: 2026-12-08 (SA-012 ACCEPTED and closed out; integrated into develop; SA-013 plan submitted, not executed)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -16,24 +16,24 @@ Last updated: 2026-12-07 (SA-011 passive ACCEPTED and integrated into develop; S
 | SA-010 physics-guided / local-ML Metal3 optimisation | closeout ACCEPTED as bounded one-seed pilot; experimental, develop only | `sa010-pilot-closeout` (f944257) |
 | rc6 config + GUI hardening, 0.5.0rc6 | ACCEPTED as academic release candidate (not production, not silicon-validated) | `v0.5.0rc6` on main 15332ca |
 | SA-011 passive Resistance Explorer (backend M) | ACCEPTED (final passive acceptance); G PARTIAL PASS, I/J DEFERRED | `sa011-passive-implementation` (98bfc9e), develop merge 3fe316a |
+| SA-012 joint device-metallisation (NG50) + WP5 co-design GUI | ACCEPTED (CM_O25_taper -7.75 % vs B); closeout F1-F4 done | `sa012-joint-codesign`, develop --no-ff merge |
 
-Last full regression: 4744f6e (SA-011 CP3), 781 passed + 8 subtests, 0 failures, PSP AVAILABLE. Closeout changes were
-UI/docs/post-processing only: targeted tests (146 passed on the develop merge).
+Last full regression: b81d514 (SA-012 closeout), 849/849 passed (isolated runner tools/maintenance/run_full_regression.py),
+PSP AVAILABLE. Evidence docs/SA-012/closeout/. Keep the machine awake (Modern Standby stretched one test to 9950 s).
 ## Branches and remote (private org repo github.com/PEoC-VLJ/peoc-layout-toolkit; clone C:\GitHub\peoc-layout-toolkit, autocrlf=false)
 - `main` 15332ca = --no-ff merge of rc6; tag `v0.5.0rc6`. Never merge develop into main.
-- `develop` = SA-009-C1 + SA-010 + rc6 + SA-011 (--no-ff merge 3fe316a); 18 tags.
-- `sa011-resistance-explorer` retired with `git branch -d` after ancestry check (never pushed). Backup:
-  ~/peoc_backup/peoc_repo_2026-12-07_pre_sa011_integration_98bfc9e_a203784.bundle.
+- `develop` = SA-009-C1 + SA-010 + rc6 + SA-011 + SA-012 (--no-ff merges); 19 tags incl. `sa012-joint-codesign`.
 - GitHub release v0.5.0rc6: private DRAFT pre-release, NOT published (owner decision).
 ## SA-011 evidence: docs/SA-011/ (REPORT.md, ERRATA.md, USER_GUIDE.md, SA-011_review.zip sha256 ae0fb9c0...9e62)
 - Restrictions: PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL; contact NOT_MODELLED; no semiconductor conduction; no Explorer EM
-  signoff; no silicon/DRC/LVS claim; empirical ties and convergence; wrong profile undetectable; one machine.
-- Fine-mesh three-cut side pair FAILED/UNRESOLVED (factorisation acceptance; tolerance not changed).
+  signoff; no silicon/DRC/LVS claim; empirical ties and convergence; one machine; fine three-cut side pair UNRESOLVED.
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- SA-012: plan in docs/SA-012/PLAN.md awaits assessor acceptance of design space and budget. No campaign before that.
-- WP5 (nonlinear screen) and ML deferred. Method C stays experimental.
+- SA-013 (multilayer metallisation + via co-design): plan docs/SA-013/PLAN.md submitted; NOT executed until the
+  assessor accepts design space and budget. SA-012 ledgers closed (pilot 74/107, corrective 16/16); co-design GUI defaults
+  to operational accounting. SA-012 delivery-test transient still UNEXPLAINED (diagnostics added).
+- Archived SA-012 records carry code fingerprint 73756e23; current code 0559d045+ (ERRATA E18).
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
 - Stale ~/KLayout copy and OneDrive archive kept (retirement not authorised).
