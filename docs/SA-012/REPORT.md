@@ -1,9 +1,11 @@
 # SA-012 consolidated report: joint device-metallisation (NG50), corrected comparison and WP5 co-design workflow
 
-Branch `sa012-joint-device-metallisation` (local; not pushed, not merged, not tagged). Decisions:
+Branch `sa012-joint-device-metallisation`; integration into develop and the tag `sa012-joint-codesign` are recorded in
+section 12 (final closeout). Decisions:
 - docs/directives/SA-012_plan_acceptance.md;
 - docs/directives/SA-012_interim_assessment.md;
-- docs/directives/SA-012_pilot_assessment.md (this phase).
+- docs/directives/SA-012_pilot_assessment.md (corrective phase);
+- docs/directives/SA-012_final_scientific_acceptance.md (scientific acceptance and software closeout, section 12).
 
 The pilot evidence (CHECKPOINT1–3, docs/SA-012/pilot/, the original ledger) is unchanged; corrections are in
 **ERRATA.md**.
@@ -20,7 +22,11 @@ The pilot evidence (CHECKPOINT1–3, docs/SA-012/pilot/, the original ledger) is
   which 76 % is R_ideal.
 - **EM at 3.75 mA:** O25 designs pass in the declared scope at about 0.43 utilisation (Metal1), O50 at 0.24–0.26.
   O25V2CAP is **EM_UNKNOWN** (5 of 70 required Metal3 regions not evaluable). At 30 mA, every design except O25V2CAP
-  (EM_UNKNOWN) is EM_FAIL.
+  is EM_FAIL; O25V2CAP is EM_UNKNOWN **with known violations** (28 FAIL and 5 UNKNOWN required Metal3 sections, 720 FAIL
+  other-layer checks per geometry; ERRATA E11).
+- **Accepted** by the assessor (docs/directives/SA-012_final_scientific_acceptance.md): 3.018977535330422 Ω vs
+  3.272754368517457 Ω, **−7.7542 %**, under exact per-net Metal3 matching and bounded but unequal lower-layer resources.
+  Strict equal-all-metal comparison remains unsupported.
 - **WP5:** a separate "Device + Metal3 co-design" workflow is implemented and exercised in a real scripted KLayout
   session (10/10 steps). Its GUI evaluation reproduces the campaign record to about 1e-12.
 - No silicon validation, no fabrication claim. SPICE agreement is not silicon evidence.
@@ -141,7 +147,7 @@ identical settings except the current list; 6 entries.
 | A | EM_PASS_IN_DECLARED_SCOPE | 0.256 (Metal3) | EM_FAIL |
 | CM_O25_taper | EM_PASS_IN_DECLARED_SCOPE | 0.432 (Metal1) | EM_FAIL |
 | CM_O25_uniform | EM_PASS_IN_DECLARED_SCOPE | 0.433 (Metal1) | EM_FAIL |
-| CM_O25V2CAP_uniform / taper | **EM_UNKNOWN** | 0.43 where evaluable | EM_UNKNOWN |
+| CM_O25V2CAP_uniform / taper | **EM_UNKNOWN** | 0.43 where evaluable | EM_UNKNOWN with 28 FAIL + 5 UNKNOWN required Metal3 sections and 720 FAIL other-layer checks (each geometry, coarse and fine) |
 
 - The EM-aware ranking (B, A, then the O25 designs) is the reverse of the resistance ranking.
 - O25 places a higher load on its Metal1 (intrinsic to the PCell). "Declared scope" excludes unresolved lower-layer
@@ -215,6 +221,9 @@ from widget or layout-view renders): **10/10 steps PASS**.
 - a non-discarding check no longer says "discarded";
 - unknown worker memory is shown as "not recorded" instead of 0 MiB.
 
+**Superseded in part by the closeout (section 12):** accounting (ERRATA E12), fixed scope (E13), in-memory freshness
+(E14), EM presentation (E15), memory monitor (E16).
+
 **Unit tests:** tests/test_sa012_codesign.py, 10 tests.
 - prepare / cancel / stale-refusal worker lifecycle, which stops before any solve;
 - legality, budgets and resources, determinism, byte-exact verification, rankings, paired rule, export safety, payload
@@ -238,7 +247,7 @@ Evidence: docs/SA-012/corrective/ledger.json.
 - Campaign wall time 2247 s of 7200 s. Maximum per point 242 s (cap 1800 s). One worker.
 - Peak RSS 0.23 GB per attempt.
 - Minimum available memory during runs 6.07 GB (reserve 2 GB); minimum free disk 7.1 GB (reserve 3 GB).
-- GUI worker memory: NOT_RECORDED (the worker monitor did not see it).
+- GUI worker memory: NOT_RECORDED (no sample was taken: the monitor sampled only when a memory limit was set; ERRATA E16).
 - Newton/PSP iteration counts: NOT_RECORDED (not exposed).
 - Cache hits: none charged.
 - The original ledger is closed at 74/107 (corrective/ORIGINAL_LEDGER_CLOSEOUT.md) and was not rewritten.
@@ -263,7 +272,8 @@ Evidence: docs/SA-012/corrective/ledger.json.
   - The test does not touch SA-012 code.
   - The file passes **5/5 when rerun in isolation** (docs/SA-012/final/rerun_delivery_*_junit.xml).
   - The cause is **UNEXPLAINED**. A transient file-system interference (temporary folder removed or locked by another
-    process) is plausible but not demonstrated. It is a different test from the pilot's transient failure.
+    process) is plausible but not demonstrated. It is a different test from the pilot's transient failure. (Closeout:
+    no mechanism is established; see ERRATA E17 and section 12.)
 - `tests/test_sa006_mos.py` passed in the full run.
 - **PSP runtime verification:** `status: AVAILABLE`, no problems (docs/SA-012/final/verify_psp_runtime.txt).
 
@@ -299,8 +309,8 @@ Evidence: docs/SA-012/corrective/ledger.json.
 | F Joint ablation | PASS (restricted) | A, B vs 4 CM designs at fine mesh with paired verdicts; best CM_O25_taper −7.75 % vs B (s 1.30 mΩ); no search under the corrected contract |
 | G Numerical robustness | PARTIAL PASS | paired mesh indicators ≤ 1.71 mΩ ≪ differences; segmentation bracket −0.50 / −0.66 % (not converged); EM UNKNOWN preserved |
 | H Performance | PASS | corrective ledger 16/16 points, 2247 s, ≤ 242 s per point, 0.23 GB; memory and disk reserves held; iteration counts NOT_RECORDED |
-| I GUI | PASS (scripted, restricted) | 10/10 session steps (`wp5/gui_session/runner.json`); hands-on acceptance not done |
-| J Regression | **PARTIAL PASS (incomplete per s.9)** | full regression 820 passed / 1 failed (UNEXPLAINED transient in test_reproducible_delivery; 5/5 isolated reruns pass); PSP runtime AVAILABLE (`docs/SA-012/final/`) |
+| I GUI | PASS (scripted, restricted) | 10/10 session steps (`wp5/gui_session/runner.json`); closeout session with stubbed jobs 10/10 (`closeout/gui_session/runner.json`); hands-on acceptance not done |
+| J Regression | **PASS** (closeout) | final full regression at b81d514: 849 passed, 0 failed, 0 errors, 0 skipped, 8 subtests passed, 8 warnings (`closeout/regression/`); PSP runtime AVAILABLE. Historical: c5647b5 820 passed / 1 UNEXPLAINED failure (kept, `final/`) |
 
 ## 11. Commits and changed files (since the pilot assessment record 97c30fd)
 | Commit | Content |
@@ -309,6 +319,87 @@ Evidence: docs/SA-012/corrective/ledger.json.
 | 3a0f3ec | WP5 backend, worker and GUI tab; corrective DRC/LVS bundles; PSP audit |
 | 4010042 | corrective campaign results, analysis, errata, original-ledger close-out |
 | c5647b5 | scripted KLayout session, evaluator failure diagnostics, fixes |
-| (final) | report, user guide, regression evidence, review manifest |
+| 3f2a450 | report, user guide, regression evidence |
+| e5c2eaa | review manifest (package submitted for review: SA-012_final_review.zip, sha256 3e5eed7b…be7) |
+| b444078 | closeout F1–F4: accounting, scope boundary, in-memory freshness, EM per mesh with known violations; decision recorded |
+| d60efbe | closeout s.4: release-write diagnostics, isolated full-regression runner |
+| b81d514 | closeout: native KLayout verification with stubbed jobs (**final implementation commit**, full regression) |
+| (closeout docs) | report, errata, guide, status, regression and integration evidence, archive, SA-013 plan |
 
-The changed-file inventory is in docs/SA-012/final/changed_files.txt (`git diff --name-status 97c30fd HEAD`).
+The changed-file inventory of the reviewed package is docs/SA-012/final/changed_files.txt (up to c5647b5). The complete
+inventory of the closeout, from 97c30fd to the closeout documentation commit, is docs/SA-012/closeout/changed_files.txt.
+
+## 12. Final closeout (docs/directives/SA-012_final_scientific_acceptance.md)
+**Scientific acceptance.** The corrected per-net comparison is accepted: CM_O25_taper 3.018977535330422 Ω vs B
+3.272754368517457 Ω, −7.7542 %, under exact per-net Metal3 matching and bounded, unequal lower-layer resources. No further
+SA-012 optimisation, FEM-PSP campaign, PSP reference campaign or geometry study was run. Both ledgers are unchanged
+(pilot 74/107, corrective 16/16; SHA-256 checked before and after the closeout GUI session).
+
+**Known EM violations** (no solve; docs/SA-012/em_counts.json, copied from the 74 raw evaluator records, all with code
+fingerprint 73756e23). Each corrected V2CAP geometry at 30 mA: 28 FAIL, 5 UNKNOWN and 35/37 PASS required Metal3 sections;
+720 FAIL, 917 PASS and 1795 UNRESOLVED (excluded) other-layer checks; overall status EM_UNKNOWN. The co-design tab and the
+accepted payload show these counts with the status (ERRATA E11).
+
+**Software corrections (all tested without electrical solves).**
+
+| Item | Change | Evidence |
+|---|---|---|
+| F1 accounting | `codesign/operations.py`: default **operational** accounting (independent JSON-lines job records; never a campaign ledger); **scientific verification** reads the closed corrective ledger and is refused before a worker starts. Resource preflight before every point (2 GB memory, 3 GB disk; REFUSED_RESOURCES), time limit per point, worker-tree memory limit 8 GiB, cancellation, own-process-tree stop | tests/test_sa012_closeout.py (stub evaluator: operational points run with the ledger exhausted; scientific points LEDGER_REFUSED; ledger hash unchanged); GUI steps 04–06 |
+| F2 scope | `codesign/scope.py`: W_tot, L, organisation, profile id, value set, profile digest, current, mesh, time limit, design identity, evaluator and accounting checked in the GUI and again in the worker before generation; W_tot and L are fixed labels; the tab is bound to ihp_sg13g2_spec_rev1p2 'target' and shows it | 17 parametrised refusal tests; GUI step 02 (O40 and another profile refused in the GUI; W_tot 200 µm refused by the worker with the GUI check bypassed; nothing generated) |
+| F3 in-memory freshness | candidate geometry snapshot (ui.geometry_snapshot over the family layers and markers) at Prepare; compared with the in-memory cell before Show field, Draw, field export and design export; export also re-checks the file geometry; manifest carries the snapshot | unit test (edit refused, edit + undo valid, other cell refused, no snapshot refused); GUI steps 07–08 |
+| F4 presentation | ARCHIVED / SESSION labels with provenance (code fingerprint, profile, evaluator, accounting); current and mesh in resistance and EM tables; EM ranked at one mesh, NOT_AVAILABLE_AT_THIS_MESH otherwise; known violations with unresolved checks; full hashes; VERIFIED only after successful generation and invariants; memory monitor samples the worker process tree every poll | unit tests; GUI step 09 (stub results never ranked) |
+
+The original EM view of the total-area family combined fine and coarse 3.75 mA bases (ERRATA E15). The family of
+supported devices is unchanged. The evaluator fingerprint distinction is kept: archived records 73756e23, later code
+0559d045 and beyond (ERRATA E18); historical cache identities are not rewritten.
+
+**Native KLayout verification** (tools/sa012/run_codesign_closeout_session.py; docs/SA-012/closeout/gui_session/, 10
+widget / layout-view renders, session evidence redacted): **10/10 steps PASS**, no FEM-PSP evaluation (stub evaluator,
+controlled rc6 test field, labelled), protected layouts and both ledgers unchanged, user KLayout home unchanged, worker gone
+after exit. Measured: 20 worker-tree memory samples in a 4 s stub job; cancel during a point stopped in 0.22 s.
+
+**Delivery-test failure (s.4).** Lifecycle inspected: the test builds the same release into `tmp_path/one` and
+`tmp_path/two`; `build_distribution` creates the folder, collects about 30 s of files and writes the ZIP. The recorded
+failure was the second write (`two/`, about 58 s into the test): the open for writing found no folder. No code in tests/,
+Testing/ or the package deletes folders outside its own work folders; pytest removes numbered session folders only when
+their lock is dead. **The cause remains UNEXPLAINED.** Corrections (no suppression, no retry, no skip):
+- `tools/packaging/build_dist.py`: a failed write keeps its exception type and adds the folder-existence chain, listing,
+  seconds since mkdir and pid (tests/test_release_write_diagnostics.py simulates the vanished folder: one attempt,
+  FileNotFoundError with diagnostics);
+- `tools/maintenance/run_full_regression.py`: unique `--basetemp`, private TEMP/TMP and an empty KLAYOUT_HOME under
+  C:/peoc_pytest (outside OneDrive), a run lock against concurrent full regressions, and recorded collection, JUnit,
+  console, counts, warnings and runtime (redacted).
+The original failed JUnit and the five reruns stay in docs/SA-012/final/.
+
+**Final full regression** (tools/maintenance/run_full_regression.py at **b81d514**, no tracked changes):
+- collected 849; **849 passed, 0 failed, 0 errors, 0 skipped**; 8 subtests passed; 8 warnings (FutureWarning: the
+  deprecated educational `PowerSwitchPipeline.run` estimate, called by legacy tests);
+- runtime 11 816 s. One test took 9950 s of it: `tests/test_sa003_layout.py::test_K_convergence_failure_in_workflow`
+  (302 s at c5647b5). It forces ngspice to fail with impossible tolerances and passed (NOT_CONVERGED as expected). The
+  Windows System log shows the computer in Modern Standby from 00:36:47 to 03:17:44 (9657 s) while this test was running
+  (run 00:21:05 to 03:38:02); one rerun of the test with the same harness took 307 s and passed
+  (closeout/regression/slow_test_rerun/). The duration is therefore a suspended machine, not a test or code effect; the
+  result is unaffected. Future full regressions should keep the machine awake;
+- evidence: docs/SA-012/closeout/regression/ (run.json, collection.txt, full_regression_junit.xml, console.log).
+- PSP runtime: `status: AVAILABLE`, no problems (docs/SA-012/closeout/verify_psp_runtime.txt).
+
+**Archive** (docs/SA-012/archive/, committed; a second copy in the user's backup folder): the original submitted packages
+byte-identical (SA-012_final_review.zip 3e5eed7b…8be7, SA-012_pilot_review.zip c54c6820…fd80) and SA-012_closeout_review.zip (f587d29a…9a52) with its
+manifest and SHA-256 (all decisions, docs, code, tests, tools, example layouts and the raw records of every phase from the
+git-ignored validation/sa012, PDK and runtime copies excluded). Privacy and credential review: section 13.
+
+**Integration:** section 14.
+
+## 13. Privacy and credential review (before publication)
+- Scanned: every commit of the branch not on origin/develop, docs/SA-012, docs/SA-013, tools/sa012, the co-design code and
+  the complete raw records of validation/sa012, for the local user name, host name, e-mail addresses and credential
+  patterns (GitHub / AWS tokens, password / secret / api-key assignments).
+- Found and fixed before publication:
+  - the first closeout GUI session evidence contained the user's home folder in temporary job paths. That commit was local
+    and unpushed; it was undone with a soft reset and recommitted (b81d514) with redacted session evidence (home folder
+    → `~`, user and host names → REDACTED). No published commit contained it;
+  - the unredacted pytest JUnit / log copies and the stub job-record file under validation/sa012 are excluded from the
+    archive (redacted versions are committed).
+- False positives only otherwise (`publicKeyToken` in Windows executable manifests of excluded virtual environments).
+- The archive builder (tools/sa012/package_closeout.py) refuses to write if any archived text file matches.
+- Not published anywhere public: the repository is the private organisation repository; no GitHub release.
