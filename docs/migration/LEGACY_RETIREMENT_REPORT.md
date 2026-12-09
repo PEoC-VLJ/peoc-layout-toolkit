@@ -143,7 +143,8 @@ bundle, created after the drill, verified separately).
 
 ## 11. Final storage cleanup (directive `LEGACY_storage_cleanup_closeout.md`)
 
-Status 2026-12-09 22:45: WP1 prepared, WP2 audit complete, **no deletion executed** (awaiting user approval), WP3 pending.
+Status 2026-12-09 23:15: WP2 regenerable deletions executed with user approval (s.11.4); WP1 copy and the deletion of
+the legacy folder pending (no off-machine destination available yet).
 Free on C: during the audit fell to **0.16 GB**. Part of the fall: reading `1.3 PEC\Project.zip` during the audit made
 OneDrive download the 372 MB cloud-only file. It was set back to online-only (`attrib +U -P`, cloud copy unchanged).
 
@@ -179,7 +180,7 @@ Class: 1 essential operational dependency, 2 unique scientific evidence, 3 requi
 | `validation\sa010\gp_env` (253 MB), `validation\sa012\pcell_audit\venv` | ≈ 0.26 GB | 1 | project virtual environments in use (SA-010 GP, SA-012 PCell audit) | keep |
 | `validation\{sa006, sa011, sa012, rc6, sa007}` | ≈ 0.41 GB | 2/3 | evidence and caches cited by SA-006…SA-012 reports | keep |
 | `IHP-Open-PDK-main\IHP-Open-PDK-main.zip` | 378,341,743 | 1/3 | pinned PDK archive read by SA-001/2/3/7 tools | keep |
-| `~\KLayout\python\klayout_power_switch_extractor` + 23 `peoc_toolkit_*.py` | 971040 | 4 | stale pre-migration copy on KLayout's `sys.path` (MIGRATION_REPORT §B) | **move** to `~\peoc_backup\klayout_python_retired_20261209` (reversible), then rerun the GUI smoke test |
+| `~\KLayout\python\klayout_power_switch_extractor` + 23 `peoc_toolkit_*.py` | 971,040 | 4 | stale pre-migration copy on KLayout's `sys.path` (MIGRATION_REPORT §B) | **move** to `~\peoc_backup\klayout_python_retired_20261209` (reversible), then rerun the GUI smoke test |
 | `~\KLayout\{pymacros, peoc_profiles, salt, klayoutrc*}`, `%APPDATA%\KLayout` (1.07 GB) | — | 1/6 | KLayout installation and user configuration, prototype macros | keep, not touched |
 | `OneDrive …\1.3 PEC\Project - trash\` (17 files) | 2,043,950 | 3 | pre-baseline briefs (dev1…dev4), early probe prototypes and v0.3.x ZIPs; not in Git | keep (cloud copy); outside the deletion scope |
 | `OneDrive …\1.3 PEC\Project.zip` | 371,763,707 | 3 | archive of the pre-Git project, SHA-256 recorded in `docs/SA-001/BASELINE.md` | keep, online-only |
@@ -196,6 +197,20 @@ Proposed deletions, total: **6,560,526,337 bytes (6.56 GB)** of regenerable or r
 (≈ 14.76 GB) after WP1. With the off-machine copy and the PDK ZIP already counted (s.8), the expected net recovery is
 about **19.8 GB**.
 
-### 11.3 WP3: final verification
-Pending the approved deletions: SA-012 resource test rerun, workspace status, OneDrive-independence check, Git and
-archive integrity, measured disk space recovered.
+### 11.3 Executed actions (user approval "Yes, free space", 2026-12-09)
+| Action | Result |
+|---|---|
+| Deleted the 8 run folders in `C:\peoc_pytest\`, `%TEMP%\pytest-of-<user>`, `%TEMP%	mpsctg2rji`, `peoc_work\migration\gitattr_check_1796480109`, `integration_trial_1796480424`, `integration_trial_1796480468` | 13/13 removed, no failure. Free on C: 0.11 GB → 6.13 GB: **6,579,572,736 bytes recovered** (audit estimate 6,560,526,337; the difference is cluster rounding) |
+| Moved `~\KLayout\python\klayout_power_switch_extractor` and 23 `peoc_toolkit_*.py` to `~\peoc_backup\klayout_python_retired_20261209` | 24 items moved; left in place: `peoc_profiles`, `peoc_gf180_default.json`, `__pycache__`. Rollback: move the items back |
+
+### 11.4 WP3: verification after the cleanup (evidence `cleanup/`)
+| Check | Verdict | Measured |
+|---|---|---|
+| SA-012 test blocked by the 3 GB reserve (`test_operational_evaluation_not_refused_by_exhausted_campaign`) | **PASS** | `tests/test_sa012_closeout.py`: 27 passed, 0 failed (13.3 s), empty KLAYOUT_HOME; `sa012_after_cleanup_junit.xml` |
+| KLayout GUI after the stale copy was removed (`PEOC_REPO` unset) | **PASS** | repository resolved from the registry; modules from the GitHub workspace; passive R = 8.171074335595675 Ω, R_DS(on) = 181.6473448113323 Ω, identical to s.6; layout hashes unchanged; `s4_gui_session_after_cleanup.json` |
+| Workspace clean | **PASS** | `git status` clean apart from this evidence before commit |
+| No operational dependency on OneDrive | **PASS** | no project variable in `HKCU\Environment` points to OneDrive (only the Windows `OneDrive*` variables); code mentions are guards refusing OneDrive run roots; the only path to the legacy folder left is the inert record `~\KLayout\peoc-install-manifest.json` of the dev5 installer (read only by install/uninstall) |
+| Git integrity | **PASS** | `git fsck --full` exit 0 (dangling objects only); 19 tags unchanged; 6 `refs/archive/legacy-onedrive/*` refs |
+| Scientific archive integrity | **PASS** (unchanged since s.7) | `~/peoc_backup/legacy_onedrive` untouched by the cleanup; re-checked by `SHA256SUMS` at the off-machine copy |
+| Off-machine copy (WP1) | **NOT RUN** | no external disk; Z: disconnected |
+| Deletion of `Project_LEGACY_BACKUP` | **NOT RUN** | waits for the verified off-machine copy and approval |
