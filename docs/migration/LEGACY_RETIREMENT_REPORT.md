@@ -200,7 +200,7 @@ about **19.8 GB**.
 ### 11.3 Executed actions (user approval "Yes, free space", 2026-12-09)
 | Action | Result |
 |---|---|
-| Deleted the 8 run folders in `C:\peoc_pytest\`, `%TEMP%\pytest-of-<user>`, `%TEMP%	mpsctg2rji`, `peoc_work\migration\gitattr_check_1796480109`, `integration_trial_1796480424`, `integration_trial_1796480468` | 13/13 removed, no failure. Free on C: 0.11 GB → 6.13 GB: **6,579,572,736 bytes recovered** (audit estimate 6,560,526,337; the difference is cluster rounding) |
+| Deleted the 8 run folders in `C:\peoc_pytest\`, `%TEMP%\pytest-of-<user>`, `%TEMP%\tmpsctg2rji`, `peoc_work\migration\gitattr_check_1796480109`, `integration_trial_1796480424`, `integration_trial_1796480468` | 13/13 removed, no failure. Free on C: 0.11 GB → 6.13 GB: **6,579,572,736 bytes recovered** (audit estimate 6,560,526,337; the difference is cluster rounding) |
 | Moved `~\KLayout\python\klayout_power_switch_extractor` and 23 `peoc_toolkit_*.py` to `~\peoc_backup\klayout_python_retired_20261209` | 24 items moved; left in place: `peoc_profiles`, `peoc_gf180_default.json`, `__pycache__`. Rollback: move the items back |
 
 ### 11.4 WP3: verification after the cleanup (evidence `cleanup/`)
