@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-08 (SA-012 ACCEPTED and closed out; integrated into develop; SA-013 plan submitted, not executed)
+Last updated: 2026-12-09 (SA-012 closed; legacy workspace quarantined; SA-013 plan under review, not executed)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -32,8 +32,8 @@ extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, 
 ## Next
 - SA-013 (multilayer metallisation + via co-design): plan docs/SA-013/PLAN.md submitted; NOT executed until the
   assessor accepts design space and budget. SA-012 ledgers closed (pilot 74/107, corrective 16/16); co-design GUI defaults
-  to operational accounting. SA-012 delivery-test transient still UNEXPLAINED (diagnostics added).
-- Archived SA-012 records carry code fingerprint 73756e23; current code 0559d045+ (ERRATA E18).
+  to operational accounting. SA-012 delivery transient UNEXPLAINED; archived records fingerprint 73756e23 (E18).
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
-- Stale ~/KLayout copy and OneDrive archive kept (retirement not authorised).
+- Legacy OneDrive workspace quarantined as Project_LEGACY_BACKUP (2026-12-09), evidence archived and restore-tested
+  (docs/migration/LEGACY_RETIREMENT_REPORT.md); deletion awaits authorisation. Stale ~/KLayout/python copy kept.

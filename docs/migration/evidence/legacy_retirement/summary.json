@@ -1,0 +1,285 @@
+{
+ "schema": "peoc.legacy_evidence_manifest/1",
+ "scope": [
+  "validation",
+  "dist",
+  "docs/SA-008.zip",
+  "IHP-Open-PDK-main/IHP-Open-PDK-main.zip",
+  "third_party/ihp_sg13g2_pycell/_downloads",
+  "tools/validation",
+  ".claude"
+ ],
+ "rules": {
+  "source": "tools/validation/**, .claude/**",
+  "release_archive": "dist/**, docs/SA-008.zip",
+  "third_party": "PDK ZIP, PCell downloads, validation/dev4/tools|official/**, validation/sa010/gp_env/**, site-packages",
+  "solver_scratch": "*.raw, *.pyc, *.tmp, *.lock, *.bak, __pycache__/, tmp/, per-point ngspice_stderr.log, ngspice_stdout.log, opvars_show.txt",
+  "reproducible_intermediate": "*.gds .oas .npz .npy .cir .sp .spi .osdi .lyrdb .gz .pkl .va .o .obj .msh .vtk .vtu .h5 .zip, generated SPICE .lib, LVS .lvs/.lvsdb, .lyd25",
+  "raw_evidence": "everything else (logs, xml, json, txt, md, png, svg, csv, html, ...)"
+ },
+ "files": 104058,
+ "hashing_seconds": 873.2,
+ "totals": {
+  "raw_evidence|also_in_current": {
+   "files": 602,
+   "bytes": 33113846
+  },
+  "raw_evidence|legacy_only": {
+   "files": 7619,
+   "bytes": 178785923
+  },
+  "release_archive|legacy_only": {
+   "files": 5,
+   "bytes": 65797971
+  },
+  "reproducible_intermediate|also_in_current": {
+   "files": 462,
+   "bytes": 54143421
+  },
+  "reproducible_intermediate|legacy_only": {
+   "files": 63956,
+   "bytes": 6387503150
+  },
+  "solver_scratch|also_in_current": {
+   "files": 61,
+   "bytes": 98116
+  },
+  "solver_scratch|legacy_only": {
+   "files": 23461,
+   "bytes": 7402420662
+  },
+  "source|also_in_current": {
+   "files": 7,
+   "bytes": 22466
+  },
+  "source|legacy_only": {
+   "files": 2,
+   "bytes": 5074
+  },
+  "third_party|also_in_current": {
+   "files": 7880,
+   "bytes": 349817669
+  },
+  "third_party|legacy_only": {
+   "files": 3,
+   "bytes": 378796715
+  }
+ },
+ "legacy_only_by_folder": {
+  ".claude": {
+   "source": {
+    "files": 2,
+    "bytes": 5074
+   }
+  },
+  "IHP-Open-PDK-main": {
+   "third_party": {
+    "files": 1,
+    "bytes": 378341743
+   }
+  },
+  "dist": {
+   "release_archive": {
+    "files": 4,
+    "bytes": 60395336
+   }
+  },
+  "docs": {
+   "release_archive": {
+    "files": 1,
+    "bytes": 5402635
+   }
+  },
+  "third_party/ihp_sg13g2_pycell": {
+   "third_party": {
+    "files": 2,
+    "bytes": 454972
+   }
+  },
+  "validation": {
+   "raw_evidence": {
+    "files": 2,
+    "bytes": 3510
+   }
+  },
+  "validation/dev5": {
+   "raw_evidence": {
+    "files": 1,
+    "bytes": 117
+   }
+  },
+  "validation/dev6": {
+   "raw_evidence": {
+    "files": 5,
+    "bytes": 14297
+   }
+  },
+  "validation/rc6": {
+   "raw_evidence": {
+    "files": 18,
+    "bytes": 3275786
+   },
+   "reproducible_intermediate": {
+    "files": 1,
+    "bytes": 572
+   }
+  },
+  "validation/sa001": {
+   "raw_evidence": {
+    "files": 74,
+    "bytes": 34263779
+   },
+   "reproducible_intermediate": {
+    "files": 202,
+    "bytes": 5437984
+   },
+   "solver_scratch": {
+    "files": 3,
+    "bytes": 505262
+   }
+  },
+  "validation/sa002": {
+   "raw_evidence": {
+    "files": 77,
+    "bytes": 53551047
+   },
+   "reproducible_intermediate": {
+    "files": 248,
+    "bytes": 5744238
+   },
+   "solver_scratch": {
+    "files": 4,
+    "bytes": 841514
+   }
+  },
+  "validation/sa003": {
+   "raw_evidence": {
+    "files": 149,
+    "bytes": 10790389
+   },
+   "reproducible_intermediate": {
+    "files": 1189,
+    "bytes": 23858771
+   },
+   "solver_scratch": {
+    "files": 73,
+    "bytes": 1127463
+   }
+  },
+  "validation/sa004": {
+   "raw_evidence": {
+    "files": 54,
+    "bytes": 615404
+   },
+   "reproducible_intermediate": {
+    "files": 434,
+    "bytes": 11629608
+   },
+   "solver_scratch": {
+    "files": 36,
+    "bytes": 1726932
+   }
+  },
+  "validation/sa005": {
+   "raw_evidence": {
+    "files": 2410,
+    "bytes": 15689649
+   },
+   "reproducible_intermediate": {
+    "files": 20945,
+    "bytes": 2580779726
+   },
+   "solver_scratch": {
+    "files": 8372,
+    "bytes": 2918006326
+   }
+  },
+  "validation/sa006": {
+   "raw_evidence": {
+    "files": 3713,
+    "bytes": 15087054
+   },
+   "reproducible_intermediate": {
+    "files": 32874,
+    "bytes": 3378560662
+   },
+   "solver_scratch": {
+    "files": 13465,
+    "bytes": 4169817296
+   }
+  },
+  "validation/sa007": {
+   "raw_evidence": {
+    "files": 4,
+    "bytes": 6506
+   },
+   "reproducible_intermediate": {
+    "files": 1,
+    "bytes": 380198
+   },
+   "solver_scratch": {
+    "files": 2,
+    "bytes": 1982
+   }
+  },
+  "validation/sa008": {
+   "raw_evidence": {
+    "files": 906,
+    "bytes": 14451241
+   },
+   "reproducible_intermediate": {
+    "files": 7884,
+    "bytes": 367428546
+   },
+   "solver_scratch": {
+    "files": 1473,
+    "bytes": 310339968
+   }
+  },
+  "validation/sa009": {
+   "raw_evidence": {
+    "files": 10,
+    "bytes": 10022159
+   },
+   "reproducible_intermediate": {
+    "files": 3,
+    "bytes": 25214
+   }
+  },
+  "validation/sa009_c1": {
+   "raw_evidence": {
+    "files": 18,
+    "bytes": 6516745
+   },
+   "reproducible_intermediate": {
+    "files": 3,
+    "bytes": 25214
+   }
+  },
+  "validation/sa010": {
+   "raw_evidence": {
+    "files": 178,
+    "bytes": 14498240
+   },
+   "reproducible_intermediate": {
+    "files": 172,
+    "bytes": 13632417
+   },
+   "solver_scratch": {
+    "files": 33,
+    "bytes": 53919
+   }
+  }
+ },
+ "unreadable": [],
+ "resolved_unreadable": [
+  {
+   "path": "validation/sa006/PS_NG200/Eref2/runs/b00a3376e695485c/op_001/eval/it02_03_c0/operating_point.raw",
+   "first_attempt": "OSError: Invalid argument (2026-12-09 hashing pass; recorded as Permission denied / offline in MIGRATION_REPORT B10)",
+   "resolved": "2026-12-09: read in full from Project_LEGACY_BACKUP (OneDrive placeholder now local); SHA-256 recorded in the manifest",
+   "bytes": 550192,
+   "sha256": "bfa49f0858c36c4291600046b419208cd8f13a58c94ffaf82c2f7e7e2f249d60"
+  }
+ ],
+ "manifest_sha256": "681c46febecaf7b8a486d57f5a619b693ec9488953c957f8cecc82b4c6e01e22"
+}

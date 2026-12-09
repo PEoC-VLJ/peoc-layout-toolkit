@@ -1,0 +1,25 @@
+F.....................................                                   [100%]
+================================== FAILURES ===================================
+______ test_deterministic_build_complete_manifest_and_no_legacy_sources _______
+
+tmp_path = WindowsPath('C:/peoc_pytest/legacy_retire_release/bt/test_deterministic_build_compl0')
+
+    def test_deterministic_build_complete_manifest_and_no_legacy_sources(tmp_path):
+        one=build_distribution(output_dir=tmp_path/'one',verbose=False)
+        two=build_distribution(output_dir=tmp_path/'two',verbose=False)
+>       assert one.read_bytes()==two.read_bytes()
+E       AssertionError: assert b'PK\x03\x04\...M\x03\x00\x00' == b'PK\x03\x04\...M\x03\x00\x00'
+E         
+E         At index 40603697 diff: b'1' != b'\xe2'
+E         Use -v to get more diff
+
+tests\test_reproducible_delivery.py:19: AssertionError
+============================== warnings summary ===============================
+tests/test_reproducible_delivery.py::test_synthetic_headless_result_is_explicit_and_ports_are_refused
+  C:\GitHub\peoc-layout-toolkit\tests\test_reproducible_delivery.py:106: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    p.run(ROOT/'Examples/1.gds',terminal_ports={})
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_reproducible_delivery.py::test_deterministic_build_complete_manifest_and_no_legacy_sources
+1 failed, 37 passed, 1 warning in 2275.17s (0:37:55)

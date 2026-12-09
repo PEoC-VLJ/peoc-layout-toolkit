@@ -1,0 +1,96 @@
+{
+ "test": "S1",
+ "status": "OK",
+ "R_eff_ohm": 8.171074335595675,
+ "R_ref_ohm": 8.171074335544676,
+ "relative_difference": 6.241432003296251e-12,
+ "tolerance": 1e-05,
+ "verdict": "PASS",
+ "gds": "C:\\GitHub\\peoc-layout-toolkit\\Examples\\sa002_demo\\drain_bus_probes.gds",
+ "gds_sha256_before": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+ "gds_sha256_after": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+ "gds_sha256_historical": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+ "numerics": {
+  "method": "direct",
+  "converged": true,
+  "iterations": null,
+  "relative_residual": 2.684720870807667e-15,
+  "matrix_dim": 3996,
+  "matrix_nnz": 24422,
+  "reduced_dim": 3994,
+  "reduced_nnz": 24392,
+  "triangles": 18166,
+  "vias": 34,
+  "floating_nodes": 0,
+  "floating_components": 0,
+  "peak_memory_bytes": 139550720,
+  "factor_nnz": 55460
+ },
+ "numerics_ref": {
+  "method": "direct",
+  "converged": true,
+  "iterations": null,
+  "relative_residual": 2.7180686557357046e-15,
+  "matrix_dim": 3996,
+  "matrix_nnz": 24422,
+  "reduced_dim": 3994,
+  "reduced_nnz": 24392,
+  "triangles": 18166,
+  "vias": 34,
+  "floating_nodes": 0,
+  "floating_components": 0,
+  "peak_memory_bytes": null
+ },
+ "conservation": {
+  "kcl_free_node_normalised": 2.7777590911430787e-12,
+  "terminal_imbalance_relative": 1.4283358354051137e-10,
+  "p_metal_w": 0.0886582530274203,
+  "p_vias_w": 0.03372467473183558,
+  "layer_power_w": {
+   "8/0": 0.08552188412611182,
+   "10/0": 0.0031363689013084745
+  },
+  "p_terminal_w": 0.12238292774350334,
+  "power_balance_relative": 1.2871516030231864e-10
+ },
+ "conservation_ref": {
+  "kcl_free_node_normalised": 2.626941831524287e-12,
+  "terminal_imbalance_relative": 1.3675485420263073e-10,
+  "p_metal_w": 0.08865825302746795,
+  "p_vias_w": 0.03372467473178792,
+  "layer_power_w": {
+   "8/0": 0.0855218841261442,
+   "10/0": 0.0031363689013237583
+  },
+  "p_terminal_w": 0.12238292774426718,
+  "power_balance_relative": 1.2247370707916666e-10
+ },
+ "timings": {
+  "read_and_bind_s": 0.04902879998553544,
+  "connectivity_s": 0.0058735000202432275,
+  "mesh_s": 1.7999439000268467,
+  "assembly_s": 0.03613209998002276,
+  "reduce_s": 0.003485900000669062,
+  "factorise_s": 0.024530199996661395,
+  "solve_s": 0.0005791999865323305,
+  "total_s": 2.056922600022517
+ },
+ "wall_s": 2.191522300010547,
+ "module": "C:\\GitHub\\peoc-layout-toolkit\\klayout_power_switch_extractor\\resistance\\probe_extraction.py",
+ "environment": {
+  "python": "3.13.2",
+  "executable": "C:\\Python313\\python.exe",
+  "numpy": "2.4.6",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "package_file": "C:\\GitHub\\peoc-layout-toolkit\\klayout_power_switch_extractor\\__init__.py",
+  "cwd": "C:\\GitHub\\peoc-layout-toolkit"
+ },
+ "environment_ref": {
+  "python": "3.11.6",
+  "numpy": "1.26.1",
+  "scipy": "1.11.3",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+ }
+}
