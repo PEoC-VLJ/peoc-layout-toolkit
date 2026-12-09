@@ -144,7 +144,7 @@ bundle, created after the drill, verified separately).
 ## 11. Final storage cleanup (directive `LEGACY_storage_cleanup_closeout.md`)
 
 Status 2026-12-09 23:15: WP2 regenerable deletions executed with user approval (s.11.4); WP1 copy and the deletion of
-the legacy folder pending (no off-machine destination available yet).
+the legacy folder verified on the user NAS (s.11.4); deletion of the legacy folder awaits approval.
 Free on C: during the audit fell to **0.16 GB**. Part of the fall: reading `1.3 PEC\Project.zip` during the audit made
 OneDrive download the 372 MB cloud-only file. It was set back to online-only (`attrib +U -P`, cloud copy unchanged).
 
@@ -212,5 +212,5 @@ about **19.8 GB**.
 | No operational dependency on OneDrive | **PASS** | no project variable in `HKCU\Environment` points to OneDrive (only the Windows `OneDrive*` variables); code mentions are guards refusing OneDrive run roots; the only path to the legacy folder left is the inert record `~\KLayout\peoc-install-manifest.json` of the dev5 installer (read only by install/uninstall) |
 | Git integrity | **PASS** | `git fsck --full` exit 0 (dangling objects only); 19 tags unchanged; 6 `refs/archive/legacy-onedrive/*` refs |
 | Scientific archive integrity | **PASS** (unchanged since s.7) | `~/peoc_backup/legacy_onedrive` untouched by the cleanup; re-checked by `SHA256SUMS` at the off-machine copy |
-| Off-machine copy (WP1) | **NOT RUN** | no external disk; Z: disconnected |
+| Off-machine copy (WP1) | **PASS** | user NAS share, new folder `PEoC_legacy_backup_20261209` (`--with-repo-bundles`): 167 files, 2,345,998,851 bytes, 118 s; every file re-read at the destination: ALL_OK; independent re-check `--verify-only` ALL_OK; `legacy_onedrive/SHA256SUMS` re-checked on the NAS: ALL_OK; repository bundle `peoc_repo_all_refs_2026-12-09_d4d3a80667c0.bundle` verifies, 30 refs incl. 6 `refs/archive/*`; `cleanup/offmachine_backup_record.json`, `offmachine_SHA256SUMS.txt` (sha256 00d87e41…db85) |
 | Deletion of `Project_LEGACY_BACKUP` | **NOT RUN** | waits for the verified off-machine copy and approval |
