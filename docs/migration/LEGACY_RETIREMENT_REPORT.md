@@ -144,7 +144,7 @@ bundle, created after the drill, verified separately).
 ## 11. Final storage cleanup (directive `LEGACY_storage_cleanup_closeout.md`)
 
 Status 2026-12-09 23:15: WP2 regenerable deletions executed with user approval (s.11.4); WP1 copy and the deletion of
-the legacy folder verified on the user NAS (s.11.4); deletion of the legacy folder awaits approval.
+the legacy folder verified on the user NAS; legacy folder deleted with user approval (s.11.4, s.11.5).
 Free on C: during the audit fell to **0.16 GB**. Part of the fall: reading `1.3 PEC\Project.zip` during the audit made
 OneDrive download the 372 MB cloud-only file. It was set back to online-only (`attrib +U -P`, cloud copy unchanged).
 
@@ -213,4 +213,17 @@ about **19.8 GB**.
 | Git integrity | **PASS** | `git fsck --full` exit 0 (dangling objects only); 19 tags unchanged; 6 `refs/archive/legacy-onedrive/*` refs |
 | Scientific archive integrity | **PASS** (unchanged since s.7) | `~/peoc_backup/legacy_onedrive` untouched by the cleanup; re-checked by `SHA256SUMS` at the off-machine copy |
 | Off-machine copy (WP1) | **PASS** | user NAS share, new folder `PEoC_legacy_backup_20261209` (`--with-repo-bundles`): 167 files, 2,345,998,851 bytes, 118 s; every file re-read at the destination: ALL_OK; independent re-check `--verify-only` ALL_OK; `legacy_onedrive/SHA256SUMS` re-checked on the NAS: ALL_OK; repository bundle `peoc_repo_all_refs_2026-12-09_d4d3a80667c0.bundle` verifies, 30 refs incl. 6 `refs/archive/*`; `cleanup/offmachine_backup_record.json`, `offmachine_SHA256SUMS.txt` (sha256 00d87e41…db85) |
-| Deletion of `Project_LEGACY_BACKUP` | **NOT RUN** | waits for the verified off-machine copy and approval |
+| Deletion of `Project_LEGACY_BACKUP` | **DONE** | user approval "Yes, delete it"; `rd /s /q` of exactly that folder, 179 s; folder no longer exists; siblings in `1.3 PEC` (`Project.zip`, `Project - trash`, course material) untouched. Free on C: 7.08 → 21.99 GB: **14,907,432,960 bytes recovered**. OneDrive keeps the folder in its online recycle bin for its retention period |
+
+### 11.5 Final outcome
+| Item | Result |
+|---|---|
+| Disk space recovered on C: (measured) | 6,579,572,736 (regenerable data) + 14,907,432,960 (legacy folder) = **21,487,005,696 bytes (21.5 GB)**; free 0.11 GB → 21.99 GB |
+| Workspace after deletion | `git status` clean; `git fsck --full` exit 0; 19 tags unchanged; 6 `refs/archive/legacy-onedrive/*`; `verify_psp_runtime.py` AVAILABLE |
+| Local archives after deletion | `~/peoc_backup/legacy_onedrive/SHA256SUMS`: ALL_OK |
+| Off-machine archives after deletion | **NOT RE-CHECKED**: the NAS went offline after the deletion (share and host unreachable, 2026-12-09). It was verified twice before the deletion (copy-time re-read and `--verify-only`, both ALL_OK). Re-check when it is back: `python tools/maintenance/offmachine_backup.py --dest \\HOMENAS\storage\PEoC_legacy_backup_20261209 --verify-only` |
+| Copies of the legacy evidence now | 2: `~/peoc_backup/legacy_onedrive` + PDK ZIP in this workspace (C:), and the NAS folder; the OneDrive recycle bin holds a third, temporary one |
+| Remaining dependencies | none on OneDrive; inert installer record `~/KLayout/peoc-install-manifest.json` still names the deleted path |
+| Not done (outside this task) | Visual Studio installer and Windows diagnostics in `%TEMP%` (≈ 12 GB, user data, Disk Cleanup); push of develop and of `refs/archive/*` (needs approval) |
+
+The legacy workspace migration is closed. The authoritative workspace is `C:\GitHub\peoc-layout-toolkit`.

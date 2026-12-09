@@ -35,5 +35,5 @@ extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, 
   to operational accounting. SA-012 delivery transient UNEXPLAINED; archived records fingerprint 73756e23 (E18).
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
-- Legacy OneDrive workspace quarantined as Project_LEGACY_BACKUP (2026-12-09), evidence archived and restore-tested
-  (docs/migration/LEGACY_RETIREMENT_REPORT.md); deletion awaits authorisation. Stale ~/KLayout/python copy kept.
+- Legacy OneDrive workspace DELETED 2026-12-09 after archive + restore drill + NAS copy (LEGACY_RETIREMENT_REPORT.md s.11);
+  archives in ~/peoc_backup/legacy_onedrive and \\HOMENAS\storage\PEoC_legacy_backup_20261209. Stale KLayout copy retired.
