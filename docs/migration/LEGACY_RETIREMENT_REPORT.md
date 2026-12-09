@@ -140,3 +140,62 @@ bundle, created after the drill, verified separately).
    it locally and from OneDrive; it stays in the OneDrive recycle bin for the retention period, then is gone.
 4. Afterwards: rerun `test_sa012_closeout.py` once C: has ≥ 3 GB free; keep `refs/archive/legacy-onedrive/*` local (not
    pushed) or push them only with explicit approval.
+
+## 11. Final storage cleanup (directive `LEGACY_storage_cleanup_closeout.md`)
+
+Status 2026-12-09 22:45: WP1 prepared, WP2 audit complete, **no deletion executed** (awaiting user approval), WP3 pending.
+Free on C: during the audit fell to **0.16 GB**. Part of the fall: reading `1.3 PEC\Project.zip` during the audit made
+OneDrive download the 372 MB cloud-only file. It was set back to online-only (`attrib +U -P`, cloud copy unchanged).
+
+### 11.1 WP1: off-machine backup set (`tools/maintenance/offmachine_backup.py`)
+| Destination folder | Source | Content |
+|---|---|---|
+| `legacy_onedrive/` | `~/peoc_backup/legacy_onedrive` (21 files) | raw-evidence ZIP, deduplicated ZIP, stash and orphaned-commit bundles, loose-object pack + idx + ids, dev5/dev6 release ZIPs + `.sha256`, `SA-008.zip`, PCell downloads, `tools_validation/`, `SHA256SUMS` |
+| `repo_files/` | this repository | pinned PDK ZIP (`IHP-Open-PDK-main.zip`, c6a452d4…), `docs/migration/evidence/legacy_retirement/` (manifest, summaries, archive indexes, `verify_restore.py`, smoke evidence), this report, `legacy_evidence_manifest.py`, `offmachine_backup.py` |
+| `repo/` | `git bundle create --all` at copy time | every branch, tag and `refs/archive/legacy-onedrive/*`, including local commits not yet pushed |
+| `peoc_backup/` (optional, `--with-repo-bundles`) | the 9 dated repository bundles and `sa012/` | earlier pre-integration backups; every head is already contained in this repository |
+
+Size: 53 files, 1,505,729,118 bytes + repository bundle (≈0.1 GB); 2.25 GB with the optional bundles. The tool hashes
+every source file, copies, re-reads the destination and writes `OFFMACHINE_SHA256SUMS` and `OFFMACHINE_BACKUP.json`;
+`--verify-only` re-checks later (tested: intact copy ALL_OK, altered byte FAIL, exit 1). **Not yet run:** this machine
+has no external disk; the network drive Z: is disconnected; C: lacks space for a OneDrive staging copy.
+
+### 11.2 WP2: project-related storage audit
+Class: 1 essential operational dependency, 2 unique scientific evidence, 3 required archival material, 4 redundant copy,
+5 regenerable temporary data, 6 unrelated user or application data.
+
+| Path | Bytes | Class | Reason | Proposed action |
+|---|---|---|---|---|
+| `C:\peoc_pytest\` (8 run folders: SA-012 closeout ×2, integration a558c97, legacy-retirement release ×2, smoke ×3) | 4,033,370,904 | 5 | pytest `--basetemp` scratch of completed runs; JUnit and console records are committed in the reports' evidence | **delete** contents (keep the empty folder) |
+| `%TEMP%\pytest-of-<user>\` (pytest-225, -251…-253) | 1,053,427,951 | 5 | default pytest temp of earlier project test runs | **delete** |
+| `%TEMP%\tmpsctg2rji\` | 25,387,071 | 5 | SA-010 test temp (cache, candidates, runs), 2026-12-07 | **delete** |
+| `~\peoc_work\migration\gitattr_check_1796480109`, `integration_trial_1796480424`, `integration_trial_1796480468` | 1,448,340,411 | 4/5 | throwaway clones; `MIGRATION_REPORT.md` already records that they hold no repository refs and can be deleted | **delete** |
+| `~\peoc_work\migration\{s4, smoke, …}` | 2.9 MB | 3 | unredacted originals of committed migration evidence | keep |
+| `~\peoc_work\sa010\` | 42,692,222 | 1/2 | `PEOC_SA010_WORK`; NG200 candidate GDS cited by the SA-010 closeout | keep |
+| `~\peoc_work\legacy_retirement`, `consolidation`, `publication`, `rc6_gui_probe` | 22,182,184 | 3 | unredacted originals of committed evidence; local `.claude` backups | keep |
+| `~\peoc_backup\legacy_onedrive\` | 1,124,919,129 | 3 | legacy archives (s.7) | keep; copy off-machine (WP1) |
+| `~\peoc_backup\*.bundle` (9) + `sa012\` | 748,375,161 | 3/4 | dated pre-operation backups cited by reports; all heads contained in this repository | keep (include in off-machine copy optionally) |
+| `C:\GitHub\peoc-layout-toolkit\validation\dev4` | 103.4 MB | 1 | pinned ngspice + PSP103 runtime | keep |
+| `validation\sa010\gp_env` (253 MB), `validation\sa012\pcell_audit\venv` | ≈ 0.26 GB | 1 | project virtual environments in use (SA-010 GP, SA-012 PCell audit) | keep |
+| `validation\{sa006, sa011, sa012, rc6, sa007}` | ≈ 0.41 GB | 2/3 | evidence and caches cited by SA-006…SA-012 reports | keep |
+| `IHP-Open-PDK-main\IHP-Open-PDK-main.zip` | 378,341,743 | 1/3 | pinned PDK archive read by SA-001/2/3/7 tools | keep |
+| `~\KLayout\python\klayout_power_switch_extractor` + 23 `peoc_toolkit_*.py` | 971040 | 4 | stale pre-migration copy on KLayout's `sys.path` (MIGRATION_REPORT §B) | **move** to `~\peoc_backup\klayout_python_retired_20261209` (reversible), then rerun the GUI smoke test |
+| `~\KLayout\{pymacros, peoc_profiles, salt, klayoutrc*}`, `%APPDATA%\KLayout` (1.07 GB) | — | 1/6 | KLayout installation and user configuration, prototype macros | keep, not touched |
+| `OneDrive …\1.3 PEC\Project - trash\` (17 files) | 2,043,950 | 3 | pre-baseline briefs (dev1…dev4), early probe prototypes and v0.3.x ZIPs; not in Git | keep (cloud copy); outside the deletion scope |
+| `OneDrive …\1.3 PEC\Project.zip` | 371,763,707 | 3 | archive of the pre-Git project, SHA-256 recorded in `docs/SA-001/BASELINE.md` | keep, online-only |
+| `OneDrive …\1.3 PEC\Project_LEGACY_BACKUP\` | ≈ 14.76 GB | 4 | fully covered by s.7 archives (restore drill: 0 paths uncovered) | **delete** after the verified off-machine copy |
+| `%TEMP%` Visual Studio / MAUI installer payloads (`qhqzu343`, `jgmmq5k0`, `noeghb1h`, 11 × 182 MB folders, `VS`) | ≈ 9.70 GB | 6 | Visual Studio Installer leftovers | not touched; can be removed with Windows Disk Cleanup by the user |
+| `%TEMP%\DiagOutputDir`, `Diagnostics` | ≈ 2.42 GB | 6 | Windows diagnostics | not touched |
+| `%TEMP%\claude`, `~\.claude\projects` (incl. legacy-session transcripts) | ≈ 1.61 GB | 6 | Claude application data | not touched |
+| `~\Downloads\PIC_Lab_*\.venv` (16), other Downloads | — | 6 | another project | not touched |
+
+No other project virtual environment or distribution archive exists on C: (search for `pyvenv.cfg` in the home,
+AppData and repository trees; the repository has no `dist/`).
+
+Proposed deletions, total: **6,560,526,337 bytes (6.56 GB)** of regenerable or redundant data, then the legacy folder
+(≈ 14.76 GB) after WP1. With the off-machine copy and the PDK ZIP already counted (s.8), the expected net recovery is
+about **19.8 GB**.
+
+### 11.3 WP3: final verification
+Pending the approved deletions: SA-012 resource test rerun, workspace status, OneDrive-independence check, Git and
+archive integrity, measured disk space recovered.
