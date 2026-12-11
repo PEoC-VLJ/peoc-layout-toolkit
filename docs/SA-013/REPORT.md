@@ -8,7 +8,7 @@ Directive trail:
 
 Branch `sa013-multilayer-via-codesign` (from develop 551a9ca).
 - Pilot accepted at 22dafaf.
-- Implementation commit for the final regression: **{{IMPL_COMMIT}}**.
+- Implementation commit for the final regression: **a791c13** (regression FAIL, section 8); correction commit **46bb4ad** awaits one full regression.
 
 ## 1. Results in brief
 
@@ -25,7 +25,7 @@ Branch `sa013-multilayer-via-codesign` (from develop 551a9ca).
   - Generation is deterministic and reproduces all 11 audited pilot candidate SHA-256s.
   - The new worker path reproduces the archived pilot reference **bit-identically**: 3.270622066512735 Ω, difference 0.0, same fingerprint and mesh.
   - Targeted tests: 10/10 PASS. Scripted native KLayout session: 12/12 PASS.
-  - Full regression: **{{REGRESSION}}**.
+  - Full regression: **3 FAILED, 954 passed (957 incl. 8 subtests), 0 errors, 0 skipped, 45.9 min on a791c13 (pre-existing, environmental; section 8)**.
 - **Reporting corrections (s.3)** were made from existing records only (`pilot/corrections.json`); see the errata in section 2. The pilot conclusions are unchanged:
   - Contract A (fixed resources): negative on O50. O25 electrical performance is undetermined (not representable), **not** physically infeasible.
   - Contract B (expanded resources): resistance reductions that are bought with added resources, and are not equal-resource improvements.
@@ -67,9 +67,9 @@ Branch `sa013-multilayer-via-codesign` (from develop 551a9ca).
 | s.7 | Frozen inputs, freshness, safe Draw/Clear/Export/mode switch, fail-closed | PASS | In-memory edit → STALE, draw/export refused; undo valid; switch releases field | GUI steps 08/11 |
 | s.8 | Targeted regressions | PASS | mlcodesign 10/10, perturbation 6/6, conformity 4/4 | pytest |
 | s.8 | Short native scripted KLayout session (stubs) | PASS | 12/12; references, ledgers and real KLayout home unchanged | `docs/SA-013/wp6/gui_session/` |
-| s.8 | Full regression tests/ + Testing/ on the implementation commit | {{REG_VERDICT}} | {{REGRESSION}} | `docs/SA-013/final/regression/` |
+| s.8 | Full regression tests/ + Testing/ on the implementation commit | FAIL | 3 FAILED, 954 passed (957 incl. 8 subtests), 0 errors, 0 skipped, 45.9 min on a791c13; all 3 in `test_sa007_drain_cutset` (stale OneDrive source path); fix committed, rerun needs approval | `docs/SA-013/final/regression/` |
 | s.8 | PSP runtime | PASS | AVAILABLE, no problems | `tools/runtime/verify_psp_runtime.py` |
-| s.8 | Installation / delivery | PASS | Distribution closure test (workflow layouts + rule values hash-checked); delivery tests {{DELIVERY}} | `tests/test_sa013_mlcodesign.py::test_distribution_contains_every_file_the_workflow_reads` |
+| s.8 | Installation / delivery | PASS | Distribution closure test (workflow layouts + rule values hash-checked); delivery tests 39 passed + 8 subtests (25.7 min) | `tests/test_sa013_mlcodesign.py::test_distribution_contains_every_file_the_workflow_reads` |
 | s.9 | Review ZIP + manifest, 174-member ZIP, backup, subset | PASS / PARTIAL (off-machine backup) | See section 9 | `docs/SA-013/archive/` |
 
 ## 4. Adjoint verification (s.4)
@@ -148,7 +148,26 @@ The WP6 equivalence check and all GUI/stub jobs are operational and outside the 
 
 ## 8. Regression records
 
-{{REGRESSION_SECTION}}
+### 8.1 Final regression on the implementation commit (one run, not repeated)
+
+- Commit a791c13ad78313a76533223438ba989cc0dc46d0 (clean tree), `tools/maintenance/run_full_regression.py`, isolated (unique basetemp, empty KLayout home).
+- Result: **3 failed, 954 passed** (949 collected + 8 subtests), 0 errors, 0 skipped; wall 2756 s. Evidence: `docs/SA-013/final/regression/` (`run.json`, `full_regression_junit.xml`, `console.log`).
+- PSP runtime: AVAILABLE, no problems (`verify_psp_runtime.py`).
+- **Verdict: FAIL** (not clean). Integration (s.10) was therefore **not** performed.
+
+### 8.2 The three failures
+
+- `tests/test_sa007_drain_cutset.py::test_drain_cutset_proof_per_benchmark[PS_NG50|PS_NG200|PS_NG1000]`.
+- Cause: `optimisation/provenance.load` opens `source_gds` from the SA-006 sidecar records (`Examples/sa006_results/*.json`). Those records hold an **absolute path into the retired OneDrive clone**. That folder no longer exists (OneDrive retirement, 2026-12-09), so `Layout.read` fails (errno 2).
+- Pre-existing: provenance.py, the records and the test are unchanged by SA-013 (`git diff develop a791c13` empty on these paths; code from 1f14e1e, 2026-11-29). develop 551a9ca has the same defect in this environment. It is not a scientific or numerical change.
+- No SA-013 test and no SA-010/011/012 test failed.
+
+### 8.3 Correction (committed separately, not yet regression-verified)
+
+- `provenance._source_path`: an absolute recorded path that no longer exists is resolved to the longest trailing part that exists inside this repository. The existing SHA-256 identity check still decides (fail closed). A missing source is never invented.
+- The historical records are unchanged. provenance.py is not in any solver code fingerprint, so archived comparisons are unaffected.
+- Targeted: `tests/test_provenance_moved_clone.py` (3 new: resolution, identity still required, no invention) + drain-cutset, SA-008 capacity proof, SA-010 reference problems: **76 passed**.
+- Open: one complete full regression on the correction commit, then the s.10 integration. Both need the assessor/user decision because s.8 allows one final regression and no rerun loops.
 
 ## 9. Deliverables and inventory
 
@@ -166,7 +185,17 @@ The WP6 equivalence check and all GUI/stub jobs are operational and outside the 
 
 ## 10. Commits (since the pilot acceptance at 22dafaf)
 
-{{COMMITS}}
+- `0506397` SA-013: pilot assessment + WP6 decision recorded; reporting corrections from existing records (mesh basis, comparable interaction, variation classes, EM Metal2 unknown, resource increments)
+- `28d58df` SA-013 adjoint verification: consistent sheet-resistance perturbation (operator, audit, field) with synthetic tests; corrective-attempt driver (purpose recorded, allocations checked)
+- `fc252fb` SA-013 s.5: FOOTPRINT_MISMATCH source audit (landing contraction unites two contact groups; areas confirmed exactly), synthetic diagnostics, pre-mesh landing_bridges detector (no gate/mesher change)
+- `d57b04c` SA-013 s.4: adjoint verification VERIFIED (consistent Metal1 sheet perturbation, corrective attempts 2/2, ledger 39/41; adjoint 0.025126 vs central FD 0.025135 ohm, 0.037 %); perturbed states added to the field manifest
+- `97aa924` SA-013 WP6: Multilayer & Via co-design workflow (separate tab; audited references and recipes; frozen config with Contract A/B budgets; deterministic generation with construction/representability/budget/DRC-LVS statuses; operational accounting; separate R and EM rankings; labelled sensitivities; non-destructive export); targeted tests; worker equivalence check bit-exact to the pilot record
+- `d5f4a6f` SA-013 WP6: scripted native KLayout session (12/12 PASS, stub evaluator, references/ledgers/home unchanged, no orphan worker) with screenshots; tab label ampersand, frozen-manifest predictions for archived rows, taller sensitivity table
+- `f3447a2` SA-013 delivery: distribution ships the pinned co-design workflow layouts and the Apache-2.0 PCell rule values (hash-checked) with a closure test; field supplement archive, verified local backups (NAS pending), compact field subset, 174-member pilot review ZIP and backup cross-reference
+- `8b6504f` SA-013 WP6: user guide
+- `a791c13` SA-013: report draft (errata, acceptance matrix), rc7 release proposal, website content draft
+- `46bb4ad` Provenance: resolve stale absolute source paths (retired clone) inside the repository; SHA-256 identity still required (fixes the 3 SA-007 drain-cutset regression failures)
+- (this report commit follows)
 
 ## 11. Limitations
 

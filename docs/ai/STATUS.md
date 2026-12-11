@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-11 (SA-013 pilot campaign complete on local branch; at scientific pilot review gate)
+Last updated: 2026-12-11 (SA-013 WP6 done; final regression FAIL 3 pre-existing; integration NOT done)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -30,9 +30,10 @@ PSP AVAILABLE. Evidence docs/SA-012/closeout/. Keep the machine awake (Modern St
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- SA-013 pilot DONE on local branch `sa013-multilayer-via-codesign` (not pushed/merged/tagged): docs/SA-013/CHECKPOINT2.md.
-  39/41 points, 1.38 h, 6/6 DRC/LVS. Contract A negative (O50 A6 +0.72 mOhm; O25 NOT_REPRESENTABLE, footprint gate, defect
-  case open); Contract B B-COMB -61/-32 mOhm (resource-bought); adjoint vs FD 0.037 %. Await assessor review of checkpoint 2.
+- SA-013 (decision docs/directives/SA-013_pilot_assessment_and_wp6_authorisation.md) on local branch
+  `sa013-multilayer-via-codesign`: adjoint VERIFIED (Metal1 only), ledger 39/41, WP6 workflow + GUI 12/12, report
+  docs/SA-013/REPORT.md, rc7 proposal docs/release/v0.5.0rc7_PROPOSAL.md. Final regression a791c13: 3 FAIL (SA-007 drain
+  cutset, stale OneDrive path), fixed in 46bb4ad. Await approval: one more full regression, then s.10 integration.
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
 - Legacy OneDrive workspace DELETED 2026-12-09 after archive + restore drill + NAS copy (LEGACY_RETIREMENT_REPORT.md s.11);
