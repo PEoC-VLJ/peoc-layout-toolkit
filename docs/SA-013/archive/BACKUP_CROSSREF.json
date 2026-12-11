@@ -1,0 +1,84 @@
+{
+ "schema": "peoc.sa013.archive_crossref/1",
+ "created": "2026-12-11T18:33:52",
+ "field_archives": {
+  "main": {
+   "name": "SA-013_pilot_fields.zip",
+   "sha256": "4eb3a4a043ab29b7bf43c8dd6e70155920bc29e6fa49614a3c6110e05027ac0b",
+   "bytes": 493273993,
+   "members": 30,
+   "in_git": false
+  },
+  "supplement": {
+   "path": "validation/sa013/SA-013_pilot_fields_supplement.zip",
+   "sha256": "73a0fcac367cf5ffe2b0ca22b382649378ac94270c407b7939503787c72a21f0",
+   "bytes": 72716684,
+   "members": 4,
+   "manifest_verified": true,
+   "name": "SA-013_pilot_fields_supplement.zip",
+   "in_git": false,
+   "purpose": "adjoint verification perturbed states (s.4 corrective attempts), added after the main archive"
+  }
+ },
+ "fields_manifest": "docs/SA-013/pilot/FIELDS_MANIFEST.sha256",
+ "fields_manifest_entries": 33,
+ "fields_manifest_covered_by_archives": true,
+ "fields_manifest_not_in_archives": [],
+ "locations": {
+  "SA-013_pilot_fields.zip": {
+   "primary": {
+    "location": "validation/sa013/SA-013_pilot_fields.zip",
+    "sha256": "4eb3a4a043ab29b7bf43c8dd6e70155920bc29e6fa49614a3c6110e05027ac0b"
+   },
+   "local_backup": {
+    "location": "~/peoc_backup/sa013_20261211/SA-013_pilot_fields.zip",
+    "verified": true
+   },
+   "off_machine": {
+    "location": "//HOMENAS/storage/PEoC_SA013_backup_20261211/SA-013_pilot_fields.zip",
+    "verified": false,
+    "status": "PENDING: NAS unreachable at packaging time (2026-12-11 18:33); copy when reachable and verify the SHA-256"
+   }
+  },
+  "SA-013_pilot_fields_supplement.zip": {
+   "primary": {
+    "location": "validation/sa013/SA-013_pilot_fields_supplement.zip",
+    "sha256": "73a0fcac367cf5ffe2b0ca22b382649378ac94270c407b7939503787c72a21f0"
+   },
+   "local_backup": {
+    "location": "~/peoc_backup/sa013_20261211/SA-013_pilot_fields_supplement.zip",
+    "verified": true
+   },
+   "off_machine": {
+    "location": "//HOMENAS/storage/PEoC_SA013_backup_20261211/SA-013_pilot_fields_supplement.zip",
+    "verified": false,
+    "status": "PENDING: NAS unreachable at packaging time (2026-12-11 18:33); copy when reachable and verify the SHA-256"
+   }
+  }
+ },
+ "compact_subset": {
+  "path": "docs/SA-013/archive/SA-013_field_subset.zip",
+  "sha256": "abfe68041d052ba2c891b82213b17c21945e56c1f6c6a92675861edbed215d74",
+  "bytes": 11157673,
+  "members": 6,
+  "manifest_verified": true,
+  "in_git": true,
+  "members_list": [
+   "O50_B_REF_30mA.state.npz",
+   "O25_taper_REF_30mA.state.npz",
+   "O25_taper_REF_30mA.adjoint.npz",
+   "O25_taper_REF_30mA_M1p005.state.npz",
+   "O25_taper_REF_30mA_M1m005.state.npz",
+   "O50_B_B_COMB_30mA.state.npz"
+  ],
+  "purpose": "representative numerical/field subset: reference states (both organisations, 30 mA, fine), the adjoint vectors, the two consistent perturbed states and the O50 B_COMB state; raw.npz omitted"
+ },
+ "previous_pilot_review_zip": {
+  "path": "docs/SA-013/archive/SA-013_pilot_review.zip",
+  "sha256": "7afe3212dba855611e855f271a4bd00b8970fb17b8e5b1909b5e05fcccd24601",
+  "bytes": 4957638,
+  "equals_delivered": true,
+  "members": 174
+ },
+ "repository_policy": "field archives (493 MB + 72 MB) are NOT in git; only this cross-reference, the 174-member pilot review ZIP and the compact subset are committed (repository-size review in the SA-013 REPORT)"
+}

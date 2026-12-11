@@ -88,6 +88,15 @@ INCLUDED_ROOT_FILES: List[str] = [
 ]
 
 # Key files that MUST exist inside the generated ZIP for verification
+# Pinned layouts the co-design workflows read at run time (references / baselines; SHA-256 checked at build time).
+WORKFLOW_LAYOUTS = {
+    'docs/SA-012/checkpoint3/layouts/A_O50_uniform.gds': '7fff9097fd00fff7008b502796080dffe928b21fce166af8cd9a40ea14e977d2',
+    'docs/SA-012/checkpoint3/layouts/B_O50_hist_methodC_best.gds': 'e202a24fc2c7e881e3320e59a50021e4a791e514ab63a7a4cef6d69767872a1a',
+    'docs/SA-013/pilot/layouts/O50_B_REF.gds': 'e202a24fc2c7e881e3320e59a50021e4a791e514ab63a7a4cef6d69767872a1a',
+    'docs/SA-013/pilot/layouts/O25_taper_REF.gds': 'b666aebfa576a01cbcf5f9421e747019f1c5bf9da3ea5ccd5e81f8c1feb7f8d2',
+}
+PYCELL_RUNTIME_FILES = ('libs.tech/klayout/python/sg13g2_pycell_lib/sg13g2_tech_mod.json',)
+
 REQUIRED_ZIP_ENTRIES: List[str] = [
     "KLAYOUT_RUNTIME_CHECK_v033.py",
     "PORT_UI_AND_CONNECTIVITY_GUIDE.md",
@@ -228,6 +237,15 @@ def collect_distribution_files(root_dir):
         path=(drc/name).resolve()
         if not path.is_relative_to(drc.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest()!=record['sha256']:raise ValueError('DRC source closure mismatch')
         names.add(path.relative_to(root_dir).as_posix())
+    # SA-013 WP6 (and SA-012 co-design): pinned runtime data of the co-design workflows, byte-verified before shipping.
+    pyc=root_dir/'third_party/ihp_sg13g2_pycell';pyc_hash=json.loads((pyc/'SOURCES.json').read_text(encoding='utf8'))['files_sha256']
+    names.add('third_party/ihp_sg13g2_pycell/SOURCES.json')
+    for name in PYCELL_RUNTIME_FILES:            # Apache-2.0 rule values read by multilayer.proposals (no GPL component)
+        if hashlib.sha256((pyc/name).read_bytes()).hexdigest()!=pyc_hash[name]:raise ValueError('PCell rule-value hash mismatch: '+name)
+        names.add(f'third_party/ihp_sg13g2_pycell/{name}')
+    for name,digest in WORKFLOW_LAYOUTS.items():
+        if hashlib.sha256((root_dir/name).read_bytes()).hexdigest()!=digest:raise ValueError('Pinned workflow layout changed: '+name)
+        names.add(name)
     missing=[n for n in REQUIRED_ZIP_ENTRIES if n not in names]
     if missing: raise ValueError(f"Required source missing: {missing}")
     from project_paths import source_file

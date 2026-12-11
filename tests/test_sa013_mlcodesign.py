@@ -259,3 +259,19 @@ def test_worker_prepare_stub_evaluate_cancel_stale(tmp_path, monkeypatch):
     st, p = _wait(j); j.cleanup()
     assert st == 'done' and p['cancelled'] and p['results']['O25_taper:REF']['status'] == 'CANCELLED'
     assert sha(led) == h_led                             # the closed pilot ledger is never written
+
+
+# ------------------------------------------------------------------------------------------------ delivery closure
+def test_distribution_contains_every_file_the_workflow_reads():
+    sys.path.insert(0, str(ROOT / 'tools')); sys.path.insert(0, str(ROOT / 'tools/packaging'))
+    import build_dist
+    from klayout_power_switch_extractor.multilayer import proposals
+    from klayout_power_switch_extractor.mlcodesign import sensitivity, verification
+    names = {n for _, n in build_dist.collect_distribution_files(ROOT)}
+    need = [r['gds'] for r in REF.REFERENCES.values()] + [r['recorded'][0] for r in REF.REFERENCES.values()]
+    need += [REF.FROZEN_MANIFEST[0], REF.SA010_PILOT[0], REF.NG50_SOURCE, sensitivity.VERIFICATION, sensitivity.ADJOINT,
+             Path(proposals.TECH).relative_to(ROOT).as_posix()]
+    need += [p.relative_to(ROOT).as_posix() for p in (ROOT / verification.SA013_DIR).glob('*.json')]
+    need += [p.relative_to(ROOT).as_posix() for ph in PL.PHASES for p in (ROOT / PL.PILOT / 'records' / ph).glob('*.json')]
+    missing = [n for n in need if n not in names]
+    assert not missing, missing
