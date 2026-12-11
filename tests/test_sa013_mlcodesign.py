@@ -147,6 +147,8 @@ def test_archived_rankings_separate_and_em_never_ranked_when_fail():
     rows = [dict(r, code_fingerprint='other') if r['recipe'] == 'REF' else r for r in a['records']]
     assert RK.resistance_ranking(rows, 'O50_B', 'expanded', 0.03, 0.075)[0]['dR_measured_ohm'] is None
     assert RK.per_resource(-0.06, dict(total=dict(metal_um2=60.0, cuts=0)))['ohm_per_cut'] is None
+    pvm = RK.predicted_vs_measured(ex, None)              # frozen-manifest prediction for the same bytes, labelled
+    assert all(x['dR_predicted_ohm'] is not None and x['prediction_label'].startswith('FROZEN_CURRENT_1D_MODEL') for x in pvm)
 
 
 def test_sensitivity_categories_are_labelled_and_scoped():

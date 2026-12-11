@@ -81,13 +81,25 @@ def loss_rows(rows):
 
 def predicted_vs_measured(ranking, candidates):
     """Frozen-current 1-D prediction (made from the reference record, 30 mA, h 0.075 um) next to the measured delta."""
+    frozen = {}
+    try:                                                 # predictions of the frozen SA-013 manifest, keyed by exact GDS bytes
+        from .references import frozen_manifest
+        for o in frozen_manifest()['orgs'].values():
+            for c in o['candidates'].values():
+                if isinstance(c, dict) and c.get('gds_sha256') and c.get('prediction_dR_ohm') is not None:
+                    frozen[c['gds_sha256']] = c['prediction_dR_ohm']
+    except Exception:
+        pass
     out = []
     for d in ranking:
         r = d['row']
         c = next((v for v in (candidates or {}).values() if v.get('gds_sha256') == r.get('gds_sha256')), None)
         pred = ((c or {}).get('prediction') or {}).get('dR_predicted_ohm')
+        where = 'generated candidate'
+        if pred is None and r.get('gds_sha256') in frozen:
+            pred, where = frozen[r['gds_sha256']], 'frozen SA-013 manifest (same bytes)'
         out.append(dict(name=r['name'], source=r.get('source'), dR_predicted_ohm=pred, dR_measured_ohm=d.get('dR_measured_ohm'),
-                        prediction_label='FROZEN_CURRENT_1D_MODEL' if pred is not None else 'no prediction for this row',
+                        prediction_label=f'FROZEN_CURRENT_1D_MODEL ({where})' if pred is not None else 'no prediction for this row',
                         increments=((c or {}).get('budget') or {}).get('increments')))
     return out
 

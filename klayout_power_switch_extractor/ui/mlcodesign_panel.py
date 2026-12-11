@@ -149,7 +149,7 @@ class MlCodesignPanel(pya.QWidget):
         note = pya.QLabel(LOSS_MAP_NOTE); note.setWordWrap(True); note.setStyleSheet('color: #b71c1c'); v5.addWidget(note)
         self.sens_btn = pya.QPushButton('Show sensitivities of the selected ranking row'); self.sens_btn.clicked = lambda *_: self.show_sensitivity()
         v5.addWidget(self.sens_btn)
-        self.sens = _table(['quantity', 'value Ω', 'category', 'note'], 140); v5.addWidget(self.sens)
+        self.sens = _table(['quantity', 'value Ω', 'category', 'note'], 330); v5.addWidget(self.sens)
         lay.addWidget(g5)
         # ---------------------------------------------------------------- field, export
         g6 = pya.QGroupBox('Field viewer and export'); h6 = pya.QHBoxLayout(g6)

@@ -367,7 +367,7 @@ class ProbeResistanceDialog(pya.QDialog):
         elif mode == 'codesign':
             pages = [(self._codesign_scroll, 'Device + Metal3 co-design'), (self._field_scroll, 'Field analysis')]
         elif mode == 'mlcodesign':
-            pages = [(self._mlcodesign_scroll, 'Multilayer & Via co-design'), (self._field_scroll, 'Field analysis')]
+            pages = [(self._mlcodesign_scroll, 'Multilayer && Via co-design'), (self._field_scroll, 'Field analysis')]
         else:
             pages = [(self._extraction_scroll, 'Extraction'), (self._field_scroll, 'Field analysis')]
             if self._opt_scroll is not None:
