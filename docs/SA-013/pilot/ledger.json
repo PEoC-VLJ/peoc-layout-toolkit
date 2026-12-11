@@ -25,13 +25,13 @@
   "low": 8,
   "segmentation": 4,
   "contingency": 0,
-  "adjoint": 2,
-  "diagnostic": 0,
+  "adjoint": 3,
+  "diagnostic": 1,
   "drc_lvs_bundles": 6
  },
- "operating_points_total": 37,
+ "operating_points_total": 39,
  "cache_hits": 0,
- "campaign_wall_s": 4979.297238349915,
+ "campaign_wall_s": 5061.7178654670715,
  "events": [
   {
    "t": "2026-12-11T13:47:04",
@@ -1462,6 +1462,46 @@
    "status": "OK",
    "gds_sha256": "5daaa81bdd69ff681ee9da34b55b088ea324074a0c26acac0b0160408df32a67",
    "wall_s": 39.43616843223572
+  },
+  {
+   "t": "2026-12-11T18:08:20",
+   "category": "adjoint",
+   "n": 1,
+   "label": "adjoint_verify:O25_taper:REF:Metal1 ln rho +0.05 (consistent perturbation, corrective attempt 1/2)",
+   "status": "OK",
+   "purpose": "corrective verification of the pilot FD point (s.4); original failed record preserved",
+   "perturbation": {
+    "parameter": "ln rho Metal1",
+    "value": 0.05
+   },
+   "preflight": {
+    "available_memory_bytes": 8363847680,
+    "free_disk_bytes": 17300955136
+   },
+   "wall_s": 39.821749687194824,
+   "R_ohm": 3.020264750970652,
+   "newton_iterations": 3,
+   "_wall_counted": true
+  },
+  {
+   "t": "2026-12-11T18:09:00",
+   "category": "diagnostic",
+   "n": 1,
+   "label": "adjoint_verify:O25_taper:REF:Metal1 ln rho -0.05 (consistent perturbation, corrective attempt 2/2)",
+   "status": "OK",
+   "purpose": "corrective verification of the pilot FD point (s.4); original failed record preserved",
+   "perturbation": {
+    "parameter": "ln rho Metal1",
+    "value": -0.05
+   },
+   "preflight": {
+    "available_memory_bytes": 7774609408,
+    "free_disk_bytes": 17238155264
+   },
+   "wall_s": 42.59887742996216,
+   "R_ohm": 3.017751234574933,
+   "newton_iterations": 3,
+   "_wall_counted": true
   }
  ]
 }
