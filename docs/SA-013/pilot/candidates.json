@@ -1,0 +1,1676 @@
+{
+ "schema": "peoc.sa013.pilot_candidates/1",
+ "decision": "docs/directives/SA-013_checkpoint1_assessment_and_pilot_authorisation.md s.5-8",
+ "rule_check": "construction-level (proposals.check_rules); NOT the pinned DRC/LVS deck",
+ "orgs": {
+  "O50_B": {
+   "reference": {
+    "gds": "docs/SA-012/checkpoint3/layouts/B_O50_hist_methodC_best.gds",
+    "gds_sha256": "e202a24fc2c7e881e3320e59a50021e4a791e514ab63a7a4cef6d69767872a1a",
+    "R_fine_30mA": 3.2727543685174574
+   },
+   "contract_A": {
+    "per_net_dbu2_and_cuts": {
+     "B": {
+      "Metal1": 19110000,
+      "Metal2": 102010000,
+      "Metal3": 0,
+      "Via1": 1,
+      "Via2": 0
+     },
+     "D": {
+      "Metal1": 31250000,
+      "Metal2": 72732500,
+      "Metal3": 328295000,
+      "Via1": 125,
+      "Via2": 150
+     },
+     "G": {
+      "Metal1": 8481600,
+      "Metal2": 101644000,
+      "Metal3": 0,
+      "Via1": 1,
+      "Via2": 0
+     },
+     "S": {
+      "Metal1": 37500000,
+      "Metal2": 72732500,
+      "Metal3": 328295000,
+      "Via1": 150,
+      "Via2": 150
+     }
+    },
+    "frozen_device_identity": "defccb81aec7e3deabc72e2568f7c279f50149fd74e98c8e7980ed691bccc454",
+    "envelope_um": [
+     -11.5,
+     -13.0,
+     42.5,
+     18.0
+    ],
+    "rule": "every per-net per-layer area (DBU^2) and per-net per-type cut count equal to the reference"
+   },
+   "contract_B": {
+    "increments": {
+     "B_M1": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 6250000,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 7500000,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "B_M2V2": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 60
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 60
+      }
+     }
+    },
+    "combined_limit": {
+     "S": {
+      "Metal1": 7500000,
+      "Metal2": 30950000,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 60
+     },
+     "D": {
+      "Metal1": 6250000,
+      "Metal2": 30950000,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 60
+     }
+    },
+    "rule": "B_M1 and B_M2V2 exactly as audited; combined <= sum per net and layer; no cross-net transfer; no new layer, feed, pad, device change or envelope increase"
+   },
+   "candidates": {
+    "REF": {
+     "contract": "reference",
+     "gds": "docs/SA-013/pilot/layouts/O50_B_REF.gds",
+     "gds_sha256": "e202a24fc2c7e881e3320e59a50021e4a791e514ab63a7a4cef6d69767872a1a",
+     "source": "docs/SA-012/checkpoint3/layouts/B_O50_hist_methodC_best.gds",
+     "byte_identical_to_source": true,
+     "status": "LEGAL"
+    },
+    "A0": {
+     "contract": "A",
+     "audited": "A0_reconstruction",
+     "gds": "docs/SA-013/pilot/layouts/O50_B_A0.gds",
+     "gds_sha256": "07c53333bd6af10420fb452108c0083586e14e528969effbc98788b062ce32e5",
+     "byte_identical_to_audited": true,
+     "status": "LEGAL",
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "prediction_dR_ohm": 0.0,
+     "spec": {},
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "A6": {
+     "contract": "A",
+     "audited": "A6_split_allocation_site_capacity",
+     "gds": "docs/SA-013/pilot/layouts/O50_B_A6.gds",
+     "gds_sha256": "8278cbbed7a572be03fc4605b34263ce3be291b4c06f5d95b0c806adeecdced6",
+     "byte_identical_to_audited": true,
+     "status": "LEGAL",
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "prediction_dR_ohm": -8.988247851064923e-05,
+     "spec": {
+      "split": [
+       [
+        0.025,
+        2.84,
+        2.25
+       ],
+       [
+        2.84,
+        6.18,
+        1.95
+       ],
+       [
+        6.18,
+        9.120000000000001,
+        2.4050000000000002
+       ],
+       [
+        9.120000000000001,
+        12.46,
+        2.02
+       ],
+       [
+        12.46,
+        15.4,
+        2.58
+       ],
+       [
+        15.4,
+        18.740000000000002,
+        2.13
+       ],
+       [
+        18.740000000000002,
+        21.68,
+        2.7
+       ],
+       [
+        21.68,
+        25.02,
+        2.2800000000000002
+       ],
+       [
+        25.02,
+        27.96,
+        2.75
+       ],
+       [
+        27.96,
+        30.975,
+        2.435
+       ]
+      ],
+      "counts": {
+       "S": {
+        "Via1": 150,
+        "Via2": 150
+       },
+       "D": {
+        "Via1": 125,
+        "Via2": 150
+       }
+      },
+      "restore_area": true
+     },
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "A2": {
+     "contract": "A",
+     "audited": "A2_interlock_row_trimmed",
+     "gds": "docs/SA-013/pilot/layouts/O50_B_A2.gds",
+     "gds_sha256": "0ca45f1eb255782edd6f1c863277623118775f2a21b01f9da6d2bc52207c51c0",
+     "byte_identical_to_audited": true,
+     "status": "LEGAL",
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "prediction_dR_ohm": 0.006956012505670294,
+     "spec": {
+      "split": [
+       [
+        0.025,
+        2.84,
+        2.83
+       ],
+       [
+        2.84,
+        6.18,
+        1.87
+       ],
+       [
+        6.18,
+        9.120000000000001,
+        2.83
+       ],
+       [
+        9.120000000000001,
+        12.46,
+        1.87
+       ],
+       [
+        12.46,
+        15.4,
+        2.83
+       ],
+       [
+        15.4,
+        18.740000000000002,
+        1.87
+       ],
+       [
+        18.740000000000002,
+        21.68,
+        2.83
+       ],
+       [
+        21.68,
+        25.02,
+        1.87
+       ],
+       [
+        25.02,
+        27.96,
+        2.83
+       ],
+       [
+        27.96,
+        30.975,
+        1.87
+       ]
+      ],
+      "counts": {
+       "S": {
+        "Via1": 150,
+        "Via2": 150
+       },
+       "D": {
+        "Via1": 125,
+        "Via2": 150
+       }
+      },
+      "restore_area": true
+     },
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "B_M1": {
+     "contract": "B",
+     "audited": "B3_metal1_max_width",
+     "gds": "docs/SA-013/pilot/layouts/O50_B_B_M1.gds",
+     "gds_sha256": "c071f7e21386e99a0c6e0d077724040c46c3207e03467176e4f987271419950c",
+     "byte_identical_to_audited": true,
+     "status": "LEGAL",
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 6250000,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 7500000,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "prediction_dR_ohm": -0.0014223475249923016,
+     "spec": {
+      "metal1_width": {
+       "S": 0.3,
+       "D": 0.3
+      }
+     },
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "B_M2V2": {
+     "contract": "B",
+     "audited": "B2_bus_extension_1um",
+     "gds": "docs/SA-013/pilot/layouts/O50_B_B_M2V2.gds",
+     "gds_sha256": "93a4dcc02dad1afc1441f2cee4e94340c91f74192f69394cbb2a9f1f7e2be718",
+     "byte_identical_to_audited": true,
+     "status": "LEGAL",
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 60
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 60
+      }
+     },
+     "prediction_dR_ohm": -0.03691169667855507,
+     "spec": {
+      "extend": {
+       "S": 1.0,
+       "D": 1.0
+      }
+     },
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "B_COMB": {
+     "contract": "B",
+     "gds": "docs/SA-013/pilot/layouts/O50_B_B_COMB.gds",
+     "gds_sha256": "516b9c36fb31c588f5adf0a0ab465112761320e4c18d43b2df5dafd53100eef8",
+     "status": "LEGAL",
+     "reasons": [],
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 6250000,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 60
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 7500000,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 60
+      }
+     },
+     "prediction_dR_ohm": -0.03833404420354737,
+     "spec": {
+      "extend": {
+       "S": 1.0,
+       "D": 1.0
+      },
+      "metal1_width": {
+       "S": 0.3,
+       "D": 0.3
+      }
+     },
+     "equals_sum_of_frozen_increments": true,
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "CTRL": {
+     "contract": "A",
+     "gds": "docs/SA-013/pilot/layouts/O50_B_CTRL.gds",
+     "gds_sha256": "6edb0bdf10088f7ffd39cd86cef9b5b86f36d7123057e1f5deaacb00bcd84ef8",
+     "status": "LEGAL",
+     "seed": 1000,
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "prediction_dR_ohm": -3.125525502323634e-05,
+     "spec": {
+      "split": [
+       [
+        0.025,
+        2.84,
+        2.505
+       ],
+       [
+        2.84,
+        6.18,
+        2.265
+       ],
+       [
+        6.18,
+        9.120000000000001,
+        2.48
+       ],
+       [
+        9.120000000000001,
+        12.46,
+        2.06
+       ],
+       [
+        12.46,
+        15.4,
+        2.5100000000000002
+       ],
+       [
+        15.4,
+        18.740000000000002,
+        2.05
+       ],
+       [
+        18.740000000000002,
+        21.68,
+        2.38
+       ],
+       [
+        21.68,
+        25.02,
+        2.345
+       ],
+       [
+        25.02,
+        27.96,
+        2.52
+       ],
+       [
+        27.96,
+        30.975,
+        2.4
+       ]
+      ],
+      "counts": {
+       "S": {
+        "Via1": 150,
+        "Via2": 150
+       },
+       "D": {
+        "Via1": 125,
+        "Via2": 150
+       }
+      },
+      "restore_area": true
+     },
+     "construction": "seeded uniform random S height per plateau within the Via1/Via2 site-capacity bounds, shifted to the reference S area; same generator, trimming and area restoration as A6",
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "CTRL_attempts": [
+     {
+      "seed": 1000,
+      "status": "LEGAL",
+      "reasons": [],
+      "heights_S_um": [
+       2.5041678618373737,
+       2.2670450385336327,
+       2.4779370126979137,
+       2.058736208213574,
+       2.508001971412769,
+       2.0523861437323516,
+       2.379450989384104,
+       2.34496168522997,
+       2.5199166019905723,
+       2.4021827574587036
+      ]
+     }
+    ]
+   }
+  },
+  "O25_taper": {
+   "reference": {
+    "gds": "docs/SA-012/corrective/layouts/CM_O25_taper.gds",
+    "gds_sha256": "b666aebfa576a01cbcf5f9421e747019f1c5bf9da3ea5ccd5e81f8c1feb7f8d2",
+    "R_fine_30mA": 3.0189775353304222
+   },
+   "contract_A": {
+    "per_net_dbu2_and_cuts": {
+     "B": {
+      "Metal1": 19110000,
+      "Metal2": 102010000,
+      "Metal3": 0,
+      "Via1": 1,
+      "Via2": 0
+     },
+     "D": {
+      "Metal1": 37500000,
+      "Metal2": 150107500,
+      "Metal3": 328295000,
+      "Via1": 180,
+      "Via2": 300
+     },
+     "G": {
+      "Metal1": 8481600,
+      "Metal2": 103216000,
+      "Metal3": 0,
+      "Via1": 1,
+      "Via2": 0
+     },
+     "S": {
+      "Metal1": 37500000,
+      "Metal2": 150107500,
+      "Metal3": 328295000,
+      "Via1": 180,
+      "Via2": 300
+     }
+    },
+    "frozen_device_identity": "8fb126039b1e187cb81d61afb9403310afd18b134c8d9f887a75ddbaea6d8dc4",
+    "envelope_um": [
+     -11.5,
+     -13.0,
+     42.5,
+     18.0
+    ],
+    "rule": "every per-net per-layer area (DBU^2) and per-net per-type cut count equal to the reference"
+   },
+   "contract_B": {
+    "increments": {
+     "B_M1": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 7500000,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 7500000,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "B_M2V2": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 48
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 60
+      }
+     }
+    },
+    "combined_limit": {
+     "S": {
+      "Metal1": 7500000,
+      "Metal2": 30950000,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 60
+     },
+     "D": {
+      "Metal1": 7500000,
+      "Metal2": 30950000,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 48
+     }
+    },
+    "rule": "B_M1 and B_M2V2 exactly as audited; combined <= sum per net and layer; no cross-net transfer; no new layer, feed, pad, device change or envelope increase"
+   },
+   "candidates": {
+    "REF": {
+     "contract": "reference",
+     "gds": "docs/SA-013/pilot/layouts/O25_taper_REF.gds",
+     "gds_sha256": "b666aebfa576a01cbcf5f9421e747019f1c5bf9da3ea5ccd5e81f8c1feb7f8d2",
+     "source": "docs/SA-012/corrective/layouts/CM_O25_taper.gds",
+     "byte_identical_to_source": true,
+     "status": "LEGAL"
+    },
+    "A0": {
+     "contract": "A",
+     "audited": "A0_reconstruction",
+     "gds": "docs/SA-013/pilot/layouts/O25_taper_A0.gds",
+     "gds_sha256": "59bed332ecc493ba833efc923f007bbbeecb11bcb83335a7af5c63dfc2d4c0d4",
+     "byte_identical_to_audited": true,
+     "status": "LEGAL",
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "prediction_dR_ohm": 0.0,
+     "spec": {},
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "A6": {
+     "contract": "A",
+     "audited": "A6_split_allocation_site_capacity",
+     "gds": "docs/SA-013/pilot/layouts/O25_taper_A6.gds",
+     "gds_sha256": "208209451750ea635e34aa6e157f7f687af754d9813fbdaaf9a985d037290bee",
+     "byte_identical_to_audited": true,
+     "status": "LEGAL",
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "prediction_dR_ohm": -3.04118227871939e-05,
+     "spec": {
+      "split": [
+       [
+        0.025,
+        2.94,
+        4.82
+       ],
+       [
+        2.94,
+        6.18,
+        4.82
+       ],
+       [
+        6.18,
+        9.120000000000001,
+        4.82
+       ],
+       [
+        9.120000000000001,
+        12.46,
+        4.82
+       ],
+       [
+        12.46,
+        15.4,
+        4.88
+       ],
+       [
+        15.4,
+        18.740000000000002,
+        4.82
+       ],
+       [
+        18.740000000000002,
+        21.78,
+        4.88
+       ],
+       [
+        21.78,
+        24.92,
+        4.88
+       ],
+       [
+        24.92,
+        28.060000000000002,
+        4.88
+       ],
+       [
+        28.060000000000002,
+        30.975,
+        4.88
+       ]
+      ],
+      "counts": {
+       "S": {
+        "Via1": 180,
+        "Via2": 300
+       },
+       "D": {
+        "Via1": 180,
+        "Via2": 300
+       }
+      },
+      "restore_area": true
+     },
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "A2": {
+     "status": "REJECTED",
+     "reasons": [
+      "Contract A resource mismatch (DBU^2 / cuts): {'D': {'Via1': -9}, 'S': {'Via1': -6}}",
+      "S Via1: 174 cuts, target 180 (not enough legal sites or net lost)",
+      "D Via1: 171 cuts, target 180 (not enough legal sites or net lost)"
+     ],
+     "audited": "A2_interlock_row_trimmed"
+    },
+    "B_M1": {
+     "contract": "B",
+     "audited": "B3_metal1_max_width",
+     "gds": "docs/SA-013/pilot/layouts/O25_taper_B_M1.gds",
+     "gds_sha256": "5daaa81bdd69ff681ee9da34b55b088ea324074a0c26acac0b0160408df32a67",
+     "byte_identical_to_audited": true,
+     "status": "LEGAL",
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 7500000,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 7500000,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "prediction_dR_ohm": -0.00394598149584072,
+     "spec": {
+      "metal1_width": {
+       "S": 0.3,
+       "D": 0.3
+      }
+     },
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "B_M2V2": {
+     "contract": "B",
+     "audited": "B2_bus_extension_1um",
+     "gds": "docs/SA-013/pilot/layouts/O25_taper_B_M2V2.gds",
+     "gds_sha256": "e93d97fcda7fe41963b48ac457a270f9c9297c2c0fb136121d02d29bb8a5a553",
+     "byte_identical_to_audited": true,
+     "status": "LEGAL",
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 48
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 60
+      }
+     },
+     "prediction_dR_ohm": -0.009942961399495399,
+     "spec": {
+      "extend": {
+       "S": 1.0,
+       "D": 1.0
+      }
+     },
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "B_COMB": {
+     "contract": "B",
+     "gds": "docs/SA-013/pilot/layouts/O25_taper_B_COMB.gds",
+     "gds_sha256": "badb9cd3632c53102733ceb1b0484d1c9ac23b188d20704e44e8f05f4e599134",
+     "status": "LEGAL",
+     "reasons": [],
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 7500000,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 48
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 7500000,
+       "Metal2": 30950000,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 60
+      }
+     },
+     "prediction_dR_ohm": -0.013888942895336119,
+     "spec": {
+      "extend": {
+       "S": 1.0,
+       "D": 1.0
+      },
+      "metal1_width": {
+       "S": 0.3,
+       "D": 0.3
+      }
+     },
+     "equals_sum_of_frozen_increments": true,
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "CTRL": {
+     "contract": "A",
+     "gds": "docs/SA-013/pilot/layouts/O25_taper_CTRL.gds",
+     "gds_sha256": "c46bd574cf5f9461facdbb78eff3ff52faa0269012848160aa4305921e6ea7a6",
+     "status": "LEGAL",
+     "seed": 1000,
+     "rules": {
+      "M1.a width": 0,
+      "M1.b space": 0,
+      "M2 Mn.a width": 0,
+      "M2 Mn.b space": 0,
+      "M2 Mn.e wide space": 0,
+      "M3 Mn.a width": 0,
+      "M3 Mn.b space": 0,
+      "M3 Mn.e wide space": 0,
+      "M1.e wide space": 0,
+      "Via1 size": 0,
+      "Via1 space": 0,
+      "Via1 lower enclosure": 0,
+      "Via1 upper enclosure": 0,
+      "Via1 lower end-cap": 0,
+      "Via1 upper end-cap": 0,
+      "Via2 size": 0,
+      "Via2 space": 0,
+      "Via2 lower enclosure": 0,
+      "Via2 upper enclosure": 0,
+      "Via2 lower end-cap": 0,
+      "Via2 upper end-cap": 0,
+      "grid": 0
+     },
+     "delta_vs_reference": {
+      "B": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "D": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "G": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      },
+      "S": {
+       "Metal1": 0,
+       "Metal2": 0,
+       "Metal3": 0,
+       "Via1": 0,
+       "Via2": 0
+      }
+     },
+     "prediction_dR_ohm": -3.5001755741699157e-06,
+     "spec": {
+      "split": [
+       [
+        0.025,
+        2.94,
+        4.8500000000000005
+       ],
+       [
+        2.94,
+        6.08,
+        4.855
+       ],
+       [
+        6.08,
+        9.120000000000001,
+        4.8500000000000005
+       ],
+       [
+        9.120000000000001,
+        12.46,
+        4.835
+       ],
+       [
+        12.46,
+        15.4,
+        4.8500000000000005
+       ],
+       [
+        15.4,
+        18.740000000000002,
+        4.83
+       ],
+       [
+        18.740000000000002,
+        21.78,
+        4.835
+       ],
+       [
+        21.78,
+        24.92,
+        4.865
+       ],
+       [
+        24.92,
+        28.060000000000002,
+        4.855
+       ],
+       [
+        28.060000000000002,
+        30.975,
+        4.87
+       ]
+      ],
+      "counts": {
+       "S": {
+        "Via1": 180,
+        "Via2": 300
+       },
+       "D": {
+        "Via1": 180,
+        "Via2": 300
+       }
+      },
+      "restore_area": true
+     },
+     "construction": "seeded uniform random S height per plateau within the Via1/Via2 site-capacity bounds, shifted to the reference S area; same generator, trimming and area restoration as A6",
+     "external_preservation": {
+      "metal3_xor_dbu2": 0,
+      "device_layers_xor_dbu2": {
+       "Activ": 0,
+       "GatPoly": 0,
+       "Cont": 0
+      },
+      "labels_equal": true,
+      "gate_body_nets_identical": true,
+      "frozen_device_identity_equal": true,
+      "ok": true
+     }
+    },
+    "CTRL_attempts": [
+     {
+      "seed": 1000,
+      "status": "LEGAL",
+      "reasons": [],
+      "heights_S_um": [
+       4.851634753288929,
+       4.856582119830804,
+       4.848608116849761,
+       4.832546485563105,
+       4.852077150547627,
+       4.831813785815273,
+       4.837244344928935,
+       4.865572502141919,
+       4.853451915614297,
+       4.872174933552927
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
