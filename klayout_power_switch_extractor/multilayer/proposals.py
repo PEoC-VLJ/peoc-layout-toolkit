@@ -532,3 +532,32 @@ def _jsonable(o):
     if isinstance(o, np.generic):
         return o.item()
     return o
+
+
+def landing_bridges(gds, cut=(19, 0), contact=(6, 0)):
+    """Pre-mesh representability diagnostic (SA-013 s.5; detection only, never moves a via).
+
+    The production network contracts a via landing and every finger contact-group patch (Cont footprint on Metal1) it
+    touches into ONE ideal node (closed membership: overlap or a zero-width shared edge). A cut touching two or more
+    Cont footprints therefore merges distinct PSP width-segment pins and the terminal-footprint conformity gate rejects
+    the layout (FOOTPRINT_MISMATCH). Returns the offending cuts: [dict(cut_um, contacts_um, relation)]."""
+    import klayout.db as kdb
+    ly = kdb.Layout(); ly.read(str(gds)); top = ly.top_cell()
+    cuts = kdb.Region(top.begin_shapes_rec(ly.layer(*cut))).merged()
+    cons = [p.bbox() for p in kdb.Region(top.begin_shapes_rec(ly.layer(*contact))).merged().each()]
+    tree = sorted(cons, key=lambda b: b.left)
+    lefts = [b.left for b in tree]
+    import bisect
+    um = lambda b: [round(b.left * ly.dbu, 4), round(b.bottom * ly.dbu, 4), round(b.right * ly.dbu, 4), round(b.top * ly.dbu, 4)]
+    out = []
+    for p in cuts.each():
+        b = p.bbox()
+        hits = []
+        for c in tree[:bisect.bisect_right(lefts, b.right)]:
+            if c.right < b.left or c.top < b.bottom or c.bottom > b.top:
+                continue
+            ov = min(b.top, c.top) - max(b.bottom, c.bottom), min(b.right, c.right) - max(b.left, c.left)
+            hits.append((c, 'abutting' if min(ov) == 0 else 'overlapping'))
+        if len(hits) >= 2:
+            out.append(dict(cut_um=um(b), contacts_um=[um(c) for c, _ in hits], relation=[r for _, r in hits]))
+    return out
