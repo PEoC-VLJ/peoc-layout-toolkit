@@ -156,6 +156,16 @@ def _via_column(xc, ya, yb):
     return [(snap(xc - VIA / 2), snap(yy + k * (VIA + V1SP))) for k in range(n)]
 
 
+def _via_lattice(xc, ya, yb, y_phase):
+    """Via1 cuts on the reference column lattice (y = y_phase + k * pitch) that fit in [ya, yb] with end-cap ENC: keeps the
+    reference via/contact overlap pattern (the production mesher's terminal-footprint conformity accepts that pattern)."""
+    if y_phase is None:
+        return []
+    pitch = VIA + V1SP
+    k0 = math.ceil((ya + ENC - y_phase) / pitch - 1e-9); k1 = math.floor((yb - ENC - VIA - y_phase) / pitch + 1e-9)
+    return [(snap(xc - VIA / 2), snap(y_phase + k * pitch)) for k in range(k0, k1 + 1)]
+
+
 def _via_array(x0, y0, x1, y1):
     nx = int((x1 - x0 - 2 * ENC + V2SP) / (VIA + V2SP) + 1e-9); ny = int((y1 - y0 - 2 * ENC + V2SP) / (VIA + V2SP) + 1e-9)
     if nx < 1 or ny < 1:
@@ -269,6 +279,12 @@ def build(fam, spec, out_gds):
         top.shapes(li['M2']).insert(buses[net])
     widths = spec.get('metal1_width', {})
     sites = dict(Via1={}, Via2={})
+    # reference Via1 column phase per net (first cut of the centred reference column; same for every strap of a net)
+    phase = {}
+    for net in ('S', 'D'):
+        xc, _, y0, y1 = fam.straps[net][0]
+        col = _via_column(xc, max(fam.bus_y[net][0], y0), min(fam.bus_y[net][1], y1))
+        phase[net] = col[0][1] if col else None
     for net in ('S', 'D'):
         for k, (xc, pw, y0, y1) in enumerate(fam.straps[net]):
             wn = widths.get(net, fam.strap_width)
@@ -277,7 +293,10 @@ def build(fam, spec, out_gds):
                 top.shapes(li['M1']).insert(_ibox(dbu, snap(xc - w / 2), y0, snap(xc - w / 2) + snap(w), y1))
             cx0 = int(round(snap(xc - VIA / 2) / dbu)); ce = int(round(RU['Mn_c'] / dbu))   # x: Mn.c; y: end-cap via ENC
             iv = _covered_intervals(buses[net], cx0 - ce, cx0 + s + ce, int(round(y0 / dbu)), int(round(y1 / dbu)))
-            sites['Via1'][(net, k)] = [c for a, b in iv for c in _via_column(xc, a * dbu, b * dbu)]
+            if spec.get('via1_lattice'):
+                sites['Via1'][(net, k)] = [c for a, b in iv for c in _via_lattice(xc, a * dbu, b * dbu, phase[net])]
+            else:
+                sites['Via1'][(net, k)] = [c for a, b in iv for c in _via_column(xc, a * dbu, b * dbu)]
         m3 = fam.m3_reg[net]
         for j, (xa, xb) in enumerate(fam.m3_stripes[net]):
             X0, X1 = int(round(xa / dbu)), int(round(xb / dbu)); bb = buses[net].bbox()

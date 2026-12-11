@@ -131,6 +131,22 @@ def main():
         else:
             rows['CTRL'] = dict(status='NOT_GENERATED', reasons=['no LEGAL seed in 6'])
         rows['CTRL_attempts'] = tried
+        # reference-lattice Via1 variants (identical split, counts and area restoration; Via1 cuts only on the reference column
+        # lattice). Introduced after the O25 A6/CTRL coarse attempts failed the production mesher's terminal-footprint
+        # conformity check (centred columns shifted the Via1/Cont overlap pattern); see docs/SA-013/pilot/diagnosis.json.
+        for tag, base in (('A0L', None), ('A6L', 'A6'), ('CTRLL', 'CTRL')):
+            if base and rows.get(base, {}).get('status') != 'LEGAL':
+                continue
+            spec = dict(rows[base]['spec']) if base else {}
+            spec['via1_lattice'] = True
+            if 'split' in spec:
+                spec['split'] = [tuple(x) for x in spec['split']]
+            dst = OUT / 'layouts' / f'{org}_{tag}.gds'
+            r = P.evaluate(ref, spec, dst, rec, contract='A')
+            rows[tag] = dict(contract='A', gds=str(dst.relative_to(ROOT)).replace('\\', '/'), gds_sha256=sha(dst), status=r['status'], reasons=r['reasons'],
+                             rules=r['rules'], delta_vs_reference=r['resources']['delta_vs_reference'],
+                             prediction_dR_ohm=r['prediction']['dR_predicted_ohm'], spec=P._jsonable(spec), variant_of=base or 'REF',
+                             via1_placement='reference column lattice')
         for tag, row in rows.items():
             if isinstance(row, dict) and row.get('status') == 'LEGAL' and tag != 'REF':
                 row['external_preservation'] = external_preservation(ref, ROOT / row['gds'])

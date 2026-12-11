@@ -59,3 +59,16 @@ def test_rejections_are_detected(tmp_path):
     deep = P.split_spec(fam, [base + (2.0 if n == 'S' else -2.0) for _, _, n in P.stripe_plateaus(fam)])
     r = P.evaluate(O50, {'split': deep, 'counts': _counts(O50), 'restore_area': True}, tmp_path / 'd.gds', _rec(O50))
     assert r['status'] == 'REJECTED' and any('Via1' in x for x in r['reasons'])
+
+
+def test_via1_lattice_option_keeps_reference_phase_and_default(tmp_path):
+    """Pilot representability variant: Via1 only on the reference column lattice; A0 with and without it is byte-identical."""
+    pitch = P.VIA + P.V1SP
+    cuts = P._via_lattice(0.15, 0.0, 3.0, 0.075)
+    assert cuts and all(abs(((y - 0.075) / pitch) - round((y - 0.075) / pitch)) < 1e-6 for _, y in cuts)
+    assert all(y >= P.ENC - 1e-9 and y + P.VIA <= 3.0 - P.ENC + 1e-9 for _, y in cuts)
+    assert P._via_lattice(0.15, 0.0, 3.0, None) == []
+    a = P.evaluate(O25, {'counts': _counts(O25)}, tmp_path / 'a0.gds', _rec(O25), contract='A')
+    b = P.evaluate(O25, {'counts': _counts(O25), 'via1_lattice': True}, tmp_path / 'a0l.gds', _rec(O25), contract='A')
+    assert a['status'] == b['status'] == 'LEGAL'
+    assert R.sha256(tmp_path / 'a0.gds') == R.sha256(tmp_path / 'a0l.gds')
