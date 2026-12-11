@@ -31,9 +31,8 @@ PSP AVAILABLE. Evidence docs/SA-012/closeout/. Keep the machine awake (Modern St
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
 - SA-013 (decision docs/directives/SA-013_pilot_assessment_and_wp6_authorisation.md) on local branch
-  `sa013-multilayer-via-codesign`: adjoint VERIFIED (Metal1 only), ledger 39/41, WP6 workflow + GUI 12/12, report
-  docs/SA-013/REPORT.md, rc7 proposal docs/release/v0.5.0rc7_PROPOSAL.md. Final regression a791c13: 3 FAIL (SA-007 drain
-  cutset, stale OneDrive path), fixed in 46bb4ad. Await approval: one more full regression, then s.10 integration.
+  `sa013-multilayer-via-codesign`: adjoint VERIFIED (Metal1), ledger 39/41, WP6 + GUI 12/12, docs/SA-013/REPORT.md, rc7
+  proposal docs/release/. Regression a791c13: 3 FAIL (stale OneDrive path), fixed 46bb4ad; await rerun approval, then s.10.
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
 - Legacy OneDrive workspace DELETED 2026-12-09 after archive + restore drill + NAS copy (LEGACY_RETIREMENT_REPORT.md s.11);
