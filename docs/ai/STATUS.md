@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-09 (SA-012 closed; legacy workspace quarantined; SA-013 plan under review, not executed)
+Last updated: 2026-12-11 (SA-013 checkpoint 1 complete on local branch; at scientific review gate)
 
 ## Milestones
 | ID | Result | Commit / tag |
@@ -30,9 +30,9 @@ PSP AVAILABLE. Evidence docs/SA-012/closeout/. Keep the machine awake (Modern St
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- SA-013 (multilayer metallisation + via co-design): plan docs/SA-013/PLAN.md submitted; NOT executed until the
-  assessor accepts design space and budget. SA-012 ledgers closed (pilot 74/107, corrective 16/16); co-design GUI defaults
-  to operational accounting. SA-012 delivery transient UNEXPLAINED; archived records fingerprint 73756e23 (E18).
+- SA-013 checkpoint 1 DONE on local branch `sa013-multilayer-via-codesign` (from develop 551a9ca; not pushed/merged/tagged):
+  docs/SA-013/CHECKPOINT1.md, PLAN_revised.md (PLAN.md unchanged). WP1-WP5 done; no real-device solve. Await assessor
+  decision on the 37-point real-device budget (cap 41, 2.5 h) before any multilayer campaign. SA-012 ledgers closed.
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
 - Legacy OneDrive workspace DELETED 2026-12-09 after archive + restore drill + NAS copy (LEGACY_RETIREMENT_REPORT.md s.11);
