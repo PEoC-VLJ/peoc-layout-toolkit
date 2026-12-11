@@ -88,3 +88,40 @@ Only new files, no existing source modified (`git diff --stat develop..HEAD` out
 2. Authorise or amend the 37-point budget (`PLAN_revised.md` s.5), including the gate that stops Contract A arms
    if the remeshing noise floor exceeds the predicted gain.
 3. Decide whether a real-device adjoint check (1 solve + 2 FD solves) should be added.
+
+## 7. Addendum after the assessor decision of 2026-12-11 (sections 1–6 above unchanged)
+
+Decision: `docs/directives/SA-013_checkpoint1_assessment_and_pilot_authorisation.md`.
+
+**7.1 Erratum: O25 Metal3 (reference consistency gate, `docs/SA-013/pilot/gate.json`, `tools/sa013/pilot_gate.py`).**
+A progress summary stated that CM_O25_taper "retains a ±34.25 µm² per-net Metal3 shift". This was a reporting error. The
+±34,250,000 DBU² entry in `checkpoint1/wp1/references.json` (`O25_taper.delta_vs_organisation_source`) is the difference
+between the corrected CM_O25_taper and its organisation source `Examples/sa012/SA12_NG50_O25x10.gds`.
+CM_O25_taper itself has 328,295,000 DBU² of Metal3 per net (S and D), equal to the O50 anchor. Two independent area
+methods give this result: the union of Metal3 connected to each pad, and netlist extraction. No geometry or
+measurement error was involved. WP1 resources, Contract A targets and WP3 proposals all used the corrected GDS
+(sha256 b666aebf…f8d2), so no audit or proposal record changes. The gate also verifies, for both references:
+- GDS hashes and recorded R.
+- That the archived fine cache R equals the record.
+- Pads, labels and envelope, against the organisation source.
+- The frozen device identity.
+- That every non-Metal3 layer is XOR-identical to the organisation source.
+
+**7.2 What the 12.7 mΩ / 21.3 mΩ numbers bound.** The quantity is the energy-equivalent via dissipation P_vias/I² at the
+archived operating point, not R_ON. For each via plane p (Via1_S, Via1_D, Via2_S, Via2_D) with N_p cuts of identical
+resistance R_c = 9 Ω, carrying the total current I that crosses the plane once:
+Σ_c R_c i_c² ≥ R_c I² / N_p (Cauchy–Schwarz), with equality only for equal sharing. Hence
+P_vias/I² ≥ Σ_p R_c/N_p = 0.252 Ω (O50) / 0.160 Ω (O25). The recorded P_vias/I² exceeds this by 12.7 mΩ / 21.3 mΩ.
+Assumptions: fixed total current, unchanged cut count and cut resistance per plane, single crossing per plane, free
+redistribution of the cut currents. Under these assumptions it bounds the via-dissipation reduction obtainable by
+current sharing alone. It is not a bound on the change of external R_ON of the nonlinear transistor: any geometry that
+changes sharing also changes metal paths and channel debiasing, which can move R_ON either way.
+
+**7.3 Status of the 1-D model.** The frozen-current 1-D Metal2 model reproduces about 32 % (O50) and 19 % (O25) of the
+recorded Metal2 loss. Its predictions (for example −0.09 / −0.03 mΩ for A6) are low-confidence screening estimates. They do
+not establish that fixed-resource improvement is negligible; that question is answered only by the full nonlinear evaluations
+of the pilot. The via saturation finding holds within the audited single-row family and routing recipe. Via
+modifications that change landing geometry are classified as coupled modifications.
+
+**7.4 Ledger.** The 1,523 linear and 58 nonlinear unit-test solves and the two failed attempts in s.3 are kept unchanged and
+accepted as separate from the dedicated allowance. The pilot keeps its own ledger.
