@@ -28,9 +28,20 @@ Verified on 2026-12-02 against the file headers, the licence files and the IHP-O
 Not redistributed (not in the repository): the IHP-Open-PDK archive, KLayout, ngspice, OpenVAF, the compiled PSP `.osdi`
 libraries, numpy and scipy.
 
-**GPL-3.0 components.** They are distributed unmodified under GPL-3.0 as separate components. The plug-in package
-`klayout_power_switch_extractor` does not import them. They are used only by the scripts in `tools/sa003/`
-(official PCell generation in a separate KLayout process). Apache-2.0 is compatible with GPL-3.0.
+**GPL-3.0 components.** They are distributed unmodified under GPL-3.0 as separate components, with their licence
+file and source. The plug-in package `klayout_power_switch_extractor` does not import them. The PCell library
+`sg13g2_pycell_lib` (Apache-2.0, with the 11 GPL-3.0 callback files) imports `pycell4klayout-api` (GPL-3.0). Both are
+loaded only by the layout-generation and audit tools, each in a separate KLayout process started by
+`tools/sa003/pcell_runtime.py` (corrected 2026-12-17; the earlier text named only `tools/sa003/`):
+- SA-003 device layouts: `tools/sa003/make_layouts.py` -> `tools/sa003/klayout_make_nmos.py`;
+- SA-005 benchmark family: `tools/sa005/make_benchmarks.py` -> `tools/sa005/klayout_make_array.py`;
+- SA-012 organisation family and PCell audit: `tools/sa012/generate.py` -> `tools/sa012/klayout_make_org.py`,
+  `tools/sa012/klayout_audit_pcell.py`.
+These tools regenerate the committed reference layouts (`Examples/sa003_nmos/`, `Examples/sa005_benchmarks/`,
+`Examples/sa012/`), so the components are kept for reproducibility. The plug-in reads one Apache-2.0 data file of the
+PCell library at run time: `sg13g2_pycell_lib/sg13g2_tech_mod.json` (rule values; SA-013 multilayer recipes).
+Apache-2.0 is compatible with GPL-3.0. The combined distribution is therefore not exclusively Apache-2.0: the
+components above keep GPL-3.0, MIT and the PSP terms.
 
 **Historical records.** `Examples/sa005_benchmarks/generation.json` embeds an earlier copy of
 `third_party/ihp_sg13g2_pycell/SOURCES.json` with the statement "Apache-2.0 (each component)". That statement was wrong
