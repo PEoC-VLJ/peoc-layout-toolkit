@@ -1,0 +1,636 @@
+{
+ "schema": "peoc.sa013.pilot_maps/1",
+ "bin_um": 0.5,
+ "note": [
+  "current statistics. Also maps the real-device adjoint Metal1 sensitivity density (lam^T G v contributions) if present.",
+  "Outputs docs/SA-013/pilot/maps/<org>_<tag>_maps.npz (+ .png) and maps/maps.json. These are BINNED DISPLAY maps: raw peaks",
+  "are reported separately (raw element maxima) and never read from the bins."
+ ],
+ "maps": {
+  "O25_taper_B_COMB": {
+   "npz": "docs/SA-013/pilot/maps/O25_taper_B_COMB_maps.npz",
+   "sha256": "3dbe05d1adac95abdb01993b8fe5e4c49acd3e2f35444bc8e156a9da5b705646",
+   "layers": {
+    "Metal1": {
+     "P_total_w": 1.8566455556432927e-05,
+     "raw_max_K_a_per_um": 0.007931790829443753,
+     "raw_max_q_w_per_um2": 6.920463633825281e-06,
+     "elements": 328142
+    },
+    "Metal2": {
+     "P_total_w": 2.6391629304631394e-05,
+     "raw_max_K_a_per_um": 0.005271130428389194,
+     "raw_max_q_w_per_um2": 2.4450638073919588e-06,
+     "elements": 445178
+    },
+    "Metal3": {
+     "P_total_w": 0.00016580327278854703,
+     "raw_max_K_a_per_um": 0.01914344956596587,
+     "raw_max_q_w_per_um2": 3.224950619305174e-05,
+     "elements": 1174625
+    }
+   },
+   "vias": {
+    "19/0": {
+     "S": {
+      "cuts": 180,
+      "sum_a": 0.030000007874265378,
+      "max_a": 0.00022144327331093848,
+      "mean_a": 0.00016666671041258544,
+      "max_over_mean": 1.3286592911251023
+     },
+     "D": {
+      "cuts": 180,
+      "sum_a": 0.030000000717378995,
+      "max_a": 0.00022191073418526458,
+      "mean_a": 0.00016666667065210554,
+      "max_over_mean": 1.3314643732727682
+     }
+    },
+    "29/0": {
+     "D": {
+      "cuts": 348,
+      "sum_a": 0.03000000074046779,
+      "max_a": 0.0002006375808529541,
+      "mean_a": 8.620689867950514e-05,
+      "max_over_mean": 2.327395880448878
+     },
+     "S": {
+      "cuts": 360,
+      "sum_a": 0.030000007872966077,
+      "max_a": 0.0002048462726628989,
+      "mean_a": 8.333335520268355e-05,
+      "max_over_mean": 2.458154626855854
+     }
+    }
+   },
+   "energy": {
+    "P_elements_by_layer_w": {
+     "8/0": 1.8566455556432924e-05,
+     "10/0": 2.6391629304631397e-05,
+     "30/0": 0.00016580327278854705
+    },
+    "P_vias_w": 0.0001552452476763373,
+    "P_field_integrated_w": 0.00036600660532594865,
+    "P_quadratic_form_w": 0.00036600660532594865,
+    "P_quadratic_naive_w": 0.0003660065399964547,
+    "gauge_row_sum_max_rel": 2.582786838661046e-12,
+    "P_terminals_w": 0.0003660066079870924,
+    "injection_form": "(K v)_i = sum_j K_ij (v_j - v_i) (gauge-invariant difference form)",
+    "field_vs_quadratic_relative": 0.0,
+    "terminals_vs_quadratic_relative": 7.270753389586321e-09,
+    "free_node_kcl_max_abs_a": 1.094422404264439e-12,
+    "definition": "P_field = sum_e A_e R_s|K_e|^2 + sum_vias I^2 R; P_quadratic = sum_{i<j} -K_ij (v_i - v_j)^2 = v^T K v (original matrix, signed couplings, gauge-invariant pairwise form; the naive v^T (K v) is also given); P_terminals = sum over terminal/port rows of V (K v)"
+   },
+   "source_field": {
+    "path": "validation/sa013/pilot/fields/O25_taper_B_COMB_30mA.raw.npz",
+    "sha256": "9eaafe2a5be96f777f35bdf85731204989069c7eb047878d3858f093096f4af8",
+    "bytes": 37573631
+   },
+   "difference_vs_REF": {
+    "npz": "docs/SA-013/pilot/maps/O25_taper_B_COMB_minus_REF_q.npz",
+    "sha256": "af5917d79a3af6d059b17eae06d35de08ead4666b6054e2a11283593c03a2f26",
+    "dP_by_layer_w": {
+     "Metal1_q": -2.7418445205554015e-06,
+     "Metal2_q": 7.565491060592998e-07,
+     "Metal3_q": -1.6656624873849483e-05
+    }
+   }
+  },
+  "O25_taper_B_M2V2": {
+   "npz": "docs/SA-013/pilot/maps/O25_taper_B_M2V2_maps.npz",
+   "sha256": "9fdac5f2eb7226a598fbe5266f3cac923d9a5c5f806f366cd4710190b46e74c8",
+   "layers": {
+    "Metal1": {
+     "P_total_w": 2.1358637429526217e-05,
+     "raw_max_K_a_per_um": 0.005144349581500873,
+     "raw_max_q_w_per_um2": 2.9110765878357025e-06,
+     "elements": 321870
+    },
+    "Metal2": {
+     "P_total_w": 2.6400700966173894e-05,
+     "raw_max_K_a_per_um": 0.005279759308904533,
+     "raw_max_q_w_per_um2": 2.4530755356768383e-06,
+     "elements": 445178
+    },
+    "Metal3": {
+     "P_total_w": 0.00016580565609450537,
+     "raw_max_K_a_per_um": 0.01914343619456301,
+     "raw_max_q_w_per_um2": 3.224946114150685e-05,
+     "elements": 1174625
+    }
+   },
+   "vias": {
+    "19/0": {
+     "S": {
+      "cuts": 180,
+      "sum_a": 0.030000007868209007,
+      "max_a": 0.00022456767881979191,
+      "mean_a": 0.00016666671037893893,
+      "max_over_mean": 1.3474057195297575
+     },
+     "D": {
+      "cuts": 180,
+      "sum_a": 0.030000000718598,
+      "max_a": 0.00022491125616169727,
+      "mean_a": 0.00016666667065887776,
+      "max_over_mean": 1.3494675046460287
+     }
+    },
+    "29/0": {
+     "D": {
+      "cuts": 348,
+      "sum_a": 0.03000000074155734,
+      "max_a": 0.0002006121143504316,
+      "mean_a": 8.620689868263603e-05,
+      "max_over_mean": 2.327100468942392
+     },
+     "S": {
+      "cuts": 360,
+      "sum_a": 0.030000007866902875,
+      "max_a": 0.00020482509525575668,
+      "mean_a": 8.333335518584132e-05,
+      "max_over_mean": 2.457900498533597
+     }
+    }
+   },
+   "energy": {
+    "P_elements_by_layer_w": {
+     "8/0": 2.1358637429526217e-05,
+     "10/0": 2.640070096617389e-05,
+     "30/0": 0.00016580565609450537
+    },
+    "P_vias_w": 0.00015530426703120028,
+    "P_field_integrated_w": 0.00036886926152140574,
+    "P_quadratic_form_w": 0.00036886926152140574,
+    "P_quadratic_naive_w": 0.0003688691964435508,
+    "gauge_row_sum_max_rel": 2.582786838661046e-12,
+    "P_terminals_w": 0.0003688692641261732,
+    "injection_form": "(K v)_i = sum_j K_ij (v_j - v_i) (gauge-invariant difference form)",
+    "field_vs_quadratic_relative": 0.0,
+    "terminals_vs_quadratic_relative": 7.061492370457858e-09,
+    "free_node_kcl_max_abs_a": 1.105436868344828e-12,
+    "definition": "P_field = sum_e A_e R_s|K_e|^2 + sum_vias I^2 R; P_quadratic = sum_{i<j} -K_ij (v_i - v_j)^2 = v^T K v (original matrix, signed couplings, gauge-invariant pairwise form; the naive v^T (K v) is also given); P_terminals = sum over terminal/port rows of V (K v)"
+   },
+   "source_field": {
+    "path": "validation/sa013/pilot/fields/O25_taper_B_M2V2_30mA.raw.npz",
+    "sha256": "2233574ce8e9590bf23ee2a2fc21dc40b88a2caf86e9e4bd47d809d60abd0d0b",
+    "bytes": 37198645
+   },
+   "difference_vs_REF": {
+    "npz": "docs/SA-013/pilot/maps/O25_taper_B_M2V2_minus_REF_q.npz",
+    "sha256": "78483612b6740b71bcb6e4e8df6237ef3c0a8b5f721fd038a119e8e95b1ccfe4",
+    "dP_by_layer_w": {
+     "Metal1_q": 5.033735253788496e-08,
+     "Metal2_q": 7.656207676017946e-07,
+     "Metal3_q": -1.665424156789115e-05
+    }
+   }
+  },
+  "O25_taper_REF": {
+   "npz": "docs/SA-013/pilot/maps/O25_taper_REF_maps.npz",
+   "sha256": "aae375037d685d10f981c879afb77db953bb844087cb4f56b9be35322ab6e702",
+   "layers": {
+    "Metal1": {
+     "P_total_w": 2.130830007698833e-05,
+     "raw_max_K_a_per_um": 0.005141402092110771,
+     "raw_max_q_w_per_um2": 2.9077417020037113e-06,
+     "elements": 321870
+    },
+    "Metal2": {
+     "P_total_w": 2.56350801985721e-05,
+     "raw_max_K_a_per_um": 0.005583564177170453,
+     "raw_max_q_w_per_um2": 2.7435046250111417e-06,
+     "elements": 396272
+    },
+    "Metal3": {
+     "P_total_w": 0.0001824598976623965,
+     "raw_max_K_a_per_um": 0.02154517854810944,
+     "raw_max_q_w_per_um2": 4.084913524295254e-05,
+     "elements": 1143397
+    }
+   },
+   "vias": {
+    "19/0": {
+     "S": {
+      "cuts": 180,
+      "sum_a": 0.030000007874779706,
+      "max_a": 0.00022585947917336632,
+      "mean_a": 0.0001666667104154428,
+      "max_over_mean": 1.3551565193215627
+     },
+     "D": {
+      "cuts": 180,
+      "sum_a": 0.030000000744987793,
+      "max_a": 0.00022600048685957513,
+      "mean_a": 0.00016666667080548773,
+      "max_over_mean": 1.356002887483931
+     }
+    },
+    "29/0": {
+     "D": {
+      "cuts": 300,
+      "sum_a": 0.03000000074407574,
+      "max_a": 0.00022654069508692203,
+      "mean_a": 0.00010000000248025247,
+      "max_over_mean": 2.26540689468141
+     },
+     "S": {
+      "cuts": 300,
+      "sum_a": 0.030000007875456768,
+      "max_a": 0.00021935612760456405,
+      "mean_a": 0.00010000002625152257,
+      "max_over_mean": 2.1935607002025583
+     }
+    }
+   },
+   "energy": {
+    "P_elements_by_layer_w": {
+     "8/0": 2.1308300076988333e-05,
+     "10/0": 2.5635080198572102e-05,
+     "30/0": 0.00018245989766239656
+    },
+    "P_vias_w": 0.00016319691470856275,
+    "P_field_integrated_w": 0.0003926001926465197,
+    "P_quadratic_form_w": 0.0003926001926465196,
+    "P_quadratic_naive_w": 0.0003926001245544346,
+    "gauge_row_sum_max_rel": 2.5689213879099107e-12,
+    "P_terminals_w": 0.0003926001933973379,
+    "injection_form": "(K v)_i = sum_j K_ij (v_j - v_i) (gauge-invariant difference form)",
+    "field_vs_quadratic_relative": 2.7615935824608054e-16,
+    "terminals_vs_quadratic_relative": 1.9124246820450135e-09,
+    "free_node_kcl_max_abs_a": 1.7576437538486395e-12,
+    "definition": "P_field = sum_e A_e R_s|K_e|^2 + sum_vias I^2 R; P_quadratic = sum_{i<j} -K_ij (v_i - v_j)^2 = v^T K v (original matrix, signed couplings, gauge-invariant pairwise form; the naive v^T (K v) is also given); P_terminals = sum over terminal/port rows of V (K v)"
+   },
+   "source_field": {
+    "path": "validation/sa013/pilot/fields/O25_taper_REF_30mA.raw.npz",
+    "sha256": "b9f1fe59ed4bf95c18fc94b13ff417d42d087fe0ab618d091aee056964bf3d13",
+    "bytes": 35317643
+   }
+  },
+  "O25_taper_png": {
+   "png": "docs/SA-013/pilot/maps/O25_taper_maps.png",
+   "sha256": "f8f39c2ea389c2adae0b3d56b65eff110ab876a70e842365121425912bbfa48b"
+  },
+  "O50_B_A6": {
+   "npz": "docs/SA-013/pilot/maps/O50_B_A6_maps.npz",
+   "sha256": "744734d898762db072bbd2040df8567e731c08778eb7052b0bc0887d745a437f",
+   "layers": {
+    "Metal1": {
+     "P_total_w": 6.99644242891785e-06,
+     "raw_max_K_a_per_um": 0.0029240086325017013,
+     "raw_max_q_w_per_um2": 9.404809131238916e-07,
+     "elements": 271874
+    },
+    "Metal2": {
+     "P_total_w": 2.544624902131526e-05,
+     "raw_max_K_a_per_um": 0.01240947530781923,
+     "raw_max_q_w_per_um2": 1.3551566812553014e-05,
+     "elements": 225890
+    },
+    "Metal3": {
+     "P_total_w": 0.00023033722795155618,
+     "raw_max_K_a_per_um": 0.014741702437246672,
+     "raw_max_q_w_per_um2": 1.9123965585852553e-05,
+     "elements": 1056690
+    }
+   },
+   "vias": {
+    "19/0": {
+     "D": {
+      "cuts": 125,
+      "sum_a": 0.03000000093380144,
+      "max_a": 0.0002470452558823567,
+      "mean_a": 0.00024000000747041153,
+      "max_over_mean": 1.0293552008027071
+     },
+     "S": {
+      "cuts": 150,
+      "sum_a": 0.030000007711075475,
+      "max_a": 0.00024666025843151165,
+      "mean_a": 0.00020000005140716984,
+      "max_over_mean": 1.2333009751549948
+     }
+    },
+    "29/0": {
+     "D": {
+      "cuts": 150,
+      "sum_a": 0.03000000094218335,
+      "max_a": 0.00030295921188353616,
+      "mean_a": 0.00020000000628122235,
+      "max_over_mean": 1.514796011843828
+     },
+     "S": {
+      "cuts": 150,
+      "sum_a": 0.030000007711675932,
+      "max_a": 0.0003035510139885046,
+      "mean_a": 0.00020000005141117288,
+      "max_over_mean": 1.5177546797947816
+     }
+    }
+   },
+   "energy": {
+    "P_elements_by_layer_w": {
+     "8/0": 6.996442428917849e-06,
+     "10/0": 2.544624902131526e-05,
+     "30/0": 0.00023033722795155618
+    },
+    "P_vias_w": 0.00023766091774439906,
+    "P_field_integrated_w": 0.0005004408371461883,
+    "P_quadratic_form_w": 0.0005004408371461883,
+    "P_quadratic_naive_w": 0.0005004407450134739,
+    "gauge_row_sum_max_rel": 2.7133088753991736e-12,
+    "P_terminals_w": 0.0005004408384234091,
+    "injection_form": "(K v)_i = sum_j K_ij (v_j - v_i) (gauge-invariant difference form)",
+    "field_vs_quadratic_relative": 0.0,
+    "terminals_vs_quadratic_relative": 2.5521914825993808e-09,
+    "free_node_kcl_max_abs_a": 2.3499379254564995e-12,
+    "definition": "P_field = sum_e A_e R_s|K_e|^2 + sum_vias I^2 R; P_quadratic = sum_{i<j} -K_ij (v_i - v_j)^2 = v^T K v (original matrix, signed couplings, gauge-invariant pairwise form; the naive v^T (K v) is also given); P_terminals = sum over terminal/port rows of V (K v)"
+   },
+   "source_field": {
+    "path": "validation/sa013/pilot/fields/O50_B_A6_30mA.raw.npz",
+    "sha256": "81b1fbd6aa96b41aa0f23da51d221c15e7c08963b187cdc3bc3e10fa03c39ff8",
+    "bytes": 28197972
+   },
+   "difference_vs_REF": {
+    "npz": "docs/SA-013/pilot/maps/O50_B_A6_minus_REF_q.npz",
+    "sha256": "b68dfaea2d603a6183f996713794a8df5e86020ee496636d7eff9c9eb63a56cf",
+    "dP_by_layer_w": {
+     "Metal1_q": -6.84234205814192e-07,
+     "Metal2_q": 4.4668209651850884e-07,
+     "Metal3_q": 1.3986567429032893e-06
+    }
+   }
+  },
+  "O50_B_B_COMB": {
+   "npz": "docs/SA-013/pilot/maps/O50_B_B_COMB_maps.npz",
+   "sha256": "61d65cae2fdb6692d6df51d927c7f96fc7645dc2e9f3d180a4b5a47c512bc4f0",
+   "layers": {
+    "Metal1": {
+     "P_total_w": 6.634372302789193e-06,
+     "raw_max_K_a_per_um": 0.003019524212894859,
+     "raw_max_q_w_per_um2": 1.0029279119484148e-06,
+     "elements": 277370
+    },
+    "Metal2": {
+     "P_total_w": 2.608171656074303e-05,
+     "raw_max_K_a_per_um": 0.010328720226025137,
+     "raw_max_q_w_per_um2": 9.388056612660068e-06,
+     "elements": 281662
+    },
+    "Metal3": {
+     "P_total_w": 0.00020645843302126752,
+     "raw_max_K_a_per_um": 0.01546350089497422,
+     "raw_max_q_w_per_um2": 2.1042547673740424e-05,
+     "elements": 1091192
+    }
+   },
+   "vias": {
+    "19/0": {
+     "D": {
+      "cuts": 125,
+      "sum_a": 0.03000000091409982,
+      "max_a": 0.0002470048547250559,
+      "mean_a": 0.00024000000731279854,
+      "max_over_mean": 1.0291868633284156
+     },
+     "S": {
+      "cuts": 150,
+      "sum_a": 0.030000007726467205,
+      "max_a": 0.00024497442141181085,
+      "mean_a": 0.00020000005150978137,
+      "max_over_mean": 1.2248717915946632
+     }
+    },
+    "29/0": {
+     "D": {
+      "cuts": 210,
+      "sum_a": 0.030000000926358558,
+      "max_a": 0.0002473434467754918,
+      "mean_a": 0.0001428571472683741,
+      "max_over_mean": 1.7314040739650765
+     },
+     "S": {
+      "cuts": 210,
+      "sum_a": 0.03000000772629189,
+      "max_a": 0.0002477898047788574,
+      "mean_a": 0.000142857179649009,
+      "max_over_mean": 1.7345281867362996
+     }
+    }
+   },
+   "energy": {
+    "P_elements_by_layer_w": {
+     "8/0": 6.634372302789193e-06,
+     "10/0": 2.608171656074303e-05,
+     "30/0": 0.00020645843302126752
+    },
+    "P_vias_w": 0.00020903907535419874,
+    "P_field_integrated_w": 0.0004482135972389985,
+    "P_quadratic_form_w": 0.00044821359723899853,
+    "P_quadratic_naive_w": 0.0004482135090616884,
+    "gauge_row_sum_max_rel": 2.7101678300548267e-12,
+    "P_terminals_w": 0.0004482135986951102,
+    "injection_form": "(K v)_i = sum_j K_ij (v_j - v_i) (gauge-invariant difference form)",
+    "field_vs_quadratic_relative": 1.2094704167434942e-16,
+    "terminals_vs_quadratic_relative": 3.2487003108876542e-09,
+    "free_node_kcl_max_abs_a": 1.0315671927774162e-12,
+    "definition": "P_field = sum_e A_e R_s|K_e|^2 + sum_vias I^2 R; P_quadratic = sum_{i<j} -K_ij (v_i - v_j)^2 = v^T K v (original matrix, signed couplings, gauge-invariant pairwise form; the naive v^T (K v) is also given); P_terminals = sum over terminal/port rows of V (K v)"
+   },
+   "source_field": {
+    "path": "validation/sa013/pilot/fields/O50_B_B_COMB_30mA.raw.npz",
+    "sha256": "dc99eeb2824fa34778b01e94dd24642337594a7e9a1912d83ba6b3b13f35fd25",
+    "bytes": 30562934
+   },
+   "difference_vs_REF": {
+    "npz": "docs/SA-013/pilot/maps/O50_B_B_COMB_minus_REF_q.npz",
+    "sha256": "14caa5a2620077f184f72c735865079b01e2ab2853dcbc3b3c20d4d425c4b5a6",
+    "dP_by_layer_w": {
+     "Metal1_q": -1.0463043319428482e-06,
+     "Metal2_q": 1.0821496359462772e-06,
+     "Metal3_q": -2.2480138187385385e-05
+    }
+   }
+  },
+  "O50_B_B_M2V2": {
+   "npz": "docs/SA-013/pilot/maps/O50_B_B_M2V2_maps.npz",
+   "sha256": "478ce2684d32c9db6bfe75cc6b4e7a7019bf035717d19383289f09776a751a3d",
+   "layers": {
+    "Metal1": {
+     "P_total_w": 7.688928627534103e-06,
+     "raw_max_K_a_per_um": 0.002842510889679025,
+     "raw_max_q_w_per_um2": 8.887854973738226e-07,
+     "elements": 271270
+    },
+    "Metal2": {
+     "P_total_w": 2.608290442236252e-05,
+     "raw_max_K_a_per_um": 0.010334298811488589,
+     "raw_max_q_w_per_um2": 9.398200409411831e-06,
+     "elements": 281662
+    },
+    "Metal3": {
+     "P_total_w": 0.00020645856590321737,
+     "raw_max_K_a_per_um": 0.015463495969221204,
+     "raw_max_q_w_per_um2": 2.1042534267930592e-05,
+     "elements": 1091192
+    }
+   },
+   "vias": {
+    "19/0": {
+     "D": {
+      "cuts": 125,
+      "sum_a": 0.030000000913557298,
+      "max_a": 0.0002478910662894802,
+      "mean_a": 0.0002400000073084584,
+      "max_over_mean": 1.032879411419683
+     },
+     "S": {
+      "cuts": 150,
+      "sum_a": 0.030000007713732634,
+      "max_a": 0.00024584418391670755,
+      "mean_a": 0.00020000005142488422,
+      "max_over_mean": 1.2292206035209017
+     }
+    },
+    "29/0": {
+     "D": {
+      "cuts": 210,
+      "sum_a": 0.030000000926221626,
+      "max_a": 0.0002473410061466554,
+      "mean_a": 0.00014285714726772203,
+      "max_over_mean": 1.7313869895716518
+     },
+     "S": {
+      "cuts": 210,
+      "sum_a": 0.030000007713568373,
+      "max_a": 0.0002477871424947177,
+      "mean_a": 0.00014285717958842083,
+      "max_over_mean": 1.7345095514877567
+     }
+    }
+   },
+   "energy": {
+    "P_elements_by_layer_w": {
+     "8/0": 7.688928627534105e-06,
+     "10/0": 2.6082904422362525e-05,
+     "30/0": 0.00020645856590321737
+    },
+    "P_vias_w": 0.00020904404782145833,
+    "P_field_integrated_w": 0.00044927444677457236,
+    "P_quadratic_form_w": 0.0004492744467745723,
+    "P_quadratic_naive_w": 0.0004492743593906731,
+    "gauge_row_sum_max_rel": 2.7101678300548267e-12,
+    "P_terminals_w": 0.00044927444824984495,
+    "injection_form": "(K v)_i = sum_j K_ij (v_j - v_i) (gauge-invariant difference form)",
+    "field_vs_quadratic_relative": 1.2066145540539868e-16,
+    "terminals_vs_quadratic_relative": 3.2836780721890457e-09,
+    "free_node_kcl_max_abs_a": 1.0466897937570427e-12,
+    "definition": "P_field = sum_e A_e R_s|K_e|^2 + sum_vias I^2 R; P_quadratic = sum_{i<j} -K_ij (v_i - v_j)^2 = v^T K v (original matrix, signed couplings, gauge-invariant pairwise form; the naive v^T (K v) is also given); P_terminals = sum over terminal/port rows of V (K v)"
+   },
+   "source_field": {
+    "path": "validation/sa013/pilot/fields/O50_B_B_M2V2_30mA.raw.npz",
+    "sha256": "0fc6d3e497c0a3391042d793c21b34f272eb350de4133ce6d76437751bbd60d7",
+    "bytes": 30222609
+   },
+   "difference_vs_REF": {
+    "npz": "docs/SA-013/pilot/maps/O50_B_B_M2V2_minus_REF_q.npz",
+    "sha256": "ad6ab6529007760d6c72edcbba0bff656dff05e285b02c13774f921fe67f5913",
+    "dP_by_layer_w": {
+     "Metal1_q": 8.25199280206286e-09,
+     "Metal2_q": 1.08333749756577e-06,
+     "Metal3_q": -2.2480005305435546e-05
+    }
+   }
+  },
+  "O50_B_REF": {
+   "npz": "docs/SA-013/pilot/maps/O50_B_REF_maps.npz",
+   "sha256": "aa6e12aad2adf0ff85440898e8346faf9eb862474bfc2e47e22f553d6d0879c1",
+   "layers": {
+    "Metal1": {
+     "P_total_w": 7.68067663473204e-06,
+     "raw_max_K_a_per_um": 0.00284253042291503,
+     "raw_max_q_w_per_um2": 8.887977125717248e-07,
+     "elements": 271270
+    },
+    "Metal2": {
+     "P_total_w": 2.4999566924796756e-05,
+     "raw_max_K_a_per_um": 0.008244485413088901,
+     "raw_max_q_w_per_um2": 5.981495495943938e-06,
+     "elements": 226140
+    },
+    "Metal3": {
+     "P_total_w": 0.0002289385712086529,
+     "raw_max_K_a_per_um": 0.01482954420001603,
+     "raw_max_q_w_per_um2": 1.9352553543860157e-05,
+     "elements": 1057024
+    }
+   },
+   "vias": {
+    "19/0": {
+     "D": {
+      "cuts": 125,
+      "sum_a": 0.030000000929236565,
+      "max_a": 0.00024862198357907136,
+      "mean_a": 0.0002400000074338925,
+      "max_over_mean": 1.0359248994921542
+     },
+     "S": {
+      "cuts": 150,
+      "sum_a": 0.030000007693772274,
+      "max_a": 0.000246605894080803,
+      "mean_a": 0.00020000005129181515,
+      "max_over_mean": 1.2330291541824976
+     }
+    },
+    "29/0": {
+     "D": {
+      "cuts": 150,
+      "sum_a": 0.03000000094067282,
+      "max_a": 0.00030696430168985887,
+      "mean_a": 0.00020000000627115212,
+      "max_over_mean": 1.5348214603238002
+     },
+     "S": {
+      "cuts": 150,
+      "sum_a": 0.030000007693028075,
+      "max_a": 0.0003061996041056367,
+      "mean_a": 0.00020000005128685384,
+      "max_over_mean": 1.5309976279279256
+     }
+    }
+   },
+   "energy": {
+    "P_elements_by_layer_w": {
+     "8/0": 7.68067663473204e-06,
+     "10/0": 2.4999566924796756e-05,
+     "30/0": 0.0002289385712086529
+    },
+    "P_vias_w": 0.00023825176532218733,
+    "P_field_integrated_w": 0.0004998705800903691,
+    "P_quadratic_form_w": 0.000499870580090369,
+    "P_quadratic_naive_w": 0.0004998704895867716,
+    "gauge_row_sum_max_rel": 2.713308875399155e-12,
+    "P_terminals_w": 0.0004998705810194587,
+    "injection_form": "(K v)_i = sum_j K_ij (v_j - v_i) (gauge-invariant difference form)",
+    "field_vs_quadratic_relative": 2.1689657596762288e-16,
+    "terminals_vs_quadratic_relative": 1.8586605043023895e-09,
+    "free_node_kcl_max_abs_a": 1.2722766633624372e-12,
+    "definition": "P_field = sum_e A_e R_s|K_e|^2 + sum_vias I^2 R; P_quadratic = sum_{i<j} -K_ij (v_i - v_j)^2 = v^T K v (original matrix, signed couplings, gauge-invariant pairwise form; the naive v^T (K v) is also given); P_terminals = sum over terminal/port rows of V (K v)"
+   },
+   "source_field": {
+    "path": "validation/sa013/pilot/fields/O50_B_REF_30mA.raw.npz",
+    "sha256": "474c112a57772926c8954a5a17ac9d7c60073d3b7b8c4d86c39634ab8bd2b38d",
+    "bytes": 28054319
+   }
+  },
+  "O50_B_png": {
+   "png": "docs/SA-013/pilot/maps/O50_B_maps.png",
+   "sha256": "0555eb36fdac2d4178058e3933ac3b6f72d027177be126038efaf54178a90535"
+  },
+  "adjoint_lambda": {
+   "path": "validation/sa013/pilot/fields/O25_taper_REF_30mA.adjoint.npz",
+   "sha256": "274da833123139f805ea72a4428a2fa725afee189154d04e8c0d662533ecde56",
+   "note": "adjoint vector on system rows (git-ignored, in ZIP field bundle manifest)"
+  }
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "baseline": {
+  "develop": "551a9ca8dc7a04e99d76d19cfaa2fdc5591112fc",
+  "checkpoint_tag": "sa012-joint-codesign",
+  "checkpoint_commit": "1e272b8c82b5a5aaa3a5fb66a2875a9d3154d99f",
+  "main": "15332cac52c876432aadc07adf5271917b3d2dc8",
+  "tags": 19
+ },
+ "runtime": {
+  "pdk_commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6 (IHP-Open-PDK, pinned)",
+  "fingerprints_of_reference_records": "see docs/SA-012 records: code 73756e23, stack 58e6d394, ngspice 22d5cae2, osdi 3d00d8fa"
+ },
+ "references": {
+  "O50_B": {
+   "label": "O50: 50 fingers x 5 um, historical SA-010 Method C incumbent B",
+   "gds": "docs/SA-012/checkpoint3/layouts/B_O50_hist_methodC_best.gds",
+   "gds_sha256": "e202a24fc2c7e881e3320e59a50021e4a791e514ab63a7a4cef6d69767872a1a",
+   "sha256_ok": true,
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "record": "docs/SA-012/pilot/fine.json rows[B_O50_hist_methodC_best]",
+   "R_DS_on_fine_30mA_ohm": 3.2727543685174574,
+   "R_matches_directive": true,
+   "R_ideal_ohm": 2.679972230094848,
+   "R_equivalent_ohm": {
+    "devices": 2.7173517693908513,
+    "metals": 0.29068757197320505,
+    "vias": 0.2647241836991132,
+    "by_layer": {
+     "8/0": 0.008534085149953803,
+     "10/0": 0.0277772965839254,
+     "30/0": 0.25437619023932584
+    },
+    "definition": "P_part / I_D^2 (energy-equivalent contribution; parts sum to P_all/I_D^2)"
+   },
+   "em_30mA": {
+    "status": "EM_FAIL",
+    "max_by_layer": null,
+    "max": 1.9195804146708557
+   },
+   "mesh": {
+    "triangles": 1554434,
+    "h_um": 0.075,
+    "segments": 700
+   },
+   "drc_lvs": "docs/SA-012/checkpoint3/drc_lvs_B_O50_hist_methodC_best.json",
+   "organisation_source": "Examples/sa005_benchmarks/PS_NG50.gds",
+   "frozen_device_identity": "defccb81aec7e3deabc72e2568f7c279f50149fd74e98c8e7980ed691bccc454",
+   "device_identity_equals_organisation_source": true,
+   "bbox_um": [
+    -11.5,
+    -13.0,
+    42.5,
+    18.0
+   ],
+   "envelope_equals_source": true,
+   "delta_vs_organisation_source": {
+    "frozen_device_identity_equal": true,
+    "nets": {
+     "B": {
+      "Metal1": 0,
+      "Metal2": 0,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 0
+     },
+     "D": {
+      "Metal1": 0,
+      "Metal2": 0,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 0
+     },
+     "G": {
+      "Metal1": 0,
+      "Metal2": 0,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 0
+     },
+     "S": {
+      "Metal1": 0,
+      "Metal2": 0,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 0
+     }
+    }
+   }
+  },
+  "O25_taper": {
+   "label": "O25: 25 fingers x 10 um, CM_O25_taper (SA-012 corrective, exact per-net Metal3)",
+   "gds": "docs/SA-012/corrective/layouts/CM_O25_taper.gds",
+   "gds_sha256": "b666aebfa576a01cbcf5f9421e747019f1c5bf9da3ea5ccd5e81f8c1feb7f8d2",
+   "sha256_ok": true,
+   "geometry_hash": "5b0ed4073a7dcf31d3dd2b2faeb63a187fdeabafba517e6de76d86c345fb6aa8",
+   "record": "docs/SA-012/corrective/fine.json rows[CM_O25_taper]",
+   "R_DS_on_fine_30mA_ohm": 3.0189775353304222,
+   "R_matches_directive": true,
+   "R_ideal_ohm": 2.5526038765715393,
+   "R_equivalent_ohm": {
+    "devices": 2.5827647389302246,
+    "metals": 0.2548925310487734,
+    "vias": 0.1813299052364309,
+    "by_layer": {
+     "8/0": 0.02367588897504436,
+     "10/0": 0.028483422443595384,
+     "30/0": 0.20273321963013366
+    },
+    "definition": "P_part / I_D^2 (energy-equivalent contribution; parts sum to P_all/I_D^2)"
+   },
+   "em_30mA": {
+    "status": "EM_FAIL",
+    "max_by_layer": null,
+    "max": 3.4639175341645663
+   },
+   "mesh": {
+    "triangles": 1861539,
+    "h_um": 0.075,
+    "segments": 725
+   },
+   "drc_lvs": "docs/SA-012/corrective/drc_lvs_CM_O25_taper.json",
+   "organisation_source": "Examples/sa012/SA12_NG50_O25x10.gds",
+   "frozen_device_identity": "8fb126039b1e187cb81d61afb9403310afd18b134c8d9f887a75ddbaea6d8dc4",
+   "device_identity_equals_organisation_source": true,
+   "bbox_um": [
+    -11.5,
+    -13.0,
+    42.5,
+    18.0
+   ],
+   "envelope_equals_source": true,
+   "delta_vs_organisation_source": {
+    "frozen_device_identity_equal": true,
+    "nets": {
+     "B": {
+      "Metal1": 0,
+      "Metal2": 0,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 0
+     },
+     "D": {
+      "Metal1": 0,
+      "Metal2": 0,
+      "Metal3": 34250000,
+      "Via1": 0,
+      "Via2": 0
+     },
+     "G": {
+      "Metal1": 0,
+      "Metal2": 0,
+      "Metal3": 0,
+      "Via1": 0,
+      "Via2": 0
+     },
+     "S": {
+      "Metal1": 0,
+      "Metal2": 0,
+      "Metal3": -34250000,
+      "Via1": 0,
+      "Via2": 0
+     }
+    }
+   }
+  }
+ },
+ "rules": {
+  "M1_a": 0.16,
+  "M1_b": 0.18,
+  "M1_e": 0.22,
+  "M1_e_w": 0.3,
+  "M1_c": 0.0,
+  "M1_c1": 0.05,
+  "V1_a": 0.19,
+  "V1_b": 0.22,
+  "V1_b1": 0.29,
+  "V1_b1_nr": 3,
+  "V1_c": 0.01,
+  "V1_c1": 0.05,
+  "Mn_a": 0.2,
+  "Mn_b": 0.21,
+  "Mn_e": 0.24,
+  "Mn_e_w": 0.39,
+  "Mn_f_w": 10.0,
+  "Vn_a": 0.19,
+  "Vn_b": 0.22,
+  "Vn_b1": 0.29,
+  "Vn_b1_nr": 3,
+  "Vn_c": 0.005,
+  "Vn_c1": 0.05
+ },
+ "profile": {
+  "Metal1": {
+   "Rs_target_ohm_sq": 0.11,
+   "spec": "RSMET1"
+  },
+  "Metal2": {
+   "Rs_target_ohm_sq": 0.088,
+   "spec": "RSMET2"
+  },
+  "Metal3": {
+   "Rs_target_ohm_sq": 0.088,
+   "spec": "RSMET3"
+  },
+  "Via1": {
+   "R_cut_target_ohm": 9,
+   "spec": "RVIA1",
+   "I_max_per_cut_mA": 0.4
+  },
+  "Via2": {
+   "R_cut_target_ohm": 9,
+   "spec": "RVIA2",
+   "I_max_per_cut_mA": 0.4
+  }
+ },
+ "frozen": {
+  "device": [
+   "Activ, GatPoly, Cont, nSD/pSD, ThickGateOx (layer hashes)",
+   "official nmos / ptap1 PCell instances and placements",
+   "W, L, NG per instance (PCell variant cells)",
+   "gate and body connectivity (G/B nets: gate straps, spine, Via1, riser, pad)",
+   "external D/S Metal3 pads, G/B Metal2 pads and probe markers 9000..9003/0 (reference planes)",
+   "layout envelope (bbox)",
+   "PDK 5e6d592, PSP103 osdi 3d00d8fa, ngspice 22d5cae2, mos_tt, 27 C, V_GS 1.2 V, V_BS 0 V",
+   "numerical settings: partitioned backend, contact segmentation, h 0.15 / 0.075 um, EM pitch 0.1 um"
+  ],
+  "check": "frozen_device_identity (sha256 over device-layer hashes, PCell instance list and intrinsic Metal1/2/3) must equal the reference"
+ }
+}

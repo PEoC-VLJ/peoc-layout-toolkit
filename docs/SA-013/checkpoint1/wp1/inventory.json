@@ -1,0 +1,216 @@
+{
+ "O50_B": {
+  "Metal1": {
+   "intrinsic": "PCell S/D straps 0.16 um x finger width (inside the official nmos instances), gate/body PCell Metal1: immutable",
+   "discretionary": "top-cell strap widening to 0.25 um on every S/D strap; gate straps and spine, body extension and spine (G/B nets, not on the S-D current path)",
+   "straps": {
+    "S": 30,
+    "D": 25,
+    "pitch_um": 0.51,
+    "pcell_width_um": 0.16,
+    "width_now_um": 0.25,
+    "strap_length_um": 5.0
+   },
+   "legal_width_range_um": [
+    0.21,
+    0.3
+   ],
+   "width_bounds_reason": {
+    "lower": "Via1 landing: V1.a 0.19 + 2 x V1.c 0.01",
+    "upper": "pitch 0.51 - M1.b 0.18 with width <= M1.e_w 0.3 (wider strips need M1.e 0.22: pitch - M1.e = 0.29 < M1.e_w, so no legal wide strap)"
+   },
+   "area_now_um2": {
+    "S": 37.5,
+    "D": 31.25
+   },
+   "intrinsic_um2": {
+    "S": 24.0,
+    "D": 20.0
+   },
+   "contract_A": "redistribute widening between straps of one net at fixed per-net Metal1 area (each strap in the legal range)",
+   "contract_B": "widen all straps up to 0.3 um: +13.75 um^2 at most",
+   "strap_extension": "NOT_REPRESENTABLE inside the fixed device: strap length = active height (PCell); beyond the active the gate strap (top) and the body tap (bottom) occupy Metal1"
+  },
+  "Via1": {
+   "sites": "single cut column per strap where the strap overlaps its own-net Metal2 bus",
+   "per_strap_now": {
+    "S": {
+     "5": 30
+    },
+    "D": {
+     "5": 25
+    }
+   },
+   "per_strap_max_legal": {
+    "S": 5,
+    "D": 5
+   },
+   "saturated": true,
+   "second_column": "NOT_REPRESENTABLE: two columns need 0.62 um of Metal1 > legal strap width 0.3 um",
+   "cuts_now": {
+    "S": 150,
+    "D": 125
+   },
+   "contract_A": "no free legal site: per-net Via1 count fixed and every site occupied -> Via1-only redistribution NOT_REPRESENTABLE; cut positions can only move together with the Metal2 bus split (coupled Metal2+Via1)",
+   "contract_B": "additional Via1 only with taller own-net Metal2 bus over the strap (coupled Metal2+Via1, at the cost of the other net) "
+  },
+  "Metal2": {
+   "structure": "one S bus (lower part of the active) and one D bus (upper part) per row, full array width; split gap 0.3 um",
+   "bus_heights_um": {
+    "S": 2.35,
+    "D": 2.35,
+    "gap": 0.3,
+    "active_height": 5.0
+   },
+   "area_now_um2": {
+    "S": 72.7325,
+    "D": 72.7325
+   },
+   "corridor_extension_um": {
+    "S": 13.0,
+    "D": 13.0
+   },
+   "corridor_reason": "vertical growth away from the active until Mn.e 0.24 um to another net's Metal2 or the envelope",
+   "contract_A": "x-dependent S/D split h_S(x) + h_D(x) = active height - gap at fixed per-net Metal2 area (moves Via1/Via2 sites with it)",
+   "contract_B": "bus extension into the free corridor below (S) / above (D) the active: adds Metal2 area and new Via2 sites under own-net Metal3; no new Via1 sites (straps end at the active)"
+  },
+  "Via2": {
+   "sites": "arrays (0.29 um spacing) where an own-net Metal3 stripe crosses the own-net Metal2 bus",
+   "rows_now": {
+    "S": 5,
+    "D": 5
+   },
+   "columns_now": {
+    "S": 30,
+    "D": 30
+   },
+   "rows_max_legal": {
+    "S": 5,
+    "D": 5
+   },
+   "saturated": true,
+   "cuts_now": {
+    "S": 150,
+    "D": 150
+   },
+   "contract_A": "no free legal site -> Via2-only redistribution NOT_REPRESENTABLE; removal of cuts frees nothing usable at fixed count; coupled with the Metal2 split (rows move with the bus height) or with Metal3 stripe widths (columns)",
+   "contract_B": "more rows only with a taller own-net bus (Metal2 corridor), more columns only with wider own-net Metal3 stripes"
+  },
+  "Metal3": {
+   "structure": "interdigitated comb (10 stripes, gap 0.40 um) + per-net headers + pads",
+   "area_now_um2": {
+    "S": 328.29499999999996,
+    "D": 328.29499999999996
+   },
+   "contract_A": "header profile (SA-012 exact-area taper, already optimised) and stripe-width redistribution between stripes of one net at fixed per-net area",
+   "contract_B": "none proposed (Metal3 area is already equal to the O50 anchor per net)"
+  }
+ },
+ "O25_taper": {
+  "Metal1": {
+   "intrinsic": "PCell S/D straps 0.16 um x finger width (inside the official nmos instances), gate/body PCell Metal1: immutable",
+   "discretionary": "top-cell strap widening to 0.25 um on every S/D strap; gate straps and spine, body extension and spine (G/B nets, not on the S-D current path)",
+   "straps": {
+    "S": 15,
+    "D": 15,
+    "pitch_um": 0.51,
+    "pcell_width_um": 0.16,
+    "width_now_um": 0.25,
+    "strap_length_um": 10.0
+   },
+   "legal_width_range_um": [
+    0.21,
+    0.3
+   ],
+   "width_bounds_reason": {
+    "lower": "Via1 landing: V1.a 0.19 + 2 x V1.c 0.01",
+    "upper": "pitch 0.51 - M1.b 0.18 with width <= M1.e_w 0.3 (wider strips need M1.e 0.22: pitch - M1.e = 0.29 < M1.e_w, so no legal wide strap)"
+   },
+   "area_now_um2": {
+    "S": 37.5,
+    "D": 37.5
+   },
+   "intrinsic_um2": {
+    "S": 24.0,
+    "D": 24.0
+   },
+   "contract_A": "redistribute widening between straps of one net at fixed per-net Metal1 area (each strap in the legal range)",
+   "contract_B": "widen all straps up to 0.3 um: +15.0 um^2 at most",
+   "strap_extension": "NOT_REPRESENTABLE inside the fixed device: strap length = active height (PCell); beyond the active the gate strap (top) and the body tap (bottom) occupy Metal1"
+  },
+  "Via1": {
+   "sites": "single cut column per strap where the strap overlaps its own-net Metal2 bus",
+   "per_strap_now": {
+    "S": {
+     "12": 15
+    },
+    "D": {
+     "12": 15
+    }
+   },
+   "per_strap_max_legal": {
+    "S": 12,
+    "D": 12
+   },
+   "saturated": true,
+   "second_column": "NOT_REPRESENTABLE: two columns need 0.62 um of Metal1 > legal strap width 0.3 um",
+   "cuts_now": {
+    "S": 180,
+    "D": 180
+   },
+   "contract_A": "no free legal site: per-net Via1 count fixed and every site occupied -> Via1-only redistribution NOT_REPRESENTABLE; cut positions can only move together with the Metal2 bus split (coupled Metal2+Via1)",
+   "contract_B": "additional Via1 only with taller own-net Metal2 bus over the strap (coupled Metal2+Via1, at the cost of the other net) "
+  },
+  "Metal2": {
+   "structure": "one S bus (lower part of the active) and one D bus (upper part) per row, full array width; split gap 0.3 um",
+   "bus_heights_um": {
+    "S": 4.85,
+    "D": 4.85,
+    "gap": 0.3,
+    "active_height": 10.0
+   },
+   "area_now_um2": {
+    "S": 150.1075,
+    "D": 150.1075
+   },
+   "corridor_extension_um": {
+    "S": 13.0,
+    "D": 8.0
+   },
+   "corridor_reason": "vertical growth away from the active until Mn.e 0.24 um to another net's Metal2 or the envelope",
+   "contract_A": "x-dependent S/D split h_S(x) + h_D(x) = active height - gap at fixed per-net Metal2 area (moves Via1/Via2 sites with it)",
+   "contract_B": "bus extension into the free corridor below (S) / above (D) the active: adds Metal2 area and new Via2 sites under own-net Metal3; no new Via1 sites (straps end at the active)"
+  },
+  "Via2": {
+   "sites": "arrays (0.29 um spacing) where an own-net Metal3 stripe crosses the own-net Metal2 bus",
+   "rows_now": {
+    "S": 10,
+    "D": 10
+   },
+   "columns_now": {
+    "S": 30,
+    "D": 30
+   },
+   "rows_max_legal": {
+    "S": 10,
+    "D": 10
+   },
+   "saturated": true,
+   "cuts_now": {
+    "S": 300,
+    "D": 300
+   },
+   "contract_A": "no free legal site -> Via2-only redistribution NOT_REPRESENTABLE; removal of cuts frees nothing usable at fixed count; coupled with the Metal2 split (rows move with the bus height) or with Metal3 stripe widths (columns)",
+   "contract_B": "more rows only with a taller own-net bus (Metal2 corridor), more columns only with wider own-net Metal3 stripes"
+  },
+  "Metal3": {
+   "structure": "interdigitated comb (10 stripes, gap 0.40 um) + per-net headers + pads",
+   "area_now_um2": {
+    "S": 328.29499999999996,
+    "D": 328.29499999999996
+   },
+   "contract_A": "header profile (SA-012 exact-area taper, already optimised) and stripe-width redistribution between stripes of one net at fixed per-net area",
+   "contract_B": "none proposed (Metal3 area is already equal to the O50 anchor per net)"
+  }
+ }
+}

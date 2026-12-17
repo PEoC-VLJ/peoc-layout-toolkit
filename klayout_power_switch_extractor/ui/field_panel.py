@@ -116,6 +116,7 @@ class FieldPanel(pya.QWidget):
         self.compare_owned = False                   # set by the optimiser's Compare for its own fields (rc6 G6)
         self.explorer_owned = False                  # SA-011 CP3: set by the Resistance Explorer for its selected-pair field
         self.codesign_owned = False                  # SA-012 WP5: set by the co-design tab for a candidate's field
+        self.mlcodesign_owned = False                # SA-013 WP6: set by the Multilayer & Via co-design tab
         self.fs, self.em, self.bottlenecks, self.context = fs, em_report, bottlenecks, context or {}
         self.reference.clear()
         for t in (fs.terminals if fs else {}):
@@ -178,6 +179,10 @@ class FieldPanel(pya.QWidget):
         if getattr(self, 'codesign_owned', False):   # SA-012 WP5: valid only while the co-design design/result is fresh
             cd = getattr(self.dlg, 'codesign', None)
             g = 'the co-design tab is not available' if cd is None else cd.verify_field('Co-design field', discard=False)
+            return ('STALE', [g]) if g else ('VALID', [])
+        if getattr(self, 'mlcodesign_owned', False):  # SA-013 WP6: valid only while the multilayer candidate/result is fresh
+            mc = getattr(self.dlg, 'mlcodesign', None)
+            g = 'the multilayer co-design tab is not available' if mc is None else mc.verify_field('Multilayer co-design field', discard=False)
             return ('STALE', [g]) if g else ('VALID', [])
         if getattr(self, 'compare_owned', False):    # rc6 G6: a Compare field is valid only while its comparison is fresh
             opt = getattr(self.dlg, 'optimiser', None)
@@ -711,6 +716,12 @@ class FieldPanel(pya.QWidget):
         if getattr(self, 'codesign_owned', False):    # SA-012 WP5: co-design fields follow the co-design freshness checks
             cd = getattr(self.dlg, 'codesign', None)
             g = f'{action} refused: the co-design tab is not available.' if cd is None else cd.verify_field(action)
+            if g:
+                self.clear(restore=True); return g
+            return None
+        if getattr(self, 'mlcodesign_owned', False):  # SA-013 WP6: multilayer co-design fields follow its freshness checks
+            mc = getattr(self.dlg, 'mlcodesign', None)
+            g = f'{action} refused: the multilayer co-design tab is not available.' if mc is None else mc.verify_field(action)
             if g:
                 self.clear(restore=True); return g
             return None

@@ -1,0 +1,884 @@
+{
+ "schema": "peoc.sa013.wp6_gui_session/1",
+ "mouse_driven": false,
+ "hands_on_acceptance": false,
+ "fem_psp_evaluations": 0,
+ "note": "scripted evidence in a real KLayout GUI process; stub evaluator only; screenshots are widget / layout-view renders",
+ "klayout": "KLayout 0.30.12",
+ "protected_sha256_before": {
+  "ref_O50_B": "e202a24fc2c7e881e3320e59a50021e4a791e514ab63a7a4cef6d69767872a1a",
+  "ref_O25_taper": "b666aebfa576a01cbcf5f9421e747019f1c5bf9da3ea5ccd5e81f8c1feb7f8d2",
+  "ng50_source": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+  "sa013_pilot_ledger": "33176bca3e67f4711758407bd051e9f05953f1fed93194129d60bfffd256579d",
+  "sa012_corrective_ledger": "ba5906d28387a02823a7359bac3eaa0c1ef32a2b80d4686aedd21be6881b1cdc",
+  "sa012_pilot_ledger": "207cee850b2ecfe32cd0571038f00ccfd58aa6f73578170093b6514fe42e2b5c",
+  "frozen_manifest": "ad2408d35e8ff6fd60f16bf9c5ada5d0b63b54463fe032a47fb52864e796bdc1"
+ },
+ "steps": [
+  {
+   "name": "01_tab_configuration_and_workflows_kept",
+   "ok": true,
+   "result": {
+    "mode": true,
+    "all_workflows_kept": true,
+    "identity_shown": true,
+    "contract_a_zero": true,
+    "operational_default": true,
+    "gate": "PASS",
+    "modes": [
+     "manual",
+     "explorer",
+     "codesign",
+     "mlcodesign"
+    ],
+    "identity": "O50_B: PS_NG50, 50 fingers, historical SA-010 Method C Metal3 (SA-012 incumbent B, exact)\nGDS SHA-256 e202a24fc2c7e881; envelope (-11.5, -13; 42.5, 18) \u00b5m.\nFixed devices: defccb81aec7e3deabc72e2568f7c279f50149fd74e98c8e7980ed691bccc454\nReference planes: fixed: the reference Metal3 (pads, headers, comb stripes), D/S Metal3 pads and G/B Metal2 pads; G/B routing and every device layer are frozen (checked byte-for-byte per candidate).\nModel scope: official PSP103 (mos_tt, 27 C, V_GS 1.2 V, V_BS 0), canonical SG13G2 Rev. 1.2 target profile.",
+    "limit": "S: Metal1 7.5 \u00b5m\u00b2, Metal2 30.95 \u00b5m\u00b2, Metal3 0 \u00b5m\u00b2, Via1 0, Via2 60; D: Metal1 6.25 \u00b5m\u00b2, Metal2 30.95 \u00b5m\u00b2, Metal3 0 \u00b5m\u00b2, Via1 0, Via2 60 (Contract B budgets may not exceed it; Contract A budgets are 0)",
+    "screenshot": "01_configuration.png"
+   },
+   "wall_s": 1.59
+  },
+  {
+   "name": "02_unsupported_requests_refused",
+   "ok": true,
+   "result": {
+    "gui_refused_budget": true,
+    "no_worker_started": true,
+    "worker_refused": true,
+    "not_prepared": true,
+    "gate": "PASS",
+    "gui": "[!] Prepare refused (outside the supported scope): budget S Metal2 = 99 exceeds the frozen Contract B limit 30.95 (um2).",
+    "worker": "[!] Multilayer co-design prepare refused by the worker: reference 'PS_NG10' not supported: only the audited references ['O50_B', 'O25_taper'].",
+    "screenshot": "02_unsupported_refused.png"
+   },
+   "wall_s": 3.71
+  },
+  {
+   "name": "03_o25_contract_a_four_statuses",
+   "ok": true,
+   "result": {
+    "finished": true,
+    "a6_not_representable": true,
+    "a2_rejected": true,
+    "ref_verified": true,
+    "diagnostic_precise": true,
+    "evaluate_refused": true,
+    "gate": "PASS",
+    "candidates": [
+     [
+      "O25_taper:REF",
+      "reference",
+      "LEGAL",
+      "LEGAL",
+      "REPRESENTABLE",
+      "WITHIN_BUDGET",
+      "VERIFIED",
+      "-",
+      "0",
+      "b666aebfa576"
+     ],
+     [
+      "O25_taper:A0",
+      "fixed",
+      "LEGAL",
+      "LEGAL",
+      "REPRESENTABLE",
+      "WITHIN_BUDGET",
+      "NOT_VERIFIED",
+      "+0 \u00b5m\u00b2, +0 cuts",
+      "0",
+      "59bed332ecc4"
+     ],
+     [
+      "O25_taper:A6",
+      "fixed",
+      "NOT_REPRESENTABLE",
+      "LEGAL",
+      "NOT_REPRESENTABLE",
+      "WITHIN_BUDGET",
+      "NOT_VERIFIED",
+      "+0 \u00b5m\u00b2, +0 cuts",
+      "-3.041e-05",
+      "208209451750"
+     ],
+     [
+      "O25_taper:A2",
+      "fixed",
+      "REJECTED",
+      "REJECTED",
+      "REPRESENTABLE",
+      "WITHIN_BUDGET",
+      "NOT_VERIFIED",
+      "+0 \u00b5m\u00b2, -15 cuts",
+      "0.00603",
+      "8beb59f94229"
+     ]
+    ],
+    "diagnostics": "O25_taper:A0: DRC/LVS NOT_VERIFIED: no pinned DRC/LVS bundle on record for these exact GDS bytes (construction-level rule check only; run the pinned DRC/LVS decks on the export)\nO25_taper:A6: NOT_REPRESENTABLE: 7 Via1 landing(s) touch two finger contact groups: the production network would merge distinct PSP pins (terminal-footprint conformity, decision s.5); evaluation unavailable (documented fail-closed limitation)\nO25_taper:A6: DRC/LVS NOT_VERIFIED: no pinned DRC/LVS bundle on record for these exact GDS bytes (construction-level rule check only; run the pinned DRC/LVS decks on the export)\nO25_taper:A2: REJECTED: Contract A resource mismatch (DBU^2 / cuts): {'D': {'Via1': -9}, 'S': {'Via1': -6}}; S Via1: 174 cuts, target 180 (not enough legal sites or net lost); D Via1: 171 cuts, target 180 (not enough legal sites or net lost)",
+    "evaluate": "[!] Evaluate refused: O25_taper:A6 (NOT_REPRESENTABLE) are not evaluable (only construction-LEGAL, representable, within-budget candidates are solved; the reasons are listed under the candidate table).",
+    "screenshot": "03_o25_contract_a_statuses.png"
+   },
+   "wall_s": 5.49
+  },
+  {
+   "name": "04_o50_contract_b_generation",
+   "ok": true,
+   "result": {
+    "finished": true,
+    "four": true,
+    "expanded": true,
+    "inheritance": true,
+    "increments": true,
+    "gate": "PASS",
+    "candidates": [
+     [
+      "O50_B:REF",
+      "reference",
+      "LEGAL",
+      "LEGAL",
+      "REPRESENTABLE",
+      "WITHIN_BUDGET",
+      "VERIFIED",
+      "-",
+      "0",
+      "e202a24fc2c7"
+     ],
+     [
+      "O50_B:B_M1",
+      "expanded",
+      "LEGAL",
+      "LEGAL",
+      "REPRESENTABLE",
+      "WITHIN_BUDGET",
+      "NOT_VERIFIED",
+      "+13.75 \u00b5m\u00b2, +0 cuts",
+      "-0.001422",
+      "c071f7e21386"
+     ],
+     [
+      "O50_B:B_M2V2",
+      "expanded",
+      "LEGAL",
+      "LEGAL",
+      "REPRESENTABLE",
+      "WITHIN_BUDGET",
+      "VERIFIED",
+      "+61.9 \u00b5m\u00b2, +120 cuts",
+      "-0.03691",
+      "93a4dcc02dad"
+     ],
+     [
+      "O50_B:B_COMB",
+      "expanded",
+      "LEGAL",
+      "LEGAL",
+      "REPRESENTABLE",
+      "WITHIN_BUDGET",
+      "VERIFIED",
+      "+75.65 \u00b5m\u00b2, +120 cuts",
+      "-0.03833",
+      "516b9c36fb31"
+     ]
+    ],
+    "screenshot": "04_o50_contract_b_candidates.png"
+   },
+   "wall_s": 4.33
+  },
+  {
+   "name": "05_scientific_mode_refused",
+   "ok": true,
+   "result": {
+    "refused": true,
+    "no_worker": true,
+    "ledger_unchanged": true,
+    "back_to_operational": true,
+    "gate": "PASS",
+    "message": "[!] Scientific-verification accounting refused: the SA-013 pilot ledger (39/41 operating points) is closed and holds no allocation for interactive evaluations; nothing was started. Use normal operation (independent job record).",
+    "screenshot": "05_scientific_refused.png"
+   },
+   "wall_s": 1.38
+  },
+  {
+   "name": "06_ordinary_operational_job_lifecycle",
+   "ok": true,
+   "result": {
+    "started": true,
+    "finished": true,
+    "stub_ok": true,
+    "no_resistance": true,
+    "operational": true,
+    "job_records": [
+     {
+      "schema": "peoc.codesign.job_record/1",
+      "time": "2026-12-11T18:27:22",
+      "event": "start",
+      "workflow": "mlcodesign",
+      "kind": "evaluate",
+      "accounting": "operational",
+      "names": [
+       "O50_B:B_M2V2"
+      ],
+      "currents_a": [
+       0.03
+      ],
+      "h_um": 0.15,
+      "evaluator": "stub",
+      "job_dir": "~/AppData/Local/Temp/peoc_mlcodesign_job_03a6bmf5",
+      "limits": {
+       "run_seconds": 2400,
+       "worker_rss_bytes": 8589934592
+      }
+     },
+     {
+      "schema": "peoc.codesign.job_record/1",
+      "time": "2026-12-11T18:27:27",
+      "event": "end",
+      "workflow": "mlcodesign",
+      "kind": "evaluate",
+      "status": "done",
+      "limit_stop": null,
+      "stop": null,
+      "memory": "1 MiB peak additional memory of the worker process tree (14 samples, every 400 ms; limit 8 GiB)",
+      "peak_additional_tree_rss_bytes": 1335296,
+      "wall_s": 4.909955739974976,
+      "operating_points": 1,
+      "refused": null,
+      "cancelled": false
+     }
+    ],
+    "memory_sampled": true,
+    "stub_not_ranked": true,
+    "gate": "PASS",
+    "point": {
+     "status": "STUB_OK",
+     "note": "STUB evaluator: no solve, no resistance (lifecycle test only)",
+     "R_DS_on_ohm": null,
+     "field_label": "CONTROLLED TEST FIELD from s1_payload.pkl (accepted rc6 payload; NOT a solution of O50_B:B_M2V2)",
+     "I_target_a": 0.03,
+     "eval_status": "STUB_OK",
+     "mesh_h_um": 0.15,
+     "gds_sha256": "93a4dcc02dad1afc1441f2cee4e94340c91f74192f69394cbb2a9f1f7e2be718",
+     "provenance": {
+      "fingerprints": {
+       "code": "STUB",
+       "evaluator": "stub"
+      },
+      "profile": {
+       "profile_id": "ihp_sg13g2_spec_rev1p2",
+       "value_set": "target",
+       "digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a"
+      },
+      "evaluator": "stub",
+      "accounting": "operational",
+      "config_digest": "fde6448609ae47a59cb818f920aa81673097dd846d04bfc455f42e2acbff9ae6"
+     }
+    },
+    "memory": "1 MiB peak additional memory of the worker process tree (14 samples, every 400 ms; limit 8 GiB)",
+    "results_table": [
+     [
+      "O50_B:B_M2V2",
+      "30",
+      "0.15",
+      "STUB_OK",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "STUB evaluator: no solve, no resistance (lifecycle test only)",
+      "stub; code STUB"
+     ]
+    ],
+    "screenshot": "06_operational_stub_job.png"
+   },
+   "wall_s": 6.06
+  },
+  {
+   "name": "07_cancel_during_point",
+   "ok": true,
+   "result": {
+    "in_point": true,
+    "stopped": true,
+    "cancelled": true,
+    "records": true,
+    "gate": "PASS",
+    "stage": "O50_B:B_COMB: STUB point at 30 mA (no solve)",
+    "stop_s": 0.23,
+    "status": "Evaluation finished: 1 candidates kept (cancelled: remaining points not run).",
+    "job_records": [
+     {
+      "schema": "peoc.codesign.job_record/1",
+      "time": "2026-12-11T18:27:28",
+      "event": "start",
+      "workflow": "mlcodesign",
+      "kind": "evaluate",
+      "accounting": "operational",
+      "names": [
+       "O50_B:B_COMB"
+      ],
+      "currents_a": [
+       0.03
+      ],
+      "h_um": 0.15,
+      "evaluator": "stub",
+      "job_dir": "~/AppData/Local/Temp/peoc_mlcodesign_job_kmuw67uj",
+      "limits": {
+       "run_seconds": 2400,
+       "worker_rss_bytes": 8589934592
+      }
+     },
+     {
+      "schema": "peoc.codesign.job_record/1",
+      "time": "2026-12-11T18:27:30",
+      "event": "end",
+      "workflow": "mlcodesign",
+      "kind": "evaluate",
+      "status": "done",
+      "limit_stop": null,
+      "stop": null,
+      "memory": "not sampled (the worker ended before its memory could be read)",
+      "peak_additional_tree_rss_bytes": 0,
+      "wall_s": 2.055621385574341,
+      "operating_points": 1,
+      "refused": null,
+      "cancelled": true
+     }
+    ]
+   },
+   "wall_s": 2.55
+  },
+  {
+   "name": "08_in_memory_geometry_freshness_and_export",
+   "ok": true,
+   "result": {
+    "valid_before": true,
+    "stale_after_edit": true,
+    "field_export_refused": true,
+    "design_export_refused": true,
+    "show_field_refused": true,
+    "valid_after_undo": true,
+    "export_verified": true,
+    "export_new_not_verified": true,
+    "gate": "PASS",
+    "first": "Field of O50_B:B_M2V2 at 30 mA (h 0.15 \u00b5m) [CONTROLLED TEST FIELD from s1_payload.pkl (accepted rc6 payload; NOT a solution of O50_B:B_M2V2)] shown on the candidate view (loss-density maps are not sensitivity maps); re-verified before every redraw and export.",
+    "why": [
+     "Multilayer co-design field refused: the in-memory candidate geometry differs from the evaluated candidate (unsaved or foreign edit)."
+    ],
+    "field_export": "Export raw fields refused: the in-memory candidate geometry differs from the evaluated candidate (unsaved or foreign edit).",
+    "design_export": "[!] Export refused: the in-memory candidate geometry differs from the evaluated candidate (unsaved or foreign edit). The export copies the generated file bytes; close the edited view first.",
+    "show_field": "[!] Show field refused: the in-memory candidate geometry differs from the evaluated candidate (unsaved or foreign edit). Close the edited view (or undo the edits) and try again.",
+    "after_undo": "Field of O50_B:B_M2V2 at 30 mA (h 0.15 \u00b5m) [CONTROLLED TEST FIELD from s1_payload.pkl (accepted rc6 payload; NOT a solution of O50_B:B_M2V2)] shown on the candidate view (loss-density maps are not sensitivity maps); re-verified before every redraw and export.",
+    "manifest_note": "NOT VERIFIED: construction-level rule check only; run the pinned SG13G2 DRC and LVS decks before any use",
+    "screenshots": [
+     "08_controlled_field_on_candidate.png",
+     "09_in_memory_edit_refused.png"
+    ]
+   },
+   "wall_s": 4.05
+  },
+  {
+   "name": "09_archived_rankings_separate",
+   "ok": true,
+   "result": {
+    "fixed_only_a": true,
+    "expanded_b": true,
+    "archived": true,
+    "per_resource_shown": true,
+    "em_unknown_not_ranked": true,
+    "em30_none_ranked": true,
+    "pvm": true,
+    "losses": [
+     [
+      "O50_B:A6",
+      "ARCHIVED",
+      "0.006996 (0.2 %)",
+      "0.02545 (0.9 %)",
+      "0.2303 (7.8 %)",
+      "0.2377 (8.1 %)",
+      "2.446 (83.0 %)"
+     ],
+     [
+      "O50_B:B_COMB",
+      "ARCHIVED",
+      "0.006634 (0.2 %)",
+      "0.02608 (0.9 %)",
+      "0.2065 (7.1 %)",
+      "0.209 (7.2 %)",
+      "2.442 (84.5 %)"
+     ],
+     [
+      "O50_B:B_M2V2",
+      "ARCHIVED",
+      "0.007689 (0.3 %)",
+      "0.02608 (0.9 %)",
+      "0.2065 (7.1 %)",
+      "0.209 (7.2 %)",
+      "2.442 (84.5 %)"
+     ],
+     [
+      "O50_B:REF",
+      "ARCHIVED",
+      "0.007681 (0.3 %)",
+      "0.025 (0.8 %)",
+      "0.2289 (7.8 %)",
+      "0.2383 (8.1 %)",
+      "2.446 (83.0 %)"
+     ]
+    ],
+    "gate": "PASS",
+    "fixed": [
+     [
+      "1",
+      "O50_B:A6",
+      "ARCHIVED",
+      "3.27348",
+      "0.0007223",
+      "O50_B:REF [ARCHIVED]",
+      "-",
+      "-",
+      "VERIFIED",
+      "EM_FAIL; max utilisation 1.91 (Metal1); 501 known FAIL checks; 0 unresolved required"
+     ]
+    ],
+    "expanded": [
+     [
+      "1",
+      "O50_B:B_COMB",
+      "ARCHIVED",
+      "3.21138",
+      "-0.06137",
+      "O50_B:REF [ARCHIVED]",
+      "-0.000811",
+      "-0.000511",
+      "VERIFIED",
+      "EM_UNKNOWN; max utilisation 1.92 (Metal1); 544 known FAIL checks; 1 unresolved required (10/0)"
+     ],
+     [
+      "2",
+      "O50_B:B_M2V2",
+      "ARCHIVED",
+      "3.21264",
+      "-0.06012",
+      "O50_B:REF [ARCHIVED]",
+      "-0.000971",
+      "-0.000501",
+      "VERIFIED",
+      "EM_UNKNOWN; max utilisation 1.92 (Metal1); 544 known FAIL checks; 1 unresolved required (10/0)"
+     ]
+    ],
+    "em": [
+     [
+      "1",
+      "O50_B:REF",
+      "ARCHIVED",
+      "EM_PASS_IN_DECLARED_SCOPE; max utilisation 0.24 (Metal1); 0 known FAIL checks; 0 unresolved required"
+     ],
+     [
+      "2",
+      "O50_B:A6",
+      "ARCHIVED",
+      "EM_PASS_IN_DECLARED_SCOPE; max utilisation 0.24 (Metal1); 0 known FAIL checks; 0 unresolved required"
+     ],
+     [
+      "not ranked",
+      "O50_B:B_COMB",
+      "ARCHIVED",
+      "EM_UNKNOWN; max utilisation 0.24 (Metal1); 0 known FAIL checks; 1 unresolved required (10/0)"
+     ],
+     [
+      "not ranked",
+      "O50_B:B_M2V2",
+      "ARCHIVED",
+      "EM_UNKNOWN; max utilisation 0.24 (Metal1); 0 known FAIL checks; 1 unresolved required (10/0)"
+     ]
+    ],
+    "em_30mA": [
+     [
+      "not ranked",
+      "O50_B:A6",
+      "ARCHIVED",
+      "EM_FAIL; max utilisation 1.91 (Metal1); 501 known FAIL checks; 0 unresolved required"
+     ],
+     [
+      "not ranked",
+      "O50_B:B_COMB",
+      "ARCHIVED",
+      "EM_UNKNOWN; max utilisation 1.92 (Metal1); 544 known FAIL checks; 1 unresolved required (10/0)"
+     ],
+     [
+      "not ranked",
+      "O50_B:B_M2V2",
+      "ARCHIVED",
+      "EM_UNKNOWN; max utilisation 1.92 (Metal1); 544 known FAIL checks; 1 unresolved required (10/0)"
+     ],
+     [
+      "not ranked",
+      "O50_B:REF",
+      "ARCHIVED",
+      "EM_FAIL; max utilisation 1.92 (Metal1); 637 known FAIL checks; 0 unresolved required"
+     ]
+    ],
+    "predicted_vs_measured": [
+     [
+      "O50_B:A6",
+      "ARCHIVED",
+      "-8.988e-05",
+      "0.0007223",
+      "FROZEN_CURRENT_1D_MODEL (frozen SA-013 manifest (same bytes))"
+     ],
+     [
+      "O50_B:B_COMB",
+      "ARCHIVED",
+      "-0.03833",
+      "-0.06137",
+      "FROZEN_CURRENT_1D_MODEL (generated candidate)"
+     ],
+     [
+      "O50_B:B_M2V2",
+      "ARCHIVED",
+      "-0.03691",
+      "-0.06012",
+      "FROZEN_CURRENT_1D_MODEL (generated candidate)"
+     ]
+    ],
+    "screenshot": "10_o50_rankings_archived.png"
+   },
+   "wall_s": 1.32
+  },
+  {
+   "name": "10_sensitivity_categories",
+   "ok": true,
+   "result": {
+    "reference_row": true,
+    "exact_passive_na": true,
+    "frozen": true,
+    "verified_only_metal1": true,
+    "provisional": true,
+    "gate": "PASS",
+    "message": "Sensitivity representations of O25_taper:REF (ARCHIVED, 30 mA, h 0.075 \u00b5m).",
+    "rows": [
+     [
+      "exact passive sensitivities",
+      "-",
+      "exact passive (linear network only)",
+      "NOT APPLICABLE: this is a MOSFET-mode (nonlinear PSP) result; exact passive sensitivities apply to PASSIVE_LINEAR networks only (Resistance Explorer scope)"
+     ],
+     [
+      "P_Metal1 / I^2 (~ dR/dln rho Metal1, frozen currents)",
+      "0.023676",
+      "frozen-current screening indicator (not a derivative)",
+      "current distribution frozen; neglects redistribution and the nonlinear device response"
+     ],
+     [
+      "P_Metal2 / I^2 (~ dR/dln rho Metal2, frozen currents)",
+      "0.028483",
+      "frozen-current screening indicator (not a derivative)",
+      "current distribution frozen; neglects redistribution and the nonlinear device response"
+     ],
+     [
+      "P_Metal3 / I^2 (~ dR/dln rho Metal3, frozen currents)",
+      "0.20273",
+      "frozen-current screening indicator (not a derivative)",
+      "current distribution frozen; neglects redistribution and the nonlinear device response"
+     ],
+     [
+      "P_vias / I^2 (frozen currents)",
+      "0.18133",
+      "frozen-current screening indicator (not a derivative)",
+      "all Via1 + Via2 cuts together"
+     ],
+     [
+      "dR/dln(rho Metal1)",
+      "0.025126",
+      "verified local nonlinear derivative (FD-checked; Metal1 sheet-resistance scaling only)",
+      "VERIFIED: local numerically approximated nonlinear derivative of R_DS(on) w.r.t. ln(Metal1 sheet resistance) at the O25 corrected reference, 30 mA; single perturbation bracket; not a geometric shape derivative."
+     ],
+     [
+      "dR/dln(rho Metal2)",
+      "0.03041",
+      "provisional nonlinear adjoint value (not FD-verified)",
+      "same adjoint solve; this parameter was not finite-difference verified"
+     ],
+     [
+      "dR/dln(rho Metal3)",
+      "0.2187",
+      "provisional nonlinear adjoint value (not FD-verified)",
+      "same adjoint solve; this parameter was not finite-difference verified"
+     ],
+     [
+      "dR/dln(rho via:19/0)",
+      "0.11477",
+      "provisional nonlinear adjoint value (not FD-verified)",
+      "same adjoint solve; this parameter was not finite-difference verified"
+     ],
+     [
+      "dR/dln(rho via:29/0)",
+      "0.077756",
+      "provisional nonlinear adjoint value (not FD-verified)",
+      "same adjoint solve; this parameter was not finite-difference verified"
+     ]
+    ],
+    "screenshot": "11_sensitivity_categories.png"
+   },
+   "wall_s": 1.7
+  },
+  {
+   "name": "11_mode_switch_releases_field",
+   "ok": true,
+   "result": {
+    "field_released_on_switch": true,
+    "results_kept": true,
+    "back": true,
+    "gate": "PASS",
+    "had_field": true
+   },
+   "wall_s": 1.55
+  },
+  {
+   "name": "12_shutdown_with_running_worker",
+   "ok": true,
+   "result": {
+    "worker_was_running": true,
+    "job_cleared": true,
+    "gate": "PASS",
+    "pid": 39904
+   },
+   "wall_s": 3.08
+  }
+ ],
+ "errors": [],
+ "worker_pid_at_shutdown": 39904,
+ "protected_sha256_after": {
+  "ref_O50_B": "e202a24fc2c7e881e3320e59a50021e4a791e514ab63a7a4cef6d69767872a1a",
+  "ref_O25_taper": "b666aebfa576a01cbcf5f9421e747019f1c5bf9da3ea5ccd5e81f8c1feb7f8d2",
+  "ng50_source": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+  "sa013_pilot_ledger": "33176bca3e67f4711758407bd051e9f05953f1fed93194129d60bfffd256579d",
+  "sa012_corrective_ledger": "ba5906d28387a02823a7359bac3eaa0c1ef32a2b80d4686aedd21be6881b1cdc",
+  "sa012_pilot_ledger": "207cee850b2ecfe32cd0571038f00ccfd58aa6f73578170093b6514fe42e2b5c",
+  "frozen_manifest": "ad2408d35e8ff6fd60f16bf9c5ada5d0b63b54463fe032a47fb52864e796bdc1"
+ },
+ "originals_and_ledgers_unchanged": true,
+ "job_records": [
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:08",
+   "event": "start",
+   "workflow": "mlcodesign",
+   "kind": "prepare",
+   "accounting": "operational",
+   "names": null,
+   "currents_a": null,
+   "h_um": null,
+   "evaluator": "fem_psp",
+   "job_dir": "~/AppData/Local/Temp/peoc_mlcodesign_job_m94q_jq_",
+   "limits": {
+    "run_seconds": 1800,
+    "worker_rss_bytes": 8589934592
+   }
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:10",
+   "event": "end",
+   "workflow": "mlcodesign",
+   "kind": "prepare",
+   "status": "done",
+   "limit_stop": null,
+   "stop": null,
+   "memory": "not sampled (the worker ended before its memory could be read)",
+   "peak_additional_tree_rss_bytes": 0,
+   "wall_s": 2.0528976917266846,
+   "operating_points": 0,
+   "refused": [
+    "reference 'PS_NG10' not supported: only the audited references ['O50_B', 'O25_taper']"
+   ],
+   "cancelled": false
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:11",
+   "event": "start",
+   "workflow": "mlcodesign",
+   "kind": "prepare",
+   "accounting": "operational",
+   "names": null,
+   "currents_a": null,
+   "h_um": null,
+   "evaluator": "fem_psp",
+   "job_dir": "~/AppData/Local/Temp/peoc_mlcodesign_job_ph1g_9fa",
+   "limits": {
+    "run_seconds": 1800,
+    "worker_rss_bytes": 8589934592
+   }
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:15",
+   "event": "end",
+   "workflow": "mlcodesign",
+   "kind": "prepare",
+   "status": "done",
+   "limit_stop": null,
+   "stop": null,
+   "memory": "4 MiB peak additional memory of the worker process tree (8 samples, every 400 ms; limit 8 GiB)",
+   "peak_additional_tree_rss_bytes": 4440064,
+   "wall_s": 3.6612281799316406,
+   "operating_points": 0,
+   "refused": null,
+   "cancelled": false
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:17",
+   "event": "start",
+   "workflow": "mlcodesign",
+   "kind": "prepare",
+   "accounting": "operational",
+   "names": null,
+   "currents_a": null,
+   "h_um": null,
+   "evaluator": "fem_psp",
+   "job_dir": "~/AppData/Local/Temp/peoc_mlcodesign_job_jiwvzyrf",
+   "limits": {
+    "run_seconds": 1800,
+    "worker_rss_bytes": 8589934592
+   }
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:20",
+   "event": "end",
+   "workflow": "mlcodesign",
+   "kind": "prepare",
+   "status": "done",
+   "limit_stop": null,
+   "stop": null,
+   "memory": "4 MiB peak additional memory of the worker process tree (4 samples, every 400 ms; limit 8 GiB)",
+   "peak_additional_tree_rss_bytes": 4419584,
+   "wall_s": 2.8447208404541016,
+   "operating_points": 0,
+   "refused": null,
+   "cancelled": false
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:22",
+   "event": "start",
+   "workflow": "mlcodesign",
+   "kind": "evaluate",
+   "accounting": "operational",
+   "names": [
+    "O50_B:B_M2V2"
+   ],
+   "currents_a": [
+    0.03
+   ],
+   "h_um": 0.15,
+   "evaluator": "stub",
+   "job_dir": "~/AppData/Local/Temp/peoc_mlcodesign_job_03a6bmf5",
+   "limits": {
+    "run_seconds": 2400,
+    "worker_rss_bytes": 8589934592
+   }
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:27",
+   "event": "end",
+   "workflow": "mlcodesign",
+   "kind": "evaluate",
+   "status": "done",
+   "limit_stop": null,
+   "stop": null,
+   "memory": "1 MiB peak additional memory of the worker process tree (14 samples, every 400 ms; limit 8 GiB)",
+   "peak_additional_tree_rss_bytes": 1335296,
+   "wall_s": 4.909955739974976,
+   "operating_points": 1,
+   "refused": null,
+   "cancelled": false
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:28",
+   "event": "start",
+   "workflow": "mlcodesign",
+   "kind": "evaluate",
+   "accounting": "operational",
+   "names": [
+    "O50_B:B_COMB"
+   ],
+   "currents_a": [
+    0.03
+   ],
+   "h_um": 0.15,
+   "evaluator": "stub",
+   "job_dir": "~/AppData/Local/Temp/peoc_mlcodesign_job_kmuw67uj",
+   "limits": {
+    "run_seconds": 2400,
+    "worker_rss_bytes": 8589934592
+   }
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:30",
+   "event": "end",
+   "workflow": "mlcodesign",
+   "kind": "evaluate",
+   "status": "done",
+   "limit_stop": null,
+   "stop": null,
+   "memory": "not sampled (the worker ended before its memory could be read)",
+   "peak_additional_tree_rss_bytes": 0,
+   "wall_s": 2.055621385574341,
+   "operating_points": 1,
+   "refused": null,
+   "cancelled": true
+  },
+  {
+   "schema": "peoc.codesign.job_record/1",
+   "time": "2026-12-11T18:27:40",
+   "event": "start",
+   "workflow": "mlcodesign",
+   "kind": "evaluate",
+   "accounting": "operational",
+   "names": [
+    "O50_B:REF"
+   ],
+   "currents_a": [
+    0.03
+   ],
+   "h_um": 0.15,
+   "evaluator": "stub",
+   "job_dir": "~/AppData/Local/Temp/peoc_mlcodesign_job_es79iji4",
+   "limits": {
+    "run_seconds": 2400,
+    "worker_rss_bytes": 8589934592
+   }
+  }
+ ],
+ "events": [
+  "18:27:08 invalidated: new generation",
+  "18:27:08 request refused: budget S Metal2 = 99 exceeds the frozen Contract B limit 30.95 (um2)",
+  "18:27:08 job prepare started",
+  "18:27:10 job prepare ended: done",
+  "18:27:11 invalidated: new generation",
+  "18:27:11 job prepare started",
+  "18:27:15 job prepare ended: done",
+  "18:27:17 invalidated: new generation",
+  "18:27:17 job prepare started",
+  "18:27:20 job prepare ended: done",
+  "18:27:21 accounting mode: scientific_verification",
+  "18:27:21 Scientific-verification accounting refused: the SA-013 pilot ledger (39/41 operating points) is closed and holds no allocation for interactive evaluations; nothing was started. Use normal operation (independent job record).",
+  "18:27:21 accounting mode: operational",
+  "18:27:22 job evaluate started",
+  "18:27:27 job evaluate ended: done",
+  "18:27:28 job evaluate started",
+  "18:27:30 cancel requested: cancelled by the user",
+  "18:27:30 job evaluate ended: done",
+  "18:27:31 field shown: O50_B:B_M2V2 point 0",
+  "18:27:33 show field refused: the in-memory candidate geometry differs from the evaluated candidate (unsaved or foreign edit)",
+  "18:27:34 field shown: O50_B:B_M2V2 point 0",
+  "18:27:35 exported O50_B:B_M2V2 -> C:/GitHub/peoc-layout-toolkit/validation/sa013/wp6_gui/work/export/after_undo.gds",
+  "18:27:35 exported O50_B:B_M1 -> C:/GitHub/peoc-layout-toolkit/validation/sa013/wp6_gui/work/export/b_m1_new.gds",
+  "18:27:40 job evaluate started"
+ ]
+}

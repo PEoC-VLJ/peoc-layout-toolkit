@@ -1,0 +1,88 @@
+{
+ "A": {
+  "name": "Contract A: fixed resources (primary scientific comparison)",
+  "per_reference": {
+   "O50_B": {
+    "metal_area_dbu2": {
+     "S": {
+      "Metal1": 37500000,
+      "Metal2": 72732500,
+      "Metal3": 328295000
+     },
+     "D": {
+      "Metal1": 31250000,
+      "Metal2": 72732500,
+      "Metal3": 328295000
+     }
+    },
+    "via_cuts": {
+     "S": {
+      "Via1": 150,
+      "Via2": 150
+     },
+     "D": {
+      "Via1": 125,
+      "Via2": 150
+     }
+    },
+    "G_B_nets": "byte-identical (not on the S-D current path)",
+    "envelope": [
+     -11.5,
+     -13.0,
+     42.5,
+     18.0
+    ]
+   },
+   "O25_taper": {
+    "metal_area_dbu2": {
+     "S": {
+      "Metal1": 37500000,
+      "Metal2": 150107500,
+      "Metal3": 328295000
+     },
+     "D": {
+      "Metal1": 37500000,
+      "Metal2": 150107500,
+      "Metal3": 328295000
+     }
+    },
+    "via_cuts": {
+     "S": {
+      "Via1": 180,
+      "Via2": 300
+     },
+     "D": {
+      "Via1": 180,
+      "Via2": 300
+     }
+    },
+    "G_B_nets": "byte-identical (not on the S-D current path)",
+    "envelope": [
+     -11.5,
+     -13.0,
+     42.5,
+     18.0
+    ]
+   }
+  },
+  "rules": [
+   "per-layer, per-net metal area equal to the reference in exact DBU^2 (tolerance 0)",
+   "per-type, per-net via cut count equal to the reference (standard 0.19 um cuts only)",
+   "frozen device identity, pads, markers and envelope unchanged",
+   "redistribution of existing resources only",
+   "every proposal DRC-checked by construction (rule set below) and later by the pinned deck on exact bytes"
+  ],
+  "consequence": "Both references use every legal Via1 and Via2 site; via changes under A are therefore always coupled with a Metal2 or Metal3 change."
+ },
+ "B": {
+  "name": "Contract B: bounded resource expansion (PROPOSAL, not active until the assessor accepts its limits)",
+  "proposed_limits": {
+   "Metal1": "strap widening up to the legal maximum (0.30 um)",
+   "Metal2": "bus extension into the measured free corridor only",
+   "Via1": "only sites created by the above",
+   "Via2": "only sites created by the above",
+   "Metal3": "no expansion"
+  },
+  "reporting": "marginal gain per added resource (ohm per um^2 of metal, ohm per cut), separate tables from Contract A; never called equal-resource"
+ }
+}
