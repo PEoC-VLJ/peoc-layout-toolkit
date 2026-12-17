@@ -1,0 +1,122 @@
+........................................................................ [ 80%]
+.................                                                        [100%]
+=================================== PASSES ====================================
+============================ slowest 25 durations =============================
+301.65s call     tests/test_sa003_layout.py::test_K_convergence_failure_in_workflow
+300.10s call     tests/test_sa004_mos.py::test_failed_operating_point_has_no_field
+62.87s setup    tests/test_sa005_mos.py::test_c_backends_agree[0.1-1.2]
+44.45s call     tests/test_sa005_mos.py::test_k_excessive_ports_and_mesh_limit
+34.27s call     tests/test_sa005_mos.py::test_g_fixed_current_matches_fixed_voltage
+27.36s call     tests/test_sa003_layout.py::test_K_translated_layout_terminal_rounding
+18.77s setup    tests/test_sa004_mos.py::test_contact_resolved_segmentation
+15.80s call     tests/test_sa003_layout.py::test_K_unconnected_finger_terminal
+14.29s call     tests/test_sa004_mos.py::test_beol_tc1_temperature_model
+13.61s call     tests/test_sa004_mos.py::test_em_screening_realistic
+13.53s call     tests/test_sa005_mos.py::test_c_backends_agree[0.3-0.9]
+12.59s call     tests/test_sa003_layout.py::test_K_drain_marker_on_gate_pad
+12.35s call     tests/test_sa005_mos.py::test_c_backends_agree[0.1-1.2]
+11.79s setup    tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.01-0.8]
+11.61s call     tests/test_sa003_layout.py::test_K_drain_marker_on_body_pad
+10.27s call     tests/test_sa003_layout.py::test_K_disconnected_source_routing
+10.17s call     tests/test_sa003_layout.py::test_K_unsupported_semiconductor_present
+9.34s call     tests/test_legacy_migration_windows.py::test_reproduce_legacy_conflict_then_migrate
+8.82s call     tests/test_sa003_mos.py::test_C_multifinger_decomposition[10]
+8.21s call     tests/test_sa004_mos.py::test_k1_marks_equipotential_region
+7.97s call     tests/test_legacy_migration_windows.py::test_modified_and_unknown_uninstall
+7.75s call     tests/test_rc4_extraction_job.py::test_worker_main_writes_result_and_status
+7.57s call     tests/test_sa003_mos.py::test_C_multifinger_decomposition[1]
+7.53s call     tests/test_sa003_mos.py::test_C_multifinger_decomposition[2]
+6.72s call     tests/test_sa003_mos.py::test_C_lvs_fingers_vs_official_instance
+=========================== short test summary info ===========================
+PASSED tests/test_ihp_backend.py::test_official_lvs_database_contains_one_nmos_and_four_resolved_terminals
+PASSED tests/test_ihp_backend.py::test_real_lvs_binding_and_source_model_pins
+PASSED tests/test_ihp_backend.py::test_wrong_terminal_and_non_contact_anchor_are_rejected
+PASSED tests/test_ihp_backend.py::test_mesh_or_material_change_invalidates_device_node_binding
+PASSED tests/test_ihp_backend.py::test_export_is_actual_pex_and_official_psp_without_default_diffusion_geometry
+PASSED tests/test_ihp_backend.py::test_missing_backend_does_not_invoke_simulator_or_generate_ron
+PASSED tests/test_ihp_backend.py::test_disconnected_external_terminal_stays_open_even_with_no_spice
+PASSED tests/test_ihp_backend.py::test_ascii_protocol_parser_refuses_multiple_or_nonfinite_points
+PASSED tests/test_ihp_backend.py::test_dc_balance_protocol_is_not_a_claim_of_psp_execution
+PASSED tests/test_legacy_migration_windows.py::test_clean_upgrade_uninstall_and_profiles
+PASSED tests/test_legacy_migration_windows.py::test_reproduce_legacy_conflict_then_migrate
+PASSED tests/test_legacy_migration_windows.py::test_modified_and_unknown_uninstall
+PASSED tests/test_legacy_migration_windows.py::test_migration_and_install_failure_roll_back
+PASSED tests/test_legacy_migration_windows.py::test_corrupt_manifest_migration_and_process_block[{broken]
+PASSED tests/test_legacy_migration_windows.py::test_corrupt_manifest_migration_and_process_block[{"schema":1,"version":null,"files":{}}]
+PASSED tests/test_legacy_migration_windows.py::test_injected_copy_failure_restores_active_installation
+PASSED tests/test_legacy_migration_windows.py::test_preview_hashes_bind_approval
+PASSED tests/test_mos_gui_states.py::test_mos_states_do_not_turn_preparation_or_missing_capture_into_a_solution
+PASSED tests/test_mos_gui_states.py::test_raw_constants_from_failed_spice_parse_are_never_accepted_as_dc
+PASSED tests/test_multifinger_physics.py::test_all_ten_physical_fingers_are_bound_without_aggregation
+PASSED tests/test_multifinger_physics.py::test_original_disconnected_metal2_remains_open_without_spice
+PASSED tests/test_multifinger_physics.py::test_swapped_finger_terminals_and_dropped_devices_are_rejected
+PASSED tests/test_multifinger_physics.py::test_constructive_energy_certificate_preserves_signed_operator
+PASSED tests/test_multifinger_physics.py::test_active_or_unclassified_model_failure_is_fatal[Unknown model type psp103va - ignored]
+PASSED tests/test_multifinger_physics.py::test_active_or_unclassified_model_failure_is_fatal[Unknown model type unrelated - ignored]
+PASSED tests/test_multifinger_physics.py::test_active_or_unclassified_model_failure_is_fatal[Error: circuit not parsed]
+PASSED tests/test_multifinger_physics.py::test_unused_nqs_warning_is_classified_not_discarded
+PASSED tests/test_multifinger_physics.py::test_nonfinite_multifinger_raw_is_rejected
+PASSED tests/test_rc4_extraction_job.py::test_compute_equals_in_process_extraction
+PASSED tests/test_rc4_extraction_job.py::test_worker_main_writes_result_and_status
+PASSED tests/test_rc4_extraction_job.py::test_normalised_run_has_no_pending_bottleneck_report
+PASSED tests/test_rc4_extraction_job.py::test_worker_failure_is_reported_not_raised
+PASSED tests/test_sa003_layout.py::test_realistic_layout_on_resistance
+PASSED tests/test_sa003_layout.py::test_sweep_reuses_reduction
+PASSED tests/test_sa003_layout.py::test_K_missing_gate_and_body
+PASSED tests/test_sa003_layout.py::test_K_gate_net_name_must_exist
+PASSED tests/test_sa003_layout.py::test_K_unsupported_type_corner_temperature
+PASSED tests/test_sa003_layout.py::test_K_unsupported_geometry
+PASSED tests/test_sa003_layout.py::test_K_unsupported_bias_and_off_state
+PASSED tests/test_sa003_layout.py::test_K_convergence_failure_in_workflow
+PASSED tests/test_sa003_layout.py::test_K_drain_marker_on_gate_pad
+PASSED tests/test_sa003_layout.py::test_K_drain_marker_on_body_pad
+PASSED tests/test_sa003_layout.py::test_K_disconnected_source_routing
+PASSED tests/test_sa003_layout.py::test_K_unconnected_finger_terminal
+PASSED tests/test_sa003_layout.py::test_K_unsupported_semiconductor_present
+PASSED tests/test_sa003_layout.py::test_K_translated_layout_terminal_rounding
+PASSED tests/test_sa003_mos.py::test_schur_reduction_matches_dense_and_recovers_field
+PASSED tests/test_sa003_mos.py::test_floating_component_is_excluded_not_grounded
+PASSED tests/test_sa003_mos.py::test_signed_multiport_is_exported_exactly
+PASSED tests/test_sa003_mos.py::test_factorisation_fallback_and_pcg_guards
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.01-0.8]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.01-1.0]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.01-1.2]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.05-0.8]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.05-1.0]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.05-1.2]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.1-0.8]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.1-1.0]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.1-1.2]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.2-0.8]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.2-1.0]
+PASSED tests/test_sa003_mos.py::test_B_single_finger_matches_standalone_psp[0.2-1.2]
+PASSED tests/test_sa003_mos.py::test_C_multifinger_decomposition[1]
+PASSED tests/test_sa003_mos.py::test_C_multifinger_decomposition[2]
+PASSED tests/test_sa003_mos.py::test_C_multifinger_decomposition[10]
+PASSED tests/test_sa003_mos.py::test_C_lvs_fingers_vs_official_instance
+PASSED tests/test_sa003_mos.py::test_D_distributed_conductance_ladder[symmetric]
+PASSED tests/test_sa003_mos.py::test_D_distributed_conductance_ladder[asymmetric]
+PASSED tests/test_sa003_mos.py::test_E1_nonlinear_debiasing_graph
+PASSED tests/test_sa003_mos.py::test_E2_nonlinear_debiasing_gds_ladder
+PASSED tests/test_sa003_mos.py::test_F_conservation_definitions
+PASSED tests/test_sa003_mos.py::test_K_high_contrast_passive_values
+PASSED tests/test_sa003_mos.py::test_K_nonlinear_convergence_failure_is_reported
+PASSED tests/test_sa003_mos.py::test_K_off_state_gives_no_resistance
+PASSED tests/test_sa004_mos.py::test_contact_resolved_segmentation
+PASSED tests/test_sa004_mos.py::test_field_recovery_original_matrix
+PASSED tests/test_sa004_mos.py::test_via_and_cross_section_conservation
+PASSED tests/test_sa004_mos.py::test_em_screening_realistic
+PASSED tests/test_sa004_mos.py::test_nonlinear_mode_new_solution_and_no_scaling
+PASSED tests/test_sa004_mos.py::test_failed_operating_point_has_no_field
+PASSED tests/test_sa004_mos.py::test_k1_marks_equipotential_region
+PASSED tests/test_sa004_mos.py::test_beol_tc1_temperature_model
+PASSED tests/test_sa005_mos.py::test_c_backends_agree[0.1-1.2]
+PASSED tests/test_sa005_mos.py::test_c_backends_agree[0.3-0.9]
+PASSED tests/test_sa005_mos.py::test_g_fixed_current_matches_fixed_voltage
+PASSED tests/test_sa005_mos.py::test_g_k_unreachable_and_invalid_targets
+PASSED tests/test_sa005_mos.py::test_h_ideal_reference_below_distributed
+PASSED tests/test_sa005_mos.py::test_k_excessive_ports_and_mesh_limit
+PASSED tests/test_sa005_mos.py::test_k_failed_semiconductor_solve_is_diagnosed
+89 passed in 1078.53s (0:17:58)
+
+--- stderr ---

@@ -1,0 +1,350 @@
+{
+ "schema": "peoc.sa010.offline_gp_validation/1",
+ "manifest_sha256": "0dff5f37fc2bc9b484a8cff0b4b58c98f5d07b6a614ee03e6c4622f7f0741993",
+ "seed": 20261203,
+ "definition": "SA-010 offline surrogate validation on the historical SA-006 archive (declared validation problem; no electrical solve).\n\nPhase 1 (--freeze-split): canonical physical geometry = Metal3 geometry hash of the archived record (every operating point\nof a geometry stays with it). Stratified by case, the geometries are permuted with numpy default_rng(20261203) and cut\n60 / 20 / 20 (train / validation / test, floor for train and validation, rest test). The uniform design is the physics\nanchor of the residual model (its solve is the common initialisation, as in the online method C) and is excluded from\nthe split. The manifest is written once (refuses to overwrite) and committed before any fit.\nPhase 2 (--fit): per case, on the TRAIN set only:\n  direct    GP on R_ON(I_ref)\n  residual  GP on R_ON - R_phys, R_phys = R_uniform + R_s / I^2 sum_k q_k (1/h_k - 1/h_uniform,k), q_k from the uniform\n            solve (station_weights, both nets), R_s Metal3 sheet resistance of the canonical profile\n  physics   R_phys alone (no fit), and the train mean (constant)\nInputs: the 23 common-family variables (4-station archive heights repeated 5x = the exact 20-station representation),\nnormalised by the declared bounds. GP: gp_service.py in the isolated environment, seed 20261203.\nSelection rule (preregistered): on VALIDATION, the lower RMSE between direct and residual; within 5 % of each other, the\nlower mean negative log predictive density. TEST metrics are computed once, after selection, for both GP variants.\nLabels are the archived values (h 0.15, SA-006 code); they test the surrogate, not the current solver.\n",
+ "cases": {
+  "PS_NG50": {
+   "I_ref_a": 0.03,
+   "R_uniform_ohm": 3.3414714575706186,
+   "q_uniform": [
+    0.001292636424410886,
+    0.0012926364244109103,
+    0.0012926364244108361,
+    0.0012926364244108361,
+    0.00124868476804579,
+    0.0006076755459945327,
+    0.0006076755459946719,
+    0.0006076755459946719,
+    0.0006026452326123541,
+    0.0002525946013604691,
+    0.0002525946013604691,
+    0.0002525946013604691,
+    0.0002525946013604691,
+    7.197576558782187e-05,
+    6.461315909925776e-05,
+    6.461315909925776e-05,
+    6.461315909925776e-05,
+    5.869028618182578e-06,
+    7.639122605316172e-27,
+    7.639122605316172e-27
+   ],
+   "sizes": {
+    "train": 85,
+    "validation": 28,
+    "test": 29
+   },
+   "models": {
+    "direct": {
+     "status": "OK",
+     "kernel": "29.3**2 * Matern(length_scale=5.69, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+     "log_marginal_likelihood": 203.40047802599418,
+     "fit_s": 0.16985821723937988,
+     "warnings": [
+      "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may",
+      "ConvergenceWarning: lbfgs failed to converge after 19 iteration(s) (status=2):\nABNORMAL: \n\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/mo"
+     ],
+     "versions": {
+      "sklearn": "1.9.1",
+      "numpy": "2.4.6"
+     },
+     "train": {
+      "n": 85,
+      "rmse": 4.2431709125785725e-08,
+      "mae": 2.272331680205418e-08,
+      "max_abs": 1.5358391181052866e-07,
+      "nlpd": -12.881679494520007,
+      "coverage_68": 1.0,
+      "coverage_95": 1.0,
+      "z_std": 0.04200704979686228,
+      "mean_sd": 1.0141140767954082e-06
+     },
+     "validation": {
+      "n": 28,
+      "rmse": 0.0001282032626756769,
+      "mae": 5.802715203241858e-05,
+      "max_abs": 0.000569351909979865,
+      "nlpd": -9.305649028473935,
+      "coverage_68": 0.9285714285714286,
+      "coverage_95": 1.0,
+      "z_std": 0.5906991169978321,
+      "mean_sd": 9.643258470347286e-05
+     },
+     "test": {
+      "n": 29,
+      "rmse": 0.00022479059701733557,
+      "mae": 9.268889246844567e-05,
+      "max_abs": 0.0007914044663772657,
+      "nlpd": -9.310241676229012,
+      "coverage_68": 0.7931034482758621,
+      "coverage_95": 0.9655172413793104,
+      "z_std": 0.7282548803290017,
+      "mean_sd": 0.00011610445574917573
+     }
+    },
+    "residual": {
+     "status": "OK",
+     "kernel": "5.95**2 * Matern(length_scale=2.6, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+     "log_marginal_likelihood": 195.8784935840418,
+     "fit_s": 0.05949711799621582,
+     "warnings": [
+      "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+     ],
+     "versions": {
+      "sklearn": "1.9.1",
+      "numpy": "2.4.6"
+     },
+     "train": {
+      "n": 85,
+      "rmse": 4.736918105400672e-08,
+      "mae": 2.4390435078161357e-08,
+      "max_abs": 2.437020669709966e-07,
+      "nlpd": -12.474434498216883,
+      "coverage_68": 1.0,
+      "coverage_95": 1.0,
+      "z_std": 0.031121279118824178,
+      "mean_sd": 1.52448208921578e-06
+     },
+     "validation": {
+      "n": 28,
+      "rmse": 0.00011377115182102552,
+      "mae": 6.6089392995905e-05,
+      "max_abs": 0.00030980058442331426,
+      "nlpd": -8.626623864359575,
+      "coverage_68": 1.0,
+      "coverage_95": 1.0,
+      "z_std": 0.4897541470087674,
+      "mean_sd": 0.00019062425882486258
+     },
+     "test": {
+      "n": 29,
+      "rmse": 0.0002845407761079583,
+      "mae": 0.00012659690362032598,
+      "max_abs": 0.0012413311832584206,
+      "nlpd": -8.65088219080231,
+      "coverage_68": 0.896551724137931,
+      "coverage_95": 1.0,
+      "z_std": 0.6591690384079152,
+      "mean_sd": 0.00022766160121368866
+     }
+    },
+    "physics_only": {
+     "validation": {
+      "n": 28,
+      "rmse": 0.015446209213918222,
+      "mae": 0.01442674285227384,
+      "max_abs": 0.034422366300178364,
+      "bias": 0.01442674285227384
+     },
+     "note": "deterministic, uncalibrated separable header model; no predictive distribution",
+     "test": {
+      "n": 29,
+      "rmse": 0.02336238136528716,
+      "mae": 0.020903261468569224,
+      "max_abs": 0.04200866557026517,
+      "bias": 0.020903261468569224
+     }
+    },
+    "train_mean": {
+     "validation": {
+      "n": 28,
+      "rmse": 0.006542892735747282,
+      "mae": 0.006105798476482801,
+      "max_abs": 0.01047194539520957,
+      "nlpd": -3.602665631819161,
+      "coverage_68": 0.5357142857142857,
+      "coverage_95": 1.0,
+      "z_std": 0.6019610384000642,
+      "mean_sd": 0.007164980365888133
+     },
+     "test": {
+      "n": 29,
+      "rmse": 0.00848866809367704,
+      "mae": 0.007356821428290172,
+      "max_abs": 0.021371239143786358,
+      "nlpd": -3.317802153617302,
+      "coverage_68": 0.4482758620689655,
+      "coverage_95": 0.9310344827586207,
+      "z_std": 1.1762856602683434,
+      "mean_sd": 0.007164980365888133
+     }
+    }
+   },
+   "selected": {
+    "model": "residual",
+    "rule": "lower validation RMSE"
+   }
+  },
+  "PS_NG200": {
+   "I_ref_a": 0.12,
+   "R_uniform_ohm": 1.1655292842427112,
+   "q_uniform": [
+    0.016360014916549925,
+    0.016360014916550234,
+    0.0163600149165493,
+    0.0163600149165493,
+    0.01570934243794283,
+    0.006219664600604266,
+    0.00621966460060569,
+    0.00621966460060569,
+    0.006162440813684959,
+    0.0021803384650247084,
+    0.0021803384650247084,
+    0.0021803384650247084,
+    0.0021803384650247084,
+    0.0005594924396105179,
+    0.000493421526172125,
+    0.000493421526172125,
+    0.000493421526172125,
+    4.4819121960634685e-05,
+    2.2697179045860212e-28,
+    2.2697179045860212e-28
+   ],
+   "sizes": {
+    "train": 71,
+    "validation": 23,
+    "test": 25
+   },
+   "models": {
+    "direct": {
+     "status": "OK",
+     "kernel": "31.6**2 * Matern(length_scale=6.32, nu=2.5) + WhiteKernel(noise_level=1e-08)",
+     "log_marginal_likelihood": 73.21115034049953,
+     "fit_s": 0.09573626518249512,
+     "warnings": [
+      "ConvergenceWarning: The optimal value found for dimension 0 of parameter k1__k1__constant_value is close to the specified upper bound 1000.0. Increasing the bound and calling fit a",
+      "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may",
+      "ConvergenceWarning: lbfgs failed to converge after 18 iteration(s) (status=2):\nABNORMAL: \n\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/mo",
+      "ConvergenceWarning: lbfgs failed to converge after 25 iteration(s) (status=2):\nABNORMAL: \n\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/mo"
+     ],
+     "versions": {
+      "sklearn": "1.9.1",
+      "numpy": "2.4.6"
+     },
+     "train": {
+      "n": 71,
+      "rmse": 4.819868017898059e-09,
+      "mae": 2.338282944421421e-09,
+      "max_abs": 1.976092667277385e-08,
+      "nlpd": -13.483672188659853,
+      "coverage_68": 1.0,
+      "coverage_95": 1.0,
+      "z_std": 0.008678982880185655,
+      "mean_sd": 5.559161981569813e-07
+     },
+     "validation": {
+      "n": 23,
+      "rmse": 4.6979960006158083e-05,
+      "mae": 2.7719186551876323e-05,
+      "max_abs": 0.00017210346500418083,
+      "nlpd": -9.07739700299145,
+      "coverage_68": 0.8695652173913043,
+      "coverage_95": 1.0,
+      "z_std": 0.6542164482411296,
+      "mean_sd": 6.599933753916488e-05
+     },
+     "test": {
+      "n": 25,
+      "rmse": 4.284058553210308e-05,
+      "mae": 2.6724947049192595e-05,
+      "max_abs": 0.00013394236151409444,
+      "nlpd": -8.924056587838724,
+      "coverage_68": 0.96,
+      "coverage_95": 1.0,
+      "z_std": 0.5072443070406337,
+      "mean_sd": 8.934515558987241e-05
+     }
+    },
+    "residual": {
+     "status": "OK",
+     "kernel": "8.36**2 * Matern(length_scale=3.95, nu=2.5) + WhiteKernel(noise_level=1.16e-05)",
+     "log_marginal_likelihood": 91.0280259899217,
+     "fit_s": 0.05283498764038086,
+     "warnings": [],
+     "versions": {
+      "sklearn": "1.9.1",
+      "numpy": "2.4.6"
+     },
+     "train": {
+      "n": 71,
+      "rmse": 7.31961360241386e-06,
+      "mae": 3.832077947063684e-06,
+      "max_abs": 3.947425073946853e-05,
+      "nlpd": -9.405033740580771,
+      "coverage_68": 0.9859154929577465,
+      "coverage_95": 1.0,
+      "z_std": 0.24562245702166213,
+      "mean_sd": 3.189580903536954e-05
+     },
+     "validation": {
+      "n": 23,
+      "rmse": 0.0001116630199687858,
+      "mae": 7.130098577714227e-05,
+      "max_abs": 0.0002835142846984162,
+      "nlpd": -8.236159011399167,
+      "coverage_68": 0.8695652173913043,
+      "coverage_95": 1.0,
+      "z_std": 0.6943029918191808,
+      "mean_sd": 0.00011288331828002618
+     },
+     "test": {
+      "n": 25,
+      "rmse": 0.00011533186457096083,
+      "mae": 7.597048794433014e-05,
+      "max_abs": 0.00032698890213800347,
+      "nlpd": -8.09368890668936,
+      "coverage_68": 0.88,
+      "coverage_95": 0.96,
+      "z_std": 0.6886243095121196,
+      "mean_sd": 0.00014239284190371734
+     }
+    },
+    "physics_only": {
+     "validation": {
+      "n": 23,
+      "rmse": 0.023638531390860053,
+      "mae": 0.022556209839923524,
+      "max_abs": 0.0363465420144129,
+      "bias": 0.022556209839923524
+     },
+     "note": "deterministic, uncalibrated separable header model; no predictive distribution",
+     "test": {
+      "n": 25,
+      "rmse": 0.02337095819807184,
+      "mae": 0.02240841573632313,
+      "max_abs": 0.034891554493603705,
+      "bias": 0.02240841573632313
+     }
+    },
+    "train_mean": {
+     "validation": {
+      "n": 23,
+      "rmse": 0.003245492018251783,
+      "mae": 0.002830844524573157,
+      "max_abs": 0.006087945878941348,
+      "nlpd": -4.279862196871065,
+      "coverage_68": 0.6521739130434783,
+      "coverage_95": 1.0,
+      "z_std": 0.793117730826926,
+      "mean_sd": 0.003921587925810763
+     },
+     "test": {
+      "n": 25,
+      "rmse": 0.003254931809372806,
+      "mae": 0.0026181521940919785,
+      "max_abs": 0.009295443874758558,
+      "nlpd": -4.277867163571763,
+      "coverage_68": 0.84,
+      "coverage_95": 0.96,
+      "z_std": 0.817249419114968,
+      "mean_sd": 0.003921587925810762
+     }
+    }
+   },
+   "selected": {
+    "model": "direct",
+    "rule": "lower validation RMSE"
+   }
+  }
+ }
+}

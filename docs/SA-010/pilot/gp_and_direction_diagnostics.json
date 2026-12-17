@@ -1,0 +1,89 @@
+{
+ "PS_NG50": {
+  "C": {
+   "mode": "residual",
+   "gp_fits": 19,
+   "fit_status": {
+    "OK": 19
+   },
+   "fallbacks": 0,
+   "explore_iterations": 4,
+   "gp_wall_s_total": 50.68711042404175,
+   "warnings": [
+    "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may",
+    "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified upper bound 0.1. Increasing the bound and calling fit again may f"
+   ],
+   "length_scale_range": [
+    0.206,
+    0.422
+   ],
+   "predictions": {
+    "n": 18,
+    "rmse_mohm": 1.6877182813782854,
+    "mean_sd_mohm": 1.573988121661272,
+    "within_1sd": 0.6666666666666666,
+    "within_2sd": 0.9444444444444444,
+    "z_mean": 0.4644421776727989
+   },
+   "solves_from_gp": 18,
+   "solves_from_b_fallback": 2
+  },
+  "direction_checks": {
+   "B": {
+    "n": 20,
+    "sign_agreement": 0.35,
+    "correlation": 0.5124902893089723,
+    "note": "predicted = separable header model from the incumbent solve; observed = solved change vs the incumbent at proposal time"
+   },
+   "C": {
+    "n": 20,
+    "sign_agreement": 0.85,
+    "correlation": 0.398053558634176,
+    "note": "predicted = separable header model from the incumbent solve; observed = solved change vs the incumbent at proposal time"
+   }
+  }
+ },
+ "PS_NG200": {
+  "C": {
+   "mode": "direct",
+   "gp_fits": 19,
+   "fit_status": {
+    "OK": 19
+   },
+   "fallbacks": 0,
+   "explore_iterations": 4,
+   "gp_wall_s_total": 45.19142436981201,
+   "warnings": [
+    "ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may"
+   ],
+   "length_scale_range": [
+    0.0914,
+    0.287
+   ],
+   "predictions": {
+    "n": 18,
+    "rmse_mohm": 1.3991285530187039,
+    "mean_sd_mohm": 1.2064475636044567,
+    "within_1sd": 0.7222222222222222,
+    "within_2sd": 0.9444444444444444,
+    "z_mean": 0.12678700501200396
+   },
+   "solves_from_gp": 18,
+   "solves_from_b_fallback": 2
+  },
+  "direction_checks": {
+   "B": {
+    "n": 20,
+    "sign_agreement": 0.7,
+    "correlation": 0.49793703716748694,
+    "note": "predicted = separable header model from the incumbent solve; observed = solved change vs the incumbent at proposal time"
+   },
+   "C": {
+    "n": 20,
+    "sign_agreement": 0.6,
+    "correlation": 0.6977362618389055,
+    "note": "predicted = separable header model from the incumbent solve; observed = solved change vs the incumbent at proposal time"
+   }
+  }
+ }
+}

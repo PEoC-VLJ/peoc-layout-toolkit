@@ -1,39 +1,39 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-03 (SA-009)
-
+Last updated: 2026-12-17 (SA-013 integrated + pushed; rc7 PREPARED, stopped at release review gate)
 ## Milestones
 | ID | Result | Commit / tag |
 |---|---|---|
-| Baseline v0.4.0.dev6 | frozen | 8ecc551, `v0.4.0.dev6-baseline` |
-| SA-001 baseline audit | accepted | 33882e6 (+25114dc root-layout fix) |
+| Baseline v0.4.0.dev6 / SA-001 audit | frozen / accepted | 8ecc551 `v0.4.0.dev6-baseline` / 33882e6 (+25114dc) |
 | SA-002 passive probe extraction, sparse FEM, SG13G2 profile | accepted | 307e463, `sa002-implementation` |
 | SA-003 MOSFET R_DS(on), PSP/ngspice coupling | accepted | 5853d0f + 32822a3, `sa003-implementation` |
 | SA-004 current density, EM screening, native 2.5D | accepted with restrictions (Test H PARTIAL PASS) | 54afc65, `sa004-implementation` |
 | SA-005 scalable extraction, NG10..NG1000 benchmarks | accepted with scientific restrictions | 03261e2, `sa005-implementation` |
-| SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions (assessor, 2026-11-29) | 4d60c3b, `sa006-implementation` |
-| SA-007 independent validation, positioning, handover | accepted with scientific restrictions (assessor, 2026-11-29): C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
-| SA-008 release consolidation, 0.5.0rc1 | accepted; stable 0.5.0 NOT approved (rc4 approved for user test; review fixes -> rc5) | 38763aa `sa008-implementation`; delivery `v0.5.0rc5` (rc1-rc4 kept) |
-| SA-009 multi-profile passive extraction (GF180 1P6M/TM9K, user profiles) | numerics accepted; C1 corrections done, awaiting review | `sa009-implementation`; fixes on `sa009-corrections` (no tag) |
+| SA-006 constrained Metal3 shape optimisation | accepted with scientific restrictions | 4d60c3b, `sa006-implementation` |
+| SA-007 independent validation, positioning, handover | accepted with restrictions: C, E, F PARTIAL PASS | cfe2f4f, `sa007-implementation` |
+| SA-008 release consolidation | accepted; rc1-rc5 | 38763aa `sa008-implementation`; `v0.5.0rc5` |
+| SA-009 multi-profile passive extraction (GF180, user profiles) | accepted with C1 | `sa009-implementation` + `sa009-c1` (6959fc6) |
+| SA-010 physics-guided / local-ML Metal3 optimisation | closeout ACCEPTED as bounded one-seed pilot; experimental, develop only | `sa010-pilot-closeout` (f944257) |
+| rc6 config + GUI hardening, 0.5.0rc6 | ACCEPTED as academic release candidate (not production, not silicon-validated) | `v0.5.0rc6` on main 15332ca |
+| SA-011 passive Resistance Explorer (backend M) | ACCEPTED (final passive acceptance); G PARTIAL PASS, I/J DEFERRED | `sa011-passive-implementation` (98bfc9e), develop merge 3fe316a |
+| SA-012 joint device-metallisation (NG50) + WP5 co-design GUI | ACCEPTED (CM_O25_taper -7.75 % vs B); closeout F1-F4 done | `sa012-joint-codesign`, develop --no-ff merge |
+| SA-013 multilayer & via co-design + WP6 GUI | ACCEPTED; integrated (develop 52d85e6, pushed) | `sa013-multilayer-codesign` (d52083f) |
 
-Last full acceptance run: 631 passed + 8 subtests, 0 failed, 0 skipped (SA-009-C1, 8b683ee, PSP AVAILABLE, 24 min).
-## SA-009 outcome (docs/SA-009/REPORT.md; user addendum USER_GUIDE_ADDENDUM.md)
-- Schema peoc.technology/2 (profiles/technology.py), registry (SG13G2 v1 unchanged + GF180 + imports), capability gates.
-- GF180 values byte-verified (third_party/gf180mcu_docs_excerpt, pdk de3240d); test C <= 0.032 % vs exact/independent FVM.
-- EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE for GF180/user profiles. Geometry snapshot closes the rc5 bbox gap.
-## SA-008 outcome (docs/SA-008/REPORT.md)
-- F-C1: cut classified, estimator selected (complete -> KCL flux, partial -> line integral); EM only on complete single cuts.
-- F-C2: root cause fixed (closed patch membership); 0.5 % conformity gate; notch-triangle mesh fix; MOS changes <= 4e-7.
-- Drain-side proof in production (26.78/26.78/26.87 mA, SA-007 reproduced). GUI verified in real KLayout; 6 GUI defects fixed.
-- Install: copy resources/PEoC_Probe_Resistance.lym to <KLayout home>/pymacros + PEOC_REPO (process or registry). Guides docs/SA-008/.
-- rc3/rc4 (RELEASE_CORRECTION.md s.1-6): import fix, layout watcher, registry; Extract/Compare in a `klayout_app -b` worker
-  (GIL blocks threads), single dialog, source-tab Draw, zoom arrows; scripted sessions docs/SA-008/session*/ (not mouse).
-- rc5 (s.7, assessor review): A10/A11, wording, overlay after undo, stale view after reopen; EM worker==in-process (5 cases).
+Last full regression: 4b1bf2c (SA-013 corrected), 956/956 passed + 8 subtests (isolated runner tools/maintenance/run_full_regression.py),
+PSP AVAILABLE. Evidence docs/SA-013/final/regression_corrected/. Keep the machine awake (Modern Standby stretched one test to 9950 s).
+## Branches and remote (private org repo github.com/PEoC-VLJ/peoc-layout-toolkit; clone C:\GitHub\peoc-layout-toolkit, autocrlf=false)
+- `main` 15332ca = --no-ff merge of rc6; tag `v0.5.0rc6`. Never merge develop into main.
+- `develop` 52d85e6 = SA-009-C1 + SA-010 + rc6 + SA-011..013 (--no-ff); 20 tags. Temp branch `rc7-release-preparation` (local only).
+- GitHub release v0.5.0rc6: private DRAFT pre-release, NOT published (owner decision).
+## SA-011 evidence: docs/SA-011/ (REPORT.md, ERRATA.md, USER_GUIDE.md, SA-011_review.zip sha256 ae0fb9c0...9e62)
+- Restrictions: PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL; contact NOT_MODELLED; no semiconductor conduction; no Explorer EM
+  signoff; no silicon/DRC/LVS claim; empirical ties and convergence; one machine; fine three-cut side pair UNRESOLVED.
+## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
+extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- rc5 user acceptance test docs/SA-008/ACCEPTANCE_TEST.md and assessor approval of 0.5.0 (on main line, not SA-009). No push.
-- SA-009-C1: assessor review of docs/SA-009/corrections_c1/ (CORRECTIONS_C1.md + ZIP); hands-on GUI pass; no RC/SA-010 yet.
-- Publication prep done (LICENSE/NOTICE/CITATION, THIRD_PARTY_NOTICES); open: 1.gds/inverter.gds provenance; backups peoc_backup/.
+- rc7 prepared (docs/directives/RC7_integrated_release_preparation.md): package source 2166e73, all release checks PASS;
+  docs/release/rc7/RC7_RELEASE_READINESS.md. Website: local branch rc7-sa013-update c78c0a9 (not pushed). Awaiting the
+  release decision: no main merge, tag, push, Release, deploy or SA-014 until approved. NAS copy of SA-013 PENDING.
 ## Open items
-- PSP reference plane (RSW1 vs contact/diffusion) unresolved; needs Kelvin structures (SA-007 REPORT s.4).
-- Metal1 contact segmentation NOT DEMONSTRATED; needs a contact/diffusion model (separate directive).
-- Full-stack comparator designed only (prior_art.md s.5). Legacy ZIP installer ships the dev6 app. Native 2.5D needs OpenGL.
-- .claude/ and docs/directives/README.md are untracked user files.
+- Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
+- Legacy OneDrive workspace DELETED 2026-12-09 after archive + restore drill + NAS copy (LEGACY_RETIREMENT_REPORT.md s.11);
+  archives in ~/peoc_backup/legacy_onedrive and \\HOMENAS\storage\PEoC_legacy_backup_20261209. Stale KLayout copy retired.

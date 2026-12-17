@@ -1,0 +1,25 @@
+    r_20 = pipeline.run(GDS_1, temp_c=20.0).r_on_total_ohm
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_temperature_dependency
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:48: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    r_60 = pipeline.run(GDS_1, temp_c=60.0).r_on_total_ohm
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_temperature_dependency
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:49: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    r_100 = pipeline.run(GDS_1, temp_c=100.0).r_on_total_ohm
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_bias_sweep_vs_measured_benchmark
+Testing/unit/test_pipeline_e2e.py::test_pipeline_invalid_bias_cutoff
+  C:\GitHub\peoc-layout-toolkit\klayout_power_switch_extractor\resistance\pipeline.py:234: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    return pipeline.run(
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_missing_parameters_raises_rule5_error
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:109: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    pipeline.run(
+
+tests/test_reproducible_delivery.py::test_synthetic_headless_result_is_explicit_and_ports_are_refused
+  C:\GitHub\peoc-layout-toolkit\tests\test_reproducible_delivery.py:106: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    p.run(ROOT/'Examples/1.gds',terminal_ports={})
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+564 passed, 8 warnings, 8 subtests passed in 2343.51s (0:39:03)

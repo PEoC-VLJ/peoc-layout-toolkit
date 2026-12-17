@@ -1,0 +1,70 @@
+{
+ "schema": "peoc.sa010.preregistration/1",
+ "status": "PROPOSED at checkpoint 1; frozen only after Scientific Assessor review; no electrical campaign before approval",
+ "baseline_revision": "6959fc6376f6eaf4c96e451f914bf19609c022b3 (SA-009/C1 accepted); branch sa010-physics-ml-optimisation",
+ "cases": {
+  "PS_NG50": {"source": "Examples/sa005_benchmarks/PS_NG50.gds", "role": "primary, run first"},
+  "PS_NG200": {"source": "Examples/sa005_benchmarks/PS_NG200.gds", "role": "primary, after NG50 stability/resource review"},
+  "PS_NG10": {"role": "debug fixture only (no reported results)"},
+  "PS_NG1000": {"role": "NOT in this campaign; conditional held-out transfer only after SA approval"}
+ },
+ "design_space": {
+  "family_id": "sa010-common-20/1",
+  "generator": "optimisation/geometry.py generate() unchanged (SA-006, grid 5 nm, per-net Metal3 area frozen to source, invariants check_invariants)",
+  "stations": 20, "station_pitch_um": 1.55, "groups": ["near", "mid", "far"], "symmetric": true,
+  "variables": "20 pad-relative header heights + 3 stripe-group extensions per side (23); exact per-net area removes 1 degree of freedom",
+  "bounds": "H_MIN_UM <= h <= H_MAX_UM and 0 <= e <= e_max(struct) as in SA-006 geometry.py",
+  "invariant": "active geometry, gate/body, terminal footprints, all non-Metal3 layers and vias, per-net Metal3 area (within the SA-006 rounding tolerance) unchanged; geometry hash identity on canonical Metal3 region",
+  "representability_evidence": "docs/SA-010/checkpoint1/manual_representability.json"
+ },
+ "objective": {
+  "primary": "external static R_ON = (V_D - V_S) / I_D at the prescribed fixed drain current I_ref, V_GS 1.2 V, V_BS 0 V, 27 C, corner mos_tt, segmentation 'contacts', official unmodified PSP, accepted BEOL profile ihp_sg13g2_spec_rev1p2 (target)",
+  "operating_points": {"PS_NG50": {"I_ref_a": 0.03, "I_low_a": 0.00375}, "PS_NG200": {"I_ref_a": 0.12, "I_low_a": 0.015}},
+  "tracks": {
+   "R": "minimise R_ON(I_ref); EM archived, not constrained; a winner with EM violations is labelled as such",
+   "E": "feasibility first at I_low (actual EM records; UNKNOWN/NOT_MODELLED never PASS), then R_ON(I_ref); infeasible ranked by maximum applicable violation"
+  },
+  "fixed_voltage": "reported separately, not optimised"
+ },
+ "fidelity": {
+  "search": "h = 0.15 um (as SA-006 searches), partitioned backend, both operating points per evaluation",
+  "final_verification": "h = 0.15 / 0.1 / 0.075 um on incumbent and distinct finalists, paired uncertainty as SA-006 Test I",
+  "coarse_proxy": "NONE in the primary comparison (a cheaper fidelity would need a paired rank-error study first)"
+ },
+ "common_seeds": {
+  "per_case": ["uniform", "manual_SA005 (exact, representable)", "analytic_taper_20 (clipped-proportional from the uniform solve, projected to 20 stations; labelled as projection)", "SA006_R1", "SA006_R2", "SA006_Elow2 (exact, representable)"],
+  "external_incumbent_not_representable": "SA006_Eref2 (one grid step on one 1.55 um station differs; kept in exact original geometry, evaluated with identical final settings)",
+  "cost": "solved once with the CURRENT code, shared by all methods, charged to a separate common-initialisation budget"
+ },
+ "methods": {
+  "A": "existing compass pattern search (search.py) transplanted unchanged to the common 20-station space (same poll rules, same step ladder scaled to the station pitch)",
+  "B": "physics-guided deterministic: iterated station reallocation h_k ~ sqrt(q_k) from the solved Metal3 station losses (one solve per step), grid projection by marginal gain, then ranked pairwise transfers on the declared step ladder; every step solved; finite-difference direction checks on a declared subset",
+  "C": "B + local Gaussian-process acquisition: GP on solved points (Matern 5/2 ARD, bounded hyperparameters, alpha >= 1e-8, deterministic seed), residual model relative to the separable physical predictor vs direct model chosen on the predeclared offline validation (archive split), expected improvement on admissible grid candidates generated from B-moves and local perturbations; exact geometry checks and duplicate-geometry rejection before any solve; deterministic fallback to B when the fit fails or no novel admissible candidate exists; one exploration slot in every 4 proposals"
+ },
+ "budget": {
+  "search_calls_per_method_per_case": 20,
+  "search_calls_total": 120,
+  "common_seed_evaluations": 12,
+  "archive_drift_check": "the 4 representable SA-006 seeds per case re-solved with current code are compared with their archived values (no extra calls)",
+  "final_verification": "per case: incumbent + distinct best of A/B/C (<= 4 designs) x h 0.1 and 0.075 (h 0.15 reused): <= 8 fine solves per case",
+  "estimated_wall_time_h": {"PS_NG50": 1.4, "PS_NG200": 2.7, "fine_verification": "2 to 8 (NG200 h 0.075 coupled solves 8-53 min each in SA-006)", "basis": "measured SA-006 medians: 56 s (NG50) and 133 s (NG200) per geometry at h 0.15, both currents"},
+  "peak_memory_bytes_expected": "<= 0.5 GB per worker at h 0.15 (SA-006 max 444 MB); one electrical worker at a time",
+  "disk": "SA-006 scratch policy (refuse below 10 GB free, delete per-run scratch after success); caches kept",
+  "accounting": "failed simulations, fidelity upgrades and initialisation charged; cache hits listed separately with equivalent uncached solve counts; rejected/duplicate proposals cost no solve and are counted"
+ },
+ "stochasticity": {
+  "electrical_campaign": "ONE seed per method (pilot; no statistical superiority claim)",
+  "seeds": {"gp_candidate_pool": 20261203, "gp_restarts": 3, "cheap_reference_repeats": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+ },
+ "data": {
+  "historical_archive": "docs/SA-010/checkpoint1/archive_inventory.json: 263 geometry records (NG50 143, NG200 120), 526 operating-point records, all distinct geometry hashes, single settings variant, code fingerprint differs from current code (0/263 cache-compatible), stack fingerprint identical",
+  "use_in_fair_comparison": "NONE (cold start; no method sees archive labels)",
+  "warm_start_experiment": "separate, after the cold-start pilot, only if the drift check shows |R_current - R_archived| / R <= 1e-5 on the 4 re-solved seeds per case",
+  "offline_surrogate_validation": "archive split by geometry hash per case: 60 % train / 20 % validation (model choice: direct vs residual) / 20 % untouched test, fixed seed 20261203, split manifest saved before fitting"
+ },
+ "acceptance": {
+  "winner_claim": "a reduction vs the best verified admissible incumbent must exceed the declared paired numerical uncertainty at h 0.075 (mesh change and backend agreement, SA-006 Test I approach); else INDISTINGUISHABLE",
+  "incumbent_guard": "the best verified admissible incumbent is never replaced by a worse candidate under the same objective and feasibility rules",
+  "ml_promotion": "only with a gain beyond numerical uncertainty at matched budget or a reproducible reduction of solves to an equivalent verified objective; otherwise ML stays experimental/off"
+ }
+}

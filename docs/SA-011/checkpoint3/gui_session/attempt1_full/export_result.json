@@ -1,0 +1,836 @@
+{
+ "schema": "peoc.explorer_result/1",
+ "labels": [
+  "PASSIVE_LINEAR",
+  "PAIR_EQUIPOTENTIAL"
+ ],
+ "quantity": "PASSIVE_EFFECTIVE",
+ "semantics": "PAIR_EQUIPOTENTIAL",
+ "backend": "M (direct pair solve on the reusable common mesh)",
+ "scope_statement": "PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL effective resistance between two finite candidate footprints held as ideal equipotential patches (1 V / I_A on the common mesh). The ranking applies only to the declared finite candidate set, the declared footprint convention and the electrical scope of the selected profile. Not a transistor R_DS(on), not a differential resistance, not a full device on-resistance. Contact-interface resistance: NOT_MODELLED. Passive connectivity is not semiconductor connectivity. No EM, DRC/LVS or manufacturability conclusion follows from a valid candidate or a low resistance.",
+ "source": {
+  "path": "source_8521df238071f84d.gds",
+  "sha256": "363c195a631476f37e7dbd1b974e9dcab97f3bde26d3fd04755e941cc6df7cc0",
+  "cell": "PS_NG10",
+  "dbu_um": 0.001,
+  "profile_id": "ihp_sg13g2_spec_rev1p2",
+  "classification": "CANONICAL",
+  "value_set": "target",
+  "profile_digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a"
+ },
+ "configuration": {
+  "schema": "peoc.explorer_config/1",
+  "note": "Resistance Explorer SETTINGS (no result). PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL.",
+  "source": {
+   "path": "C:/GitHub/peoc-layout-toolkit/validation/sa011/cp3_gui/work/PS_NG10.gds",
+   "cell": "PS_NG10"
+  },
+  "profile": {
+   "key": "sg13g2:target",
+   "digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a",
+   "value_set": "target",
+   "profile_id": "ihp_sg13g2_spec_rev1p2",
+   "classification": "CANONICAL"
+  },
+  "mesh_um": 0.15,
+  "footprint": {
+   "shape": "square",
+   "side_um": 0.3,
+   "convention": "IDEAL_EQUIPOTENTIAL_PATCH"
+  },
+  "layers": [
+   "Metal3"
+  ],
+  "roi_um": [
+   -12.0,
+   -14.0,
+   18.0,
+   19.0
+  ],
+  "pitch_um": 3.0,
+  "min_separation_um": 1.5,
+  "exclusions_um": [],
+  "access_um": {
+   "A": [],
+   "B": []
+  },
+  "markers": [],
+  "labels": [],
+  "manual": [],
+  "evaluation": {
+   "mode": "map",
+   "reference": "c6f8d80fff76a9c38",
+   "subset": null
+  },
+  "current_ma": 0.0,
+  "tie_rel_tolerance": 0.001,
+  "limits": {
+   "mesh_nodes_max": 2000000,
+   "preflight_memory_bytes": 6442450944,
+   "worker_rss_bytes": 8589934592,
+   "run_seconds": 1800,
+   "exhaustive_candidates_max": 16,
+   "exhaustive_pairs_max": 120,
+   "map_candidates_max": 64,
+   "map_queries_max": 63,
+   "role_queries_max": 256,
+   "grid_positions_max": 200000
+  }
+ },
+ "operator_digest": "8bda87671bd679a5336779493216acffabe7551157ea4b83198b667cbfda6930",
+ "preflight": {
+  "ok": true,
+  "refusals": [],
+  "mode": "map",
+  "candidates": 24,
+  "valid_candidates": 24,
+  "candidates_in_request": 24,
+  "requested_pairs": 23,
+  "electrical_solves_max": 23,
+  "estimate": {
+   "rows": 21844,
+   "memory_bytes": 1329562368,
+   "seconds_per_pair": 0.117376,
+   "seconds_total": 2.699648,
+   "meshed_conductor_area_um2": 319.6450000000001,
+   "meshed_perimeter_um": 269.3,
+   "footprint_area_um2": 2.1600000000000006,
+   "mesh_um": 0.15,
+   "model": {
+    "K_AREA": 1.25,
+    "K_PER": 1.1,
+    "K_FOOT": 22.0,
+    "BASE_BYTES": 805306368,
+    "BYTES_PER_ROW": 24000,
+    "T0_S": 0.03,
+    "T_ROW_S": 4e-06,
+    "basis": "CP2 measured rows, M time per pair and peak working set (PS_NG50: 48,555 rows, 1.24 GB incl. method F storage)"
+   },
+   "note": "empirical estimate (not a measurement); the hard limits are enforced again during the run"
+  },
+  "limits": {
+   "mesh_nodes_max": 2000000,
+   "preflight_memory_bytes": 6442450944,
+   "worker_rss_bytes": 8589934592,
+   "run_seconds": 1800,
+   "exhaustive_candidates_max": 16,
+   "exhaustive_pairs_max": 120,
+   "map_candidates_max": 64,
+   "map_queries_max": 63,
+   "role_queries_max": 256,
+   "grid_positions_max": 200000
+  }
+ },
+ "mode": "map",
+ "reference": "c6f8d80fff76a9c38",
+ "records": [
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c45269bc12fa31742",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 0
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c68c6f48dbe6f28e3",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 1
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c8f114dc204d7bd97",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 2
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "cd8abf4a94c459342",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 3
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c7cad54d81a6012d8",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 4
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "cdf1a5c90cbbc86b2",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 5
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c98a151cdabe360dc",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 6
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c9de22e766920364a",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 7
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c581e6cc10c162adc",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 8
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c1cb274919e222dec",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 9
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c7e2c02326cd602a1",
+   "pair_class": "DISCONNECTED",
+   "status": "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH",
+   "reason": "passive open; connected through Contact and a semiconductor layer of the profile (not modelled)",
+   "method": null,
+   "R": null,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 10
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "cdd04f5b3ad562001",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.14459938048106516,
+   "I_A": 6.915658951463813,
+   "I_B": -6.915658951464651,
+   "residual": 4.581376421143438e-15,
+   "solve_s": 0.03859569999622181,
+   "n_free": 8771,
+   "factor_nnz": 271780.0,
+   "terminal_balance": 1.2110953643830807e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 11
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c0aace6f2d93faa69",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.10209869983678072,
+   "I_A": 9.794444019352275,
+   "I_B": -9.794444019353076,
+   "residual": 3.923303254348738e-15,
+   "solve_s": 0.056607699996675365,
+   "n_free": 8780,
+   "factor_nnz": 272952.0,
+   "terminal_balance": 8.179503941077134e-14,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 12
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c53ce911758cd24e9",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.08160759992700208,
+   "I_A": 12.25376069011341,
+   "I_B": -12.253760690111866,
+   "residual": 4.080173967525691e-15,
+   "solve_s": 0.050761999998940155,
+   "n_free": 8780,
+   "factor_nnz": 273928.0,
+   "terminal_balance": 1.259739056830341e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 13
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "cc417060d993f7649",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.09705067553859041,
+   "I_A": 10.303895304699537,
+   "I_B": -10.303895304696214,
+   "residual": 4.949329007829236e-15,
+   "solve_s": 0.04009850000147708,
+   "n_free": 8780,
+   "factor_nnz": 271520.0,
+   "terminal_balance": 3.2255409709006006e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 14
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "cdaac6e3168e1b66a",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.13941388632997298,
+   "I_A": 7.172886620728306,
+   "I_B": -7.1728866207242765,
+   "residual": 6.607068444944953e-15,
+   "solve_s": 0.037665299998479895,
+   "n_free": 8780,
+   "factor_nnz": 273718.0,
+   "terminal_balance": 5.617913265956951e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 15
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c7646f1fce004d5a4",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.08392134664649226,
+   "I_A": 11.915919369268105,
+   "I_B": -11.9159193692679,
+   "residual": 4.0945839270102894e-15,
+   "solve_s": 0.03939410000748467,
+   "n_free": 8780,
+   "factor_nnz": 275638.0,
+   "terminal_balance": 1.7143539680025215e-14,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 16
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c173a32f685134956",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.08122543002928068,
+   "I_A": 12.311415275234781,
+   "I_B": -12.311415275231388,
+   "residual": 5.383753592878617e-15,
+   "solve_s": 0.03839329999755137,
+   "n_free": 8780,
+   "factor_nnz": 271518.0,
+   "terminal_balance": 2.755850149965619e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 17
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "cff09c05e5895017d",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.12347155422319635,
+   "I_A": 8.099031443245023,
+   "I_B": -8.099031443241131,
+   "residual": 6.567964548512275e-15,
+   "solve_s": 0.040864199996576644,
+   "n_free": 8780,
+   "factor_nnz": 271380.0,
+   "terminal_balance": 4.805510217363164e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 18
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "cfd34854fd56a5fd4",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.11051439737658478,
+   "I_A": 9.048594787088572,
+   "I_B": -9.048594787086166,
+   "residual": 5.9809635143339366e-15,
+   "solve_s": 0.037209099988103844,
+   "n_free": 8771,
+   "factor_nnz": 272854.0,
+   "terminal_balance": 2.658078096258546e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 19
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "ca1ca661c0320724d",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.08255983570617899,
+   "I_A": 12.112427204420387,
+   "I_B": -12.112427204417928,
+   "residual": 5.286096017406588e-15,
+   "solve_s": 0.03686069999821484,
+   "n_free": 8771,
+   "factor_nnz": 272432.0,
+   "terminal_balance": 2.0297152868194197e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 20
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "cae58ef666a2c2390",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.09738139184243533,
+   "I_A": 10.268902313678328,
+   "I_B": -10.268902313674948,
+   "residual": 5.702618355124704e-15,
+   "solve_s": 0.03640139999333769,
+   "n_free": 8771,
+   "factor_nnz": 271572.0,
+   "terminal_balance": 3.291887450205778e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 21
+  },
+  {
+   "a": "c6f8d80fff76a9c38",
+   "b": "c363d4a6a57938cf0",
+   "pair_class": "VALID_DISTINCT",
+   "status": "OK",
+   "reason": "",
+   "method": "M",
+   "R": 0.13961717998768194,
+   "I_A": 7.162442330436894,
+   "I_B": -7.162442330433253,
+   "residual": 6.564326293825396e-15,
+   "solve_s": 0.03723240000545047,
+   "n_free": 8771,
+   "factor_nnz": 274776.0,
+   "terminal_balance": 5.084203617662339e-13,
+   "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+   "comparability": "[[\"30/0\", 0.09, \"\"], [\"30/0\", 0.09, \"\"]]",
+   "index": 22
+  }
+ ],
+ "completion": "COMPLETE",
+ "model": {
+  "identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+  "nodes": 17857,
+  "nnz": 121025,
+  "mesh_nodes": 28550,
+  "triangles": 55238,
+  "vias": 105,
+  "candidates": 24,
+  "valid": 24,
+  "unique_contact_rows": 2130,
+  "meshed_components": 2,
+  "unmeshed_components": 2,
+  "mesh": {
+   "mesh_size_um": 0.15,
+   "mesh_size_by_layer": {}
+  },
+  "timings_s": {
+   "mesh_s": 2.3694287999969674,
+   "assembly_s": 0.05339690000982955,
+   "refinement_footprints_s": 0.014475800009677187,
+   "triangulation_s": 2.2343705000093905,
+   "contraction_s": 0.11796469999535475,
+   "conformity_s": 0.122030900005484,
+   "total_s": 2.556281700002728,
+   "cache_hit": true
+  },
+  "cache_hit": true,
+  "build_s": 0.020249499997589737
+ },
+ "operator_identity": "82f37001625fba97336e7e8d0a6489ee29ad3748aad3abf7ec36e32eac882dc0",
+ "candidate_validity_after_assembly": {
+  "c45269bc12fa31742": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c68c6f48dbe6f28e3": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c8f114dc204d7bd97": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cd8abf4a94c459342": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c7cad54d81a6012d8": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cdf1a5c90cbbc86b2": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c98a151cdabe360dc": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c9de22e766920364a": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c581e6cc10c162adc": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c1cb274919e222dec": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c7e2c02326cd602a1": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cdd04f5b3ad562001": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c0aace6f2d93faa69": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c53ce911758cd24e9": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cc417060d993f7649": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cdaac6e3168e1b66a": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c7646f1fce004d5a4": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c6f8d80fff76a9c38": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c173a32f685134956": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cff09c05e5895017d": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cfd34854fd56a5fd4": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "ca1ca661c0320724d": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "cae58ef666a2c2390": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  },
+  "c363d4a6a57938cf0": {
+   "validity": "VALID",
+   "reason": "",
+   "conformity": "CONFORMING"
+  }
+ },
+ "cancel_reason": null,
+ "peak_additional_rss_bytes": 13561856,
+ "wall_s": 0.8163371086120605,
+ "coverage": {
+  "requested_pairs": 23,
+  "attempted_classifications": 23,
+  "electrical_solves": 12,
+  "reused_from_earlier_run": 0,
+  "by_status": {
+   "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH": 11,
+   "OK": 12
+  },
+  "cancelled": 0,
+  "ranked": 12,
+  "not_ranked": {
+   "OPEN_UNSUPPORTED_SEMICONDUCTOR_PATH": 11
+  },
+  "complete": true
+ },
+ "rankings": [
+  {
+   "comparability": [
+    [
+     "30/0",
+     0.09,
+     ""
+    ],
+    [
+     "30/0",
+     0.09,
+     ""
+    ]
+   ],
+   "n": 12,
+   "near_tie_groups": 1,
+   "ranked": [
+    {
+     "rank": 1,
+     "a": "c6f8d80fff76a9c38",
+     "b": "c173a32f685134956",
+     "R": 0.08122543002928068,
+     "tie_group": 0,
+     "order_resolved": true
+    },
+    {
+     "rank": 2,
+     "a": "c6f8d80fff76a9c38",
+     "b": "c53ce911758cd24e9",
+     "R": 0.08160759992700208,
+     "tie_group": 1,
+     "order_resolved": true
+    },
+    {
+     "rank": 3,
+     "a": "c6f8d80fff76a9c38",
+     "b": "ca1ca661c0320724d",
+     "R": 0.08255983570617899,
+     "tie_group": 2,
+     "order_resolved": true
+    },
+    {
+     "rank": 4,
+     "a": "c6f8d80fff76a9c38",
+     "b": "c7646f1fce004d5a4",
+     "R": 0.08392134664649226,
+     "tie_group": 3,
+     "order_resolved": true
+    },
+    {
+     "rank": 5,
+     "a": "c6f8d80fff76a9c38",
+     "b": "cc417060d993f7649",
+     "R": 0.09705067553859041,
+     "tie_group": 4,
+     "order_resolved": true
+    },
+    {
+     "rank": 6,
+     "a": "c6f8d80fff76a9c38",
+     "b": "cae58ef666a2c2390",
+     "R": 0.09738139184243533,
+     "tie_group": 5,
+     "order_resolved": true
+    },
+    {
+     "rank": 7,
+     "a": "c6f8d80fff76a9c38",
+     "b": "c0aace6f2d93faa69",
+     "R": 0.10209869983678072,
+     "tie_group": 6,
+     "order_resolved": true
+    },
+    {
+     "rank": 8,
+     "a": "c6f8d80fff76a9c38",
+     "b": "cfd34854fd56a5fd4",
+     "R": 0.11051439737658478,
+     "tie_group": 7,
+     "order_resolved": true
+    },
+    {
+     "rank": 9,
+     "a": "c6f8d80fff76a9c38",
+     "b": "cff09c05e5895017d",
+     "R": 0.12347155422319635,
+     "tie_group": 8,
+     "order_resolved": true
+    },
+    {
+     "rank": 10,
+     "a": "c6f8d80fff76a9c38",
+     "b": "cdaac6e3168e1b66a",
+     "R": 0.13941388632997298,
+     "tie_group": 9,
+     "order_resolved": false
+    },
+    {
+     "rank": 11,
+     "a": "c6f8d80fff76a9c38",
+     "b": "c363d4a6a57938cf0",
+     "R": 0.13961717998768194,
+     "tie_group": 9,
+     "order_resolved": false
+    },
+    {
+     "rank": 12,
+     "a": "c6f8d80fff76a9c38",
+     "b": "cdd04f5b3ad562001",
+     "R": 0.14459938048106516,
+     "tie_group": 10,
+     "order_resolved": true
+    }
+   ]
+  }
+ ],
+ "tie_rel_tolerance": 0.001,
+ "tie_basis": "empirical comparison threshold: adjacent OK values whose difference is <= tol * (R_i + R_j) form one near-tie group (order not resolved); not a certified uncertainty interval",
+ "ranking_note": "Rankings contain OK records only; refused, open, equivalent, failed and cancelled queries are listed separately and never ranked. Groups with different footprint area, layer or access set are ranked separately.",
+ "worker_peak_additional_rss_bytes": 396083200,
+ "limitations": [
+  "PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL effective resistance only; not R_DS(on), not a differential or device on-resistance.",
+  "Contact-interface resistance: NOT_MODELLED (footprints are ideal equipotential patches).",
+  "Passive connectivity is not semiconductor connectivity; OPEN means passively disconnected.",
+  "Rankings apply only to the declared finite candidate set, footprint convention and electrical scope; groups with different footprint area, layer or access set are ranked separately.",
+  "Near-tie tolerance: empirical comparison threshold, not a certified uncertainty interval.",
+  "Common-mesh vs production differences are measured differences, not proven discretisation errors.",
+  "No EM, DRC/LVS or manufacturability conclusion follows from a valid candidate or a low resistance.",
+  "Silicon validation: not established. Profile values are traceable to the selected profile only."
+ ],
+ "provenance": {
+  "release": "0.5.0rc6",
+  "klayout": "KLayout 0.30.12",
+  "source_path": "C:/GitHub/peoc-layout-toolkit/validation/sa011/cp3_gui/work/PS_NG10.gds",
+  "source_file_sha256": "be7881a344ec23cf2c9fc56880c7da1bbb09668b804793d438fec4ab0a4e0097",
+  "analysed_copy_sha256": "363c195a631476f37e7dbd1b974e9dcab97f3bde26d3fd04755e941cc6df7cc0",
+  "cell": "PS_NG10",
+  "in_memory_edits": false,
+  "geometry_snapshot": "8521df238071f84da6e1d48d96fc2df98319dd765503512bd782fd056809b9d3",
+  "profile": {
+   "key": "sg13g2:target",
+   "digest": "9bdf3d26525dff93a87f966107cf1b30a108cadaecfdbcf7e5189268cd20fa3a",
+   "profile_id": "ihp_sg13g2_spec_rev1p2",
+   "value_set": "target",
+   "classification": "CANONICAL"
+  },
+  "operator_digest": "8bda87671bd679a5336779493216acffabe7551157ea4b83198b667cbfda6930",
+  "backend": "M (direct pair solve on the reusable common mesh)",
+  "note": "the analysed geometry is a frozen copy of the layout in the view; the source GDS was not written"
+ },
+ "short_ids": {
+  "c45269bc12fa31742": "C01",
+  "c68c6f48dbe6f28e3": "C02",
+  "c8f114dc204d7bd97": "C03",
+  "cd8abf4a94c459342": "C04",
+  "c7cad54d81a6012d8": "C05",
+  "cdf1a5c90cbbc86b2": "C06",
+  "c98a151cdabe360dc": "C07",
+  "c9de22e766920364a": "C08",
+  "c581e6cc10c162adc": "C09",
+  "c1cb274919e222dec": "C10",
+  "c7e2c02326cd602a1": "C11",
+  "cdd04f5b3ad562001": "C12",
+  "c0aace6f2d93faa69": "C13",
+  "c53ce911758cd24e9": "C14",
+  "cc417060d993f7649": "C15",
+  "cdaac6e3168e1b66a": "C16",
+  "c7646f1fce004d5a4": "C17",
+  "c6f8d80fff76a9c38": "C18",
+  "c173a32f685134956": "C19",
+  "cff09c05e5895017d": "C20",
+  "cfd34854fd56a5fd4": "C21",
+  "ca1ca661c0320724d": "C22",
+  "cae58ef666a2c2390": "C23",
+  "c363d4a6a57938cf0": "C24"
+ }
+}

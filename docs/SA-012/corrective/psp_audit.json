@@ -1,0 +1,149 @@
+{
+ "schema": "peoc.sa012.psp_audit/1",
+ "note": "SA-012 compact-model representation audit (docs/directives/SA-012_pilot_assessment.md s.5).\n\nFour standalone matched-current PSP reference configurations (I_D = 30 mA into the drain, V_GS 1.2 V, V_BS 0, 27 C,\nmos_tt, official unmodified wrapper sg13_lv_nmos / model card), every terminal ideal (no metal):\n\n  PF_O50  established per-finger representation, PS_NG50: 50 instances w = 5u, ng = 1, m = 1, own LVS AS/AD/PS/PD\n  PF_O25  same for SA12_NG50_O25x10: 25 instances w = 10u\n  AG_O50  legal aggregate multifinger instance: w = 250u, ng = 50, m = 1, AS/AD/PS/PD = LVS device totals\n  AG_O25  w = 250u, ng = 25, AS/AD/PS/PD = LVS totals\n\nIdentical fingers are grouped into classes (m = count) exactly as Evaluator.ideal() does (linear superposition at\nequal bias). Representation sensitivity (AG - PF) is reported separately from mesh and segmentation sensitivity.\nCharged to the corrective ledger (category psp_reference, cap 4).",
+ "bias": {
+  "I_D_a": 0.03,
+  "V_GS_v": 1.2,
+  "V_BS_v": 0.0,
+  "T_C": 27.0,
+  "corner": "mos_tt"
+ },
+ "configs": {
+  "PF_O50": {
+   "representation": "per-finger (established)",
+   "fingers": 50,
+   "classes": [
+    {
+     "w_um": 5.0,
+     "l_um": 0.13,
+     "AS_um2": 1.7,
+     "AD_um2": 0.95,
+     "PS_um": 10.68,
+     "PD_um": 5.38,
+     "m": 5
+    },
+    {
+     "w_um": 5.0,
+     "l_um": 0.13,
+     "AS_um2": 0.95,
+     "AD_um2": 0.95,
+     "PS_um": 5.38,
+     "PD_um": 5.38,
+     "m": 40
+    },
+    {
+     "w_um": 5.0,
+     "l_um": 0.13,
+     "AS_um2": 0.95,
+     "AD_um2": 1.7,
+     "PS_um": 5.38,
+     "PD_um": 10.68,
+     "m": 5
+    }
+   ],
+   "status": "OK",
+   "R_ohm": 2.679972230094848,
+   "V_DS_v": null,
+   "currents_a": null,
+   "diagnostics": [],
+   "wall_s": 0.3538687229156494
+  },
+  "PF_O25": {
+   "representation": "per-finger (established)",
+   "fingers": 25,
+   "classes": [
+    {
+     "w_um": 10.0,
+     "l_um": 0.13,
+     "AS_um2": 3.4,
+     "AD_um2": 1.9,
+     "PS_um": 20.68,
+     "PD_um": 10.38,
+     "m": 5
+    },
+    {
+     "w_um": 10.0,
+     "l_um": 0.13,
+     "AS_um2": 1.9,
+     "AD_um2": 1.9,
+     "PS_um": 10.38,
+     "PD_um": 10.38,
+     "m": 15
+    },
+    {
+     "w_um": 10.0,
+     "l_um": 0.13,
+     "AS_um2": 1.9,
+     "AD_um2": 3.4,
+     "PS_um": 10.38,
+     "PD_um": 20.68,
+     "m": 5
+    }
+   ],
+   "status": "OK",
+   "R_ohm": 2.5526038765715393,
+   "V_DS_v": null,
+   "currents_a": null,
+   "diagnostics": [],
+   "wall_s": 0.34662723541259766
+  },
+  "AG_O50": {
+   "representation": "aggregate multifinger (legal: w/ng <= 10 um, ng <= 100)",
+   "w_um": 250.0,
+   "l_um": 0.13,
+   "ng": 50,
+   "m": 1,
+   "AS_um2": 51.25000000000001,
+   "AD_um2": 51.25000000000001,
+   "PS_um": 295.5,
+   "PD_um": 295.5,
+   "wrapper_branch": "as > 0 given externally: as/ad/ps/pd passed unchanged, nf = ng, mult = m (wrapper comment: no ng adjustment when as is given)",
+   "status": "OK",
+   "R_ohm": 2.679972231454831,
+   "V_DS_v": null,
+   "currents_a": null,
+   "diagnostics": [],
+   "wall_s": 0.334230899810791
+  },
+  "AG_O25": {
+   "representation": "aggregate multifinger (legal: w/ng <= 10 um, ng <= 100)",
+   "w_um": 250.0,
+   "l_um": 0.13,
+   "ng": 25,
+   "m": 1,
+   "AS_um2": 55.00000000000001,
+   "AD_um2": 55.00000000000001,
+   "PS_um": 311.0,
+   "PD_um": 311.0,
+   "wrapper_branch": "as > 0 given externally: as/ad/ps/pd passed unchanged, nf = ng, mult = m (wrapper comment: no ng adjustment when as is given)",
+   "status": "OK",
+   "R_ohm": 2.552603877235783,
+   "V_DS_v": null,
+   "currents_a": null,
+   "diagnostics": [],
+   "wall_s": 0.34387803077697754
+  }
+ },
+ "wrapper": {
+  "files": {
+   "C:\\GitHub\\peoc-layout-toolkit\\third_party\\ihp_sg13g2\\ngspice\\models\\sg13g2_moslv_mod.lib": "84ec57080b9dd4666417f05db6f7b34c8dd3f12118929f9b308018613bece16e",
+   "C:\\GitHub\\peoc-layout-toolkit\\third_party\\ihp_sg13g2\\ngspice\\models\\sg13g2_moslv_parm.lib": "cbf10b8453a18bb70b8ad0d6e40faa0937338e699b5460947a94900db6c92a6e"
+  },
+  "semantics": "sg13_lv_nmos(w, l, ng, m, as, ad, ps, pd): w = total width of the instance, ng -> PSP nf, m -> mult; swgeo = 1 (PSP global geometry scaling: per-finger width = w/nf); as/ad/ps/pd > 0 are used as given"
+ },
+ "comparison": {
+  "representation_delta_ohm": {
+   "O50": 1.3599832371369303e-09,
+   "O25": 6.642437710979721e-10
+  },
+  "reference_difference_O25_minus_O50_ohm": {
+   "per_finger": -0.12736835352330855,
+   "aggregate": -0.12736835421904802
+  },
+  "fem_R_ideal_ohm": {
+   "O50": 2.679972230094848,
+   "O25": 2.5526038765715393,
+   "source": "docs/SA-012/pilot/seg.json (Evaluator.ideal, identical at every segmentation)"
+  }
+ }
+}

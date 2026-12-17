@@ -165,6 +165,7 @@ class ProbeResistanceDialog(pya.QDialog):
         self._job_timer = pya.QTimer(self); self._job_timer.setInterval(300); self._job_timer.timeout = lambda *_: self.poll_job()
         check = pya.QPushButton('Check inputs'); check.clicked = lambda *_: self.show_check()
         export = pya.QPushButton('Export JSON...'); export.clicked = self.export
+        self.check_btn = check; self.export_btn = export
         clear = pya.QPushButton('Clear overlay'); clear.clicked = lambda *_: self.clear_overlay()
         about = pya.QPushButton('Model scope / help'); about.clicked = lambda *_: self.show_help()
         close = pya.QPushButton('Close'); close.clicked = lambda *_: self.close()     # rc6 GUI-02: never bind the native slot
@@ -180,17 +181,60 @@ class ProbeResistanceDialog(pya.QDialog):
             sa = pya.QScrollArea(); sa.setWidget(w); sa.setWidgetResizable(True); sa.setFrameShape(pya.QFrame.NoFrame)
             self._scrolls.append(sa)
             return sa
-        self.tabs.addTab(scrolled(page), 'Extraction')
+        self._extraction_scroll = scrolled(page)
+        self.tabs.addTab(self._extraction_scroll, 'Extraction')
         self.fields = FieldPanel(self)
         self.overlay = self.fields.mode            # SA-002/SA-003 compatibility: indices 0..2 unchanged
-        self.tabs.addTab(scrolled(self.fields), 'Field analysis')
+        self._field_scroll = scrolled(self.fields)
+        self.tabs.addTab(self._field_scroll, 'Field analysis')
+        self._opt_scroll = None
         try:                                        # Metal3 shape optimisation (separate process)
             from .optimiser_panel import OptimiserPanel
             self.optimiser = OptimiserPanel(self)
-            self.tabs.addTab(scrolled(self.optimiser), 'Metal3 optimisation')
+            self._opt_scroll = scrolled(self.optimiser)
+            self.tabs.addTab(self._opt_scroll, 'Metal3 optimisation')
         except Exception as exc:                    # never break the extraction workflows
             self.optimiser = None
             self._optimiser_error = f'{type(exc).__name__}: {exc}'
+        # SA-011 CP3 WP4: workflow selector. Manual probes is the default and unchanged; the Resistance Explorer is a
+        # separate tab with its own settings, worker and graphics (passive linear, pair-equipotential only).
+        self._workflow = 'manual'
+        self.explorer = None; self._explorer_scroll = None
+        try:
+            from .explorer_panel import ExplorerPanel
+            self.explorer = ExplorerPanel(self)
+            self._explorer_scroll = scrolled(self.explorer)
+        except Exception as exc:                    # never break the manual workflow
+            self._explorer_error = f'{type(exc).__name__}: {exc}'
+        # SA-012 WP5: Device + Metal3 co-design of the verified SG13G2 LV NMOS generator family (separate workflow, own worker)
+        self.codesign = None; self._codesign_scroll = None
+        try:
+            from .codesign_panel import CodesignPanel
+            self.codesign = CodesignPanel(self)
+            self._codesign_scroll = scrolled(self.codesign)
+        except Exception as exc:                    # never break the other workflows
+            self._codesign_error = f'{type(exc).__name__}: {exc}'
+        # SA-013 WP6: Multilayer & Via co-design of the audited references (separate workflow, own worker)
+        self.mlcodesign = None; self._mlcodesign_scroll = None
+        try:
+            from .mlcodesign_panel import MlCodesignPanel
+            self.mlcodesign = MlCodesignPanel(self)
+            self._mlcodesign_scroll = scrolled(self.mlcodesign)
+        except Exception as exc:                    # never break the other workflows
+            self._mlcodesign_error = f'{type(exc).__name__}: {exc}'
+        self.workflow_combo = pya.QComboBox()
+        self.workflow_combo.addItem('Manual probes (marker terminals; default)')
+        self.workflow_combo.addItem('Resistance Explorer (passive candidate search; PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL)')
+        self._modes = ['manual', 'explorer']
+        if self.codesign is not None:
+            self.workflow_combo.addItem('Device + Metal3 co-design (verified SG13G2 LV NMOS generator family only)')
+            self._modes.append('codesign')
+        if self.mlcodesign is not None:
+            self.workflow_combo.addItem('Multilayer & Via co-design (audited SG13G2 LV NMOS references and legal routing recipes)')
+            self._modes.append('mlcodesign')
+        self.workflow_combo.setEnabled(self.explorer is not None or self.codesign is not None or self.mlcodesign is not None)
+        self.workflow_combo.currentIndexChanged = lambda *_: self.set_workflow(
+            self._modes[min(len(self._modes) - 1, qt_int(self.workflow_combo, 'currentIndex'))])
         self.run_context = None
         results = self._results = pya.QWidget(self); rl = pya.QVBoxLayout(results); rl.setContentsMargins(0, 0, 0, 0)
         self.op_line = pya.QLabel(''); self.op_line.setWordWrap(True); self.op_line.setTextFormat(pya.Qt.RichText)
@@ -201,6 +245,8 @@ class ProbeResistanceDialog(pya.QDialog):
         self.splitter.addWidget(self.tabs); self.splitter.addWidget(results)
         self.splitter.setStretchFactor(0, 3); self.splitter.setStretchFactor(1, 2); self.splitter.setChildrenCollapsible(False)
         box = pya.QVBoxLayout(self); box.setContentsMargins(8, 8, 8, 8)
+        wf = pya.QHBoxLayout(); wf.addWidget(pya.QLabel('Workflow')); wf.addWidget(self.workflow_combo, 1)
+        box.addLayout(wf)
         box.addWidget(self.splitter)
         self._fill_layers()
         self._mode_changed()
@@ -244,6 +290,9 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def operating_point_text(self):
         """The operating point of the CURRENT inputs, and whether the shown result belongs to it."""
+        if getattr(self, '_workflow', 'manual') == 'explorer' and getattr(self, 'explorer', None) is not None:
+            from .explorer_logic import explorer_scope_line       # no inherited manual operating point or EM statement
+            return explorer_scope_line(float(qt_get(self.explorer.cur, 'value', 0.0)))
         if self._mos():
             txt = (f"MOSFET at V_DS {qt_get(self.vds, 'value', 0):.4g} V, V_GS {qt_get(self.vgs, 'value', 0):.4g} V, "
                    f"V_BS {qt_get(self.vbs, 'value', 0):.4g} V, {qt_get(self.temp, 'value', 27):.4g} \u00b0C, "
@@ -265,6 +314,99 @@ class ProbeResistanceDialog(pya.QDialog):
             if rc['inputs_key'] != self.inputs_key():
                 colour = '#ef6c00'
         return f'<span style="color:{colour}"><b>Operating point:</b> {txt}</span>'
+
+    # -------------------------------------------------------------- SA-011 CP3: workflow selector
+    def workflow(self):
+        return self._workflow
+
+    def set_workflow(self, mode):
+        """Switch between the manual probes and the Resistance Explorer. The graphics of the mode that is left are released
+        (overlays removed, layer display restored); settings and results of both modes are kept and verified at reuse."""
+        modes = getattr(self, '_modes', ['manual', 'explorer', 'codesign'])
+        if mode not in modes or (mode == 'explorer' and self.explorer is None) or \
+                (mode == 'codesign' and getattr(self, 'codesign', None) is None) or \
+                (mode == 'mlcodesign' and getattr(self, 'mlcodesign', None) is None):
+            return self._workflow
+        idx = modes.index(mode)
+        if qt_int(self.workflow_combo, 'currentIndex') != idx:
+            self.workflow_combo.blockSignals(True); self.workflow_combo.setCurrentIndex(idx)
+            self.workflow_combo.blockSignals(False)
+        if mode == self._workflow:
+            return mode
+        notes = []
+        try:
+            self._clear_highlights()
+            n = self.fields.clear(restore=True)
+            if n:
+                notes.append(n)
+            if getattr(self.fields, 'explorer_owned', False):          # an Explorer field never stays in manual mode
+                self.fields.set_field(None); self.fields.explorer_owned = False
+        except Exception as exc:
+            notes.append(f'field overlay release: {type(exc).__name__}')
+        if self.explorer is not None:
+            try:
+                self.explorer.release()
+            except Exception as exc:
+                notes.append(f'explorer release: {type(exc).__name__}')
+        if getattr(self, 'codesign', None) is not None:          # a co-design field never stays in another workflow
+            try:
+                self.codesign.release()
+            except Exception as exc:
+                notes.append(f'codesign release: {type(exc).__name__}')
+        if getattr(self, 'mlcodesign', None) is not None:        # SA-013 WP6: a multilayer field never stays in another workflow
+            try:
+                self.mlcodesign.release()
+            except Exception as exc:
+                notes.append(f'mlcodesign release: {type(exc).__name__}')
+        self._workflow = mode
+        cur = qt_get(self.tabs, 'currentWidget')
+        while qt_int(self.tabs, 'count') > 0:
+            self.tabs.removeTab(0)
+        if mode == 'explorer':
+            pages = [(self._explorer_scroll, 'Resistance Explorer'), (self._field_scroll, 'Field analysis')]
+        elif mode == 'codesign':
+            pages = [(self._codesign_scroll, 'Device + Metal3 co-design'), (self._field_scroll, 'Field analysis')]
+        elif mode == 'mlcodesign':
+            pages = [(self._mlcodesign_scroll, 'Multilayer && Via co-design'), (self._field_scroll, 'Field analysis')]
+        else:
+            pages = [(self._extraction_scroll, 'Extraction'), (self._field_scroll, 'Field analysis')]
+            if self._opt_scroll is not None:
+                pages.append((self._opt_scroll, 'Metal3 optimisation'))
+        for w, t in pages:
+            self.tabs.addTab(w, t)
+        self.tabs.setCurrentWidget(pages[0][0] if cur not in [w for w, _ in pages] else cur)
+        for b in (self.extract_btn, self.check_btn, self.export_btn):
+            b.setEnabled(mode == 'manual' and self.job is None)
+        self.details_toggle.setText('Details (coverage, numerical checks, diagnostics)' if mode != 'manual' else
+                                    'Details (numerical checks, loss split, EM, diagnostics)')
+        try:
+            self._op_text = self.operating_point_text(); self.op_line.setText(self._op_text)
+            if mode == 'codesign':                   # SA-012 WP5: the manual operating point does not apply to this workflow
+                from .codesign_panel import OP_TEXT
+                self.op_line.setText(OP_TEXT)
+            elif mode == 'mlcodesign':
+                from .mlcodesign_panel import OP_TEXT as ML_OP_TEXT
+                self.op_line.setText(ML_OP_TEXT)
+        except Exception:
+            pass
+        if mode == 'mlcodesign':
+            self.mlcodesign.refresh_static()
+            self._set_head('Multilayer & Via co-design: audited SG13G2 LV NMOS references and legal Metal1/Via1/Metal2/Via2 recipes '
+                           'only. Configure, press Generate candidates, then Evaluate or Load archived SA-013 results.')
+        elif mode == 'codesign':
+            self.codesign.refresh_static()
+            self._set_head('Device + Metal3 co-design: verified SG13G2 LV NMOS PS_NG50 family only. Press Prepare designs, then '
+                           'Evaluate (matched current) or Load accepted SA-012 results. Manual settings and results are kept.')
+        elif mode == 'explorer':
+            self.explorer.refresh_profiles(); self.explorer.refresh_source()
+            self._set_head('Resistance Explorer: PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL resistance between finite candidate footprints. '
+                           'Set the scope, press Discover, Preflight, Evaluate. Manual settings and results are kept.')
+        else:
+            self._sig = None; self.update_marker_status()
+            self._set_head('Manual probes: set the terminals and press Extract.' if self.extraction is None else
+                           'Manual probes: the kept result is verified again before reuse; press Draw in Field analysis to show it.')
+        self._log(f'workflow -> {mode}' + (f' ({"; ".join(notes)})' if notes else ''))
+        return mode
 
     # -------------------------------------------------------------- rc6 window lifecycle (decision D1-D4)
     def may_draw(self):
@@ -320,6 +462,11 @@ class ProbeResistanceDialog(pya.QDialog):
                 notes.append(n)
         except Exception as exc:
             notes.append(f'overlay release failed: {type(exc).__name__}: {str(exc)[:120]}')
+        try:
+            if self.explorer is not None:
+                self.explorer.release()
+        except Exception as exc:
+            notes.append(f'explorer release: {type(exc).__name__}')
         try:
             if self._help is not None and not self._help._destroyed():
                 self._help.hide()
@@ -469,6 +616,21 @@ class ProbeResistanceDialog(pya.QDialog):
             self.fields._vp_timer.stop()
         except Exception:
             pass
+        if getattr(self, 'explorer', None) is not None:
+            try:
+                done += self.explorer.shutdown()
+            except Exception as exc:
+                done.append(f'explorer shutdown failed: {type(exc).__name__}')
+        if getattr(self, 'codesign', None) is not None:
+            try:
+                done += self.codesign.shutdown()
+            except Exception as exc:
+                done.append(f'codesign shutdown failed: {type(exc).__name__}')
+        if getattr(self, 'mlcodesign', None) is not None:
+            try:
+                done += self.mlcodesign.shutdown()
+            except Exception as exc:
+                done.append(f'mlcodesign shutdown failed: {type(exc).__name__}')
         if not self._closed:
             self._release_on_close('KLayout exit')
         self._log('shutdown: ' + ', '.join(done))
@@ -498,7 +660,11 @@ class ProbeResistanceDialog(pya.QDialog):
         return h
 
     def scope_text(self):
-        return pres.SCOPE_TEXT + ('\n\nSelected profile\n - ' + self.technology_summary(self._stack) if self._stack else '')
+        from ..explorer.service import SCOPE_STATEMENT, TIE_BASIS
+        return (pres.SCOPE_TEXT + ('\n\nSelected profile\n - ' + self.technology_summary(self._stack) if self._stack else '')
+                + '\n\nResistance Explorer (Workflow selector)\n - ' + SCOPE_STATEMENT + '\n - Near ties: ' + TIE_BASIS
+                + '\n - Backend M: one direct sparse solve per requested pair on one reusable common mesh; methods F and S are '
+                  'research implementations and are not offered.')
 
     def fit_to_screen(self):
         """Initial size within the available area of the screen holding the KLayout window (Windows scaling aware)."""
@@ -898,7 +1064,9 @@ class ProbeResistanceDialog(pya.QDialog):
         try:
             t = self.operating_point_text()
             if t != getattr(self, '_op_text', None):
-                self._op_text = t; self.op_line.setText(t)
+                self._op_text = t
+                if getattr(self, '_workflow', 'manual') not in ('codesign', 'mlcodesign'):
+                    self.op_line.setText(t)
         except Exception:
             pass
         key = self._current_layout_key()
@@ -947,6 +1115,11 @@ class ProbeResistanceDialog(pya.QDialog):
         if sig != self._sig:
             self._sig = sig
             self.update_marker_status()
+        if getattr(self, 'explorer', None) is not None:      # SA-011 CP3: frozen Explorer inputs are checked in both modes
+            try:
+                self.explorer.tick()
+            except Exception as exc:
+                self._log(f'explorer tick: {type(exc).__name__}: {str(exc)[:120]}')
 
     def _reset_incompatible_conductors(self):
         """Keep compatible settings across layouts; a conductor choice that does not lie under the marker in the new layout
@@ -1461,7 +1634,7 @@ class ProbeResistanceDialog(pya.QDialog):
 
     def _end_job(self):
         self._job_timer.stop()
-        self.extract_btn.setEnabled(True); self.cancel_btn.setEnabled(False)
+        self.extract_btn.setEnabled(getattr(self, '_workflow', 'manual') == 'manual'); self.cancel_btn.setEnabled(False)
         try:
             src = self.job.job.get('gds') if self.job else None
             if src and self.job.job.get('mode') == 'passive' and Path(src).name == 'layout_copy.gds':
@@ -1570,7 +1743,7 @@ class ProbeResistanceDialog(pya.QDialog):
         self.output.setPlainText(text)
         self._extract_geom = ctx['geom']; self._extract_snap = ctx.get('snap'); self._extract_key = ctx['layout_key']
         n_tri = sum(len(e['Kmag']) for e in fs.elements()) if fs is not None else 0
-        if not self.may_draw():                                      # rc6 D1: closed / minimised: store, draw nothing
+        if not self.may_draw() or getattr(self, '_workflow', 'manual') != 'manual':   # rc6 D1 (+ CP3: not in Explorer mode)
             self._set_head(payload['head'])
             self.report('Result computed while the extractor window was closed or minimised: nothing was drawn. After reopening, '
                         'the result is verified again; press Draw in Field analysis to show the overlay.')
@@ -1678,6 +1851,8 @@ class ProbeResistanceDialog(pya.QDialog):
     def clear_overlay(self):
         """rc6 GUI-01: removes the overlay and the candidate highlights and restores the layer display (results kept)."""
         self._clear_highlights()
+        if getattr(self, 'explorer', None) is not None:
+            self.explorer.clear_graphics(restore=True)
         return self.fields.clear(restore=True)
 
     def draw_overlay(self):

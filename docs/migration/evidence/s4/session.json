@@ -1,0 +1,164 @@
+{
+ "schema": "peoc.migration.s4/1",
+ "mouse_driven": false,
+ "klayout": "KLayout 0.30.12",
+ "python": "3.11.6",
+ "process_env_PEOC_REPO": null,
+ "klayout_home": null,
+ "steps": [
+  {
+   "title": "S4-passive: drain_bus_probes extraction (background worker) + field analysis",
+   "ok": true,
+   "wall_s": 19.61,
+   "result": {
+    "background_worker": true,
+    "wall_s": 9.79,
+    "headline": "Passive resistance  R = 8.171 \u03a9   (probe A to B, mesh 0.1 \u00b5m, ihp_sg13g2_spec_rev1p2 target)",
+    "technology": "IHP SG13G2 - SG13G2 Process Specification Rev. 1.2, target (nominal) [verified]",
+    "R_eff_ohm": 8.171074335595675,
+    "R_ref_ohm": 8.171074335544676,
+    "relative_difference": 6.241432003296251e-12,
+    "status": "OK",
+    "layout_note": {
+     "path": "C:\\Users\\jduro\\peoc_work\\migration\\s4\\drain_bus_probes.gds",
+     "sha256": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+     "cell": "TOP",
+     "dbu_um": 0.001,
+     "hierarchy": "flattened read-only via recursive shape iterator",
+     "in_memory_edits": false,
+     "note": "Geometry read from the layout in the KLayout view (copied to a temporary file for the background process); file on disk not modified."
+    },
+    "verdict": "PASS",
+    "details_text": "RESULT\n  Status: [OK] OK\n  R_eff = 8.17107 \u03a9 = (V_A - V_B) / I_A, linear passive network (bias independent)\n  Excitation: I_A = 10.00 mA -> V_AB = 81.71 mV, P = 817.1 \u00b5W\n  Metal1: raw peak |K| 64.6 mA/\u00b5m (|J| 15.4 MA/cm\u00b2) - mesh dependent near corners\n  Metal2: raw peak |K| 30.2 mA/\u00b5m (|J| 6.16 MA/cm\u00b2) - mesh dependent near corners\nTERMINALS\n  Probe A: marker 9000/0 -> Metal2 (explicit), footprint 0.04 \u00b5m\u00b2\n  Probe B: marker 9001/0 -> Metal1 (explicit), footprint 0.05664 \u00b5m\u00b2\n  Terminal footprints: conforming (worst shape mismatch 0 %, limit 0.5 %)\nNUMERICAL CHECKS (discretisation and solver; not physical accuracy)\n  Mesh 0.1 \u00b5m: 3996 nodes, 18166 triangles, 34 vias; solver direct, residual 2.7e-15\n  Conservation: KCL 2.8e-12, power balance 1.3e-10\n  Power split at 1 V: metal 0.08866 W, vias 0.03372 W\nMODEL\n  Technology: ihp_sg13g2_spec_rev1p2 [CANONICAL, target]; sheet model with lumped vias; not silicon-validated (Model scope / help)\nTime 1.56 s\nFIELD ANALYSIS: fields on the original FEM mesh\n  energy: field-integrated 817.107 uW = original-matrix quadratic form to 2.7e-16; terminal power to 1.3e-10\n  Metal1: raw max |K| 64.58 mA/um (|J| 15.38 MA/cm2) at (-4.125, 4.303) ['SINGULARITY_NEIGHBOURHOOD']\n  Metal2: raw max |K| 30.19 mA/um (|J| 6.161 MA/cm2) at (-5.397, -0.710) ['SINGULARITY_NEIGHBOURHOOD']\nEM SCREENING (published limits of profile ihp_sg13g2_spec_rev1p2 at its reference conditions 105 \u00b0C / 11 years / DC; a screening, not a lifetime prediction)\n  overall: FAIL {'PASS': 441, 'FAIL': 87, 'UNRESOLVED': 3}\n  worst via array: Via1 x4 max utilisation 6.49, 4 cut(s) over the limit, max/mean |I| 1.04\n  worst cross-section: Metal1 width 0.16 um, I 10 mA, IMAXM1 0.36 mA -> utilisation 27.8 (FAIL)\n  contacts: NOT_MODELLED (Contact (Cont) cuts are not explicit elements: the Metal1-to-diffusion connection is an id...)\nBackground process: 4.3 s (separate KLayout batch process; same code and environment).",
+    "fields": {
+     "field_id": "8abb250721aef6b0",
+     "layers": [
+      "Metal2 (10/0)  -  4 % of the Joule power",
+      "Metal1 (8/0)  -  96 % of the Joule power",
+      "All layers (stacked: upper metal covers lower)"
+     ],
+     "draws": {
+      "Electric potential [V] | Metal2 (10/0)  -  4 % of the Joule power": {
+       "legend": "Quantity: Potential [V]   Layer: Metal2\nDisplay range: 0.07961 to 0.08171 V (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 81.71 mV, I_A = 10.00 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 0; floating: 0.\nArrows (181, follow the zoom): conventional current on Metal2 (electrons flow the opposite way). One arrow per 0.272 \u00b5m cell = area-weighted mean K of the resolved elements in that cell, placed on an element inside the metal. Scale independent (95th percentile of this view): an arrow 0.85 x 0.272 \u00b5m long = 6.56 mA/\u00b5m, linear below; 9 stronger arrows capped, 0 shortened to stay inside the metal (layer maximum 30.2 mA/\u00b5m). No arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: P1 nodal potential at the element centroid (display evaluation); same solution as the extracted resistance (field 8abb250721aef6b0).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s1_field_00.png"
+      },
+      "Electric potential [V] | Metal1 (8/0)  -  96 % of the Joule power": {
+       "legend": "Quantity: Potential [V]   Layer: Metal1\nDisplay range: 0 to 0.08135 V (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 81.71 mV, I_A = 10.00 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 0; floating: 0.\nArrows (70, follow the zoom): conventional current on Metal1 (electrons flow the opposite way). One arrow per 0.272 \u00b5m cell = area-weighted mean K of the resolved elements in that cell, placed on an element inside the metal. Scale independent (95th percentile of this view): an arrow 0.85 x 0.272 \u00b5m long = 62.5 mA/\u00b5m, linear below; 4 stronger arrows capped, 0 shortened to stay inside the metal (layer maximum 64.6 mA/\u00b5m). No arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: P1 nodal potential at the element centroid (display evaluation); same solution as the extracted resistance (field 8abb250721aef6b0).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s1_field_01.png"
+      },
+      "Electric potential [V] | All layers (stacked: upper metal covers lower)": {
+       "legend": "Quantity: Potential [V]   Layer: all layers (stacked)\nDisplay range: 0 to 0.08171 V (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 81.71 mV, I_A = 10.00 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 0; floating: 0.\nArrows: choose one layer to show current direction (not drawn for stacked layers).\nValues: P1 nodal potential at the element centroid (display evaluation); same solution as the extracted resistance (field 8abb250721aef6b0).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s1_field_02.png"
+      },
+      "Sheet current density |K| [mA/\u00b5m] | Metal2 (10/0)  -  4 % of the Joule power": {
+       "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: Metal2\nDisplay range: 0 to 30.19 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 81.71 mV, I_A = 10.00 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 4765; floating: 0.\nArrows (181, follow the zoom): conventional current on Metal2 (electrons flow the opposite way). One arrow per 0.272 \u00b5m cell = area-weighted mean K of the resolved elements in that cell, placed on an element inside the metal. Scale independent (95th percentile of this view): an arrow 0.85 x 0.272 \u00b5m long = 6.56 mA/\u00b5m, linear below; 9 stronger arrows capped, 0 shortened to stay inside the metal (layer maximum 30.2 mA/\u00b5m). No arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 8abb250721aef6b0).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s1_field_03.png"
+      },
+      "Sheet current density |K| [mA/\u00b5m] | Metal1 (8/0)  -  96 % of the Joule power": {
+       "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: Metal1\nDisplay range: 0 to 64.58 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 81.71 mV, I_A = 10.00 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 4939; floating: 0.\nArrows (70, follow the zoom): conventional current on Metal1 (electrons flow the opposite way). One arrow per 0.272 \u00b5m cell = area-weighted mean K of the resolved elements in that cell, placed on an element inside the metal. Scale independent (95th percentile of this view): an arrow 0.85 x 0.272 \u00b5m long = 62.5 mA/\u00b5m, linear below; 4 stronger arrows capped, 0 shortened to stay inside the metal (layer maximum 64.6 mA/\u00b5m). No arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 8abb250721aef6b0).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s1_field_04.png"
+      },
+      "Sheet current density |K| [mA/\u00b5m] | All layers (stacked: upper metal covers lower)": {
+       "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: all layers (stacked)\nDisplay range: 0 to 64.58 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: passive, fixed current: V_AB = 81.71 mV, I_A = 10.00 mA\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 9704; floating: 0.\nArrows: choose one layer to show current direction (not drawn for stacked layers).\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 8abb250721aef6b0).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s1_field_05.png"
+      }
+     },
+     "window": "s1_window_fields.png"
+    }
+   }
+  },
+  {
+   "title": "S4-MOSFET: NMOS_NG1_W5_L013 extraction (background worker, LVS + PSP) + field analysis",
+   "ok": true,
+   "wall_s": 23.25,
+   "result": {
+    "background_worker": true,
+    "wall_s": 11.63,
+    "headline": "MOSFET  R_DS(on) = 181.6 \u03a9  at V_DS 50.00 mV, V_GS 1.0 V, I_D 275.3 \u00b5A (fixed voltage; static V_DS/I_D, not differential)",
+    "technology": "IHP SG13G2 - SG13G2 Process Specification Rev. 1.2, target (nominal) [verified]",
+    "R_DS_on_ohm": 181.6473448113323,
+    "R_ref_ohm": 181.64727795917787,
+    "relative_difference": 3.680327895335047e-07,
+    "status": "OK",
+    "bias": {
+     "VDS_v": 0.05,
+     "VGS_v": 1.0,
+     "VBS_v": 0.0,
+     "VS_v": 0.0,
+     "reference": "external source = 0 V",
+     "ID_target_a": null
+    },
+    "segments": 4,
+    "mesh_um": 0.3,
+    "verdict": "PASS",
+    "details_text": "RESULT\n  Mode: MOSFET on-resistance (bias dependent, nonlinear: never rescaled)\n  Status: [OK] OK\n  Bias: V_DS = 0.05 V, V_GS = 1.0 V, V_BS = 0.0 V (external, V_S = 0); drive: fixed voltage\n  R_DS(on) = 181.647 \u03a9 = (V_D - V_S) / I_D\n  I_D = 275.3 \u00b5A, I_S = -275.3 \u00b5A, I_G = 4.81e-11 A, I_B = -2.00e-13 A (into the network)\nLOSS SPLIT (energy-equivalent resistance P_k / I_D\u00b2; the parts sum to R_DS(on) with the gate/body term)\n  devices (PSP: channel and intrinsic)        177.3 \u03a9   97.62 %\n  vias (lumped)                                 3.6 \u03a9    1.98 %\n  metals (sheet FEM)                          0.716 \u03a9    0.39 %\n    Metal1                                   0.0574 \u03a9    0.03 %\n    Metal2                                   0.6586 \u03a9    0.36 %\n  gate/body term -(V_G I_G + V_B I_B)/I_D\u00b2  -6.35e-04 \u03a9\n  R_DS(on)                                    181.6 \u03a9  100.00 %   (identity residual 4.4e-10 \u03a9)\n  Finger I_D: min 275.3 \u00b5A, max 275.3 \u00b5A, spread 0 %\nNUMERICAL CHECKS (discretisation and solver; not physical accuracy)\n  Conservation: KCL 1.5e-09, power balance 2.4e-12\n  Devices: 1 LVS fingers (sg13_lv_nmos); gate -> G, body -> sub!; width segments 4\n  Network: mesh 0.3 \u00b5m, 1324 nodes, 9788 triangles, 10 vias\n  Terminal patches: CONFORMING (8 finger contact groups + D/S probes)\nMODEL\n  official PSP (unmodified, RSW1 unchanged) + extracted metal layers + inter-metal vias. Excluded: Contact and diffusion between the Metal1 landing and the PSP terminals (reference plane unresolved, SA-001 amendment). Not silicon-validated (Model scope / help).\nFIELD ANALYSIS: fields on the original FEM mesh\n  energy: field-integrated 0.327016 uW = original-matrix quadratic form to 3.2e-16; terminal power to 1.1e-09\n  field recovery: independent re-solve max |dV| 3.7e-15 V, interior KCL 2.4e-15 A\n  Metal1: raw max |K| 0.5641 mA/um (|J| 0.1343 MA/cm2) at (0.055, 2.449) ['SINGULARITY_NEIGHBOURHOOD']\n  Metal2: raw max |K| 0.1644 mA/um (|J| 0.03356 MA/cm2) at (-7.838, 2.339) ['SINGULARITY_NEIGHBOURHOOD']\nEM SCREENING (published limits of profile ihp_sg13g2_spec_rev1p2 at its reference conditions 105 \u00b0C / 11 years / DC; a screening, not a lifetime prediction)\n  overall: INCOMPLETE_NO_FAILURE_FOUND {'UNRESOLVED': 84, 'PASS': 146}\n  worst via array: Via1 x5 max utilisation 0.138, 0 cut(s) over the limit, max/mean |I| 1.01\n  worst cross-section: Metal1 width 0.25 um, I 0.1376 mA, IMAXM1 0.36 mA -> utilisation 0.382 (PASS)\n  contacts: NOT_MODELLED (Contact (Cont) cuts are not explicit elements: the Metal1-to-diffusion connection is an id...)\nBackground process: 7.6 s (separate KLayout batch process; same code and environment).",
+    "fields": {
+     "field_id": "249ff1ba2cb117c5",
+     "layers": [
+      "Metal2 (10/0)  -  92 % of the Joule power",
+      "Metal1 (8/0)  -  8 % of the Joule power",
+      "All layers (stacked: upper metal covers lower)"
+     ],
+     "draws": {
+      "Electric potential [V] | Metal2 (10/0)  -  92 % of the Joule power": {
+       "legend": "Quantity: Potential [V]   Layer: Metal2\nDisplay range: 0 to 0.05 V (automatic, linear, 12 colour bins)\nOperating point: MOSFET at V_DS 50.00 mV, V_GS 1.000 V, V_BS 0 V, mos_tt, 27.0 \u00b0C\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 0; floating: 0.\nArrows (106, follow the zoom): conventional current on Metal2 (electrons flow the opposite way). One arrow per 0.805 \u00b5m cell = area-weighted mean K of the resolved elements in that cell, placed on an element inside the metal. Scale independent (95th percentile of this view): an arrow 0.85 x 0.805 \u00b5m long = 0.118 mA/\u00b5m, linear below; 6 stronger arrows capped, 1 shortened to stay inside the metal (layer maximum 0.164 mA/\u00b5m). No arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: P1 nodal potential at the element centroid (display evaluation); same solution as the extracted resistance (field 249ff1ba2cb117c5).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s2_field_00.png"
+      },
+      "Electric potential [V] | Metal1 (8/0)  -  8 % of the Joule power": {
+       "legend": "Quantity: Potential [V]   Layer: Metal1\nDisplay range: 0.000584 to 0.04942 V (automatic, linear, 12 colour bins)\nOperating point: MOSFET at V_DS 50.00 mV, V_GS 1.000 V, V_BS 0 V, mos_tt, 27.0 \u00b0C\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 0; floating: 0.\nArrows (3, follow the zoom): conventional current on Metal1 (electrons flow the opposite way). One arrow per 0.805 \u00b5m cell = area-weighted mean K of the resolved elements in that cell, placed on an element inside the metal. Scale independent (95th percentile of this view): an arrow 0.85 x 0.805 \u00b5m long = 0.221 mA/\u00b5m, linear below; 1 stronger arrows capped, 0 shortened to stay inside the metal (layer maximum 0.564 mA/\u00b5m). No arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: P1 nodal potential at the element centroid (display evaluation); same solution as the extracted resistance (field 249ff1ba2cb117c5).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s2_field_01.png"
+      },
+      "Electric potential [V] | All layers (stacked: upper metal covers lower)": {
+       "legend": "Quantity: Potential [V]   Layer: all layers (stacked)\nDisplay range: 0 to 0.05 V (automatic, linear, 12 colour bins)\nOperating point: MOSFET at V_DS 50.00 mV, V_GS 1.000 V, V_BS 0 V, mos_tt, 27.0 \u00b0C\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 0; floating: 0.\nArrows: choose one layer to show current direction (not drawn for stacked layers).\nValues: P1 nodal potential at the element centroid (display evaluation); same solution as the extracted resistance (field 249ff1ba2cb117c5).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s2_field_02.png"
+      },
+      "Sheet current density |K| [mA/\u00b5m] | Metal2 (10/0)  -  92 % of the Joule power": {
+       "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: Metal2\nDisplay range: 0 to 0.1644 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: MOSFET at V_DS 50.00 mV, V_GS 1.000 V, V_BS 0 V, mos_tt, 27.0 \u00b0C\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 3908; floating: 0.\nArrows (106, follow the zoom): conventional current on Metal2 (electrons flow the opposite way). One arrow per 0.805 \u00b5m cell = area-weighted mean K of the resolved elements in that cell, placed on an element inside the metal. Scale independent (95th percentile of this view): an arrow 0.85 x 0.805 \u00b5m long = 0.118 mA/\u00b5m, linear below; 6 stronger arrows capped, 1 shortened to stay inside the metal (layer maximum 0.164 mA/\u00b5m). No arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 249ff1ba2cb117c5).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s2_field_03.png"
+      },
+      "Sheet current density |K| [mA/\u00b5m] | Metal1 (8/0)  -  8 % of the Joule power": {
+       "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: Metal1\nDisplay range: 0 to 0.5641 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: MOSFET at V_DS 50.00 mV, V_GS 1.000 V, V_BS 0 V, mos_tt, 27.0 \u00b0C\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 2565; floating: 0.\nArrows (3, follow the zoom): conventional current on Metal1 (electrons flow the opposite way). One arrow per 0.805 \u00b5m cell = area-weighted mean K of the resolved elements in that cell, placed on an element inside the metal. Scale independent (95th percentile of this view): an arrow 0.85 x 0.805 \u00b5m long = 0.221 mA/\u00b5m, linear below; 1 stronger arrows capped, 0 shortened to stay inside the metal (layer maximum 0.564 mA/\u00b5m). No arrow where |K| < 2 % of the layer maximum or in ideal patches.\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 249ff1ba2cb117c5).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s2_field_04.png"
+      },
+      "Sheet current density |K| [mA/\u00b5m] | All layers (stacked: upper metal covers lower)": {
+       "legend": "Quantity: Sheet current |K| [mA/\u00b5m]   Layer: all layers (stacked)\nDisplay range: 0 to 0.5641 mA/\u00b5m (automatic, linear, 12 colour bins)\nOperating point: MOSFET at V_DS 50.00 mV, V_GS 1.000 V, V_BS 0 V, mos_tt, 27.0 \u00b0C\nAbove range (magenta frame): 0 elements; below range: 0. Zero = darkest colour. Model-constrained or unavailable (grey hatched: ideal terminal / via patches): 6473; floating: 0.\nArrows: choose one layer to show current direction (not drawn for stacked layers).\nValues: raw piecewise-constant element value; same solution as the extracted resistance (field 249ff1ba2cb117c5).",
+       "image": "Image with colour bar and legend written to C:\\Users\\jduro\\peoc_work\\migration\\s4\\s2_field_05.png"
+      }
+     },
+     "window": "s2_window_fields.png"
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "repo_resolution": {
+  "repo": "C:/GitHub/peoc-layout-toolkit",
+  "source": "registry"
+ },
+ "sources_sha256_before": {
+  "passive": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+  "nmos": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f"
+ },
+ "menu_entry": {
+  "present": true,
+  "title": "Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)"
+ },
+ "dialog": {
+  "title": "Power-transistor resistance extractor 0.5.0rc5",
+  "technology": "IHP SG13G2 - SG13G2 Process Specification Rev. 1.2, target (nominal) [verified]",
+  "module_files": {
+   "klayout_power_switch_extractor": "C:\\GitHub\\peoc-layout-toolkit\\klayout_power_switch_extractor\\__init__.py",
+   "klayout_power_switch_extractor.ui.probe_tool": "C:\\GitHub\\peoc-layout-toolkit\\klayout_power_switch_extractor\\ui\\probe_tool.py",
+   "klayout_power_switch_extractor.ui.extraction_job": null,
+   "klayout_power_switch_extractor.ui.field_panel": "C:\\GitHub\\peoc-layout-toolkit\\klayout_power_switch_extractor\\ui\\field_panel.py",
+   "klayout_power_switch_extractor.resistance.probe_extraction": "C:\\GitHub\\peoc-layout-toolkit\\klayout_power_switch_extractor\\resistance\\probe_extraction.py"
+  },
+  "all_from_clone": false
+ },
+ "sources_sha256_after": {
+  "passive": "925837199bfe82790b002336a3ec62a27dbebee7679753db39d9908e6e2fb4fb",
+  "nmos": "8bec3946ca7d5e2916b4bb908d433e27e1dd8a5c2a5e40ce7d69df1c2c58d47f"
+ },
+ "sources_unchanged": true,
+ "session_wall_s": 54.8
+}

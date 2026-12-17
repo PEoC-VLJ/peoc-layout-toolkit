@@ -22,13 +22,21 @@ def ng10(tmp_path_factory):
     return s, ev
 
 
+def _why(r):
+    """SA-012 s.9: diagnostic text for a failed evaluation (criteria unchanged): status, stage, diagnostics, context, traceback."""
+    import json as _json
+    keep = {k: r.get(k) for k in ('status', 'prepare_status', 'failure_stage', 'diagnostics', 'point_diagnostics', 'failure_context')}
+    keep['points'] = [{k: p.get(k) for k in ('status', 'diagnostics', 'setpoint_relative_error')} for p in r.get('points') or []]
+    return _json.dumps(keep, default=str)[:6000] + (chr(10) + r['traceback'][-3000:] if r.get('traceback') else '')
+
+
 def test_candidate_resolved_with_actual_psp_and_conservation(ng10):
     s, ev = ng10
     c_uni = G.generate(s, FAM1, G.uniform_design(s, FAM1))
     c_tap = G.generate(s, FAM1, G.Design({'S': (8, 6, 4, 2), 'D': (8, 6, 4, 2)}))
     r1 = ev.evaluate(c_uni, family=FAM1); r2 = ev.evaluate(c_tap, family=FAM1)
     for r in (r1, r2):
-        assert r['status'] == 'OK' and r['invariants']['ok']
+        assert r['status'] == 'OK' and r['invariants']['ok'], _why(r)
         p = r['points'][0]
         assert p['setpoint_relative_error'] < 1e-3                 # current setpoint below 0.1 %
         assert p['kcl_max_relative'] < 1e-6 and p['power_balance_relative'] < 1e-6
@@ -93,7 +101,7 @@ def test_sa005_taper_metal3_coverage_restored(tmp_path):
     s = G.recognise(BENCH / 'PS_NG50_TAPER.gds')
     ev = E.Evaluator(s, E.EvalSettings(currents_a=(0.03,)), tmp_path)
     r = ev.evaluate_source(BENCH / 'PS_NG50_TAPER.gds')
-    assert r['status'] == 'OK'
+    assert r['status'] == 'OK', _why(r)
     emr = r['points'][0]['em']
     assert emr['coverage']['unknown_required'] == 0 and emr['coverage']['metal3_evaluable'] == emr['coverage']['metal3_required']
     hdr = [x for x in emr['metal3_sections'] if x['part'] == 'header']

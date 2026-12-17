@@ -1,0 +1,843 @@
+{
+ "phase": "seg",
+ "rows": {
+  "B_O50_hist_methodC_best@1um": {
+   "organisation": "O50",
+   "segment_length_um": 1.0,
+   "width_segments": 5,
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "record": {
+    "label": "seg:B_O50_hist_methodC_best@1um",
+    "status": "OK",
+    "cache": "MISS",
+    "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+    "wall_s": 84.59303712844849,
+    "peak_rss_bytes": 412717056,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 446500,
+     "h_um": 0.15,
+     "segments": 250
+    },
+    "R_ohm": [
+     3.265426702633518
+    ],
+    "points": [
+     {
+      "status": "OK",
+      "control": "fixed_current",
+      "bias": {
+       "VDS_v": 0.09796280107988876,
+       "VGS_v": 1.2,
+       "VBS_v": 0.0,
+       "VS_v": 0.0,
+       "reference": "external source = 0 V",
+       "ID_target_a": 0.03
+      },
+      "R_DS_on_ohm": 3.265426702633518,
+      "current_setpoint": {
+       "target_a": 0.03,
+       "achieved_a": 0.030000000000270477,
+       "relative_error": 9.015936145810126e-12,
+       "external_vds_v": 0.09796280107988876,
+       "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+      },
+      "reachability": {
+       "vds_edge_v": 1.2,
+       "i_d_at_edge_a": 0.10540598522970601,
+       "edge_status": "OK",
+       "rule": "I_D(VDS) increases at fixed VGS, VBS; a target above I_D(VDS_max) cannot be delivered in the domain"
+      },
+      "diagnostics": [],
+      "on_state_check": {
+       "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+       "min_vgt_v": 0.753231,
+       "saturated_fingers": [],
+       "on_state": true
+      },
+      "timings_s": {
+       "device_evaluation": 7.458551299991086,
+       "linear_solves": 0.9823943999945186,
+       "total": 8.540412300004391
+      },
+      "V_DS_v": 0.09796280107988876,
+      "I_D_a": 0.030000000000270477,
+      "I_G_a": 6.847478415880626e-09,
+      "I_B_a": -2.446455415046745e-11,
+      "I_S_a": -0.030000006066584515,
+      "P_DS_w": 0.0029388840324231598,
+      "P_all_terminals_w": 0.0029388922493972587,
+      "P_devices_w": 0.0024452000899828938,
+      "P_metals_w": 0.0002552856654961714,
+      "P_vias_w": 0.00023840635723679338,
+      "P_metal_by_layer_w": {
+       "8/0": 2.8141530139223577e-06,
+       "10/0": 2.4723159462966313e-05,
+       "30/0": 0.00022774835301928273
+      },
+      "power_balance_relative": 4.650779563864898e-08,
+      "kcl_max_relative": 2.5223322360164488e-08,
+      "setpoint_relative_error": 9.015936145810126e-12,
+      "R_equivalent_ohm": {
+       "devices": 2.7168889888208914,
+       "metals": 0.28365073943507574,
+       "vias": 0.2648959524805494,
+       "by_layer": {
+        "8/0": 0.0031268366820795704,
+        "10/0": 0.027470177180578346,
+        "30/0": 0.2530537255724178
+       },
+       "definition": "P_part / I_D^2 (energy-equivalent contribution; parts sum to P_all/I_D^2)"
+      },
+      "finger_current_statistics": {
+       "n": 50,
+       "min_a": 0.0005968944051391261,
+       "max_a": 0.000608903085958698,
+       "mean_a": 0.0005999999695271388,
+       "std_a": 3.3392011344727048e-06,
+       "spread_relative": 0.020014469049116773,
+       "cv": 0.0055653355067740015,
+       "definitions": "per finger: id = sum over its width segments of the drain-side pin current"
+      },
+      "segments": {
+       "segments": 250,
+       "segment_id_a": {
+        "min": 0.0001193623234272182,
+        "max": 0.0001218100399100961,
+        "mean": 0.00011999999390542775,
+        "std": 6.680029725055637e-07,
+        "spread_relative": 0.020397638393273246
+       },
+       "segment_vds_v": {
+        "min": 0.08110951949724599,
+        "max": 0.08255255398294234,
+        "mean": 0.08150409889164673,
+        "std": 0.0004301289158191053,
+        "spread_relative": 0.01770505416684325
+       },
+       "segment_vgs_v": {
+        "min": 1.1902115007964558,
+        "max": 1.1943516094258648,
+        "mean": 1.1918831928323956,
+        "std": 0.0010648727365435654,
+        "spread_relative": 0.0034735858801486132
+       },
+       "definitions": "segment = one PSP instance per contact row; id = drain-side pin current; local VDS/VGS from the solved pin voltages (VGS = V_G - V(source-side pin)); spread = (max - min)/mean"
+      },
+      "R_ideal_ohm": 2.679972230094848,
+      "R_excess_ohm": 0.5854544725386703,
+      "R_excess_definition": "R_DS(on) - R_ideal (all PSP segments at the external bias); NOT equal to P_metal / I^2",
+      "I_target_a": 0.03,
+      "regions": {
+       "M3_S_stripe0_lead": {
+        "mean_K_a_per_um": 0.00316491963272599,
+        "metal_area_um2": 5.42880000000001,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 3.066427489498841e-05
+        }
+       },
+       "M3_D_stripe_last_lead": {
+        "mean_K_a_per_um": 0.0031554722761838513,
+        "metal_area_um2": 5.428799999999972,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 3.066427490239221e-05
+        }
+       },
+       "M3_S_header_col1_inner_1um": {
+        "mean_K_a_per_um": 0.0028179117595709805,
+        "metal_area_um2": 0.23999999999999833,
+        "flagged_area_um2": {}
+       },
+       "M2_S_bus_row0_under_stripe0": {
+        "mean_K_a_per_um": 0.0008862459921152003,
+        "metal_area_um2": 2.5623499999999995,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 3.323400000000085,
+         "IDEAL_PATCH": 0.7610499999999988
+        }
+       }
+      },
+      "raw_max_K_a_per_um": {
+       "8/0": {
+        "value": 0.0028538492340362603,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       },
+       "10/0": {
+        "value": 0.006385134897299958,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       },
+       "30/0": {
+        "value": 0.013289935865106751,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       }
+      },
+      "solve_s": 28.516326189041138,
+      "em": {
+       "status": "EM_FAIL",
+       "max_utilisation": 2.0153607528016275,
+       "max_violation": 1.0153607528016275,
+       "by_layer": {
+        "Metal3": 1.5711733559046908,
+        "Metal1": 2.0153607528016275,
+        "Metal2": 1.4669676236558595,
+        "Via1": 0.6060785782826977,
+        "Via2": 0.7681744503520646
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 2384,
+        "junction_regions": 12
+       }
+      }
+     }
+    ],
+    "diagnostics": null,
+    "reasons": null,
+    "error": null
+   }
+  },
+  "E_O25_methodB_best@1um": {
+   "organisation": "O25",
+   "segment_length_um": 1.0,
+   "width_segments": 10,
+   "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+   "record": {
+    "label": "seg:E_O25_methodB_best@1um",
+    "status": "OK",
+    "cache": "MISS",
+    "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+    "wall_s": 117.05675292015076,
+    "peak_rss_bytes": 231550976,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 549862,
+     "h_um": 0.15,
+     "segments": 250
+    },
+    "R_ohm": [
+     2.993580894168882
+    ],
+    "points": [
+     {
+      "status": "OK",
+      "control": "fixed_current",
+      "bias": {
+       "VDS_v": 0.08980742682427753,
+       "VGS_v": 1.2,
+       "VBS_v": 0.0,
+       "VS_v": 0.0,
+       "reference": "external source = 0 V",
+       "ID_target_a": 0.03
+      },
+      "R_DS_on_ohm": 2.993580894168882,
+      "current_setpoint": {
+       "target_a": 0.03,
+       "achieved_a": 0.02999999999973646,
+       "relative_error": 8.784639682346551e-12,
+       "external_vds_v": 0.08980742682427753,
+       "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+      },
+      "reachability": {
+       "vds_edge_v": 1.2,
+       "i_d_at_edge_a": 0.11242632387652307,
+       "edge_status": "OK",
+       "rule": "I_D(VDS) increases at fixed VGS, VBS; a target above I_D(VDS_max) cannot be delivered in the domain"
+      },
+      "diagnostics": [],
+      "on_state_check": {
+       "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+       "min_vgt_v": 0.771817,
+       "saturated_fingers": [],
+       "on_state": true
+      },
+      "timings_s": {
+       "device_evaluation": 8.998336000004201,
+       "linear_solves": 1.6478778000018792,
+       "total": 10.76806139999826
+      },
+      "V_DS_v": 0.08980742682427753,
+      "I_D_a": 0.02999999999973646,
+      "I_G_a": 7.21977627508863e-09,
+      "I_B_a": -2.276924194654833e-11,
+      "I_S_a": -0.03000000646645782,
+      "P_DS_w": 0.002694222804704658,
+      "P_all_terminals_w": 0.002694231468436188,
+      "P_devices_w": 0.002321857934516185,
+      "P_metals_w": 0.00020933323064123926,
+      "P_vias_w": 0.00016304021618948722,
+      "P_metal_by_layer_w": {
+       "8/0": 7.547118833861397e-06,
+       "10/0": 2.5323634518862455e-05,
+       "30/0": 0.0001764624772885154
+      },
+      "power_balance_relative": 3.2324348278525513e-08,
+      "kcl_max_relative": 2.4342850531402643e-08,
+      "setpoint_relative_error": 8.784639682346551e-12,
+      "R_equivalent_ohm": {
+       "devices": 2.579842149507754,
+       "metals": 0.23259247849435236,
+       "vias": 0.1811557957692797,
+       "by_layer": {
+        "8/0": 0.008385687593326661,
+        "10/0": 0.028137371688119306,
+        "30/0": 0.19606941921290638
+       },
+       "definition": "P_part / I_D^2 (energy-equivalent contribution; parts sum to P_all/I_D^2)"
+      },
+      "finger_current_statistics": {
+       "n": 25,
+       "min_a": 0.0011922665169458236,
+       "max_a": 0.0012110297554054404,
+       "mean_a": 0.0011999999595919456,
+       "std_a": 7.3971517118893015e-06,
+       "spread_relative": 0.015636032576198743,
+       "cv": 0.006164293300813667,
+       "definitions": "per finger: id = sum over its width segments of the drain-side pin current"
+      },
+      "segments": {
+       "segments": 250,
+       "segment_id_a": {
+        "min": 0.0001191589593231905,
+        "max": 0.0001212085593111471,
+        "mean": 0.00011999999595919455,
+        "std": 7.439649286011628e-07,
+        "spread_relative": 0.017080000474779623
+       },
+       "segment_vds_v": {
+        "min": 0.07682025624526756,
+        "max": 0.07827809638045609,
+        "mean": 0.07739191961443391,
+        "std": 0.0005036076413765397,
+        "spread_relative": 0.01883711041735985
+       },
+       "segment_vgs_v": {
+        "min": 1.1917820428796255,
+        "max": 1.1951127536300914,
+        "mean": 1.1932148448923052,
+        "std": 0.0008607086982250989,
+        "spread_relative": 0.002791375555478014
+       },
+       "definitions": "segment = one PSP instance per contact row; id = drain-side pin current; local VDS/VGS from the solved pin voltages (VGS = V_G - V(source-side pin)); spread = (max - min)/mean"
+      },
+      "R_ideal_ohm": 2.5526038765715393,
+      "R_excess_ohm": 0.44097701759734287,
+      "R_excess_definition": "R_DS(on) - R_ideal (all PSP segments at the external bias); NOT equal to P_metal / I^2",
+      "I_target_a": 0.03,
+      "regions": {
+       "M3_S_stripe0_lead": {
+        "mean_K_a_per_um": 0.003775892708808932,
+        "metal_area_um2": 5.5458000000000265,
+        "flagged_area_um2": {}
+       },
+       "M3_D_stripe_last_lead": {
+        "mean_K_a_per_um": 0.002335702112613294,
+        "metal_area_um2": 1.4834000000000527,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 1.6614000000000415,
+         "IDEAL_PATCH": 0.17799999999999036
+        }
+       },
+       "M3_S_header_col1_inner_1um": {
+        "mean_K_a_per_um": 0.0026592993281439334,
+        "metal_area_um2": 0.2400000000000012,
+        "flagged_area_um2": {}
+       },
+       "M2_S_bus_row0_under_stripe0": {
+        "mean_K_a_per_um": 0.00038279612574583727,
+        "metal_area_um2": 5.705300000000023,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 7.499400000000229,
+         "IDEAL_PATCH": 1.7940999999999876
+        }
+       }
+      },
+      "raw_max_K_a_per_um": {
+       "8/0": {
+        "value": 0.004947028828820939,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       },
+       "10/0": {
+        "value": 0.0053073553624299365,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       },
+       "30/0": {
+        "value": 0.015193396422248715,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       }
+      },
+      "solve_s": 38.10862159729004,
+      "em": {
+       "status": "EM_FAIL",
+       "max_utilisation": 3.3402100579791534,
+       "max_violation": 2.3402100579791534,
+       "by_layer": {
+        "Metal3": 1.8806287780837203,
+        "Metal1": 3.3402100579791534,
+        "Metal2": 0.9323447644801525,
+        "Via1": 0.521587053431966,
+        "Via2": 0.598303715957853
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 2650,
+        "junction_regions": 12
+       }
+      }
+     }
+    ],
+    "diagnostics": null,
+    "reasons": null,
+    "error": null
+   }
+  },
+  "B_O50_hist_methodC_best@2.5um": {
+   "organisation": "O50",
+   "segment_length_um": 2.5,
+   "width_segments": 2,
+   "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+   "record": {
+    "label": "seg:B_O50_hist_methodC_best@2.5um",
+    "status": "OK",
+    "cache": "MISS",
+    "geometry_hash": "c93dc6cd6beeb982bee0ac2c93dbc1c0a747a4e3b653f10e5c5f3122ea9610d4",
+    "wall_s": 95.00653266906738,
+    "peak_rss_bytes": 403632128,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 446620,
+     "h_um": 0.15,
+     "segments": 100
+    },
+    "R_ohm": [
+     3.263819939735366
+    ],
+    "points": [
+     {
+      "status": "OK",
+      "control": "fixed_current",
+      "bias": {
+       "VDS_v": 0.09791459819175904,
+       "VGS_v": 1.2,
+       "VBS_v": 0.0,
+       "VS_v": 0.0,
+       "reference": "external source = 0 V",
+       "ID_target_a": 0.03
+      },
+      "R_DS_on_ohm": 3.263819939735366,
+      "current_setpoint": {
+       "target_a": 0.03,
+       "achieved_a": 0.02999999999990749,
+       "relative_error": 3.0836444508963723e-12,
+       "external_vds_v": 0.09791459819175904,
+       "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+      },
+      "reachability": {
+       "vds_edge_v": 1.2,
+       "i_d_at_edge_a": 0.10542577616173521,
+       "edge_status": "OK",
+       "rule": "I_D(VDS) increases at fixed VGS, VBS; a target above I_D(VDS_max) cannot be delivered in the domain"
+      },
+      "diagnostics": [],
+      "on_state_check": {
+       "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+       "min_vgt_v": 0.753295,
+       "saturated_fingers": [],
+       "on_state": true
+      },
+      "timings_s": {
+       "device_evaluation": 5.1310461000102805,
+       "linear_solves": 1.2276196000020718,
+       "total": 6.4729703000048175
+      },
+      "V_DS_v": 0.09791459819175904,
+      "I_D_a": 0.02999999999990749,
+      "I_G_a": 6.8483295388721555e-09,
+      "I_B_a": -9.79936723320192e-12,
+      "I_S_a": -0.030000006098263872,
+      "P_DS_w": 0.002937437945743713,
+      "P_all_terminals_w": 0.0029374461637391596,
+      "P_devices_w": 0.0024451107018231472,
+      "P_metals_w": 0.00025392814905908495,
+      "P_vias_w": 0.00023840717768852437,
+      "P_metal_by_layer_w": {
+       "8/0": 1.4568792570846129e-06,
+       "10/0": 2.4723031451076173e-05,
+       "30/0": 0.00022774823835092415
+      },
+      "power_balance_relative": 4.6015618810221104e-08,
+      "kcl_max_relative": 2.467245462672751e-08,
+      "setpoint_relative_error": 3.0836444508963723e-12,
+      "R_equivalent_ohm": {
+       "devices": 2.7167896687091413,
+       "metals": 0.28214238784516776,
+       "vias": 0.26489686409999413,
+       "by_layer": {
+        "8/0": 0.0016187547301039977,
+        "10/0": 0.02747003494580961,
+        "30/0": 0.25305359816925416
+       },
+       "definition": "P_part / I_D^2 (energy-equivalent contribution; parts sum to P_all/I_D^2)"
+      },
+      "finger_current_statistics": {
+       "n": 50,
+       "min_a": 0.0005969121994313631,
+       "max_a": 0.0006088364633250722,
+       "mean_a": 0.0005999999698475255,
+       "std_a": 3.3073967837568817e-06,
+       "spread_relative": 0.019873774154920847,
+       "cv": 0.005512328249945365,
+       "definitions": "per finger: id = sum over its width segments of the drain-side pin current"
+      },
+      "segments": {
+       "segments": 100,
+       "segment_id_a": {
+        "min": 0.000298444946331237,
+        "max": 0.0003044547102041558,
+        "mean": 0.00029999998492376273,
+        "std": 1.6538103517935503e-06,
+        "spread_relative": 0.02003254724978085
+       },
+       "segment_vds_v": {
+        "min": 0.08111435256207049,
+        "max": 0.08252763690152704,
+        "mean": 0.0815011666837086,
+        "std": 0.0004256971683361911,
+        "spread_relative": 0.017340663906582465
+       },
+       "segment_vgs_v": {
+        "min": 1.190269993604657,
+        "max": 1.1943482131121588,
+        "mean": 1.191904305899522,
+        "std": 0.0010625029180248078,
+        "spread_relative": 0.0034215997771934823
+       },
+       "definitions": "segment = one PSP instance per contact row; id = drain-side pin current; local VDS/VGS from the solved pin voltages (VGS = V_G - V(source-side pin)); spread = (max - min)/mean"
+      },
+      "R_ideal_ohm": 2.679972230094848,
+      "R_excess_ohm": 0.5838477096405184,
+      "R_excess_definition": "R_DS(on) - R_ideal (all PSP segments at the external bias); NOT equal to P_metal / I^2",
+      "I_target_a": 0.03,
+      "regions": {
+       "M3_S_stripe0_lead": {
+        "mean_K_a_per_um": 0.0031649211183226405,
+        "metal_area_um2": 5.42880000000001,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 3.066427489498841e-05
+        }
+       },
+       "M3_D_stripe_last_lead": {
+        "mean_K_a_per_um": 0.00315547224736426,
+        "metal_area_um2": 5.428799999999972,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 3.066427490239221e-05
+        }
+       },
+       "M3_S_header_col1_inner_1um": {
+        "mean_K_a_per_um": 0.0028179111294777083,
+        "metal_area_um2": 0.23999999999999833,
+        "flagged_area_um2": {}
+       },
+       "M2_S_bus_row0_under_stripe0": {
+        "mean_K_a_per_um": 0.0008862318145631633,
+        "metal_area_um2": 2.5623499999999995,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 3.323400000000085,
+         "IDEAL_PATCH": 0.7610499999999988
+        }
+       }
+      },
+      "raw_max_K_a_per_um": {
+       "8/0": {
+        "value": 0.002307839065137089,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       },
+       "10/0": {
+        "value": 0.0063839734930648635,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       },
+       "30/0": {
+        "value": 0.013289938701000769,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       }
+      },
+      "solve_s": 25.685391426086426,
+      "em": {
+       "status": "EM_FAIL",
+       "max_utilisation": 1.679425483415366,
+       "max_violation": 0.6794254834153659,
+       "by_layer": {
+        "Metal3": 1.5711741086942164,
+        "Metal1": 1.679425483415366,
+        "Metal2": 1.4669716735267793,
+        "Via1": 0.6048432420762209,
+        "Via2": 0.7681876156820444
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 2659,
+        "junction_regions": 12
+       }
+      }
+     }
+    ],
+    "diagnostics": null,
+    "reasons": null,
+    "error": null
+   }
+  },
+  "E_O25_methodB_best@2.5um": {
+   "organisation": "O25",
+   "segment_length_um": 2.5,
+   "width_segments": 4,
+   "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+   "record": {
+    "label": "seg:E_O25_methodB_best@2.5um",
+    "status": "OK",
+    "cache": "MISS",
+    "geometry_hash": "6b0c1a4475f403a1ef8471a2628e4ef5f4b4fca4fa3abe428d9f4cd8622622f9",
+    "wall_s": 114.19349384307861,
+    "peak_rss_bytes": 223383552,
+    "invariants": {
+     "ok": true,
+     "failed": []
+    },
+    "area_error_by_net_um2": {
+     "D": 0.0,
+     "S": 0.0
+    },
+    "mesh": {
+     "triangles": 551962,
+     "h_um": 0.15,
+     "segments": 100
+    },
+    "R_ohm": [
+     2.988796287550259
+    ],
+    "points": [
+     {
+      "status": "OK",
+      "control": "fixed_current",
+      "bias": {
+       "VDS_v": 0.08966388862694354,
+       "VGS_v": 1.2,
+       "VBS_v": 0.0,
+       "VS_v": 0.0,
+       "reference": "external source = 0 V",
+       "ID_target_a": 0.03
+      },
+      "R_DS_on_ohm": 2.988796287550259,
+      "current_setpoint": {
+       "target_a": 0.03,
+       "achieved_a": 0.0300000000001458,
+       "relative_error": 4.860001290296623e-12,
+       "external_vds_v": 0.08966388862694354,
+       "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+      },
+      "reachability": {
+       "vds_edge_v": 1.2,
+       "i_d_at_edge_a": 0.1124955807946062,
+       "edge_status": "OK",
+       "rule": "I_D(VDS) increases at fixed VGS, VBS; a target above I_D(VDS_max) cannot be delivered in the domain"
+      },
+      "diagnostics": [],
+      "on_state_check": {
+       "criterion": "every finger: PSP vgt = VGS - VTH >= 0.2 V (strong inversion)",
+       "min_vgt_v": 0.772036,
+       "saturated_fingers": [],
+       "on_state": true
+      },
+      "timings_s": {
+       "device_evaluation": 5.195106099999975,
+       "linear_solves": 1.9163021999993362,
+       "total": 7.23881789999723
+      },
+      "V_DS_v": 0.08966388862694354,
+      "I_D_a": 0.0300000000001458,
+      "I_G_a": 7.222623193969824e-09,
+      "I_B_a": -9.110465286971815e-12,
+      "I_S_a": -0.030000006525438938,
+      "P_DS_w": 0.002689916658821379,
+      "P_all_terminals_w": 0.002689925325969212,
+      "P_devices_w": 0.0023216023846875477,
+      "P_metals_w": 0.00020530608847212239,
+      "P_vias_w": 0.00016301676919308085,
+      "P_metal_by_layer_w": {
+       "8/0": 3.5252570661578732e-06,
+       "10/0": 2.5320776630438895e-05,
+       "30/0": 0.00017646005477552561
+      },
+      "power_balance_relative": 3.108504915366135e-08,
+      "kcl_max_relative": 2.2940647994199787e-08,
+      "setpoint_relative_error": 4.860001290296623e-12,
+      "R_equivalent_ohm": {
+       "devices": 2.579558205183313,
+       "metals": 0.2281178760779187,
+       "vias": 0.18112974354610703,
+       "by_layer": {
+        "8/0": 0.003916952295692898,
+        "10/0": 0.028134196255769753,
+        "30/0": 0.19606672752645604
+       },
+       "definition": "P_part / I_D^2 (energy-equivalent contribution; parts sum to P_all/I_D^2)"
+      },
+      "finger_current_statistics": {
+       "n": 25,
+       "min_a": 0.0011924835666976747,
+       "max_a": 0.0012106762571588658,
+       "mean_a": 0.0011999999611996932,
+       "std_a": 7.1343157023237004e-06,
+       "spread_relative": 0.015160575874521692,
+       "cv": 0.00594526327750145,
+       "definitions": "per finger: id = sum over its width segments of the drain-side pin current"
+      },
+      "segments": {
+       "segments": 100,
+       "segment_id_a": {
+        "min": 0.0002981097744133488,
+        "max": 0.0003028274373896701,
+        "mean": 0.0002999999902999233,
+        "std": 1.7854823619650146e-06,
+        "spread_relative": 0.015725543762867618
+       },
+       "segment_vds_v": {
+        "min": 0.07685682803980952,
+        "max": 0.0782121121445125,
+        "mean": 0.07738363994888325,
+        "std": 0.0004841441697840629,
+        "spread_relative": 0.0175138324534518
+       },
+       "segment_vgs_v": {
+        "min": 1.1919811578310568,
+        "max": 1.1951039789036073,
+        "mean": 1.1932826868446398,
+        "std": 0.000845385570235714,
+        "spread_relative": 0.002617000235550255
+       },
+       "definitions": "segment = one PSP instance per contact row; id = drain-side pin current; local VDS/VGS from the solved pin voltages (VGS = V_G - V(source-side pin)); spread = (max - min)/mean"
+      },
+      "R_ideal_ohm": 2.5526038765715393,
+      "R_excess_ohm": 0.43619241097871964,
+      "R_excess_definition": "R_DS(on) - R_ideal (all PSP segments at the external bias); NOT equal to P_metal / I^2",
+      "I_target_a": 0.03,
+      "regions": {
+       "M3_S_stripe0_lead": {
+        "mean_K_a_per_um": 0.0037758951148359433,
+        "metal_area_um2": 5.5458000000000265,
+        "flagged_area_um2": {}
+       },
+       "M3_D_stripe_last_lead": {
+        "mean_K_a_per_um": 0.002335509208481673,
+        "metal_area_um2": 1.4834000000000527,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 1.6614000000000415,
+         "IDEAL_PATCH": 0.17799999999999036
+        }
+       },
+       "M3_S_header_col1_inner_1um": {
+        "mean_K_a_per_um": 0.002659298183520672,
+        "metal_area_um2": 0.2400000000000012,
+        "flagged_area_um2": {}
+       },
+       "M2_S_bus_row0_under_stripe0": {
+        "mean_K_a_per_um": 0.0003818198661627044,
+        "metal_area_um2": 5.705300000000023,
+        "flagged_area_um2": {
+         "SINGULARITY_NEIGHBOURHOOD": 7.499400000000229,
+         "IDEAL_PATCH": 1.7940999999999876
+        }
+       }
+      },
+      "raw_max_K_a_per_um": {
+       "8/0": {
+        "value": 0.0049473448868822475,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       },
+       "10/0": {
+        "value": 0.00529005899628861,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       },
+       "30/0": {
+        "value": 0.015193200811306049,
+        "flags": [
+         "SINGULARITY_NEIGHBOURHOOD"
+        ]
+       }
+      },
+      "solve_s": 33.46055340766907,
+      "em": {
+       "status": "EM_FAIL",
+       "max_utilisation": 3.340453580328368,
+       "max_violation": 2.340453580328368,
+       "by_layer": {
+        "Metal3": 1.8806300302221384,
+        "Metal1": 3.340453580328368,
+        "Metal2": 0.9323753027396646,
+        "Via1": 0.5074446738338386,
+        "Via2": 0.5984150451286194
+       },
+       "coverage": {
+        "metal3_required": 66,
+        "metal3_evaluable": 66,
+        "unknown_required": 0,
+        "other_layer_unresolved_excluded": 2920,
+        "junction_regions": 12
+       }
+      }
+     }
+    ],
+    "diagnostics": null,
+    "reasons": null,
+    "error": null
+   }
+  }
+ }
+}

@@ -1,0 +1,1417 @@
+{
+ "schema": "peoc.sa012.instance_params/1",
+ "note": "SA-012 model-instance parameters of the FEM-PSP device model (interim assessment item 2). Geometry only: runs the\nextractor's official LVS recognition and per-finger terminal geometry (the same functions MosOnResistanceExtraction.prepare\nuses); no PSP, FEM or operating-point evaluation.\n\n    python tools/sa012/instance_params.py  -> docs/SA-012/pilot/instance_params.json",
+ "cells": {
+  "PS_NG10": {
+   "layout": "Examples/sa005_benchmarks/PS_NG10.gds",
+   "fingers": 10,
+   "W_tot_um": 50.0,
+   "instance_parameter_sets": {
+    "{\"AD\": 0.95, \"AS\": 1.7, \"PD\": 5.38, \"PS\": 10.68, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 5.0}": 1,
+    "{\"AD\": 0.95, \"AS\": 0.95, \"PD\": 5.38, \"PS\": 5.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 5.0}": 8,
+    "{\"AD\": 1.7, \"AS\": 0.95, \"PD\": 10.68, \"PS\": 5.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 5.0}": 1
+   },
+   "totals": {
+    "AS": 10.25,
+    "AD": 10.25,
+    "PS": 59.1,
+    "PD": 59.1
+   },
+   "instance_card": "sg13_lv_nmos w=W_f l=L ng=1 m=1 (per finger; segmentation k: m = 1/k, same W, L, AS/AD/PS/PD)",
+   "shared_junction_audit": {
+    "status": "SHARED_JUNCTION_PARTITION_MATCHES_PHYSICAL_REGIONS",
+    "groups": [
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG10:1:D",
+       "PS_NG10:2:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG10:1:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG10:2:D",
+       "PS_NG10:3:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG10:3:D",
+       "PS_NG10:4:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG10:4:D",
+       "PS_NG10:5:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG10:5:D",
+       "PS_NG10:6:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG10:6:D",
+       "PS_NG10:7:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG10:7:D",
+       "PS_NG10:8:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG10:8:D",
+       "PS_NG10:9:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG10:9:D",
+       "PS_NG10:10:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG10:10:D"
+      ]
+     }
+    ],
+    "max_area_delta_um2": 2.220446049250313e-16,
+    "max_perimeter_delta_um": 0.0,
+    "scope": "Official per-device AS/AD/PS/PD preserved; shared areas/perimeters checked once, not empirical resistance calibration"
+   }
+  },
+  "SA12_NG10_O5x10": {
+   "layout": "Examples/sa012/SA12_NG10_O5x10.gds",
+   "fingers": 5,
+   "W_tot_um": 50.0,
+   "instance_parameter_sets": {
+    "{\"AD\": 1.9, \"AS\": 3.4, \"PD\": 10.38, \"PS\": 20.68, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 10.0}": 1,
+    "{\"AD\": 1.9, \"AS\": 1.9, \"PD\": 10.38, \"PS\": 10.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 10.0}": 3,
+    "{\"AD\": 3.4, \"AS\": 1.9, \"PD\": 20.68, \"PS\": 10.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 10.0}": 1
+   },
+   "totals": {
+    "AS": 11.0,
+    "AD": 11.0,
+    "PS": 62.2,
+    "PD": 62.2
+   },
+   "instance_card": "sg13_lv_nmos w=W_f l=L ng=1 m=1 (per finger; segmentation k: m = 1/k, same W, L, AS/AD/PS/PD)",
+   "shared_junction_audit": {
+    "status": "SHARED_JUNCTION_PARTITION_MATCHES_PHYSICAL_REGIONS",
+    "groups": [
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG10_O5x10:1:D",
+       "SA12_NG10_O5x10:2:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG10_O5x10:1:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG10_O5x10:2:D",
+       "SA12_NG10_O5x10:3:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG10_O5x10:3:D",
+       "SA12_NG10_O5x10:4:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG10_O5x10:4:D",
+       "SA12_NG10_O5x10:5:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG10_O5x10:5:D"
+      ]
+     }
+    ],
+    "max_area_delta_um2": 4.440892098500626e-16,
+    "max_perimeter_delta_um": 0.0,
+    "scope": "Official per-device AS/AD/PS/PD preserved; shared areas/perimeters checked once, not empirical resistance calibration"
+   }
+  },
+  "PS_NG50": {
+   "layout": "Examples/sa005_benchmarks/PS_NG50.gds",
+   "fingers": 50,
+   "W_tot_um": 250.0,
+   "instance_parameter_sets": {
+    "{\"AD\": 0.95, \"AS\": 1.7, \"PD\": 5.38, \"PS\": 10.68, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 5.0}": 5,
+    "{\"AD\": 0.95, \"AS\": 0.95, \"PD\": 5.38, \"PS\": 5.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 5.0}": 40,
+    "{\"AD\": 1.7, \"AS\": 0.95, \"PD\": 10.68, \"PS\": 5.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 5.0}": 5
+   },
+   "totals": {
+    "AS": 51.25000000000001,
+    "AD": 51.25000000000001,
+    "PS": 295.5,
+    "PD": 295.5
+   },
+   "instance_card": "sg13_lv_nmos w=W_f l=L ng=1 m=1 (per finger; segmentation k: m = 1/k, same W, L, AS/AD/PS/PD)",
+   "shared_junction_audit": {
+    "status": "SHARED_JUNCTION_PARTITION_MATCHES_PHYSICAL_REGIONS",
+    "groups": [
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:1:D",
+       "PS_NG50:2:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:1:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:2:D",
+       "PS_NG50:3:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:3:D",
+       "PS_NG50:4:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:4:D",
+       "PS_NG50:5:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:5:D",
+       "PS_NG50:6:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:6:D",
+       "PS_NG50:7:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:7:D",
+       "PS_NG50:8:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:8:D",
+       "PS_NG50:9:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:9:D",
+       "PS_NG50:10:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:10:D"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:11:D",
+       "PS_NG50:12:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:11:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:12:D",
+       "PS_NG50:13:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:13:D",
+       "PS_NG50:14:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:14:D",
+       "PS_NG50:15:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:15:D",
+       "PS_NG50:16:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:16:D",
+       "PS_NG50:17:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:17:D",
+       "PS_NG50:18:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:18:D",
+       "PS_NG50:19:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:19:D",
+       "PS_NG50:20:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:20:D"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:21:D",
+       "PS_NG50:22:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:21:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:22:D",
+       "PS_NG50:23:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:23:D",
+       "PS_NG50:24:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:24:D",
+       "PS_NG50:25:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:25:D",
+       "PS_NG50:26:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:26:D",
+       "PS_NG50:27:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:27:D",
+       "PS_NG50:28:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:28:D",
+       "PS_NG50:29:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:29:D",
+       "PS_NG50:30:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:30:D"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:31:D",
+       "PS_NG50:32:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:31:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:32:D",
+       "PS_NG50:33:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:33:D",
+       "PS_NG50:34:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:34:D",
+       "PS_NG50:35:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:35:D",
+       "PS_NG50:36:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:36:D",
+       "PS_NG50:37:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:37:D",
+       "PS_NG50:38:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:38:D",
+       "PS_NG50:39:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:39:D",
+       "PS_NG50:40:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:40:D"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:41:D",
+       "PS_NG50:42:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:41:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:42:D",
+       "PS_NG50:43:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:43:D",
+       "PS_NG50:44:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:44:D",
+       "PS_NG50:45:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:45:D",
+       "PS_NG50:46:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:46:D",
+       "PS_NG50:47:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:47:D",
+       "PS_NG50:48:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:48:D",
+       "PS_NG50:49:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.9000000000000001,
+      "physical_perimeter_um": 10.76,
+      "lvs_area_sum_um2": 1.9000000000000001,
+      "lvs_perimeter_sum_um": 10.76,
+      "terminals": [
+       "PS_NG50:49:D",
+       "PS_NG50:50:S"
+      ]
+     },
+     {
+      "physical_area_um2": 1.7,
+      "physical_perimeter_um": 10.68,
+      "lvs_area_sum_um2": 1.7000000000000002,
+      "lvs_perimeter_sum_um": 10.68,
+      "terminals": [
+       "PS_NG50:50:D"
+      ]
+     }
+    ],
+    "max_area_delta_um2": 2.220446049250313e-16,
+    "max_perimeter_delta_um": 0.0,
+    "scope": "Official per-device AS/AD/PS/PD preserved; shared areas/perimeters checked once, not empirical resistance calibration"
+   }
+  },
+  "SA12_NG50_O25x10": {
+   "layout": "Examples/sa012/SA12_NG50_O25x10.gds",
+   "fingers": 25,
+   "W_tot_um": 250.0,
+   "instance_parameter_sets": {
+    "{\"AD\": 1.9, \"AS\": 3.4, \"PD\": 10.38, \"PS\": 20.68, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 10.0}": 5,
+    "{\"AD\": 1.9, \"AS\": 1.9, \"PD\": 10.38, \"PS\": 10.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 10.0}": 15,
+    "{\"AD\": 3.4, \"AS\": 1.9, \"PD\": 20.68, \"PS\": 10.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 10.0}": 5
+   },
+   "totals": {
+    "AS": 55.00000000000001,
+    "AD": 55.00000000000001,
+    "PS": 311.0,
+    "PD": 311.0
+   },
+   "instance_card": "sg13_lv_nmos w=W_f l=L ng=1 m=1 (per finger; segmentation k: m = 1/k, same W, L, AS/AD/PS/PD)",
+   "shared_junction_audit": {
+    "status": "SHARED_JUNCTION_PARTITION_MATCHES_PHYSICAL_REGIONS",
+    "groups": [
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:1:D",
+       "SA12_NG50_O25x10:2:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:1:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:2:D",
+       "SA12_NG50_O25x10:3:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:3:D",
+       "SA12_NG50_O25x10:4:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:4:D",
+       "SA12_NG50_O25x10:5:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:5:D"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:6:D",
+       "SA12_NG50_O25x10:7:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:6:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:7:D",
+       "SA12_NG50_O25x10:8:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:8:D",
+       "SA12_NG50_O25x10:9:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:9:D",
+       "SA12_NG50_O25x10:10:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:10:D"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:11:D",
+       "SA12_NG50_O25x10:12:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:11:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:12:D",
+       "SA12_NG50_O25x10:13:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:13:D",
+       "SA12_NG50_O25x10:14:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:14:D",
+       "SA12_NG50_O25x10:15:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:15:D"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:16:D",
+       "SA12_NG50_O25x10:17:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:16:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:17:D",
+       "SA12_NG50_O25x10:18:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:18:D",
+       "SA12_NG50_O25x10:19:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:19:D",
+       "SA12_NG50_O25x10:20:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:20:D"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:21:D",
+       "SA12_NG50_O25x10:22:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:21:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:22:D",
+       "SA12_NG50_O25x10:23:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:23:D",
+       "SA12_NG50_O25x10:24:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10:24:D",
+       "SA12_NG50_O25x10:25:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10:25:D"
+      ]
+     }
+    ],
+    "max_area_delta_um2": 4.440892098500626e-16,
+    "max_perimeter_delta_um": 0.0,
+    "scope": "Official per-device AS/AD/PS/PD preserved; shared areas/perimeters checked once, not empirical resistance calibration"
+   }
+  },
+  "SA12_NG50_O25x10_V2CAP": {
+   "layout": "Examples/sa012/SA12_NG50_O25x10_V2CAP.gds",
+   "fingers": 25,
+   "W_tot_um": 250.0,
+   "instance_parameter_sets": {
+    "{\"AD\": 1.9, \"AS\": 3.4, \"PD\": 10.38, \"PS\": 20.68, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 10.0}": 5,
+    "{\"AD\": 1.9, \"AS\": 1.9, \"PD\": 10.38, \"PS\": 10.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 10.0}": 15,
+    "{\"AD\": 3.4, \"AS\": 1.9, \"PD\": 20.68, \"PS\": 10.38, \"l_um\": 0.13, \"model\": \"sg13_lv_nmos\", \"w_um\": 10.0}": 5
+   },
+   "totals": {
+    "AS": 55.00000000000001,
+    "AD": 55.00000000000001,
+    "PS": 311.0,
+    "PD": 311.0
+   },
+   "instance_card": "sg13_lv_nmos w=W_f l=L ng=1 m=1 (per finger; segmentation k: m = 1/k, same W, L, AS/AD/PS/PD)",
+   "shared_junction_audit": {
+    "status": "SHARED_JUNCTION_PARTITION_MATCHES_PHYSICAL_REGIONS",
+    "groups": [
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:1:D",
+       "SA12_NG50_O25x10_V2CAP:2:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:1:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:2:D",
+       "SA12_NG50_O25x10_V2CAP:3:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:3:D",
+       "SA12_NG50_O25x10_V2CAP:4:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:4:D",
+       "SA12_NG50_O25x10_V2CAP:5:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:5:D"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:6:D",
+       "SA12_NG50_O25x10_V2CAP:7:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:6:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:7:D",
+       "SA12_NG50_O25x10_V2CAP:8:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:8:D",
+       "SA12_NG50_O25x10_V2CAP:9:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:9:D",
+       "SA12_NG50_O25x10_V2CAP:10:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:10:D"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:11:D",
+       "SA12_NG50_O25x10_V2CAP:12:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:11:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:12:D",
+       "SA12_NG50_O25x10_V2CAP:13:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:13:D",
+       "SA12_NG50_O25x10_V2CAP:14:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:14:D",
+       "SA12_NG50_O25x10_V2CAP:15:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:15:D"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:16:D",
+       "SA12_NG50_O25x10_V2CAP:17:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:16:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:17:D",
+       "SA12_NG50_O25x10_V2CAP:18:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:18:D",
+       "SA12_NG50_O25x10_V2CAP:19:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:19:D",
+       "SA12_NG50_O25x10_V2CAP:20:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:20:D"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:21:D",
+       "SA12_NG50_O25x10_V2CAP:22:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:21:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:22:D",
+       "SA12_NG50_O25x10_V2CAP:23:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:23:D",
+       "SA12_NG50_O25x10_V2CAP:24:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.8000000000000003,
+      "physical_perimeter_um": 20.76,
+      "lvs_area_sum_um2": 3.8000000000000003,
+      "lvs_perimeter_sum_um": 20.76,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:24:D",
+       "SA12_NG50_O25x10_V2CAP:25:S"
+      ]
+     },
+     {
+      "physical_area_um2": 3.4,
+      "physical_perimeter_um": 20.68,
+      "lvs_area_sum_um2": 3.4000000000000004,
+      "lvs_perimeter_sum_um": 20.68,
+      "terminals": [
+       "SA12_NG50_O25x10_V2CAP:25:D"
+      ]
+     }
+    ],
+    "max_area_delta_um2": 4.440892098500626e-16,
+    "max_perimeter_delta_um": 0.0,
+    "scope": "Official per-device AS/AD/PS/PD preserved; shared areas/perimeters checked once, not empirical resistance calibration"
+   }
+  }
+ }
+}

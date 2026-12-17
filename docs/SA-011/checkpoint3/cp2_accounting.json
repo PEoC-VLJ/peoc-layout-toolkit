@@ -1,0 +1,332 @@
+{
+ "schema": "peoc.sa011.cp3_cp2_accounting/1",
+ "source": "docs/SA-011/checkpoint2 (unchanged)",
+ "fixtures": [
+  {
+   "fixture": "gf180_asymmetric_three_cuts",
+   "stage": "s1",
+   "attempted_queries": 36,
+   "classifications": {
+    "VALID_DISTINCT": 36
+   },
+   "valid_distinct": 36,
+   "M_solves": 36,
+   "F_vs_M_pairs_compared": 36,
+   "F_vs_M_max_rel": 3.4782455821143913e-12,
+   "F_excluded_candidates": 0,
+   "F_contact_set": {
+    "cap": 5000,
+    "all_valid_unique_rows": 1858,
+    "F_rows": 1858,
+    "F_candidates": 9
+   },
+   "comparison_coverage": "EQUAL COVERAGE: every VALID_DISTINCT pair evaluated by F and by M",
+   "S_pairs_compared": {
+    "x4": 36
+   }
+  },
+  {
+   "fixture": "gf180_parallel_cuts_four",
+   "stage": "s2",
+   "attempted_queries": 6,
+   "classifications": {
+    "VALID_DISTINCT": 6
+   },
+   "valid_distinct": 6,
+   "M_solves": 6,
+   "F_vs_M_pairs_compared": 6,
+   "F_vs_M_max_rel": 7.888236393208486e-12,
+   "F_excluded_candidates": 0,
+   "F_contact_set": {
+    "cap": 5000,
+    "all_valid_unique_rows": 2133,
+    "F_rows": 2133,
+    "F_candidates": 4
+   },
+   "comparison_coverage": "EQUAL COVERAGE: every VALID_DISTINCT pair evaluated by F and by M",
+   "S_pairs_compared": {}
+  },
+  {
+   "fixture": "gf180_l_path_metaltop",
+   "stage": "s2",
+   "attempted_queries": 6,
+   "classifications": {
+    "VALID_DISTINCT": 6
+   },
+   "valid_distinct": 6,
+   "M_solves": 6,
+   "F_vs_M_pairs_compared": 6,
+   "F_vs_M_max_rel": 3.9571375831713635e-13,
+   "F_excluded_candidates": 0,
+   "F_contact_set": {
+    "cap": 5000,
+    "all_valid_unique_rows": 1916,
+    "F_rows": 1916,
+    "F_candidates": 4
+   },
+   "comparison_coverage": "EQUAL COVERAGE: every VALID_DISTINCT pair evaluated by F and by M",
+   "S_pairs_compared": {}
+  },
+  {
+   "fixture": "explorer_bus_sg13g2",
+   "stage": "s3",
+   "attempted_queries": 66,
+   "classifications": {
+    "VALID_DISTINCT": 65,
+    "OVERLAPPING": 1
+   },
+   "valid_distinct": 65,
+   "M_solves": 65,
+   "F_vs_M_pairs_compared": 45,
+   "F_vs_M_max_rel": 3.9006574494161546e-13,
+   "F_excluded_candidates": 2,
+   "F_contact_set": {
+    "cap": 1200,
+    "all_valid_unique_rows": 2978,
+    "F_rows": 1116,
+    "F_candidates": 10
+   },
+   "comparison_coverage": "SUBSET: F evaluated 45 of 65 VALID_DISTINCT pairs (F contact-row budget); M evaluated 65",
+   "S_pairs_compared": {
+    "x1": 15,
+    "x2": 15,
+    "x4": 15,
+    "x8": 15,
+    "y1": 15,
+    "y2": 15,
+    "y4": 15,
+    "y8": 15
+   }
+  },
+  {
+   "fixture": "explorer_bus_gf180",
+   "stage": "s3",
+   "attempted_queries": 28,
+   "classifications": {
+    "VALID_DISTINCT": 27,
+    "OVERLAPPING": 1
+   },
+   "valid_distinct": 27,
+   "M_solves": 27,
+   "F_vs_M_pairs_compared": null,
+   "F_vs_M_max_rel": null,
+   "F_excluded_candidates": null,
+   "F_contact_set": null,
+   "comparison_coverage": "M only (no F evaluation on this fixture)",
+   "S_pairs_compared": {}
+  },
+  {
+   "fixture": "explorer_bus_synthetic",
+   "stage": "s3",
+   "attempted_queries": 28,
+   "classifications": {
+    "VALID_DISTINCT": 27,
+    "OVERLAPPING": 1
+   },
+   "valid_distinct": 27,
+   "M_solves": 27,
+   "F_vs_M_pairs_compared": null,
+   "F_vs_M_max_rel": null,
+   "F_excluded_candidates": null,
+   "F_contact_set": null,
+   "comparison_coverage": "M only (no F evaluation on this fixture)",
+   "S_pairs_compared": {}
+  },
+  {
+   "fixture": "drain_bus_probes",
+   "stage": "s4",
+   "attempted_queries": 66,
+   "classifications": {
+    "DISCONNECTED": 32,
+    "VALID_DISTINCT": 34
+   },
+   "valid_distinct": 34,
+   "M_solves": 34,
+   "F_vs_M_pairs_compared": 24,
+   "F_vs_M_max_rel": 8.344924827894998e-13,
+   "F_excluded_candidates": 2,
+   "F_contact_set": {
+    "cap": 1000,
+    "all_valid_unique_rows": 1245,
+    "F_rows": 963,
+    "F_candidates": 10
+   },
+   "comparison_coverage": "SUBSET: F evaluated 24 of 34 VALID_DISTINCT pairs (F contact-row budget); M evaluated 34",
+   "S_pairs_compared": {
+    "x4": 34
+   }
+  },
+  {
+   "fixture": "nmos_ng1_passive",
+   "stage": "s5",
+   "attempted_queries": 45,
+   "classifications": {
+    "DISCONNECTED": 33,
+    "VALID_DISTINCT": 12
+   },
+   "valid_distinct": 12,
+   "M_solves": 12,
+   "F_vs_M_pairs_compared": 3,
+   "F_vs_M_max_rel": 3.3793555884200234e-14,
+   "F_excluded_candidates": 6,
+   "F_contact_set": {
+    "cap": 1000,
+    "all_valid_unique_rows": 14288,
+    "F_rows": 936,
+    "F_candidates": 4
+   },
+   "comparison_coverage": "SUBSET: F evaluated 3 of 12 VALID_DISTINCT pairs (F contact-row budget); M evaluated 12",
+   "S_pairs_compared": {}
+  },
+  {
+   "fixture": "ps_ng10_passive",
+   "stage": "s6",
+   "attempted_queries": 120,
+   "classifications": {
+    "DISCONNECTED": 95,
+    "VALID_DISTINCT": 25
+   },
+   "valid_distinct": 25,
+   "M_solves": 25,
+   "F_vs_M_pairs_compared": 15,
+   "F_vs_M_max_rel": 9.339714027901958e-13,
+   "F_excluded_candidates": 3,
+   "F_contact_set": {
+    "cap": 2000,
+    "all_valid_unique_rows": 3368,
+    "F_rows": 1673,
+    "F_candidates": 13
+   },
+   "comparison_coverage": "SUBSET: F evaluated 15 of 25 VALID_DISTINCT pairs (F contact-row budget); M evaluated 25",
+   "S_pairs_compared": {
+    "x4": 12,
+    "y4": 12
+   }
+  },
+  {
+   "fixture": "ps_ng50_map",
+   "stage": "s7",
+   "attempted_queries": 63,
+   "classifications": {
+    "DISCONNECTED": 28,
+    "VALID_DISTINCT": 35
+   },
+   "valid_distinct": 35,
+   "M_solves": 0,
+   "F_vs_M_pairs_compared": null,
+   "F_vs_M_max_rel": null,
+   "F_excluded_candidates": 9,
+   "F_contact_set": {
+    "cap": 3324,
+    "all_valid_unique_rows": 3818,
+    "F_rows": 3312,
+    "F_candidates": 55
+   },
+   "comparison_coverage": "F (+M outside the F set); NO full M run; M spot checks only",
+   "S_pairs_compared": {}
+  }
+ ],
+ "ps_ng50_map": {
+  "attempted_pair_queries": 63,
+  "connectivity_classifications": {
+   "DISCONNECTED": 28,
+   "VALID_DISTINCT": 35
+  },
+  "classification_note": "DISCONNECTED queries are classified from the operator components; no electrical solve",
+  "backend_assignment": {
+   "DISCONNECTED / OPEN / F": 21,
+   "DISCONNECTED / OPEN / M (outside F contact set)": 7,
+   "VALID_DISTINCT / OK / F": 33,
+   "VALID_DISTINCT / OK / M (outside F contact set)": 2
+  },
+  "electrical_solves": {
+   "F_bordered_pair_solves": 33,
+   "M_direct_solves_outside_F_set": 2,
+   "M_spot_checks_of_F_results": 3,
+   "F_setup_rhs_solves": 3312,
+   "F_grounded_factorisations": 2
+  },
+  "F_results_with_independent_M_reference": "3 spot checks (smallest, median, largest F value); the other 30 F results have NO independently measured M reference",
+  "M_spot_checks": [
+   {
+    "a": "D",
+    "b": "G46",
+    "R_F": 0.08159147679653792,
+    "R_M": 0.08159147679642555,
+    "rel": 1.377208163056517e-12,
+    "M_time_s": 0.20042200000898447
+   },
+   {
+    "a": "D",
+    "b": "G35",
+    "R_F": 0.27199709930189037,
+    "R_M": 0.2719970993016452,
+    "rel": 9.014535655637515e-13,
+    "M_time_s": 0.19985279999673367
+   },
+   {
+    "a": "D",
+    "b": "G29",
+    "R_F": 0.5071696852019327,
+    "R_M": 0.5071696852000541,
+    "rel": 3.704102265550841e-12,
+    "M_time_s": 0.18896780000068247
+   }
+  ],
+  "full_M_runtime": {
+   "kind": "EXTRAPOLATION (not measured)",
+   "basis": "mean of the 3 measured M check solves (0.1964 s) x 35 VALID_DISTINCT queries",
+   "estimate_s": 6.8744970000746735,
+   "excludes": "assembly (shared with F) and classification"
+  },
+  "F_measured": {
+   "setup_s": 19.719459999992978,
+   "queries_s": 15.80962400000135,
+   "per_query_s": 0.4768174181817537
+  }
+ },
+ "coarse_fvm": [
+  {
+   "fixture": "gf180_asymmetric_three_cuts",
+   "explorer_levels": [
+    [
+     0.104,
+     2.2589598815654783
+    ]
+   ],
+   "fvm_richardson_R": 2.2627392961000594,
+   "explorer_vs_fvm_richardson_rel": -0.0016702828032796736,
+   "status": "MEASURED AT ONE COARSE EXPLORER LEVEL (h = 0.104 um); not a refined Explorer validation"
+  },
+  {
+   "fixture": "gf180_parallel_cuts_four",
+   "explorer_levels": [
+    [
+     0.104,
+     1.5672889312532132
+    ]
+   ],
+   "fvm_richardson_R": 1.5691474968614436,
+   "explorer_vs_fvm_richardson_rel": -0.0011844428977822862,
+   "status": "MEASURED AT ONE COARSE EXPLORER LEVEL (h = 0.104 um); not a refined Explorer validation"
+  },
+  {
+   "fixture": "gf180_l_path_metaltop",
+   "explorer_levels": [
+    [
+     0.104,
+     0.3589525313992799
+    ]
+   ],
+   "fvm_richardson_R": 0.3596143843369213,
+   "explorer_vs_fvm_richardson_rel": -0.0018404517907750998,
+   "status": "MEASURED AT ONE COARSE EXPLORER LEVEL (h = 0.104 um); not a refined Explorer validation"
+  }
+ ],
+ "corrections": [
+  "CP2 report rows that said \"F vs M\" for drain_bus_probes, nmos_ng1, ps_ng10 and explorer_bus_sg13g2 are SUBSET comparisons (F contact-row budget), not equal-coverage comparisons.",
+  "PS_NG50: 63 attempted queries = 28 connectivity classifications without a solve + 35 electrical solves (33 F bordered + 2 M outside the F set), plus 3 M spot checks; the full-M runtime is an extrapolation.",
+  "Statements that every F result was checked against M apply only to the equal-coverage fixtures (three GF180 fixtures); elsewhere only the compared subset or the spot checks have an M reference.",
+  "The FVM discrepancies (-0.17 % to -0.18 %) are coarse-mesh values at h = 0.104 um; the refined Explorer validation is the CP3 closeout (docs/SA-011/checkpoint3/closeout.json)."
+ ]
+}

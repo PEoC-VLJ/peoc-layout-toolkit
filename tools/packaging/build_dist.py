@@ -29,6 +29,7 @@ for _folder in ("", "src", "klayout_power_switch_extractor", "tools/packaging", 
 
 import argparse
 import fnmatch
+import os
 import re
 import sys
 import zipfile
@@ -87,6 +88,15 @@ INCLUDED_ROOT_FILES: List[str] = [
 ]
 
 # Key files that MUST exist inside the generated ZIP for verification
+# Pinned layouts the co-design workflows read at run time (references / baselines; SHA-256 checked at build time).
+WORKFLOW_LAYOUTS = {
+    'docs/SA-012/checkpoint3/layouts/A_O50_uniform.gds': '7fff9097fd00fff7008b502796080dffe928b21fce166af8cd9a40ea14e977d2',
+    'docs/SA-012/checkpoint3/layouts/B_O50_hist_methodC_best.gds': 'e202a24fc2c7e881e3320e59a50021e4a791e514ab63a7a4cef6d69767872a1a',
+    'docs/SA-013/pilot/layouts/O50_B_REF.gds': 'e202a24fc2c7e881e3320e59a50021e4a791e514ab63a7a4cef6d69767872a1a',
+    'docs/SA-013/pilot/layouts/O25_taper_REF.gds': 'b666aebfa576a01cbcf5f9421e747019f1c5bf9da3ea5ccd5e81f8c1feb7f8d2',
+}
+PYCELL_RUNTIME_FILES = ('libs.tech/klayout/python/sg13g2_pycell_lib/sg13g2_tech_mod.json',)
+
 REQUIRED_ZIP_ENTRIES: List[str] = [
     "KLAYOUT_RUNTIME_CHECK_v033.py",
     "PORT_UI_AND_CONNECTIVITY_GUIDE.md",
@@ -227,6 +237,15 @@ def collect_distribution_files(root_dir):
         path=(drc/name).resolve()
         if not path.is_relative_to(drc.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest()!=record['sha256']:raise ValueError('DRC source closure mismatch')
         names.add(path.relative_to(root_dir).as_posix())
+    # SA-013 WP6 (and SA-012 co-design): pinned runtime data of the co-design workflows, byte-verified before shipping.
+    pyc=root_dir/'third_party/ihp_sg13g2_pycell';pyc_hash=json.loads((pyc/'SOURCES.json').read_text(encoding='utf8'))['files_sha256']
+    names.add('third_party/ihp_sg13g2_pycell/SOURCES.json')
+    for name in PYCELL_RUNTIME_FILES:            # Apache-2.0 rule values read by multilayer.proposals (no GPL component)
+        if hashlib.sha256((pyc/name).read_bytes()).hexdigest()!=pyc_hash[name]:raise ValueError('PCell rule-value hash mismatch: '+name)
+        names.add(f'third_party/ihp_sg13g2_pycell/{name}')
+    for name,digest in WORKFLOW_LAYOUTS.items():
+        if hashlib.sha256((root_dir/name).read_bytes()).hexdigest()!=digest:raise ValueError('Pinned workflow layout changed: '+name)
+        names.add(name)
     missing=[n for n in REQUIRED_ZIP_ENTRIES if n not in names]
     if missing: raise ValueError(f"Required source missing: {missing}")
     from project_paths import source_file
@@ -253,6 +272,19 @@ def verify_distribution(zip_path):
                 archive_size_bytes=Path(zip_path).stat().st_size,verified=True)
 
 
+def _write_diagnostics(out, target, t_mkdir):
+    """Existence of the output folder and its parents, folder listing and elapsed time since the folder was created."""
+    import time as _time
+    chain=[]
+    for p in [out,*list(out.parents)[:4]]:
+        try: chain.append(f"{p} exists={p.exists()} is_dir={p.is_dir()}")
+        except OSError as e: chain.append(f"{p} stat failed: {e}")
+    try: listing=sorted(x.name for x in out.iterdir())[:20] if out.is_dir() else 'n/a'
+    except OSError as e: listing=f'listing failed: {e}'
+    return (f"target={target}; target_exists={target.exists()}; seconds_since_mkdir={_time.time()-t_mkdir:.1f}; "
+            f"folders=[{'; '.join(chain)}]; listing={listing}; pid={os.getpid()}")
+
+
 def build_distribution(root_dir=None, output_dir=None, version=None, verify=True, verbose=True):
     import hashlib,json
     root=Path(root_dir).resolve() if root_dir else _PROJECT_ROOT
@@ -260,6 +292,7 @@ def build_distribution(root_dir=None, output_dir=None, version=None, verify=True
     ver=version or get_version(root)
     if not re.fullmatch(r"[A-Za-z0-9_.-]+",ver): raise ValueError("Invalid version")
     out.mkdir(parents=True,exist_ok=True)
+    import time as _time; t_mkdir=_time.time()
     target=out/f"klayout-power-switch-extractor-v{ver}.zip"
     contents={n:p.read_bytes() for p,n in collect_distribution_files(root)}
     # A flat installable ZIP uses flat Python module paths; projection is idempotent.
@@ -278,7 +311,12 @@ def build_distribution(root_dir=None, output_dir=None, version=None, verify=True
     data=buffer.getvalue()
     if target.exists() and target.read_bytes()!=data:
         raise FileExistsError(f"Refusing to overwrite different release: {target}; choose a new version/output directory")
-    if not target.exists(): target.write_bytes(data)
+    if not target.exists():
+        try:
+            target.write_bytes(data)
+        except OSError as exc:  # SA-012 final s.4: diagnose (never suppress) a failed release write
+            raise type(exc)(exc.errno, f"{exc.strerror}; release write diagnostics: {_write_diagnostics(out, target, t_mkdir)}",
+                            str(target)) from exc
     if verify: verify_distribution(target)
     target.with_suffix(".zip.sha256").write_text(hashlib.sha256(data).hexdigest()+"  "+target.name+"\n",encoding="ascii")
     if verbose: print(f"Verified release: {target}")

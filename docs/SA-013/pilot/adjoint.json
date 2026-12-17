@@ -1,0 +1,226 @@
+{
+ "schema": "peoc.sa013.pilot_adjoint/1",
+ "organisation": "O25_taper",
+ "candidate": "REF",
+ "I_a": 0.03,
+ "mesh": {
+  "rows": 161673,
+  "unknowns": 161672,
+  "nnz": 1092709,
+  "devices": 725
+ },
+ "R_reference_ohm": 3.0189775353304222,
+ "method": "numerically approximated nonlinear adjoint (forward-difference PSP stamps, delta 1e-5 V)",
+ "stamp_evaluation": {
+  "wall_s": 4.0301361083984375,
+  "kind": "one isolated PSP evaluation with FD copies (not an operating-point solve)",
+  "instances": 2175
+ },
+ "primal": {
+  "residual_max_abs_a": 7.650985015894909e-13,
+  "residual_relative": 2.5503283386316366e-11,
+  "current_setpoint": {
+   "target_a": 0.03,
+   "achieved_a": 0.02999999999961167,
+   "relative_error": 1.2944275281275472e-11,
+   "external_vds_v": 0.09056932605874031,
+   "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+  },
+  "newton": {
+   "iterations": 3,
+   "evaluations": 5,
+   "final_residual_relative": 2.5503283386316366e-11,
+   "final_step_v": 7.43551739363187e-10,
+   "history": [
+    {
+     "iteration": 0,
+     "residual_relative": 1.0,
+     "max_step_v": 0.09493047835217262,
+     "linearised_start": true
+    },
+    {
+     "iteration": 1,
+     "residual_relative": 0.00018661582750575871,
+     "max_step_v": 0.004438770174028806,
+     "linearised_start": false
+    },
+    {
+     "iteration": 2,
+     "residual_relative": 9.325677865839547e-07,
+     "max_step_v": 2.82783526862408e-05,
+     "linearised_start": false
+    },
+    {
+     "iteration": 3,
+     "residual_relative": 2.5503283386316366e-11,
+     "max_step_v": 7.43551739363187e-10,
+     "linearised_start": false
+    }
+   ]
+  }
+ },
+ "adjoint_solve": {
+  "wall_s": 1.6594152450561523,
+  "residual_max_abs": 1.233502189279534e-11,
+  "lambda_D_ohm": 3.3005628392580184,
+  "note": "lam_D = dV_D/dI (small-signal); R_ON = V_D/I"
+ },
+ "sensitivities": {
+  "Metal1": {
+   "adjoint_dR_dln_rho_ohm": 0.02512576169273679,
+   "frozen_current_P_over_I2_ohm": 0.02367588835953879
+  },
+  "Metal2": {
+   "adjoint_dR_dln_rho_ohm": 0.030410198389350118,
+   "frozen_current_P_over_I2_ohm": 0.0284834221600855
+  },
+  "Metal3": {
+   "adjoint_dR_dln_rho_ohm": 0.2187018685199311,
+   "frozen_current_P_over_I2_ohm": 0.20273314460708297
+  },
+  "via:19/0": {
+   "adjoint_dR_dln_rho_ohm": 0.11476931631270773,
+   "frozen_current_P_over_I2_ohm": 0.10814760667104296
+  },
+  "via:29/0": {
+   "adjoint_dR_dln_rho_ohm": 0.07775595219512896,
+   "frozen_current_P_over_I2_ohm": 0.07318229856069397
+  }
+ },
+ "operator_check": {
+  "max_abs_K_minus_sum_groups": 2.7625901566352695e-11,
+  "max_abs_K": 10495.08991059176
+ },
+ "finite_difference": {
+  "delta": 0.05,
+  "runs": {
+   "plus": {
+    "status": "CONSERVATION_FAILED",
+    "R_ohm": null,
+    "wall_s": 26.67271590232849,
+    "newton": {
+     "iterations": 3,
+     "evaluations": 5,
+     "final_residual_relative": 2.4639464730677463e-11,
+     "final_step_v": 7.393901457777467e-10,
+     "history": [
+      {
+       "iteration": 0,
+       "residual_relative": 1.0,
+       "max_step_v": 0.09496723576203274,
+       "linearised_start": true
+      },
+      {
+       "iteration": 1,
+       "residual_relative": 0.00018666491404127362,
+       "max_step_v": 0.00443772482901662,
+       "linearised_start": false
+      },
+      {
+       "iteration": 2,
+       "residual_relative": 9.320740896147077e-07,
+       "max_step_v": 2.8257775225628663e-05,
+       "linearised_start": false
+      },
+      {
+       "iteration": 3,
+       "residual_relative": 2.4639464730677463e-11,
+       "max_step_v": 7.393901457777467e-10,
+       "linearised_start": false
+      }
+     ]
+    },
+    "current_setpoint": {
+     "target_a": 0.03,
+     "achieved_a": 0.030000000000286242,
+     "relative_error": 9.541441710799367e-12,
+     "external_vds_v": 0.09060794253045186,
+     "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+    },
+    "error": null,
+    "R_recovered_ohm": 3.0202647509862444,
+    "recovery": "R = external_vds_v / achieved_a from the retained current_setpoint record"
+   },
+   "minus": {
+    "status": "CONSERVATION_FAILED",
+    "R_ohm": null,
+    "wall_s": 39.658302307128906,
+    "newton": {
+     "iterations": 3,
+     "evaluations": 5,
+     "final_residual_relative": 2.5503989472981197e-11,
+     "final_step_v": 7.448524441756675e-10,
+     "history": [
+      {
+       "iteration": 0,
+       "residual_relative": 1.0,
+       "max_step_v": 0.09489546059695717,
+       "linearised_start": true
+      },
+      {
+       "iteration": 1,
+       "residual_relative": 0.00018656895222200567,
+       "max_step_v": 0.004439768311483765,
+       "linearised_start": false
+      },
+      {
+       "iteration": 2,
+       "residual_relative": 9.330391805730648e-07,
+       "max_step_v": 2.829797679593547e-05,
+       "linearised_start": false
+      },
+      {
+       "iteration": 3,
+       "residual_relative": 2.5503989472981197e-11,
+       "max_step_v": 7.448524441756675e-10,
+       "linearised_start": false
+      }
+     ]
+    },
+    "current_setpoint": {
+     "target_a": 0.03,
+     "achieved_a": 0.02999999999925107,
+     "relative_error": 2.49642898945505e-11,
+     "external_vds_v": 0.0905325370349879,
+     "method": "ideal current source at the external drain, VDS solved by ngspice Newton (no rescaling)"
+    },
+    "error": null,
+    "R_recovered_ohm": 3.017751234574933,
+    "recovery": "R = external_vds_v / achieved_a from the retained current_setpoint record"
+   }
+  },
+  "conservation_audit_note": "Both perturbed production solves converged (Newton 3 iterations, residual 2.5e-11, setpoint error < 3e-11) but were\nclassified CONSERVATION_FAILED by the post-solve conservation audit, which evaluates passive power and the recovered\ninterior KCL with the UNPERTURBED element sheet resistances (problem.system) while the operator was scaled by\nexp(-/+0.05) on Metal1. The expected audit imbalance is ~ |exp(-/+d)-1| * P_Metal1 / P_ext ~ 4e-4 (> tolerance); it is a\nconsequence of the experiment design, not a solver failure. R+/- = external V_DS / achieved I_D is recovered from the\nretained current-setpoint record (ngspice Newton solution, full double precision). Derivative w.r.t. ln(rho_Metal1):\ncentral difference (R+ - R-) / (2 * 0.05) = (R+ - R-) / 0.1. One perturbation bracket only (truncation not separated).",
+  "R_reference_recovered_ohm": 3.0189775353304222,
+  "R_reference_record_ohm": 3.0189775353304222,
+  "fd_dR_dln_rho_ohm": 0.025135164113114783,
+  "fd_formula": "(R(+0.05) - R(-0.05)) / 0.1",
+  "adjoint_dR_dln_rho_ohm": 0.02512576169273679,
+  "frozen_current_ohm": 0.02367588835953879,
+  "absolute_discrepancy_ohm": 9.402420377991466e-06,
+  "relative_discrepancy_adjoint_vs_fd": 0.00037407435796631865,
+  "frozen_vs_fd_relative": -0.05805714046699166,
+  "signs_agree": true,
+  "delta_R_plus_minus_ohm": 0.0025135164113114783,
+  "second_difference_d2R_dln_rho2_ohm": 0.024365960133110317,
+  "estimated_truncation_ohm": null,
+  "resistance_resolution_per_solve_ohm": 2.4828414805855584e-08,
+  "fd_derivative_resolution_ohm": 4.965682961171116e-07,
+  "absolute_floor_ohm": 1e-05,
+  "perturbation_vs_resolution": {
+   "delta_R_ohm": 0.0025135164113114783,
+   "resolution_ohm": 4.965682961171117e-08,
+   "ratio": 50617.738405085074
+  },
+  "well_resolved": true,
+  "target": "relative discrepancy <= 1 % with |dR/dln rho| above the absolute floor",
+  "verdict": "PASS",
+  "limitations": [
+   "single central-difference bracket (delta 0.05): O(delta^2) truncation not separated by a second bracket",
+   "adjoint uses forward-difference PSP stamps (delta 1e-5 V): numerically approximated nonlinear adjoint",
+   "parameter = uniform Metal1 sheet-resistance scale; not a shape derivative, not generalised to other parameters",
+   "perturbed-solve conservation audit not applicable (unperturbed sheet resistances in the audit)"
+  ],
+  "curvature_note": "second difference (R+ - 2 R0 + R-)/delta^2 is reported for information; R0 comes from the same mesh and settings (the O25 REF fine reference solve)"
+ },
+ "wall_s_total": 75.6584906578064
+}

@@ -1,0 +1,58 @@
+# step 1: develop at origin/sa009-corrections
+  develop = 6959fc6
+# step 2: merge academic main (README)
+  merge src/main: CLEAN -> e17cfb3
+  README.md == main's README: yes
+# step 3: byte-integrity commit rebuilt on develop (cherry-pick of the throwaway staging commit; touches .gitattributes + tests/test_source_layout.py)
+  test_source_layout.py identical at 6959fc6 and 76593fa: yes
+  cherry-pick: CLEAN -> e183da3
+# step 4: release line = develop + rc6 (no SA-010)
+  develop base for the two lines = e183da3
+  merge src/rc6-config-hardening: CLEAN -> b1f9838
+  release-trial contains SA-010 tip 76593fa: no; SA-010-only files in release-trial: 0
+  main fast-forwardable to release-trial: yes
+# step 5: develop + rc6 + SA-010 (after closeout)
+  merge src/rc6-config-hardening: CLEAN -> ddb19a8
+  merge src/sa010-physics-ml-optimisation: CLEAN -> 7d2d3f7
+# alternative order: SA-010 first, then rc6
+  merge src/sa010-physics-ml-optimisation: CLEAN -> a151f83
+  merge src/rc6-config-hardening: CLEAN -> 2b68d39
+# tags reachable from final develop
+  sa002-implementation reachable
+  sa003-implementation reachable
+  sa004-implementation reachable
+  sa005-implementation reachable
+  sa006-implementation reachable
+  sa007-implementation reachable
+  sa008-implementation reachable
+  sa009-implementation reachable
+  v0.4.0.dev6-baseline reachable
+  v0.5.0rc1 reachable
+  v0.5.0rc2 reachable
+  v0.5.0rc3 reachable
+  v0.5.0rc4 reachable
+  v0.5.0rc5 reachable
+# tags unchanged (object ids equal to the real repository)
+  checked 14 tags
+# branches fully contained in final develop
+  src/main contained
+  src/rc6-config-hardening contained
+  src/sa008-release contained
+  src/sa009-corrections contained
+  src/sa009-multiprofile contained
+  src/sa010-physics-ml-optimisation contained
+  alt and develop trees identical: yes
+# final develop tree vs SA-010 tip (files that differ)
+ .gitattributes                                     |  26 +++
+ README.md                                          | 236 ++++++++++++++-------
+ docs/rc6_hardening/HARDENING.md                    |  17 ++
+ docs/rc6_hardening/session/session.json            | 197 +++++++++++++++++
+ .../profiles/registry.py                           |  14 +-
+ klayout_power_switch_extractor/ui/field_panel.py   |  30 ++-
+ klayout_power_switch_extractor/ui/probe_tool.py    |  68 ++----
+ .../ui/settings_validation.py                      | 100 +++++++++
+ tests/test_rc6_settings_validation.py              |  93 ++++++++
+ tests/test_source_layout.py                        |   5 +-
+ tools/rc6/gui_session_rc6.py                       | 215 +++++++++++++++++++
+ 11 files changed, 870 insertions(+), 131 deletions(-)
+workdir: /c/Users/jduro/peoc_work/migration/integration_trial_1796480468 (throwaway; delete after review)

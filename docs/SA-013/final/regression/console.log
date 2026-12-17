@@ -1,0 +1,281 @@
+................................................................ [  6%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 29%]
+........................................................................ [ 37%]
+....................................................FFF................. [ 44%]
+........................................................................ [ 52%]
+........................................................................ [ 59%]
+........................................................................ [ 67%]
+........................................................................ [ 75%]
+........................................................................ [ 82%]
+........................................................................ [ 90%]
+........................................................................ [ 97%]
+.....................                                                    [100%]
+================================== FAILURES ===================================
+____________ test_drain_cutset_proof_per_benchmark[PS_NG50-26.78] _____________
+
+gds = WindowsPath('C:/GitHub/peoc-layout-toolkit/Examples/sa006_results/PS_NG50_Elow2.gds')
+
+    def load(gds):
+        """-> (source_struct, candidate or None, description)."""
+        gds = Path(gds)
+        try:
+>           s = G.recognise(gds)
+                ^^^^^^^^^^^^^^^^
+
+klayout_power_switch_extractor\optimisation\provenance.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+gds = WindowsPath('C:/GitHub/peoc-layout-toolkit/Examples/sa006_results/PS_NG50_Elow2.gds')
+name = None
+
+    def recognise(gds, name=None):
+        gds = Path(gds)
+        ly = db.Layout(); ly.read(str(gds))
+        if abs(ly.dbu - DBU) > 1e-15:
+            raise UnsupportedLayout(f'DBU {ly.dbu} != {DBU}')
+        tops = ly.top_cells()
+        if len(tops) != 1:
+            raise UnsupportedLayout('exactly one top cell required')
+        top = tops[0]
+        li = ly.find_layer(*M3)
+        if li is None:
+            raise UnsupportedLayout('no Metal3 (30/0)')
+        if sum(1 for _ in top.begin_shapes_rec(li)) != top.shapes(li).size():
+            raise UnsupportedLayout('Metal3 below the top cell (hierarchical Metal3 is not supported)')
+        labels = {t[0]: (t[1], t[2]) for t in _texts(ly, top, M3_TEXT)}
+        if set(labels) != {'S', 'D'}:
+            raise UnsupportedLayout(f'Metal3 labels must be exactly S and D, found {sorted(labels)}')
+        shapes = [db.Region(s.polygon) for s in top.shapes(li).each() if s.is_box() or s.is_polygon()]
+        pads = {}
+        rest = []
+        for r in shapes:
+            hit = [n for n, (x, y) in labels.items() if _contains(r, x, y)]
+            if hit and r.count() == 1 and r.bbox().width() * r.bbox().height() == r.area():
+                pads[hit[0]] = r.bbox()
+            else:
+                rest.append(r)
+        if set(pads) != {'S', 'D'}:
+>           raise UnsupportedLayout('S and D pads (rectangles carrying the labels) not found')
+E           klayout_power_switch_extractor.optimisation.geometry.UnsupportedLayout: S and D pads (rectangles carrying the labels) not found
+
+klayout_power_switch_extractor\optimisation\geometry.py:192: UnsupportedLayout
+
+During handling of the above exception, another exception occurred:
+
+name = 'PS_NG50', cap_ma = 26.78
+
+>   ???
+
+tests\test_sa007_drain_cutset.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tools\sa007\drain_cutset.py:142: in audit
+    ???
+klayout_power_switch_extractor\optimisation\provenance.py:32: in load
+    s = G.recognise(src)
+        ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+gds = WindowsPath('C:/Users/REDACTED/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/Examples/sa005_benchmarks/PS_NG50.gds')
+name = None
+
+    def recognise(gds, name=None):
+        gds = Path(gds)
+>       ly = db.Layout(); ly.read(str(gds))
+                          ^^^^^^^^^^^^^^^^^
+E       RuntimeError: Unable to open file: C:\Users\REDACTED\OneDrive - KU Leuven\2.- Master\1.3 PEC\Project\Examples\sa005_benchmarks\PS_NG50.gds (errno=2) in Layout.read
+
+klayout_power_switch_extractor\optimisation\geometry.py:167: RuntimeError
+____________ test_drain_cutset_proof_per_benchmark[PS_NG200-26.78] ____________
+
+gds = WindowsPath('C:/GitHub/peoc-layout-toolkit/Examples/sa006_results/PS_NG200_Elow2.gds')
+
+    def load(gds):
+        """-> (source_struct, candidate or None, description)."""
+        gds = Path(gds)
+        try:
+>           s = G.recognise(gds)
+                ^^^^^^^^^^^^^^^^
+
+klayout_power_switch_extractor\optimisation\provenance.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+gds = WindowsPath('C:/GitHub/peoc-layout-toolkit/Examples/sa006_results/PS_NG200_Elow2.gds')
+name = None
+
+    def recognise(gds, name=None):
+        gds = Path(gds)
+        ly = db.Layout(); ly.read(str(gds))
+        if abs(ly.dbu - DBU) > 1e-15:
+            raise UnsupportedLayout(f'DBU {ly.dbu} != {DBU}')
+        tops = ly.top_cells()
+        if len(tops) != 1:
+            raise UnsupportedLayout('exactly one top cell required')
+        top = tops[0]
+        li = ly.find_layer(*M3)
+        if li is None:
+            raise UnsupportedLayout('no Metal3 (30/0)')
+        if sum(1 for _ in top.begin_shapes_rec(li)) != top.shapes(li).size():
+            raise UnsupportedLayout('Metal3 below the top cell (hierarchical Metal3 is not supported)')
+        labels = {t[0]: (t[1], t[2]) for t in _texts(ly, top, M3_TEXT)}
+        if set(labels) != {'S', 'D'}:
+            raise UnsupportedLayout(f'Metal3 labels must be exactly S and D, found {sorted(labels)}')
+        shapes = [db.Region(s.polygon) for s in top.shapes(li).each() if s.is_box() or s.is_polygon()]
+        pads = {}
+        rest = []
+        for r in shapes:
+            hit = [n for n, (x, y) in labels.items() if _contains(r, x, y)]
+            if hit and r.count() == 1 and r.bbox().width() * r.bbox().height() == r.area():
+                pads[hit[0]] = r.bbox()
+            else:
+                rest.append(r)
+        if set(pads) != {'S', 'D'}:
+>           raise UnsupportedLayout('S and D pads (rectangles carrying the labels) not found')
+E           klayout_power_switch_extractor.optimisation.geometry.UnsupportedLayout: S and D pads (rectangles carrying the labels) not found
+
+klayout_power_switch_extractor\optimisation\geometry.py:192: UnsupportedLayout
+
+During handling of the above exception, another exception occurred:
+
+name = 'PS_NG200', cap_ma = 26.78
+
+    @pytest.mark.parametrize('name,cap_ma', [('PS_NG50', 26.78), ('PS_NG200', 26.78), ('PS_NG1000', 26.87)])
+    def test_drain_cutset_proof_per_benchmark(name, cap_ma):
+>       b = dc.audit(name)
+            ^^^^^^^^^^^^^^
+
+tests\test_sa007_drain_cutset.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tools\sa007\drain_cutset.py:142: in audit
+    s2, cand, _ = provenance.load(f)
+                  ^^^^^^^^^^^^^^^^^^
+klayout_power_switch_extractor\optimisation\provenance.py:32: in load
+    s = G.recognise(src)
+        ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+gds = WindowsPath('C:/Users/REDACTED/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/Examples/sa005_benchmarks/PS_NG200.gds')
+name = None
+
+    def recognise(gds, name=None):
+        gds = Path(gds)
+>       ly = db.Layout(); ly.read(str(gds))
+                          ^^^^^^^^^^^^^^^^^
+E       RuntimeError: Unable to open file: C:\Users\REDACTED\OneDrive - KU Leuven\2.- Master\1.3 PEC\Project\Examples\sa005_benchmarks\PS_NG200.gds (errno=2) in Layout.read
+
+klayout_power_switch_extractor\optimisation\geometry.py:167: RuntimeError
+___________ test_drain_cutset_proof_per_benchmark[PS_NG1000-26.87] ____________
+
+gds = WindowsPath('C:/GitHub/peoc-layout-toolkit/Examples/sa006_results/PS_NG1000_transfer_PS_NG200_Elow2.gds')
+
+    def load(gds):
+        """-> (source_struct, candidate or None, description)."""
+        gds = Path(gds)
+        try:
+>           s = G.recognise(gds)
+                ^^^^^^^^^^^^^^^^
+
+klayout_power_switch_extractor\optimisation\provenance.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+gds = WindowsPath('C:/GitHub/peoc-layout-toolkit/Examples/sa006_results/PS_NG1000_transfer_PS_NG200_Elow2.gds')
+name = None
+
+    def recognise(gds, name=None):
+        gds = Path(gds)
+        ly = db.Layout(); ly.read(str(gds))
+        if abs(ly.dbu - DBU) > 1e-15:
+            raise UnsupportedLayout(f'DBU {ly.dbu} != {DBU}')
+        tops = ly.top_cells()
+        if len(tops) != 1:
+            raise UnsupportedLayout('exactly one top cell required')
+        top = tops[0]
+        li = ly.find_layer(*M3)
+        if li is None:
+            raise UnsupportedLayout('no Metal3 (30/0)')
+        if sum(1 for _ in top.begin_shapes_rec(li)) != top.shapes(li).size():
+            raise UnsupportedLayout('Metal3 below the top cell (hierarchical Metal3 is not supported)')
+        labels = {t[0]: (t[1], t[2]) for t in _texts(ly, top, M3_TEXT)}
+        if set(labels) != {'S', 'D'}:
+            raise UnsupportedLayout(f'Metal3 labels must be exactly S and D, found {sorted(labels)}')
+        shapes = [db.Region(s.polygon) for s in top.shapes(li).each() if s.is_box() or s.is_polygon()]
+        pads = {}
+        rest = []
+        for r in shapes:
+            hit = [n for n, (x, y) in labels.items() if _contains(r, x, y)]
+            if hit and r.count() == 1 and r.bbox().width() * r.bbox().height() == r.area():
+                pads[hit[0]] = r.bbox()
+            else:
+                rest.append(r)
+        if set(pads) != {'S', 'D'}:
+>           raise UnsupportedLayout('S and D pads (rectangles carrying the labels) not found')
+E           klayout_power_switch_extractor.optimisation.geometry.UnsupportedLayout: S and D pads (rectangles carrying the labels) not found
+
+klayout_power_switch_extractor\optimisation\geometry.py:192: UnsupportedLayout
+
+During handling of the above exception, another exception occurred:
+
+name = 'PS_NG1000', cap_ma = 26.87
+
+    @pytest.mark.parametrize('name,cap_ma', [('PS_NG50', 26.78), ('PS_NG200', 26.78), ('PS_NG1000', 26.87)])
+    def test_drain_cutset_proof_per_benchmark(name, cap_ma):
+>       b = dc.audit(name)
+            ^^^^^^^^^^^^^^
+
+tests\test_sa007_drain_cutset.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tools\sa007\drain_cutset.py:142: in audit
+    s2, cand, _ = provenance.load(f)
+                  ^^^^^^^^^^^^^^^^^^
+klayout_power_switch_extractor\optimisation\provenance.py:32: in load
+    s = G.recognise(src)
+        ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+gds = WindowsPath('C:/Users/REDACTED/OneDrive - KU Leuven/2.- Master/1.3 PEC/Project/Examples/sa005_benchmarks/PS_NG1000.gds')
+name = None
+
+    def recognise(gds, name=None):
+        gds = Path(gds)
+>       ly = db.Layout(); ly.read(str(gds))
+                          ^^^^^^^^^^^^^^^^^
+E       RuntimeError: Unable to open file: C:\Users\REDACTED\OneDrive - KU Leuven\2.- Master\1.3 PEC\Project\Examples\sa005_benchmarks\PS_NG1000.gds (errno=2) in Layout.read
+
+klayout_power_switch_extractor\optimisation\geometry.py:167: RuntimeError
+============================== warnings summary ===============================
+tests/test_reproducible_delivery.py::test_synthetic_headless_result_is_explicit_and_ports_are_refused
+  C:\GitHub\peoc-layout-toolkit\tests\test_reproducible_delivery.py:106: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    p.run(ROOT/'Examples/1.gds',terminal_ports={})
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_end_to_end_extraction
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:15: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    result = pipeline.run(
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_temperature_dependency
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:47: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    r_20 = pipeline.run(GDS_1, temp_c=20.0).r_on_total_ohm
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_temperature_dependency
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:48: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    r_60 = pipeline.run(GDS_1, temp_c=60.0).r_on_total_ohm
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_temperature_dependency
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:49: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    r_100 = pipeline.run(GDS_1, temp_c=100.0).r_on_total_ohm
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_bias_sweep_vs_measured_benchmark
+Testing/unit/test_pipeline_e2e.py::test_pipeline_invalid_bias_cutoff
+  C:\GitHub\peoc-layout-toolkit\klayout_power_switch_extractor\resistance\pipeline.py:234: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    return pipeline.run(
+
+Testing/unit/test_pipeline_e2e.py::test_pipeline_missing_parameters_raises_rule5_error
+  C:\GitHub\peoc-layout-toolkit\Testing\unit\test_pipeline_e2e.py:109: FutureWarning: PowerSwitchPipeline.run is a calibrated educational estimate, not terminal R_ON; use legacy_educational_estimate explicitly or physical_network for passive PEX.
+    pipeline.run(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_sa007_drain_cutset.py::test_drain_cutset_proof_per_benchmark[PS_NG50-26.78]
+FAILED tests/test_sa007_drain_cutset.py::test_drain_cutset_proof_per_benchmark[PS_NG200-26.78]
+FAILED tests/test_sa007_drain_cutset.py::test_drain_cutset_proof_per_benchmark[PS_NG1000-26.87]
+3 failed, 946 passed, 8 warnings, 8 subtests passed in 2754.10s (0:45:54)

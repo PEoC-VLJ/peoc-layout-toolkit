@@ -1,0 +1,255 @@
+{
+ "schema": "peoc.sa012.preregistration/1",
+ "written_before": "any WP3 attempt (init/search/fine/emfine/seg); only smoke (NG10) and capacity bounds had run",
+ "anchor": {
+  "layout": "Examples/sa005_benchmarks/PS_NG50.gds",
+  "sha256": "8eb7eabb7622f55c1795fb77e5eaed170541d2d696534e76a0db682bde489854",
+  "role": "historical external incumbent, never regenerated for evaluation (the generator reproduces it byte-identically: Examples/sa012/generation.json)"
+ },
+ "envelope": {
+  "bbox_um": "(-11.5,-13;42.5,18)",
+  "wa_um": 31.0,
+  "rule": "every organisation bbox inside the anchor bbox; pads, markers, labels, Metal3 headers and comb x-geometry identical (XOR empty)"
+ },
+ "reference_planes": {
+  "metal3_pads_um": {
+   "D": [
+    31.0,
+    8.0,
+    41.0,
+    18.0
+   ],
+   "S": [
+    -10.0,
+    -13.0,
+    0.0,
+    -3.0
+   ]
+  },
+  "markers": "9000..9003/0 identical",
+  "g_b_pads": "Metal2, identical"
+ },
+ "grid_um": 0.005,
+ "electrical_size": {
+  "W_tot_um": 250.0,
+  "L_um": 0.13,
+  "model": "sg13_lv_nmos (official PCell nmos, unmodified PSP)",
+  "rows": 1,
+  "equal_width": true
+ },
+ "organisations": {
+  "SA12_NG50_O25x10": {
+   "status": "GENERATED",
+   "params": {
+    "w_unit_um": 50,
+    "ng": 5,
+    "cols": 5,
+    "wa_um": 31.0,
+    "v2rows": 0
+   },
+   "reason": null
+  },
+  "SA12_NG50_O100x2p5": {
+   "status": "EXCLUDED",
+   "params": {
+    "w_unit_um": 50,
+    "ng": 20,
+    "cols": 5,
+    "wa_um": 31.0,
+    "v2rows": 0
+   },
+   "reason": "ERROR: RuntimeError: organisation does not fit WA = 31.0 um with >= 1 um between unit cells (active width 10.5 um)"
+  },
+  "SA12_NG50_O125x2": {
+   "status": "EXCLUDED",
+   "params": {
+    "w_unit_um": 50,
+    "ng": 25,
+    "cols": 5,
+    "wa_um": 31.0,
+    "v2rows": 0
+   },
+   "reason": "ERROR: RuntimeError: organisation does not fit WA = 31.0 um with >= 1 um between unit cells (active width 13.05 um)"
+  },
+  "SA12_NG10_O5x10": {
+   "status": "GENERATED",
+   "params": {
+    "w_unit_um": 50,
+    "ng": 5,
+    "cols": 1,
+    "wa_um": 5.4,
+    "v2rows": 0
+   },
+   "reason": null
+  },
+  "SA12_NG50_O25x10_V2CAP": {
+   "status": "GENERATED",
+   "params": {
+    "w_unit_um": 50,
+    "ng": 5,
+    "cols": 5,
+    "wa_um": 31.0,
+    "v2rows": 5
+   },
+   "reason": null
+  }
+ },
+ "candidate_set_note": "25x10 and 50x5 admissible; 100x2.5 and 125x2 EXCLUDED before any electrical result (single row, fixed pads/feed: the minimum array length exceeds WA). Two admissible organisations < 3: claims restricted (decision s.3).",
+ "metal3_targets_um2": {
+  "O50": {
+   "D": 328.29499999999996,
+   "S": 328.29499999999996
+  },
+  "O25": {
+   "D": 294.04499999999996,
+   "S": 362.54499999999996
+  },
+  "O25V2CAP": {
+   "D": 294.04499999999996,
+   "S": 362.54499999999996
+  },
+  "rule": "within an organisation uniform/taper/optimised keep per-net Metal3 area (optimisation.sa010_methods.CommonSpace); between organisations total Metal3 equal, per-net differs by +/-34.25 um^2 (stripes follow the device height) - disclosed"
+ },
+ "lower_layer_resources": {
+  "rule": "non-Metal3 geometry invariant within an organisation; between organisations Metal1/Metal2/Via1/Via2/Cont are recipe-determined (intrinsic to the device height) and reported; V2CAP variant caps Via2 to the anchor count (resource-matched sensitivity). Strict equal-all-metal is not representable (Metal2 bus tied to device height).",
+  "deltas_vs_anchor": {
+   "SA12_NG50_O25x10": {
+    "metal3_by_net_um2": {
+     "S": 34.25,
+     "D": -34.25
+    },
+    "metal_area_um2": {
+     "Metal1": 6.25,
+     "Metal2": 156.32199999999995,
+     "Metal3": 0.0
+    },
+    "counts": {
+     "Via1": 85,
+     "Via2": 300,
+     "Cont": 65
+    }
+   },
+   "SA12_NG50_O100x2p5": null,
+   "SA12_NG50_O125x2": null,
+   "SA12_NG10_O5x10": {
+    "metal3_by_net_um2": {
+     "S": 6.25,
+     "D": -6.25
+    },
+    "metal_area_um2": {
+     "Metal1": 0.9185000000000016,
+     "Metal2": 3.586999999999989,
+     "Metal3": 0.0
+    },
+    "counts": {
+     "Via1": 17,
+     "Via2": 50,
+     "Cont": 13
+    }
+   },
+   "SA12_NG50_O25x10_V2CAP": {
+    "metal3_by_net_um2": {
+     "S": 34.25,
+     "D": -34.25
+    },
+    "metal_area_um2": {
+     "Metal1": 6.25,
+     "Metal2": 156.32199999999995,
+     "Metal3": 0.0
+    },
+    "counts": {
+     "Via1": 85,
+     "Via2": 0,
+     "Cont": 65
+    }
+   }
+  }
+ },
+ "routing_recipe": "tools/sa012/klayout_make_org.py (= tools/sa005/klayout_make_array.py PS_NG recipe; unit cells spread over WA; Via2 rows optional cap)",
+ "search_space": "SA-010 FAMILY20 Metal3 stripe profile family (optimisation.sa010_methods), unchanged",
+ "operating_points": {
+  "primary": {
+   "I_D_a": 0.03,
+   "V_GS_v": 1.2,
+   "V_BS_v": 0.0,
+   "T_C": 27,
+   "corner": "mos_tt",
+   "mode": "matched current, full FEM-PSP"
+  },
+  "em_low": {
+   "I_D_a": 0.00375,
+   "note": "actual nonlinear solve at the low current; never rescaled"
+  }
+ },
+ "numerics": {
+  "h_coarse_um": 0.15,
+  "h_fine_um": 0.075,
+  "segmentation_default": "one width segment per Contact row",
+  "segmentation_checks_um_per_segment": [
+   1.0,
+   2.5
+  ],
+  "repeat_tolerance_rel": 1e-05,
+  "improvement_rule": "favourable at fine mesh AND |paired fine difference| > paired coarse-fine sensitivity indicator",
+  "tolerances": "accepted solver tolerances unchanged"
+ },
+ "attempt_plan": {
+  "smoke": [
+   "PS_NG10",
+   "SA12_NG10_O5x10"
+  ],
+  "init": [
+   "A_O50_uniform",
+   "A_O50_uniform_repeat (independent workdir)",
+   "B_O50_hist_methodC_best",
+   "B_O50_hist_methodB_best",
+   "O50_analytic_taper",
+   "C_O25_uniform",
+   "D_O25_analytic_taper",
+   "C_O25V2CAP_uniform"
+  ],
+  "search": {
+   "method": "SA-010 Method B, unchanged",
+   "organisation": "O25",
+   "start": "better of C/D seeds at coarse 30 mA",
+   "budget": 20,
+   "fairness": "= historical SA-010 per-method budget that produced the O50 incumbents"
+  },
+  "fine": "<= 8 distinct geometries in priority order A, B, E, C, D, O50 taper, C(V2CAP), B(methodB)",
+  "emfine": [
+   "A",
+   "B",
+   "E",
+   "C"
+  ],
+  "segmentation": "B and the best O25 at 1.0 and 2.5 um per segment, h 0.15"
+ },
+ "ablation": {
+  "A": "O50 uniform (historical layout)",
+  "B": "O50 historical Metal3 incumbent (SA-010 Method C best geometry, reused, not re-run)",
+  "C": "O25 uniform Metal3",
+  "D": "O25 analytic taper",
+  "E": "O25 Method B optimised"
+ },
+ "budgets": {
+  "smoke_ng10": 3,
+  "init_AD": 10,
+  "search": 36,
+  "em_low": 46,
+  "fine_primary": 8,
+  "segmentation": 4,
+  "operating_points_total": 107,
+  "drc_lvs_bundles_initial": 10,
+  "drc_lvs_bundles_finalist": 8,
+  "campaign_wall_s": 21600.0,
+  "attempt_wall_s": 1800.0,
+  "memory_bytes": 24000000000.0
+ },
+ "ceilings": {
+  "total_wall_h": 6,
+  "attempt_wall_min": 30,
+  "memory_gb": 24,
+  "workers": 1
+ },
+ "claims_scope": "resistance-only and EM-aware rankings separate; no reliability, fabrication, silicon, efficiency or dynamic claims"
+}

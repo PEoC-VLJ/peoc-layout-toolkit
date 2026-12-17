@@ -1,6 +1,12 @@
 # Academic delivery: KLayout power-transistor resistance extractor (IHP SG13G2)
 
-**Release identifier.** 0.5.0rc6, academic release candidate (tag `v0.5.0rc6`): accepted for publication as a release
+**Release identifier (prepared, under review).** 0.5.0rc7, integrated academic pre-release candidate. It adds the
+accepted SA-011 Resistance Explorer, SA-012 Device + Metal3 co-design and SA-013 Multilayer & Via co-design to rc6.
+Not released until the assessor approves; no `v0.5.0rc7` tag exists yet. Release notes, installation, upgrade, rollback
+and collaborator update: `docs/release/rc7/RELEASE_NOTES.md`; readiness and evidence: `docs/release/rc7/`. The rc6 text
+below is kept for history and stays valid for the workflows it describes.
+
+**Previous release identifier.** 0.5.0rc6, academic release candidate (tag `v0.5.0rc6`): accepted for publication as a release
 candidate, not production-qualified or silicon-validated; independent manual group acceptance was not performed (no
 longer a gate, assessor decision of 2026-12-06). rc6 notes: `docs/SA-008/RELEASE_NOTES.md`; verification:
 `docs/rc6_hardening/RELEASE_VERIFICATION.md`, `docs/rc6_hardening/release/`. The rc5 text below is kept for history.
@@ -58,8 +64,8 @@ Only the Tools entry named above is this release. It loads the code from the pro
 
 | Folder | Content |
 |---|---|
-| `Examples/sa002_demo/` | passive probe example (`drain_bus_probes.gds`) |
-| `Examples/library/demo/` | the same with Metal2 widened by 0.1 µm (geometry-change demo) |
+| `Examples/sa002_demo/` | passive probe example (`drain_bus_probes.gds`; repository checkout only, not in the release ZIP: derived from a layout with unconfirmed redistribution rights) |
+| `Examples/library/demo/` | the same with Metal2 widened by 0.1 µm (geometry-change demo; repository checkout only, as above) |
 | `Examples/sa003_nmos/` | NMOS 1 and 10 fingers (IHP PCells) |
 | `Examples/sa005_benchmarks/` | power switches PS_NG10/50/200/1000 (uniform) and manual tapers |
 | `Examples/sa006_results/` | optimised Metal3 designs with provenance `.json` |
