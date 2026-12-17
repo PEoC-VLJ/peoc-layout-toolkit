@@ -18,19 +18,36 @@ from . import em_scope
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def _inside(c):
+    """True if c resolves to a file inside this repository (no escape through '..' or links)."""
+    try:
+        r = c.resolve()
+    except OSError:
+        return False
+    return r.is_file() and (r == ROOT or ROOT in r.parents)
+
+
 def _source_path(recorded):
-    """Recorded source path -> existing file. Records written in an earlier clone hold an absolute path that may no
-    longer exist (the repository moved); then the longest trailing part that exists inside this repository is used.
-    Identity is not assumed from the name: load() still requires the recorded SHA-256 (fail closed)."""
+    """Recorded source path -> file to open. Records written in an earlier clone hold an absolute path that may no
+    longer exist (the repository moved). Then the longest trailing part of that path (at least folder + file name)
+    that is a file inside this repository is used; parts with '.' or '..' are never used and a candidate outside
+    the repository is refused. Identity is never assumed from the name: load() still requires the recorded SHA-256
+    (fail closed). A source that cannot be found is returned unchanged, so opening it fails."""
     src = Path(str(recorded).replace('\\', '/'))
     if not src.is_absolute():
-        return ROOT / src
+        c = ROOT / src
+        if not _inside(c):
+            raise G.UnsupportedLayout(f'recorded source {recorded!r} is not a file inside the repository')
+        return c
     if src.is_file():
-        return src
+        return src                      # the recorded file itself (behaviour before the repository move)
     parts = src.parts[1:]
-    for i in range(len(parts)):
-        c = ROOT.joinpath(*parts[i:])
-        if c.is_file():
+    for i in range(len(parts) - 1):    # at least a folder and the file name: a bare name is never matched
+        tail = parts[i:]
+        if any(t in ('.', '..') for t in tail):
+            continue
+        c = ROOT.joinpath(*tail)
+        if _inside(c):
             return c
     return src
 

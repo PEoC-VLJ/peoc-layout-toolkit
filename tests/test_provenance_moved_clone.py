@@ -39,3 +39,35 @@ def test_source_identity_still_required(tmp_path):
 
 def test_missing_source_is_not_invented():
     assert P._source_path('C:/nowhere/at/all/x.gds') == Path('C:/nowhere/at/all/x.gds')
+
+
+def test_fallback_never_escapes_the_repository():
+    # a stale path on a missing drive whose trailing parts climb out of the repository (path traversal)
+    for rec in ('Z:/../../Windows/win.ini', 'Z:/x/Examples/../../pyproject.toml'):
+        r = P._source_path(rec)
+        assert not (r.is_file() and ROOT not in r.resolve().parents), rec
+    with pytest.raises(G.UnsupportedLayout, match='not a file inside the repository'):
+        P._source_path('../../Windows/win.ini')
+    assert P._source_path('Z:/x/Examples/../../pyproject.toml') == Path('Z:/x/Examples/../../pyproject.toml')
+
+
+def test_bare_file_name_is_never_matched():
+    assert P._source_path('Z:/elsewhere/pyproject.toml') == Path('Z:/elsewhere/pyproject.toml')
+
+
+def test_missing_source_is_refused(tmp_path):
+    f = _record()
+    rec = json.loads(f.read_text(encoding='utf8'))
+    rec['source_gds'] = 'Z:/gone/Examples/sa005_benchmarks/NO_SUCH_LAYOUT.gds'
+    shutil.copyfile(f.with_suffix('.gds'), tmp_path / 'c.gds')
+    (tmp_path / 'c.json').write_text(json.dumps(rec), encoding='utf8')
+    with pytest.raises(RuntimeError, match='Unable to open'):
+        P.load(tmp_path / 'c.gds')
+
+
+def test_historical_records_unchanged_by_loading():
+    import hashlib
+    files = sorted(RES.glob('*.json')) + sorted(RES.glob('*.gds'))
+    before = {f: hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
+    P.load(_record().with_suffix('.gds'))
+    assert before == {f: hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
