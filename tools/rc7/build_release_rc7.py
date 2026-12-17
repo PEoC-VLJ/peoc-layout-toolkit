@@ -34,8 +34,9 @@ UNCONFIRMED = {   # third_party/THIRD_PARTY_NOTICES.md: redistribution rights UN
 }
 # Private machine information (local account in absolute paths, host name, personal mail). The public website URL in
 # README.md is intentional attribution and does not match (it is not a path).
-PRIVATE = [re.compile(rb'(?i)users(?:\\\\|\\|/)+jduro\b'), re.compile(rb'(?i)laptop-javier'),
-           re.compile(rb'(?i)jduroncortiz@|@gmail\.com')]
+_ACC, _HOST = b'jdu' + b'ro', b'laptop-' + b'javier'      # split so that this file does not match its own scan
+PRIVATE = [re.compile(rb'(?i)users(?:\\\\|\\|/)+' + _ACC + rb'\b'), re.compile(rb'(?i)' + _HOST),
+           re.compile(rb'(?i)' + _ACC + rb'ncortiz@|@gmail\.com')]
 # Runtime files that contain such a path but are read by the plug-in (Metal3 optimisation library examples: provenance
 # sidecars of Examples/sa006_results/*.gds). Kept, disclosed as an open item; changing historical records needs a decision.
 RETAIN_RUNTIME = re.compile(r'^Examples/sa006_results/[^/]+\.json$')
@@ -55,6 +56,35 @@ REQUIRED = ['klayout_power_switch_extractor/ui/probe_tool.py', 'klayout_power_sw
             'docs/SA-011/USER_GUIDE.md', 'docs/runtime/BOOTSTRAP.md']
 LITERAL = re.compile(rb'[\'"]((?:docs|Examples|runtime|third_party|resources)/[A-Za-z0-9_./-]+)[\'"]')
 SA010 = re.compile(rb'SA-010|sa010|sa010_methods|method_c', re.I)
+USER_DOCS = ['README.md', 'docs/DELIVERY.md', 'docs/release/rc7/RELEASE_NOTES.md', 'docs/SA-008/USER_GUIDE.md',
+             'docs/SA-008/DEMO_GUIDE.md', 'docs/SA-008/ACCEPTANCE_TEST.md', 'docs/SA-008/RELEASE_NOTES.md',
+             'docs/SA-011/USER_GUIDE.md', 'docs/SA-012/wp5/USER_GUIDE.md', 'docs/SA-013/wp6/USER_GUIDE.md',
+             'Examples/README.md', 'docs/runtime/BOOTSTRAP.md', 'docs/SA-013/pilot/TEAM_ACCESS.md']
+MDLINK = re.compile(r'\]\(([^)#\s]+)(?:#[^)]*)?\)')
+
+
+def doc_links(files, blobs, excluded):
+    """Relative links in the packaged user documents: to an excluded file (disclosed) or to nothing (problem)."""
+    to_excluded, broken = {}, {}
+    for d in USER_DOCS:
+        if d not in files:
+            continue
+        text = git('cat-file', 'blob', blobs[d][1], binary=True).decode('utf8', 'replace')
+        for t in MDLINK.findall(text):
+            if '://' in t or t.startswith('mailto:'):
+                continue
+            target = (Path(d).parent / t).as_posix()
+            parts = []
+            for x in target.split('/'):
+                if x == '..' and parts:
+                    parts.pop()
+                elif x not in ('', '.'):
+                    parts.append(x)
+            target = '/'.join(parts)
+            if target in files or any(f.startswith(target + '/') for f in files):
+                continue
+            (to_excluded if target in excluded or any(e.startswith(target + '/') for e in excluded) else broken).setdefault(d, []).append(target)
+    return to_excluded, broken
 
 
 def git(*a, binary=False):
@@ -127,7 +157,7 @@ def main():
         hits = [r.pattern.decode() for r in PRIVATE if r.search(data)]
         if hits:
             (retained if RETAIN_RUNTIME.match(p) else private)[p] = 'contains private machine information (' + ', '.join(
-                'local account path' if 'jduro' in h and 'users' in h else 'host name' if 'laptop' in h else 'personal mail'
+                'local account path' if 'users' in h else 'host name' if 'laptop' in h else 'personal mail'
                 for h in hits) + ')'
     excluded = {**{p: 'UNCONFIRMED redistribution rights: ' + r for p, r in UNCONFIRMED.items()}, **archives, **private}
     need, named = closure(blobs)
@@ -164,6 +194,9 @@ def main():
     pycell = [p for p in blobs if p.startswith('third_party/ihp_sg13g2_pycell/')]
     if [p for p in pycell if p not in files]:
         problems.append('vendored PCell folder incomplete (GPL source/notices must stay)')
+    links_excluded, links_broken = doc_links(files, blobs, excluded)
+    if links_broken:
+        problems.append(f'user documents link to files that do not exist: {links_broken}')
     # SA-010: inventory, not a failure (experimental, non-default research code since develop integration)
     code = ('klayout_power_switch_extractor/', 'src/', 'resources/')
     sa010_refs = sorted(p for p in files if p.startswith(code) and p.endswith(('.py', '.lym', '.json'))
@@ -205,6 +238,7 @@ def main():
         excluded=dict(unconfirmed_rights=UNCONFIRMED, archives=sorted(archives), private_machine_information=private),
         open_items=dict(private_machine_information_retained_runtime=retained),
         tests_needing_repository_checkout=tests_need_repo,
+        user_doc_links_to_excluded=links_excluded,
         closure=dict(named_by_code=named, files=len(need), all_packaged=not [p for p in need if p not in files]),
         licence_files=LICENCE_FILES, pycell_folder_files=len(pycell),
         sa010=dict(status='experimental, non-default research code (decision s.3)', code_files_referencing=sa010_refs),
