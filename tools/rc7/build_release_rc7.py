@@ -96,7 +96,8 @@ def closure(blobs):
         else:
             files.update(p for p in blobs if p.startswith(n + '/'))
     files.update(p for p in blobs if RETAIN_RUNTIME.match(p))   # Metal3 optimisation library examples (provenance)
-    files.update(p for p in blobs if p.startswith('Examples/sa006_results/') or p.startswith('Examples/sa005_benchmarks/'))
+    files.update(p for p in blobs if p.startswith('Examples/sa006_results/') and p.endswith(('.gds', '.json')))
+    files.update(p for p in blobs if p.startswith('Examples/sa005_benchmarks/') and p.endswith(('.gds', '.cdl')))
     return sorted(files), sorted(names)
 
 
@@ -194,7 +195,9 @@ def main():
     manifest = dict(
         schema='peoc.rc7_release_manifest/1', version=ver, proposed_tag=f'v{ver}', status='PREPARED, NOT RELEASED',
         source_commit=commit, source_tree=tree,
-        note='Proposed: the release tag on the main merge commit, whose tree must equal source_tree.',
+        note=('Package built from source_commit. The manifest, checksums and verification records are committed afterwards '
+              '(evidence-only, docs/release/rc7/); the proposed release tag goes on the main merge commit, whose tree must '
+              'equal that evidence commit\'s tree and differ from source_tree only under docs/release/rc7/.'),
         version_files=version_files,
         packages={zname: dict(sha256=sha(zbytes), bytes=len(zbytes), entries=len(files), root_folder=prefix.rstrip('/')),
                   'PEoC_Probe_Resistance.lym': dict(sha256=sha(macro), bytes=len(macro), source=MACRO)},
