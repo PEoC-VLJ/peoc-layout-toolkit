@@ -29,7 +29,9 @@ SUBSET = ['O50_B_REF_30mA.state.npz', 'O25_taper_REF_30mA.state.npz', 'O25_taper
 REVIEW_PATHS = ['docs/SA-013', 'docs/directives', 'tools/sa013', 'klayout_power_switch_extractor/multilayer',
                 'klayout_power_switch_extractor/mlcodesign', 'klayout_power_switch_extractor/ui/mlcodesign_panel.py',
                 'klayout_power_switch_extractor/ui/mlcodesign_worker.py', 'tests/test_sa013_mlcodesign.py',
-                'tests/test_sa013_perturbation.py', 'tests/test_sa013_conformity_semantics.py', 'docs/ai/STATUS.md']
+                'tests/test_sa013_perturbation.py', 'tests/test_sa013_conformity_semantics.py', 'docs/ai/STATUS.md',
+                'klayout_power_switch_extractor/optimisation/provenance.py', 'tests/test_provenance_moved_clone.py',
+                'docs/release/v0.5.0rc7_PROPOSAL.md']
 REVIEW_EXCLUDE = ('docs/SA-013/archive/',)
 DIRECTIVES = 'docs/directives/SA-013'
 

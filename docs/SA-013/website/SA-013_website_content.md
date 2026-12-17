@@ -1,6 +1,6 @@
 # Website content update: SA-013 (draft for the separate website repository)
 
-Status: **prepared, not published**. Target: `peoc-layout-toolkit-website` (separate repository; nothing was changed there).
+Status: **prepared, not published**. The findings were scientifically accepted on 2026-12-17 (`docs/directives/SA-013_final_scientific_acceptance.md`); the Metal1 derivative may be described as locally verified, with its limitations. Target: `peoc-layout-toolkit-website` (separate repository; nothing was changed there).
 Publication needs assessor approval of this text and of the figures listed at the end. Rules applied (decision s.13):
 - the provisional adjoint values are not advertised as verified derivatives;
 - fixed-resource and expanded-resource results are kept apart;
