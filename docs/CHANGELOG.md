@@ -1,3 +1,18 @@
+# 0.5.0rc7 — integrated release candidate: Resistance Explorer, Device + Metal3 and Multilayer & Via co-design (prepared 2026-12-17, under review, not released)
+
+Academic pre-release candidate (research use; not production-qualified, not silicon-validated). Adds the accepted
+SA-011 Resistance Explorer (passive candidate search, PASSIVE_LINEAR / PAIR_EQUIPOTENTIAL, common mesh), the SA-012
+Device + Metal3 co-design (verified SG13G2 LV NMOS PS_NG50 family, matched-current nonlinear evaluation, exact-geometry
+DRC/LVS status) and the SA-013 Multilayer & Via co-design (two audited references, six recipes, Contract A fixed vs
+Contract B expanded resources, NOT_REPRESENTABLE / EM_FAIL / EM_UNKNOWN never counted as pass). Sensitivity: one
+verified local nonlinear derivative (R_DS(on) w.r.t. ln Metal1 sheet resistance at the O25 reference, 30 mA, h 0.075 um);
+other adjoint values provisional; no shape derivative. SA-010 Gaussian-process search present only as experimental,
+non-default research code. Repository portability: stale absolute provenance paths resolved inside the repository with
+SHA-256 identity required. Packaging: notices name the actual users of the GPL-3.0 PCell components; review archives
+and files with private machine paths are left out of the release ZIP (kept in the private repository). No solver, PSP,
+profile value or optimiser change for the release. Evidence: full regression 956 passed + 8 subtests on `4b1bf2c`;
+`docs/release/rc7/`.
+
 # 0.5.0rc6 — configuration and GUI hardening, multi-profile passive extraction (2026-12-06)
 
 Academic release candidate (research use; not production-qualified, not silicon-validated). Contains the accepted
