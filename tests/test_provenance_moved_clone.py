@@ -1,5 +1,7 @@
-"""Provenance records written in an earlier clone hold absolute source paths that no longer exist (OneDrive
-retirement). load() must find the source inside this repository and still require the recorded SHA-256."""
+"""Provenance records written in an earlier clone held absolute source paths that no longer exist (OneDrive
+retirement). load() must find the source inside this repository and still require the recorded SHA-256.
+The shipped records were corrected to repository-relative paths (rc7 final decision s.2); the stale-path fallback is
+tested on temporary copies with a synthetic stale absolute path."""
 import json
 import shutil
 from pathlib import Path
@@ -13,18 +15,39 @@ RES = ROOT / 'Examples' / 'sa006_results'
 
 
 def _record():
-    for f in sorted(RES.glob('*.json')):
-        rec = json.loads(f.read_text(encoding='utf8'))
-        if Path(rec['source_gds']).is_absolute() and not Path(rec['source_gds']).exists():
-            return f
-    pytest.skip('no record with a stale absolute source path')
+    return sorted(RES.glob('PS_NG50_*.json'))[0]
 
 
-def test_stale_absolute_source_path_resolves_inside_repository():
+def _stale_copy(tmp_path):
+    """Copy of a candidate whose record holds a stale absolute path of a former clone (synthetic, no real machine)."""
     f = _record()
-    s, cand, _ = P.load(f.with_suffix('.gds'))
+    rec = json.loads(f.read_text(encoding='utf8'))
+    rec['source_gds'] = 'Z:\\old-clone\\project\\' + rec['source_gds'].replace('/', '\\')
+    shutil.copyfile(f.with_suffix('.gds'), tmp_path / 'c.gds')
+    (tmp_path / 'c.json').write_text(json.dumps(rec), encoding='utf8')
+    return tmp_path / 'c.json', rec
+
+
+def test_stale_absolute_source_path_resolves_inside_repository(tmp_path):
+    side, rec = _stale_copy(tmp_path)
+    assert Path(rec['source_gds']).is_absolute() and not Path(rec['source_gds']).exists()
+    s, cand, _ = P.load(side.with_suffix('.gds'))
     assert cand is not None and cand.status == 'GENERATED'
-    assert ROOT in P._source_path(json.loads(f.read_text(encoding='utf8'))['source_gds']).parents
+    assert ROOT in P._source_path(rec['source_gds']).parents
+
+
+def test_shipped_records_are_repository_relative_and_load():
+    """rc7 s.2: every sa006 record names its source by a contained relative path; the identity check still applies."""
+    files = sorted(RES.glob('*.json'))
+    assert len(files) == 10
+    for f in files:
+        rec = json.loads(f.read_text(encoding='utf8'))
+        src = rec['source_gds']
+        assert not Path(src).is_absolute() and '\\' not in src and '..' not in Path(src).parts, (f.name, src)
+        r = P._source_path(src)
+        assert ROOT in r.resolve().parents and G.recognise(r).gds_sha256 == rec['source_sha256'], f.name
+        s, cand, _ = P.load(f.with_suffix('.gds'))
+        assert cand is not None and cand.status == 'GENERATED' and cand.geometry_hash == rec['geometry_hash'], f.name
 
 
 def test_source_identity_still_required(tmp_path):
