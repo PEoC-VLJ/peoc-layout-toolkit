@@ -20,4 +20,17 @@ This supplements the immutable pre-integration review archive. That archive is `
 - the feature branch was not pushed;
 - the off-machine (NAS) copy of the field archives stays **PENDING**. The local copies were re-verified on 2026-12-17.
 
-**After this commit:** the remote verification (live refs, tag object, ancestry) and the local branch retirement (`git branch -d`) are reported in the SA-013 submission. They cannot be recorded in a commit that is pushed before they happen.
+## Post-push verification and branch retirement (2026-12-17, recorded afterwards on `rc7-release-preparation`)
+
+The push and the checks below happened after the supplement commit 52d85e6, so they are recorded here afterwards. The values come from that session and were re-checked at the start of rc7 preparation.
+
+| Check | Result | Value |
+|---|---|---|
+| Push | PASS | `551a9ca..52d85e6 develop -> develop`; `[new tag] sa013-multilayer-codesign`; explicit refspec, `--no-follow-tags`, no force |
+| Live remote develop | PASS | `refs/heads/develop` = 52d85e64d4f0d0f06d73475f4cb0d13d2d9735cb = local develop = fetched `origin/develop` |
+| Live remote tag | PASS | `refs/tags/sa013-multilayer-codesign` = annotated tag object a926dae7228ead9cc038df70becaba629dba7063 → `^{}` d52083f5176f1c0cfbe8f4b99ede18e55a8344b7 (equal to local) |
+| main untouched | PASS | `refs/heads/main` = 15332cac52c876432aadc07adf5271917b3d2dc8 (unchanged) |
+| Feature branch not on the remote | PASS | no `refs/heads/sa013-multilayer-via-codesign` on origin |
+| Complete ancestry | PASS | 551a9ca, 22dafaf, a791c13, 46bb4ad, 4b1bf2c, d52083f and bce016d are all ancestors of origin/develop; the whole feature branch is contained |
+| Tags | PASS | 20 remote = 20 local, every tag points to the same object (re-checked 2026-12-17 for rc7 preparation) |
+| Branch retirement | PASS | `git branch -d sa013-multilayer-via-codesign` succeeded (was d52083f; fully merged); local branches afterwards: develop, main |
