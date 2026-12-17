@@ -68,7 +68,7 @@ def main():
     users = ['tools/sa003/klayout_make_nmos.py', 'tools/sa005/klayout_make_array.py', 'tools/sa012/klayout_make_org.py',
              'tools/sa012/klayout_audit_pcell.py']
     checks['notices_name_actual_pcell_users'] = all(u in notices for u in users)
-    actual = sorted(f for f in subprocess.run(['git', 'grep', '-l', '-E', r'import sg13g2_pycell_lib|from sg13g2_pycell_lib|import cni|from cni',
+    actual = sorted(f for f in subprocess.run(['git', 'grep', '-l', '-E', r'^[[:space:]]*(import|from)[[:space:]]+(sg13g2_pycell_lib|cni)([.[:space:]]|$)',
                                                '--', '*.py'], cwd=ROOT, capture_output=True, text=True).stdout.split() if not f.startswith('third_party/'))
     checks['no_unlisted_pcell_users'] = set(actual) <= set(users)
     checks['not_presented_as_exclusively_apache'] = 'not exclusively Apache-2.0' in notices
