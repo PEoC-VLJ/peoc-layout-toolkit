@@ -255,7 +255,12 @@ Targeted: `test_provenance_moved_clone.py` 7/7, drain cutset 3/3, SA-008 capacit
 - `8b6504f` SA-013 WP6: user guide
 - `a791c13` SA-013: report draft (errata, acceptance matrix), rc7 release proposal, website content draft
 - `46bb4ad` Provenance: resolve stale absolute source paths (retired clone) inside the repository; SHA-256 identity still required (fixes the 3 SA-007 drain-cutset regression failures)
-- (this report commit follows)
+- `2753486` SA-013: final regression record (a791c13: 3 pre-existing failures, integration withheld), report and status updated
+- `2f94707` STATUS: under 40 lines
+- `151c453` SA-013: final scientific acceptance and corrective regression authorisation recorded
+- `4b1bf2c` Provenance moved-source review (decision s.3): fallback never leaves the repository (no '.'/'..' parts, resolved containment, relative escape refused), bare file names never matched, missing source refused; SHA-256 identity unchanged; focused tests
+- `682291e` SA-013 evidence: corrected final regression 4b1bf2c (956/956 + 8 subtests, PSP AVAILABLE); report (acceptance, s.3 review, revision map, 40-attempt accounting), status, rc7 licence inventory review (option a), website status
+- (this report update and the closeout commit with the final review ZIP follow; the integration merge is in `docs/SA-013/final/INTEGRATION.md`)
 
 ## 11. Limitations
 
