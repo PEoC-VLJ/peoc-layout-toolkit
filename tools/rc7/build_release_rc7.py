@@ -173,7 +173,8 @@ def main():
     for p in files:
         if p.startswith(('tests/', 'Testing/')) and p.endswith('.py'):
             data = git('cat-file', 'blob', blobs[p][1], binary=True)
-            names = [e for e in excluded if e.encode() in data or Path(e).name.encode() in data and e.endswith('.gds')]
+            names = [e for e in excluded if e.encode() in data or e.endswith('.gds') and re.search(
+                rb'(?<![A-Za-z0-9_.-])' + re.escape(Path(e).name.encode()), data)]
             if names:
                 tests_need_repo[p] = sorted(names)
     OUT.mkdir(parents=True, exist_ok=True); DOC.mkdir(parents=True, exist_ok=True)
