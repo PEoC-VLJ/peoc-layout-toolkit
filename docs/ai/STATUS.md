@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-19 (v0.5.0rc7.post1 RELEASED as pre-release; website deployed)
+Last updated: 2026-12-19 (v0.5.0rc7.post1 accepted; closeout housekeeping; maintenance state)
 ## Milestones
 | ID | Result | Commit / tag |
 |---|---|---|
@@ -30,9 +30,10 @@ Last full regression: 4b1bf2c, 956/956 + 8 subtests, PSP AVAILABLE (tools/mainte
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- rc7.post1 released and reported. NAS copy PENDING. SA-014 not started (needs its directive).
-- Owner decision open: delete the superseded v0.5.0rc7 release assets (contain the corrected private paths)?
+- rc7.post1 ACCEPTED; housekeeping done (RELEASE_RECORD "Final closeout housekeeping"). MAINTENANCE: development stopped
+  pending human authorisation; SA-014 not started. NAS copy PENDING (unreachable 2026-12-19; copy set + digests in record).
 ## Open items
+- GUI: Device + Metal3 Evaluate/Load accepted results inaccessible on one user setup; UNRESOLVED, cause unconfirmed.
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
 - Legacy OneDrive workspace DELETED 2026-12-09 after archive + restore drill + NAS copy (LEGACY_RETIREMENT_REPORT.md s.11);
   archives in ~/peoc_backup/legacy_onedrive and \\HOMENAS\storage\PEoC_legacy_backup_20261209. Stale KLayout copy retired.

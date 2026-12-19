@@ -54,3 +54,20 @@ Limitations: no new full regression (last 956/956 on `4b1bf2c`; the code is unch
 KLayout instances of verification steps 5-7 were ended by the verifier after writing their records; the v0.5.0rc7 assets
 still contain the corrected private paths (visible only to repository collaborators; deleting them needs an owner decision);
 NAS copy PENDING (unreachable on 2026-12-17, not polled). SA-014 not started.
+
+
+## Final closeout housekeeping (2026-12-19, decision `docs/directives/RC7_post1_final_closeout.md`)
+
+Decision: v0.5.0rc7.post1 corrective release and website publication **accepted**. Authorised housekeeping:
+
+| Item | Result |
+|---|---|
+| 1. Superseded rc7 ZIP | DONE. Asset `peoc-layout-toolkit-0.5.0rc7.zip` (SHA-256 `f8736b03...9e38`, private paths) deleted from the `v0.5.0rc7` release. The release's `SHA256SUMS.txt` was replaced by a copy without the ZIP line (macro `2bb8a226...492e`, manifest `7cb05d60...016d`); both remaining assets re-downloaded and `sha256sum -c` OK. The superseded pointer records the removal; the historical notes below it are unchanged. Tag `v0.5.0rc7` unchanged (`06220b8` -> `04ef470`). The rc7.post1 release and its four assets untouched. Historical references to `f8736b03` in committed records (this file, `preliminary/SHA256SUMS.txt`, the asset `release-manifest.json`) are records of what was published and stay (no history rewrite); the website no longer shows it. |
+| 2. NAS backup | ATTEMPTED once 2026-12-19: `\\HOMENAS\storage` not reachable. **PENDING**; not polled. Copy set when reachable: `~/peoc_backup/sa013_20261211/` (`SA-013_pilot_fields.zip` `4eb3a4a0...ac0b`, `SA-013_pilot_fields_supplement.zip` `73a0fcac...21f0`, `SA-013_pilot_review.zip` `7afe3212...4601`; digests also in `docs/SA-013/archive/BACKUP_CROSSREF.json`) and `~/peoc_backup/rc7_pre_publication_20261219/` (bundles `ccb3f2d9...1e5d`, `3d5fb9bd...a7b3`). Local copies re-hashed 2026-12-19: all match. After copying, verify each NAS file's SHA-256 against these values and update this row and STATUS. |
+| 3. Website branch `feature/development-workflow` | DONE. 0 unique commits versus local and remote `main` (`git rev-list`, `git cherry` empty); deleted locally (was `e72e316`). It never existed on the remote. |
+| 4. Device + Metal3 GUI issue | DOCUMENTED, UNRESOLVED. On one rc7 user setup, Evaluate / Load accepted results of the Device + Metal3 co-design workflow were inaccessible (blank overlapping panels) even after restarting KLayout; candidate preparation succeeded. Root cause unconfirmed; no fix verified; scripted GUI verification does not establish manual usability. Stated on the live website (Manual "Known issues and troubleshooting", Validation "Manual GUI: incomplete", Development workflow, Examples UC-05, Demonstration) and now in STATUS open items. No code change (none authorised). |
+| 5. Record | this section; STATUS. |
+
+Maintenance state: toolkit `main` `9a84947` (tag `v0.5.0rc7.post1`), `develop` = closeout documentation only; website
+`main` `c103dc3`; both clones clean with only `main`/`develop` (toolkit) and `main` (website). Development stopped
+pending further human authorisation; SA-014 not started.
