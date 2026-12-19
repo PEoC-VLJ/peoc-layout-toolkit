@@ -1,5 +1,5 @@
 # Project status (update at the end of every session, keep under 40 lines)
-Last updated: 2026-12-17 (v0.5.0rc7 RELEASED as pre-release; website deployed)
+Last updated: 2026-12-19 (v0.5.0rc7.post1 RELEASED as pre-release; website deployed)
 ## Milestones
 | ID | Result | Commit / tag |
 |---|---|---|
@@ -14,25 +14,24 @@ Last updated: 2026-12-17 (v0.5.0rc7 RELEASED as pre-release; website deployed)
 | SA-009 multi-profile passive extraction (GF180, user profiles) | accepted with C1 | `sa009-implementation` + `sa009-c1` (6959fc6) |
 | SA-010 physics-guided / local-ML Metal3 optimisation | closeout ACCEPTED as bounded one-seed pilot; experimental, develop only | `sa010-pilot-closeout` (f944257) |
 | rc6 config + GUI hardening, 0.5.0rc6 | ACCEPTED as academic release candidate (not production, not silicon-validated) | `v0.5.0rc6` on main 15332ca |
-| v0.5.0rc7 integrated release (5 workflows) | RELEASED 2026-12-17, GitHub pre-release; docs/release/rc7/RELEASE_RECORD.md | `v0.5.0rc7` on main 04ef470 |
+| v0.5.0rc7.post1 integrated release (5 workflows) | RELEASED 2026-12-19 (corrected re-publication; rc7 of 12-17 superseded); RELEASE_RECORD.md | `v0.5.0rc7.post1` on main 9a84947 |
 | SA-011 passive Resistance Explorer (backend M) | ACCEPTED (final passive acceptance); G PARTIAL PASS, I/J DEFERRED | `sa011-passive-implementation` (98bfc9e), develop merge 3fe316a |
 | SA-012 joint device-metallisation (NG50) + WP5 co-design GUI | ACCEPTED (CM_O25_taper -7.75 % vs B); closeout F1-F4 done | `sa012-joint-codesign`, develop --no-ff merge |
 | SA-013 multilayer & via co-design + WP6 GUI | ACCEPTED; integrated (develop 52d85e6, pushed) | `sa013-multilayer-codesign` (d52083f) |
 
 Last full regression: 4b1bf2c, 956/956 + 8 subtests, PSP AVAILABLE (tools/maintenance/run_full_regression.py; keep machine awake).
 ## Branches and remote (private org repo github.com/PEoC-VLJ/peoc-layout-toolkit; clone C:\GitHub\peoc-layout-toolkit, autocrlf=false)
-- `main` 04ef470 = --no-ff release merge of develop (approved); tags `v0.5.0rc6`, `v0.5.0rc7`. Main changes only by approved release merge.
-- `develop` 056cdfe = SA-009-C1 + SA-010 + rc6 + SA-011..013 + rc7 prep (--no-ff); 21 tags; ancestor of main.
-- GitHub releases: v0.5.0rc6 private DRAFT (owner decision); v0.5.0rc7 published pre-release (private repo).
+- `main` 9a84947 = --no-ff release merge (approved); tags `v0.5.0rc6`, `v0.5.0rc7`, `v0.5.0rc7.post1`. Changes only by approved release merge.
+- `develop` = main 9a84947 + closeout docs; 22 tags. Remote branches: main, develop only.
+- GitHub releases: rc6 DRAFT; rc7 pre-release (superseded); rc7.post1 pre-release, ZIP a25296a3... (private repo).
 ## SA-011 evidence: docs/SA-011/ (REPORT.md, ERRATA.md, USER_GUIDE.md, SA-011_review.zip sha256 ae0fb9c0...9e62)
 - Restrictions: PASSIVE_LINEAR, PAIR_EQUIPOTENTIAL; contact NOT_MODELLED; no semiconductor conduction; no Explorer EM
   signoff; no silicon/DRC/LVS claim; empirical ties and convergence; one machine; fine three-cut side pair UNRESOLVED.
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- rc7 published 2026-12-17 (tag v0.5.0rc7 -> 04ef470, preliminary package 2166e73). Final decision
-  RC7_final_publication_authorisation: corrected + verified package d15e5af/evidence c2dd831 on local branch
-  rc7-final-corrections; BLOCKED at the tag collision (readiness s.11). NAS PENDING. SA-014 not started.
+- rc7.post1 released and reported. NAS copy PENDING. SA-014 not started (needs its directive).
+- Owner decision open: delete the superseded v0.5.0rc7 release assets (contain the corrected private paths)?
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
 - Legacy OneDrive workspace DELETED 2026-12-09 after archive + restore drill + NAS copy (LEGACY_RETIREMENT_REPORT.md s.11);
