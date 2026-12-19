@@ -30,9 +30,9 @@ Last full regression: 4b1bf2c, 956/956 + 8 subtests, PSP AVAILABLE (tools/mainte
 ## Essentials: install resources/PEoC_Probe_Resistance.lym in <KLayout home>/pymacros + PEOC_REPO (process or registry);
 extraction in a `klayout_app -b` worker; GF180/user profiles: EM, 2.5D, MOSFET, optimisation NOT_AVAILABLE.
 ## Next
-- rc7 released (RELEASE_RECORD.md); website live at peoc-vlj.github.io/peoc-layout-toolkit-website (old jduroncortiz URL
-  404: fix README links). Open: 10 sa006 sidecars with local path; CITATION date; NAS copy of SA-013 PENDING. SA-014 not
-  started (needs a directive).
+- rc7 published 2026-12-17 (tag v0.5.0rc7 -> 04ef470, preliminary package 2166e73). Final decision
+  RC7_final_publication_authorisation: corrected + verified package d15e5af/evidence c2dd831 on local branch
+  rc7-final-corrections; BLOCKED at the tag collision (readiness s.11). NAS PENDING. SA-014 not started.
 ## Open items
 - Science: PSP reference plane unresolved; Metal1 contact segmentation NOT DEMONSTRATED; 2.5D needs OpenGL.
 - Legacy OneDrive workspace DELETED 2026-12-09 after archive + restore drill + NAS copy (LEGACY_RETIREMENT_REPORT.md s.11);

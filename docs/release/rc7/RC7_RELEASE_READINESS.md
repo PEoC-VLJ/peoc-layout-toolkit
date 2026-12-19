@@ -146,3 +146,24 @@ extract, macro, `PEOC_REPO`, restart; rollback by pointing `PEOC_REPO` at the rc
    `4eb3a4a0…`, supplement `73a0fcac…`, pilot review ZIP `7afe3212…`.
 7. Scientific limits unchanged (RELEASE_NOTES s.3): no silicon validation, static operating point, two audited
    references, EM screen not a sign-off.
+
+## 11. Final publication decision (`docs/directives/RC7_final_publication_authorisation.md`) — status 2026-12-19
+
+The steps in s.1–s.10 above describe the **preliminary** package (source `2166e73`, published 2026-12-17 as GitHub
+pre-release `v0.5.0rc7`, tag on main `04ef470`; record `RELEASE_RECORD.md`; evidence moved to `preliminary/`). The final
+decision arrived after that publication. Work done under it on the temporary branch `rc7-final-corrections` (local):
+
+| Item | Verdict | Measured value | Evidence |
+|---|---|---|---|
+| s.2 sidecar path correction (10 files) | PASS | only `source_gds` changed (bytes outside the value identical, CRLF kept); new repository-relative paths contained and SHA-256-identical to `source_sha256`; originals recoverable from `sa006-implementation`, `v0.5.0rc6`, `v0.5.0rc7`; dependent records (SA-008 baselines, rc6 manifest) left unchanged; registry pins only the unchanged GDS | `sidecar_correction.json`, commit `077eb06` |
+| s.2 provenance and example loading | PASS | 8 passed, 0 skipped (stale-path fallback, identity, containment, traversal on synthetic copies; all ten examples load with their geometry hash) | `tests/test_provenance_moved_clone.py` |
+| s.3 metadata | done | CITATION `date-released: 2026-12-19`; README/DELIVERY/CHANGELOG/RELEASE_NOTES status; release notes s.5 A–E (checkout update, ZIP install, confirm, rc6 rollback, uninstall; configurable paths); dev6 installer note; website URL `peoc-vlj.github.io` | commit `f98c950` |
+| **New finding** | — | two packaged archives `docs/SA-010/closeout/raw_records_PS_NG{50,200}.tar.gz` contain private machine paths inside their members (also in the 2026-12-17 ZIP); now excluded like the other private files (documentation-only, not read by the plug-in) | commit `d15e5af` |
+| **Final package** (source **`d15e5af`**, evidence **`c2dd831`**) | PASS | ZIP `9f3160a4b2910c941f0d87832b29466f3f5b6e41ee03d8dc1a024f0e35240516` (74 881 876 B, 2 332 entries); macro `2bb8a22661d9fe14a311c3fd8b460ed98f34f31165c005d17ddcbc7ad7dd492e` (unchanged); manifest `d0e541ed88e01670450d1f1a7e4d2dd1f6029e345f4bb30c1e71f0410615c294`; builder problems none; excluded 5 unconfirmed + 11 archive ZIPs + 236 private (5 overlap with the archive ZIPs) | `release-manifest.json`, `SHA256SUMS.txt` |
+| Licence inventory | PASS | 9/9 checks | `licence_inventory.json` |
+| Install verification | PASS | 11/11: checksums, contents, clean import, closure (5 workflows), install, rollback rc6, upgrade, uninstall, package tests **116 passed**, ZIP privacy scan (2 332 entries + 28 archive members, 0 hits), **ZIP quick start R_DS(on) 141.537 Ω** (registry 141.5 Ω, accepted operating point); real KLayout home and stored `PEOC_REPO` unchanged. KLayout test instances of steps 5–7 were ended by the verifier after their records were written | `install_verification.json` |
+| s.6 pre-checks | PASS | clean tree; remote main `04ef470`, develop `056cdfe` (unchanged since the 2026-12-17 push); 2 remote branches; 21 tags = 20 accepted + `v0.5.0rc7`, all identical locally; bundle `~/peoc_backup/rc7_pre_publication_20261219/peoc-layout-toolkit_rc7_pre_publication.bundle` sha256 `ccb3f2d9…1e5d`, verified, mirror restore 3 branches / 21 tags / fsck clean | — |
+| **s.6 step 6 tag collision check** | **FAIL (gate)** | `v0.5.0rc7` already exists (object `06220b8`, → `04ef470`, the preliminary package). Tags are never moved; no force operation is authorised | stopped before s.6 integration, s.7 and s.8 |
+
+Not done: no merge, push, tag, release change or website change since 2026-12-17. The 2026-12-17 release assets (private
+repository) still contain the private paths corrected above. SA-014 not started. NAS backup PENDING (not polled).
