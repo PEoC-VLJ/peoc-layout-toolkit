@@ -1,0 +1,236 @@
+{
+ "schema": "peoc.rc7_release_install_verification/1",
+ "real_home_before": "0825b30f5c2f43dc8d5b845ec1f0d3d5166dcb010624f129d27703ba739f03df",
+ "stored_peoc_repo_before": "f934540dc6aeb67d6e2f97dbf0d0b9bcde5244fd65ea966dc63f1eae3e885220",
+ "steps": {
+  "1_checksums": {
+   "files": {
+    "peoc-layout-toolkit-0.5.0rc7.zip": true,
+    "PEoC_Probe_Resistance.lym": true,
+    "release-manifest.json": true
+   },
+   "lf_only": true,
+   "committed_copy_identical": true,
+   "PASS": true
+  },
+  "2_contents": {
+   "entries": 2322,
+   "equals_manifest": true,
+   "content_hashes_match": true,
+   "excluded_absent": true,
+   "excluded_count": 245,
+   "licence_present": true,
+   "closure_all_packaged": true,
+   "all_under_root": true,
+   "macro_identical_to_package_copy": true,
+   "no_field_archives": true,
+   "builder_problems": [],
+   "PASS": true
+  },
+  "3_python": {
+   "version": "0.5.0rc7",
+   "from_package": true,
+   "stderr": "",
+   "PASS": true
+  },
+  "4_closure": {
+   "probes": {
+    "package": {
+     "PASS": true,
+     "value": {
+      "version": "0.5.0rc7",
+      "from_package": true
+     },
+     "error": null
+    },
+    "manual_probes": {
+     "PASS": true,
+     "value": {
+      "canonical_profile": true,
+      "runtime_manifest": true
+     },
+     "error": null
+    },
+    "metal3_optimisation": {
+     "PASS": true,
+     "value": {
+      "source": "8eb7eabb7622",
+      "library_example": true
+     },
+     "error": null
+    },
+    "resistance_explorer": {
+     "PASS": true,
+     "value": {
+      "code_digest": "88fdb784c9b9",
+      "panel_file": true
+     },
+     "error": null
+    },
+    "device_metal3_codesign": {
+     "PASS": true,
+     "value": {
+      "organisations": 25,
+      "resources": 3,
+      "drc_lvs_records": 15,
+      "baseline": "A_O50_uniform.gds",
+      "budgets": true
+     },
+     "error": null
+    },
+    "multilayer_via_codesign": {
+     "PASS": true,
+     "value": {
+      "O50_B": {
+       "reference": "O50_B_REF.gds",
+       "recorded": true,
+       "identity": true
+      },
+      "O25_taper": {
+       "reference": "O25_taper_REF.gds",
+       "recorded": true,
+       "identity": true
+      },
+      "frozen_manifest": true,
+      "archived_rows": 3,
+      "drc_lvs_records": 21
+     },
+     "error": null
+    }
+   },
+   "PASS": true,
+   "seconds": 1.4
+  },
+  "5_install": {
+   "schema": "peoc.rc7_release_install_check/1",
+   "klayout": "KLayout 0.30.12",
+   "python": "3.11.6",
+   "checks": {
+    "tools_menu_entry": true,
+    "dialog_title": "Power-transistor resistance extractor 0.5.0rc7",
+    "package_version": "0.5.0rc7",
+    "package_from_peoc_repo": true,
+    "workflows": {
+     "modes": [
+      "manual",
+      "explorer",
+      "codesign",
+      "mlcodesign"
+     ],
+     "tabs": [
+      "Extraction",
+      "Field analysis",
+      "Metal3 optimisation"
+     ],
+     "panels": {
+      "explorer": true,
+      "codesign": true,
+      "mlcodesign": true
+     },
+     "switched": {
+      "manual": true,
+      "explorer": true,
+      "codesign": true,
+      "mlcodesign": true
+     },
+     "mlcodesign_identity_shown": true
+    }
+   },
+   "wall_s": 81.0,
+   "exit_code": null,
+   "PASS": true
+  },
+  "6_rollback_to_rc6": {
+   "schema": "peoc.rc7_release_install_check/1",
+   "klayout": "KLayout 0.30.12",
+   "python": "3.11.6",
+   "checks": {
+    "tools_menu_entry": true,
+    "dialog_title": "Power-transistor resistance extractor 0.5.0rc6",
+    "package_version": "0.5.0rc6",
+    "package_from_peoc_repo": true
+   },
+   "wall_s": 73.0,
+   "exit_code": null,
+   "PASS": true
+  },
+  "7_upgrade_rc6_to_rc7": {
+   "schema": "peoc.rc7_release_install_check/1",
+   "klayout": "KLayout 0.30.12",
+   "python": "3.11.6",
+   "checks": {
+    "tools_menu_entry": true,
+    "dialog_title": "Power-transistor resistance extractor 0.5.0rc7",
+    "package_version": "0.5.0rc7",
+    "package_from_peoc_repo": true,
+    "workflows": {
+     "modes": [
+      "manual",
+      "explorer",
+      "codesign",
+      "mlcodesign"
+     ],
+     "tabs": [
+      "Extraction",
+      "Field analysis",
+      "Metal3 optimisation"
+     ],
+     "panels": {
+      "explorer": true,
+      "codesign": true,
+      "mlcodesign": true
+     },
+     "switched": {
+      "manual": true,
+      "explorer": true,
+      "codesign": true,
+      "mlcodesign": true
+     },
+     "mlcodesign_identity_shown": true
+    }
+   },
+   "wall_s": 35.0,
+   "exit_code": 0,
+   "PASS": true
+  },
+  "8_uninstall": {
+   "schema": "peoc.rc7_release_install_check/1",
+   "klayout": "KLayout 0.30.12",
+   "python": "3.11.6",
+   "checks": {
+    "tools_menu_entry": false
+   },
+   "wall_s": 9.2,
+   "exit_code": 0,
+   "PASS": true
+  },
+  "9_package_tests": {
+   "tests": [
+    "tests/test_source_layout.py",
+    "tests/test_rc6_settings_validation.py",
+    "tests/test_rc6_gui_state.py",
+    "tests/test_rc6_optimisation_stop.py",
+    "tests/test_provenance_moved_clone.py",
+    "tests/test_sa013_mlcodesign.py",
+    "tests/test_sa012_codesign.py",
+    "tests/test_sa011_cp3_explorer.py"
+   ],
+   "needing_repository": [],
+   "exit_code": 0,
+   "summary": "115 passed in 93.25s (0:01:33)",
+   "failures": [],
+   "seconds": 93.9,
+   "PASS": true
+  }
+ },
+ "manifest": {
+  "version": "0.5.0rc7",
+  "source_commit": "2166e73fa51f5a3d224098caf0b973274aac2b84",
+  "source_tree": "5e3825f87a4bfee8ed1c94911fe2c7fe8e729bf2"
+ },
+ "real_home_after": "0825b30f5c2f43dc8d5b845ec1f0d3d5166dcb010624f129d27703ba739f03df",
+ "stored_peoc_repo_after": "f934540dc6aeb67d6e2f97dbf0d0b9bcde5244fd65ea966dc63f1eae3e885220",
+ "real_home_unchanged": true,
+ "stored_peoc_repo_unchanged": true,
+ "PASS": true
+}

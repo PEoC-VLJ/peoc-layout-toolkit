@@ -1,10 +1,10 @@
 {
  "schema": "peoc.rc7_release_manifest/1",
- "version": "0.5.0rc7",
- "proposed_tag": "v0.5.0rc7",
- "status": "PREPARED, NOT RELEASED",
- "source_commit": "2166e73fa51f5a3d224098caf0b973274aac2b84",
- "source_tree": "5e3825f87a4bfee8ed1c94911fe2c7fe8e729bf2",
+ "version": "0.5.0rc7.post1",
+ "proposed_tag": "v0.5.0rc7.post1",
+ "status": "academic pre-release package (published only after verification)",
+ "source_commit": "ed1a1bc64ed83f7f53c51d620c793b14d9a902f7",
+ "source_tree": "0e3f6e552e18b845e3b223cfbd896153a136a939",
  "note": "Package built from source_commit. The manifest, checksums and verification records are committed afterwards (evidence-only, docs/release/rc7/); the proposed release tag goes on the main merge commit, whose tree must equal that evidence commit's tree and differ from source_tree only under docs/release/rc7/.",
  "version_files": [
   "CITATION.cff",
@@ -17,11 +17,11 @@
   "src/peoc_toolkit_core.py"
  ],
  "packages": {
-  "peoc-layout-toolkit-0.5.0rc7.zip": {
-   "sha256": "f8736b03593bcb3e22d3fde418f450266fddddbbfbebfc261ab603d794979e38",
-   "bytes": 78597925,
-   "entries": 2322,
-   "root_folder": "peoc-layout-toolkit-0.5.0rc7"
+  "peoc-layout-toolkit-0.5.0rc7.post1.zip": {
+   "sha256": "a25296a30afd0b8940726b50fa65eb7a0ff2ce24cdde539d1bce758c0ee60d60",
+   "bytes": 75037528,
+   "entries": 2336,
+   "root_folder": "peoc-layout-toolkit-0.5.0rc7.post1"
   },
   "PEoC_Probe_Resistance.lym": {
    "sha256": "2bb8a22661d9fe14a311c3fd8b460ed98f34f31165c005d17ddcbc7ad7dd492e",
@@ -149,6 +149,8 @@
    "docs/SA-008/session_rc4/targeted_regression_junit.xml": "contains private machine information (host name)",
    "docs/SA-009/CHECKPOINT1.md": "contains private machine information (local account path)",
    "docs/SA-009/REPORT.md": "contains private machine information (local account path)",
+   "docs/SA-009/SA-009_review.zip": "contains private machine information (local account path, host name)",
+   "docs/SA-009/corrections_c1/SA-009-C1_review.zip": "contains private machine information (local account path, host name)",
    "docs/SA-009/corrections_c1/findings_before.json": "contains private machine information (local account path)",
    "docs/SA-009/corrections_c1/full_suite_junit.xml": "contains private machine information (host name)",
    "docs/SA-009/corrections_c1/session/session.json": "contains private machine information (local account path)",
@@ -156,14 +158,19 @@
    "docs/SA-009/evidence/session_outputs/result_sg13g2.json": "contains private machine information (local account path)",
    "docs/SA-009/evidence/session_outputs/synthetic_settings.json": "contains private machine information (local account path)",
    "docs/SA-009/session/session.json": "contains private machine information (local account path)",
+   "docs/SA-010/SA-010_closeout_review.zip": "contains private machine information (local account path)",
+   "docs/SA-010/SA-010_pilot_review.zip": "contains private machine information (local account path)",
    "docs/SA-010/closeout/CLOSEOUT.md": "contains private machine information (local account path)",
    "docs/SA-010/closeout/closeout_data.json": "contains private machine information (local account path)",
    "docs/SA-010/closeout/inventory_raw_records.py": "contains private machine information (local account path)",
    "docs/SA-010/closeout/pack_raw_records.py": "contains private machine information (local account path)",
    "docs/SA-010/closeout/raw_record_inventory.json": "contains private machine information (local account path)",
+   "docs/SA-010/closeout/raw_records_PS_NG200.tar.gz": "contains private machine information (local account path)",
+   "docs/SA-010/closeout/raw_records_PS_NG50.tar.gz": "contains private machine information (local account path)",
    "docs/SA-010/closeout/raw_records_manifest.json": "contains private machine information (local account path)",
    "docs/SA-010/pilot/PS_NG200/pilot_PS_NG200.json": "contains private machine information (local account path)",
    "docs/SA-010/pilot/PS_NG50/PS_NG50_run1_eref2_failure.log": "contains private machine information (local account path)",
+   "docs/SA-011/SA-011_review.zip": "contains private machine information (local account path)",
    "docs/SA-011/checkpoint3/gui_session/attempt1_full/runner.json": "contains private machine information (local account path)",
    "docs/SA-011/checkpoint3/gui_session/lifecycle/runner.json": "contains private machine information (local account path)",
    "docs/SA-011/closeout/gui_usability/run1_before_layout_fix/runner.json": "contains private machine information (local account path)",
@@ -283,18 +290,7 @@
   }
  },
  "open_items": {
-  "private_machine_information_retained_runtime": {
-   "Examples/sa006_results/PS_NG1000_transfer_PS_NG200_Elow2.json": "contains private machine information (local account path)",
-   "Examples/sa006_results/PS_NG1000_transfer_PS_NG200_R2.json": "contains private machine information (local account path)",
-   "Examples/sa006_results/PS_NG200_Elow2.json": "contains private machine information (local account path)",
-   "Examples/sa006_results/PS_NG200_Eref2.json": "contains private machine information (local account path)",
-   "Examples/sa006_results/PS_NG200_R1.json": "contains private machine information (local account path)",
-   "Examples/sa006_results/PS_NG200_R2.json": "contains private machine information (local account path)",
-   "Examples/sa006_results/PS_NG50_Elow2.json": "contains private machine information (local account path)",
-   "Examples/sa006_results/PS_NG50_Eref2.json": "contains private machine information (local account path)",
-   "Examples/sa006_results/PS_NG50_R1.json": "contains private machine information (local account path)",
-   "Examples/sa006_results/PS_NG50_R2.json": "contains private machine information (local account path)"
-  }
+  "private_machine_information_retained_runtime": {}
  },
  "tests_needing_repository_checkout": {
   "Testing/unit/test_device_extractor.py": [
@@ -434,8 +430,8 @@
    "bytes": 1353
   },
   "CITATION.cff": {
-   "sha256": "e9f18af6d53bc17ac52a35930423d17cca42ba9e5dde373e79ac0a9e171f888a",
-   "bytes": 779
+   "sha256": "46652cfa1f973f4b43cf02d8eb22c155f2782bcb5b60aaba4bfccc8d99a37bee",
+   "bytes": 785
   },
   "Examples/README.md": {
    "sha256": "d77795ad495fa0afd79109b67ba8e75acd177f35491842bc0e818db664fd330d",
@@ -662,80 +658,80 @@
    "bytes": 1006530
   },
   "Examples/sa006_results/PS_NG1000_transfer_PS_NG200_Elow2.json": {
-   "sha256": "ab7d378b76c480c50bffeecfacc5dd4c78cdaf4b8668d397d0013c0d24522f32",
-   "bytes": 2789
+   "sha256": "8b49975458e23488535b0b83404bcdc56456d1293f170084abccc1c905d316a6",
+   "bytes": 2717
   },
   "Examples/sa006_results/PS_NG1000_transfer_PS_NG200_R2.gds": {
    "sha256": "20422520b8eed7a09b88788df5728e9e3ab9c70cf59e572dd68aa51b61d560ef",
    "bytes": 1006530
   },
   "Examples/sa006_results/PS_NG1000_transfer_PS_NG200_R2.json": {
-   "sha256": "60c89697b988ab40fb7faa64cc50f7f8ddcee0435f36dc583822eb8fa42594d2",
-   "bytes": 2780
+   "sha256": "26075b4e24780d6002cabe12289f659f866b2570be7256d181c5b63b379deb5a",
+   "bytes": 2708
   },
   "Examples/sa006_results/PS_NG200_Elow2.gds": {
    "sha256": "334e7b3af759f2c576c85a37e08db8bfd0ec5e1c2b3e704c022ab8f732b42885",
    "bytes": 222028
   },
   "Examples/sa006_results/PS_NG200_Elow2.json": {
-   "sha256": "305e149c6e98396f909693b9a3cec1258efb347b99da7313732fa09f38ef17e5",
-   "bytes": 2390
+   "sha256": "47867e56881c87890f809dee5609d9867478f3d1363d2b676df7eff887e6c576",
+   "bytes": 2318
   },
   "Examples/sa006_results/PS_NG200_Eref2.gds": {
    "sha256": "27f3fb58eca3e66e34eab66382290c115dd6adc986789a1639470389e9881077",
    "bytes": 222028
   },
   "Examples/sa006_results/PS_NG200_Eref2.json": {
-   "sha256": "ce10086b34cfe5f14b497cf3df88d59b1c30920d3e838273d140c73aa9d99b2f",
-   "bytes": 2351
+   "sha256": "a886740a2176bfc1c3f683ea0e9481580e1342bb7eba47b706a9837faacf1b69",
+   "bytes": 2279
   },
   "Examples/sa006_results/PS_NG200_R1.gds": {
    "sha256": "a806f1b8e3da09070749fd79aabe9fa8cfa1ff04d6be4dd6640e8dd9acee1ec2",
    "bytes": 221868
   },
   "Examples/sa006_results/PS_NG200_R1.json": {
-   "sha256": "0b6580b5a623c9b68af6af036d7ccca805ea410ba72c74e54dfb0462bdebdf03",
-   "bytes": 2166
+   "sha256": "645bd96366284d55f7aae565bae89830bee6f34b41747729dd9e345d2d0c3253",
+   "bytes": 2094
   },
   "Examples/sa006_results/PS_NG200_R2.gds": {
    "sha256": "694abacf75f427d9ecb78f8ff2b0d2aeb540c9ec8d055c67592f82bd642121f0",
    "bytes": 222028
   },
   "Examples/sa006_results/PS_NG200_R2.json": {
-   "sha256": "2b527939bd877a2b80de6b93d41dfe0f85852d3dc117b136039132c3d0ec0c96",
-   "bytes": 2381
+   "sha256": "58b01b5fc81502dc40fab1d6b057a1b417f7758f1dffb5077bb5d28700f583d5",
+   "bytes": 2309
   },
   "Examples/sa006_results/PS_NG50_Elow2.gds": {
    "sha256": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
    "bytes": 76590
   },
   "Examples/sa006_results/PS_NG50_Elow2.json": {
-   "sha256": "e72c613a0cda78144f58270cea2df14d7ca07fa17a24688d90e5175c59933256",
-   "bytes": 2337
+   "sha256": "68d08f99a4ea2f516e0f01d5e2eb7878e33995bbdfbb446b3c3f01f00904393c",
+   "bytes": 2265
   },
   "Examples/sa006_results/PS_NG50_Eref2.gds": {
    "sha256": "9a6379959309dd5495efb65a4e0ad2108d99a76373f1cf6b7e33e53932ee131d",
    "bytes": 76590
   },
   "Examples/sa006_results/PS_NG50_Eref2.json": {
-   "sha256": "cbdcf6b0e79f7a0d592f932b09c3dd65d5574e44de6172f68f0aca823b656d5b",
-   "bytes": 2362
+   "sha256": "503e4b75c4613852ebf2e619be4e41b3344035b4b535e052ef49e7ae737e4d42",
+   "bytes": 2290
   },
   "Examples/sa006_results/PS_NG50_R1.gds": {
    "sha256": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
    "bytes": 76590
   },
   "Examples/sa006_results/PS_NG50_R1.json": {
-   "sha256": "29c79c08af8a64f73b4b1fc5abe6fddd7165651703ab53baa8a0b36d5d7070da",
-   "bytes": 1997
+   "sha256": "3d93df4058d5dcb01854a0e7ecef71e60c64367e2373ad31db97c7fdb28b12c2",
+   "bytes": 1925
   },
   "Examples/sa006_results/PS_NG50_R2.gds": {
    "sha256": "2c03cc3d9d8ac9b32b5a62b3daae50360c50f35512e4b0b060870eaba0646957",
    "bytes": 76590
   },
   "Examples/sa006_results/PS_NG50_R2.json": {
-   "sha256": "2b291a3755f26a78511c4243fdb209d93c0ec6731d9c71ef75d9998cbdee0388",
-   "bytes": 2328
+   "sha256": "7b59d5654023bcc0aa4520e546c14bcb035e41ab51064d1818916a126c1eea8d",
+   "bytes": 2256
   },
   "Examples/sa009/checkpoint/README.md": {
    "sha256": "c0972645b5aa463e0338961408ec0237047147dac79d53f9f0149f3ff9a0ddd3",
@@ -854,8 +850,8 @@
    "bytes": 1303
   },
   "README.md": {
-   "sha256": "fb8ee82b29d3a5084c0a6687d56902c8168c6b1ed99a08fc5511a805508acc95",
-   "bytes": 18708
+   "sha256": "e0882e605d47fb6d084e48648924703dd65837804f6e50e345ecd21ddeb52320",
+   "bytes": 19315
   },
   "Testing/PEoC_IHP_S542_RON_Benchmark.zip": {
    "sha256": "1a25691516ac5d2f2acc01fd76f4e508121dc5626ba4064c560cda15bfb056cc",
@@ -958,12 +954,12 @@
    "bytes": 19421
   },
   "docs/CHANGELOG.md": {
-   "sha256": "50b1b4807823cc1e79fcdbe752c77373687e5e7e25e79749344a422866a66e70",
-   "bytes": 13011
+   "sha256": "57184c048194fdbf8edc8f59ba42031ba64aa5ac023d20e76beb5af5d8a1f7a2",
+   "bytes": 13784
   },
   "docs/DELIVERY.md": {
-   "sha256": "060c666235b57be5d8ac0f8602cb76773485e13941dd044900f3e03ebcee1cfa",
-   "bytes": 8852
+   "sha256": "2cc936e6c202122691f196352f42ab0485dd957dd5060deb4adf105af4b21be2",
+   "bytes": 8894
   },
   "docs/DEV5_MULTIFINGER.md": {
    "sha256": "4a583a608e5be6dbec11707815f7d01f7bd78058053475712ea8921382de1933",
@@ -2044,14 +2040,6 @@
   "docs/SA-010/closeout/pytest_sa010.txt": {
    "sha256": "38fdd62c18f3deca10b4b727b2ae998c4a4ce27647b6c0e38bf9f52c2ff79c89",
    "bytes": 101
-  },
-  "docs/SA-010/closeout/raw_records_PS_NG200.tar.gz": {
-   "sha256": "1f5f212c576c9a1cd4944be98b429443a5a561ef8792dde152c2b668be5bcc5c",
-   "bytes": 2184092
-  },
-  "docs/SA-010/closeout/raw_records_PS_NG50.tar.gz": {
-   "sha256": "5933150a881d9a7c2195d54606edf0ef51f5ebb3865481e4cfdecadaf73fae8d",
-   "bytes": 1691886
   },
   "docs/SA-010/pilot/PILOT_REPORT.md": {
    "sha256": "b73d975f75d3c8ef8c584590a1f31af50a4b1895dcce150d56e2804780d70d4c",
@@ -3618,8 +3606,8 @@
    "bytes": 3787
   },
   "docs/ai/STATUS.md": {
-   "sha256": "e963291d32f3b813c46c1385be5dedf96072b8940668843605e073d6a80c9fa1",
-   "bytes": 4019
+   "sha256": "fe0ae5a0f1fefa8a8add9e360aa62eb5074738f643684197d2a17a01e6240b41",
+   "bytes": 4170
   },
   "docs/dev2_benchmarks.json": {
    "sha256": "f49118dc1cbeee19c115206e25ce0383a772d9404cfd8287d586a3dbe338cdfa",
@@ -5629,6 +5617,10 @@
    "sha256": "929df16a85e3cda60f2397306faa154f5b36559e8d7af08f034e55d5847e66f9",
    "bytes": 3297
   },
+  "docs/directives/RC7_final_publication_authorisation.md": {
+   "sha256": "e6ab03ce540cc7c640ee60017b5369c4dba31599a6413794baee97eacc6aabed",
+   "bytes": 9834
+  },
   "docs/directives/RC7_integrated_release_preparation.md": {
    "sha256": "aa76ac742e86512efaa6001515d51fd3e667634ddf0f630e605ee720b35624bc",
    "bytes": 7649
@@ -6289,13 +6281,65 @@
    "sha256": "29caf5017a9f5e4d761ef8ac6d05e241d5bbc04ec8546f9703a72e33e56f7f76",
    "bytes": 8168
   },
+  "docs/release/rc7/RC7_RELEASE_READINESS.md": {
+   "sha256": "58e1fd4adb048b931c3c54ef7fedeb82548ce327abcedb8555b04cc7ebc3b16e",
+   "bytes": 16397
+  },
   "docs/release/rc7/RELEASE_NOTES.md": {
-   "sha256": "a95d983e4a519c2e2e32dd4fd56f45ac8ed77ac8bc6d68864ae87260002654eb",
-   "bytes": 10175
+   "sha256": "1aeeee44008edef1066566756309afad9f3c446e0f460c1a18c661475c9308e1",
+   "bytes": 12060
+  },
+  "docs/release/rc7/RELEASE_RECORD.md": {
+   "sha256": "fcc7edaa9a4417aa77e76aa9dc1072ecaa5a2f034cfeaaad3ab43276a6382336",
+   "bytes": 2134
+  },
+  "docs/release/rc7/SHA256SUMS.txt": {
+   "sha256": "de7474e9e584bcf7613723b843ec5b5e2b5cb107f8b8a7244f0e259a0af052d5",
+   "bytes": 279
+  },
+  "docs/release/rc7/install_verification.json": {
+   "sha256": "c6050407f0d4e569b4ed15d9abc4ef4a597cf785edbab1d692bd8bf71da447b9",
+   "bytes": 6249
+  },
+  "docs/release/rc7/licence_inventory.json": {
+   "sha256": "ca92a302fcccc2bf45be0d5f1de51c41f33dd7fedce7e2643f9b677f07dd8eff",
+   "bytes": 5816
+  },
+  "docs/release/rc7/preliminary/SHA256SUMS.txt": {
+   "sha256": "30b6119950cc12e27a175a646330c7f2bc339dd8843dba70af1851cab3fc95ee",
+   "bytes": 279
+  },
+  "docs/release/rc7/preliminary/evidence/psp_runtime.json": {
+   "sha256": "232ae8847e51a46d2061b755b36dbdaec6bf8b18a34cb2d6bd7243f811601628",
+   "bytes": 165
+  },
+  "docs/release/rc7/preliminary/evidence/targeted_tests_repo.xml": {
+   "sha256": "ae1e0d4ce1452ac0b8dd8659c3a861b2089c3400bc67072a7aa44276d96a3491",
+   "bytes": 17165
+  },
+  "docs/release/rc7/preliminary/install_verification.json": {
+   "sha256": "4837ef8f746ec1a4a8e2c64b44dad642082ef9f437f28f6f57a541931d6d324e",
+   "bytes": 5584
+  },
+  "docs/release/rc7/preliminary/licence_inventory.json": {
+   "sha256": "4fd16c65bfb1f0b1a4068333ac06cbf21b0141b092740574e6805a084056890a",
+   "bytes": 6327
+  },
+  "docs/release/rc7/preliminary/release-manifest.json": {
+   "sha256": "7cb05d603b2a2e1e3ed5e5a55deab8f09cb663b9edca83efc41acf0f32ee016d",
+   "bytes": 411377
+  },
+  "docs/release/rc7/release-manifest.json": {
+   "sha256": "d0e541ed88e01670450d1f1a7e4d2dd1f6029e345f4bb30c1e71f0410615c294",
+   "bytes": 412584
+  },
+  "docs/release/rc7/sidecar_correction.json": {
+   "sha256": "af5e7bfc96e395b31673627cf7904fbf46caa4b3be65a78375e4beef63e6c355",
+   "bytes": 9016
   },
   "docs/release/v0.5.0rc7_PROPOSAL.md": {
-   "sha256": "e9b833d9ed86a675025cfcf83baa6fbc652f0015aa10dead2ec5290e8ca4ca31",
-   "bytes": 8736
+   "sha256": "5b3538db1e9e558203415b790a1c1328b75b6c08c48a70fed12724a25bd7e089",
+   "bytes": 9714
   },
   "docs/runtime/BOOTSTRAP.md": {
    "sha256": "33ddcef3900796df0d91137f91176288c32a223e70c50a5fd1a6ff0ad445365b",
@@ -6310,8 +6354,8 @@
    "bytes": 101
   },
   "klayout_power_switch_extractor/__init__.py": {
-   "sha256": "dbfe39d5d42f766ede7ae7a6f3afe8a41b77c710ca9c50ec1fd134f1b1996a0c",
-   "bytes": 1971
+   "sha256": "7cd4487eef5c140705c13c7c231e2883f33e4f21407db0d0c029211d75d816da",
+   "bytes": 1977
   },
   "klayout_power_switch_extractor/codesign/__init__.py": {
    "sha256": "2605fe4378477dc637ad13496225c0f477b8ff4096ddbd54036eaeaf740e9e0b",
@@ -7010,8 +7054,8 @@
    "bytes": 5327
   },
   "pyproject.toml": {
-   "sha256": "56517e578fed6e3a0f50e0dff302a2dea99b19fa7fd0ad55ad96fdd34f142bd8",
-   "bytes": 1704
+   "sha256": "4c76745d462fb68924d8b2e77d0e13bca7ee258e0f20554ed698c1eb39eb856b",
+   "bytes": 1710
   },
   "requirements/requirements-benchmarks.txt": {
    "sha256": "be8f16ab7e5195c4708d2bf0a38b5c4fe1b6c7a5a4ccbab12f13a4d9397bee1b",
@@ -7022,16 +7066,16 @@
    "bytes": 206
   },
   "resources/PEoC_Layout_Toolkit.lym": {
-   "sha256": "573aeb3f90de28227c92e7c0415627cd047c8b07f8e8f6244a7c1934dc3198d0",
-   "bytes": 1915
+   "sha256": "365eb15092056780edf14eb9559a985fe4d85c713971f0ca7c5c64974b7d852f",
+   "bytes": 1921
   },
   "resources/PEoC_Probe_Resistance.lym": {
    "sha256": "2bb8a22661d9fe14a311c3fd8b460ed98f34f31165c005d17ddcbc7ad7dd492e",
    "bytes": 4105
   },
   "resources/grain.xml": {
-   "sha256": "683880ba37b6ef1061f6c59294b61b430fe0c50ff281ad9d3fed1c65c5ada167",
-   "bytes": 468
+   "sha256": "3957d89c42b5a0244c1f4df5eed3cdffeddb9a947bc1e761d10690f98c3c9b35",
+   "bytes": 474
   },
   "resources/peoc_gf180_default.json": {
    "sha256": "272e83842edb58be11d7e8052e0dc6179ca4b49de1b6c3141c0850ea88af4c31",
@@ -7066,8 +7110,8 @@
    "bytes": 7334
   },
   "src/peoc_toolkit_core.py": {
-   "sha256": "bba3e96ba22a2aadefcfc27f5da12b2453142d9d0b1e5c909269166e93dd792c",
-   "bytes": 8214
+   "sha256": "4077acb42b853da928c8f581c172c27ec0e60bea6a77d7feeb302fb3cfc5c6c7",
+   "bytes": 8220
   },
   "src/peoc_toolkit_device.py": {
    "sha256": "c39a23688ef9fe042017a957b157eca8d77816ba044af05935b595ceda6ff01f",
@@ -7242,8 +7286,8 @@
    "bytes": 7796
   },
   "tests/test_provenance_moved_clone.py": {
-   "sha256": "f982e004b7ddb58569864d4e78edaeb808baddd32b9c395258e0190fb65d455e",
-   "bytes": 3070
+   "sha256": "57ad36ad6384739bb8c68b81611d9bba4aecbdf3c8ac44122a145cbf0d7c5439",
+   "bytes": 4363
   },
   "tests/test_published_field_energy.py": {
    "sha256": "56c5d7b72f0b61a60ba8cbe87bc43438d5f2a2c80fedb304d9144663282fe417",
@@ -9006,24 +9050,32 @@
    "bytes": 9824
   },
   "tools/rc7/build_release_rc7.py": {
-   "sha256": "bd63e4da2f0316ed37c4af78875ef4ae6bfb7d60eb9bdcb8f7bfa38357ef9191",
-   "bytes": 16366
+   "sha256": "076fea683da2f43803bbfcee0dc6c6fffc01b8a3688ce9f131d7f2ab63c020c1",
+   "bytes": 17884
   },
   "tools/rc7/closure_probe.py": {
    "sha256": "48e290c7aef157120466c17bd598eaf96015528051c62f55cc82451e648c4094",
    "bytes": 3860
   },
+  "tools/rc7/correct_sa006_sidecars.py": {
+   "sha256": "1de3133a3dbfb5e57d758d61aa5f2a667580ca1d9069a71554914591bd21ade8",
+   "bytes": 4383
+  },
   "tools/rc7/licence_inventory.py": {
    "sha256": "a4d56bc483b32e44ca7ee52a59d63202cbc6c20eda8c9bc826f13cdf0f893882",
    "bytes": 8991
+  },
+  "tools/rc7/quickstart_check.py": {
+   "sha256": "67933b44f235513031866a46daf377a1a8455446a3a0eece3aad1003de9819d3",
+   "bytes": 3258
   },
   "tools/rc7/release_install_check.py": {
    "sha256": "7359dee01eefb0c964ed75093a576d6b6158a38ee6328434f39523d150995d45",
    "bytes": 3556
   },
   "tools/rc7/verify_release_install_rc7.py": {
-   "sha256": "36da3db3c193ff99c0a92b45b0f67ce590b3478edfd1b38f72443a895e6dc98b",
-   "bytes": 12260
+   "sha256": "08595c24a628afa8f5dd99f179ae4bf6c50bc0d8590260046aa69219f282f5b2",
+   "bytes": 14850
   },
   "tools/runtime/verify_psp_runtime.py": {
    "sha256": "f94e19c2f60b1efd98a979b2867114624dd3909af243292790b825cbbfa9ec81",
