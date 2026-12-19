@@ -1,9 +1,9 @@
 # Academic delivery: KLayout power-transistor resistance extractor (IHP SG13G2)
 
-**Release identifier (prepared, under review).** 0.5.0rc7, integrated academic pre-release candidate. It adds the
-accepted SA-011 Resistance Explorer, SA-012 Device + Metal3 co-design and SA-013 Multilayer & Via co-design to rc6.
-Not released until the assessor approves; no `v0.5.0rc7` tag exists yet. Release notes, installation, upgrade, rollback
-and collaborator update: `docs/release/rc7/RELEASE_NOTES.md`; readiness and evidence: `docs/release/rc7/`. The rc6 text
+**Release identifier.** 0.5.0rc7 (19 Dec 2026), integrated academic pre-release candidate. It adds the accepted
+SA-011 Resistance Explorer, SA-012 Device + Metal3 co-design and SA-013 Multilayer & Via co-design to rc6. Release
+notes, installation from the ZIP, update of a repository checkout, rollback to rc6 and uninstall:
+`docs/release/rc7/RELEASE_NOTES.md` (section 5); readiness and evidence: `docs/release/rc7/`. The rc6 text
 below is kept for history and stays valid for the workflows it describes.
 
 **Previous release identifier.** 0.5.0rc6, academic release candidate (tag `v0.5.0rc6`): accepted for publication as a release

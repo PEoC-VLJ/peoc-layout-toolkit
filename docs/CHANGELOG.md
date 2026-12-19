@@ -1,4 +1,4 @@
-# 0.5.0rc7 — integrated release candidate: Resistance Explorer, Device + Metal3 and Multilayer & Via co-design (prepared 2026-12-17, under review, not released)
+# 0.5.0rc7 — integrated release candidate: Resistance Explorer, Device + Metal3 and Multilayer & Via co-design (academic pre-release, 2026-12-19)
 
 Academic pre-release candidate (research use; not production-qualified, not silicon-validated). Adds the accepted
 SA-011 Resistance Explorer (passive candidate search, PASSIVE_LINEAR / PAIR_EQUIPOTENTIAL, common mesh), the SA-012
