@@ -169,7 +169,8 @@ def main():
     private, retained = {}, {}
     for p, (_, oid) in blobs.items():
         data = git('cat-file', 'blob', oid, binary=True)
-        hits = [r.pattern.decode() for r in PRIVATE if r.search(data)]
+        hits = [r.pattern.decode() for r in PRIVATE if r.search(data)
+                or any(r.search(md) for _, md in archive_members(p, data))]   # also inside archives (final decision s.4)
         if hits:
             (retained if RETAIN_RUNTIME.match(p) else private)[p] = 'contains private machine information (' + ', '.join(
                 'local account path' if 'users' in h else 'host name' if 'laptop' in h else 'personal mail'
