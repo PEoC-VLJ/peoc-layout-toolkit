@@ -167,3 +167,9 @@ decision arrived after that publication. Work done under it on the temporary bra
 
 Not done: no merge, push, tag, release change or website change since 2026-12-17. The 2026-12-17 release assets (private
 repository) still contain the private paths corrected above. SA-014 not started. NAS backup PENDING (not polled).
+
+## 12. Resolution (2026-12-19)
+
+Owner decision: the corrected package was published as **`v0.5.0rc7.post1`** (tag -> main `9a84947`, package source
+`ed1a1bc`, ZIP `a25296a3...0d60`); `v0.5.0rc7` stays unmoved and is marked superseded. All s.6-s.8 steps completed and
+verified; see `RELEASE_RECORD.md`, section "Final publication".
