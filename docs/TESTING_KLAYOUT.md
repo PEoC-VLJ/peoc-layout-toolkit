@@ -23,6 +23,10 @@ byte-identical. Different compression-library toolchains are not asserted identi
 
 ## Test installation without replacing the existing plugin
 
+**Legacy (v0.4.0.dev toolkit).** `install_windows.ps1`, `tools/install/install.py` and the BAT manager below install the
+legacy dev6 toolkit ZIPs, **not** the power-transistor resistance extractor. The extractor is installed with the macro
+`resources/PEoC_Probe_Resistance.lym` plus the `PEOC_REPO` user variable: `docs/release/rc7/RELEASE_NOTES.md`, section 5.
+
 Extract the consolidated ZIP to a new folder, for example `C:\PEoC-test\release`.
 Choose a new, separate KLayout home, for example `C:\PEoC-test\klayout-home`.
 Close existing KLayout windows before installing.

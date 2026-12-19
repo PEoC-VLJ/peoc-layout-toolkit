@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'validation' / 'rc7' / 'release'
 DOC = ROOT / 'docs' / 'release' / 'rc7'
 MACRO = 'resources/PEoC_Probe_Resistance.lym'
-STAMP = (2026, 12, 17, 0, 0, 0)
+STAMP = (2026, 12, 19, 0, 0, 0)
 UNCONFIRMED = {   # third_party/THIRD_PARTY_NOTICES.md: redistribution rights UNCONFIRMED (unchanged from rc6)
     'Examples/1.gds': 'external layout, source repository and licence not recorded',
     'Examples/inverter.gds': 'external demo, origin unknown',
@@ -61,6 +61,21 @@ USER_DOCS = ['README.md', 'docs/DELIVERY.md', 'docs/release/rc7/RELEASE_NOTES.md
              'docs/SA-011/USER_GUIDE.md', 'docs/SA-012/wp5/USER_GUIDE.md', 'docs/SA-013/wp6/USER_GUIDE.md',
              'Examples/README.md', 'docs/runtime/BOOTSTRAP.md', 'docs/SA-013/pilot/TEAM_ACCESS.md']
 MDLINK = re.compile(r'\]\(([^)#\s]+)(?:#[^)]*)?\)')
+
+
+def archive_members(name, data):
+    """(member, bytes) of a packaged .zip / .gz (one level, which is all the tree contains); [] for other files."""
+    import gzip
+    low = name.lower()
+    try:
+        if low.endswith('.zip'):
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                return [(i.filename, z.read(i)) for i in z.infolist() if not i.is_dir()]
+        if low.endswith('.gz'):
+            return [(name[:-3], gzip.decompress(data))]
+    except (zipfile.BadZipFile, OSError, EOFError) as exc:
+        return [('<unreadable>', str(exc).encode())]
+    return []
 
 
 def doc_links(files, blobs, excluded):
@@ -154,11 +169,14 @@ def main():
     private, retained = {}, {}
     for p, (_, oid) in blobs.items():
         data = git('cat-file', 'blob', oid, binary=True)
-        hits = [r.pattern.decode() for r in PRIVATE if r.search(data)]
+        hits = [r.pattern.decode() for r in PRIVATE if r.search(data)
+                or any(r.search(md) for _, md in archive_members(p, data))]   # also inside archives (final decision s.4)
         if hits:
             (retained if RETAIN_RUNTIME.match(p) else private)[p] = 'contains private machine information (' + ', '.join(
                 'local account path' if 'users' in h else 'host name' if 'laptop' in h else 'personal mail'
                 for h in hits) + ')'
+    if retained:   # final decision s.2/s.4: the final distribution carries no private machine path, not even in runtime data
+        problems.append(f'runtime files with private machine information would be packaged: {sorted(retained)}')
     excluded = {**{p: 'UNCONFIRMED redistribution rights: ' + r for p, r in UNCONFIRMED.items()}, **archives, **private}
     need, named = closure(blobs)
     hit = [p for p in need if p in excluded]
@@ -176,6 +194,13 @@ def main():
                 problems.append(f'not byte-identical to git blob: {m.name}')
             if CREDENTIAL.search(data):
                 cred.append(m.name)
+            for member, mdata in archive_members(m.name, data):      # decision s.4: scan inside packaged archives too
+                if member == '<unreadable>':
+                    problems.append(f'packaged archive cannot be scanned: {m.name}')
+                if CREDENTIAL.search(mdata):
+                    cred.append(f'{m.name}!{member}')
+                if any(r.search(mdata) for r in PRIVATE):
+                    problems.append(f'private machine information inside packaged archive member: {m.name}!{member}')
             info = zipfile.ZipInfo(prefix + m.name, STAMP)
             info.create_system = 3
             info.external_attr = (0o100755 if blobs.get(m.name, ('',))[0] == '100755' else 0o100644) << 16
@@ -227,7 +252,7 @@ def main():
         if len(z.namelist()) != len(files):
             problems.append('ZIP entry count differs from manifest')
     manifest = dict(
-        schema='peoc.rc7_release_manifest/1', version=ver, proposed_tag=f'v{ver}', status='PREPARED, NOT RELEASED',
+        schema='peoc.rc7_release_manifest/1', version=ver, proposed_tag=f'v{ver}', status='academic pre-release package (published only after verification)',
         source_commit=commit, source_tree=tree,
         note=('Package built from source_commit. The manifest, checksums and verification records are committed afterwards '
               '(evidence-only, docs/release/rc7/); the proposed release tag goes on the main merge commit, whose tree must '

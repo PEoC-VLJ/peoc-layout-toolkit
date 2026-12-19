@@ -1,11 +1,11 @@
 {
  "schema": "peoc.rc7_release_install_verification/1",
- "real_home_before": "0825b30f5c2f43dc8d5b845ec1f0d3d5166dcb010624f129d27703ba739f03df",
+ "real_home_before": "097c9c0a4182a39d06d07652a4ce1a016be46a687a1af11cd069d905eaf3858f",
  "stored_peoc_repo_before": "f934540dc6aeb67d6e2f97dbf0d0b9bcde5244fd65ea966dc63f1eae3e885220",
  "steps": {
   "1_checksums": {
    "files": {
-    "peoc-layout-toolkit-0.5.0rc7.zip": true,
+    "peoc-layout-toolkit-0.5.0rc7.post1.zip": true,
     "PEoC_Probe_Resistance.lym": true,
     "release-manifest.json": true
    },
@@ -14,11 +14,11 @@
    "PASS": true
   },
   "2_contents": {
-   "entries": 2322,
+   "entries": 2336,
    "equals_manifest": true,
    "content_hashes_match": true,
    "excluded_absent": true,
-   "excluded_count": 245,
+   "excluded_count": 252,
    "licence_present": true,
    "closure_all_packaged": true,
    "all_under_root": true,
@@ -28,7 +28,7 @@
    "PASS": true
   },
   "3_python": {
-   "version": "0.5.0rc7",
+   "version": "0.5.0rc7.post1",
    "from_package": true,
    "stderr": "",
    "PASS": true
@@ -38,7 +38,7 @@
     "package": {
      "PASS": true,
      "value": {
-      "version": "0.5.0rc7",
+      "version": "0.5.0rc7.post1",
       "from_package": true
      },
      "error": null
@@ -99,7 +99,7 @@
     }
    },
    "PASS": true,
-   "seconds": 1.4
+   "seconds": 3.5
   },
   "5_install": {
    "schema": "peoc.rc7_release_install_check/1",
@@ -107,8 +107,8 @@
    "python": "3.11.6",
    "checks": {
     "tools_menu_entry": true,
-    "dialog_title": "Power-transistor resistance extractor 0.5.0rc7",
-    "package_version": "0.5.0rc7",
+    "dialog_title": "Power-transistor resistance extractor 0.5.0rc7.post1",
+    "package_version": "0.5.0rc7.post1",
     "package_from_peoc_repo": true,
     "workflows": {
      "modes": [
@@ -136,7 +136,7 @@
      "mlcodesign_identity_shown": true
     }
    },
-   "wall_s": 81.0,
+   "wall_s": 85.1,
    "exit_code": null,
    "PASS": true
   },
@@ -150,7 +150,7 @@
     "package_version": "0.5.0rc6",
     "package_from_peoc_repo": true
    },
-   "wall_s": 73.0,
+   "wall_s": 74.0,
    "exit_code": null,
    "PASS": true
   },
@@ -160,8 +160,8 @@
    "python": "3.11.6",
    "checks": {
     "tools_menu_entry": true,
-    "dialog_title": "Power-transistor resistance extractor 0.5.0rc7",
-    "package_version": "0.5.0rc7",
+    "dialog_title": "Power-transistor resistance extractor 0.5.0rc7.post1",
+    "package_version": "0.5.0rc7.post1",
     "package_from_peoc_repo": true,
     "workflows": {
      "modes": [
@@ -189,8 +189,8 @@
      "mlcodesign_identity_shown": true
     }
    },
-   "wall_s": 35.0,
-   "exit_code": 0,
+   "wall_s": 84.0,
+   "exit_code": null,
    "PASS": true
   },
   "8_uninstall": {
@@ -200,7 +200,7 @@
    "checks": {
     "tools_menu_entry": false
    },
-   "wall_s": 9.2,
+   "wall_s": 9.4,
    "exit_code": 0,
    "PASS": true
   },
@@ -217,18 +217,38 @@
    ],
    "needing_repository": [],
    "exit_code": 0,
-   "summary": "115 passed in 93.25s (0:01:33)",
+   "summary": "116 passed in 65.19s (0:01:05)",
    "failures": [],
-   "seconds": 93.9,
+   "seconds": 66.1,
    "PASS": true
+  },
+  "10_privacy_scan": {
+   "entries": 2336,
+   "archive_members": 28,
+   "hits": [],
+   "PASS": true
+  },
+  "11_quick_start": {
+   "example": "Examples/sa003_nmos/NMOS_NG1_W5_L013.gds",
+   "runtime_status": "AVAILABLE",
+   "package_from_extracted_folder": true,
+   "gds_sha256_matches_registry": true,
+   "status": "OK",
+   "R_DS_on_ohm": 141.53729414174032,
+   "expected": "R_DS(on) = 141.5 Ohm, I_D = 706.5 uA",
+   "head": "MOSFET  R_DS(on) = 141.5 \u03a9  at V_DS 100.0 mV, V_GS 1.2 V, I_D 706.5 \u00b5A (fixed voltage; static V_DS/I_D, not differential)",
+   "reproduces_expected": true,
+   "PASS": true,
+   "runtime_files_copied": 7,
+   "seconds": 20.3
   }
  },
  "manifest": {
-  "version": "0.5.0rc7",
-  "source_commit": "2166e73fa51f5a3d224098caf0b973274aac2b84",
-  "source_tree": "5e3825f87a4bfee8ed1c94911fe2c7fe8e729bf2"
+  "version": "0.5.0rc7.post1",
+  "source_commit": "ed1a1bc64ed83f7f53c51d620c793b14d9a902f7",
+  "source_tree": "0e3f6e552e18b845e3b223cfbd896153a136a939"
  },
- "real_home_after": "0825b30f5c2f43dc8d5b845ec1f0d3d5166dcb010624f129d27703ba739f03df",
+ "real_home_after": "097c9c0a4182a39d06d07652a4ce1a016be46a687a1af11cd069d905eaf3858f",
  "stored_peoc_repo_after": "f934540dc6aeb67d6e2f97dbf0d0b9bcde5244fd65ea966dc63f1eae3e885220",
  "real_home_unchanged": true,
  "stored_peoc_repo_unchanged": true,
