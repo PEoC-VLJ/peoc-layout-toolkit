@@ -15,6 +15,12 @@ Steps:
   7 upgrade        PEOC_REPO -> rc7 again (rc6 -> rc7 upgrade): title and workflows as in step 5
   8 uninstall      macro removed: no menu entry
   9 package tests  targeted release tests run inside the extracted package (none needs an excluded file)
+ 10 privacy scan   independent scan of every ZIP entry and of the members of packaged archives: private machine
+                   information and credential patterns (final decision s.4)
+ 11 quick start    the release-ZIP quick start: the pinned PSP runtime is placed in <package>/validation/dev4 as
+                   docs/runtime/BOOTSTRAP.md describes (hash-pinned files copied from this machine's runtime), verified
+                   there, and the registry example NMOS_NG1 is extracted with the dialog's compute function; it must
+                   reproduce the recorded R_DS(on) = 141.5 Ohm (accepted SA-003 operating point, not a new one)
 Writes docs/release/rc7/install_verification.json.
 """
 import hashlib, io, json, os, shutil, subprocess, sys, tarfile, tempfile, time, zipfile
@@ -185,6 +191,35 @@ def main():
     rec['steps']['9_package_tests'] = dict(tests=PKG_TESTS, needing_repository=sorted(need_repo & set(PKG_TESTS)),
                                            exit_code=r.returncode, summary=tail[0] if tail else '', failures=[l for l in r.stdout.splitlines() if l.startswith('FAILED')][:20],
                                            seconds=round(time.time() - t, 1), PASS=r.returncode == 0 and not (need_repo & set(PKG_TESTS)))
+    # 10 independent privacy / credential scan of the built ZIP, archive members included
+    sys.path.insert(0, str(ROOT / 'tools' / 'rc7'))
+    import build_release_rc7 as B
+    hits, scanned, members = [], 0, 0
+    with zipfile.ZipFile(REL / zname) as z:
+        for i in z.infolist():
+            data = z.read(i); scanned += 1
+            inner = B.archive_members(i.filename, data); members += len(inner)
+            for member, mdata in [(None, data)] + inner:
+                if member == '<unreadable>' or B.CREDENTIAL.search(mdata) or any(r.search(mdata) for r in B.PRIVATE):
+                    hits.append(i.filename + (f'!{member}' if member else ''))
+    rec['steps']['10_privacy_scan'] = dict(entries=scanned, archive_members=members, hits=hits, PASS=not hits and scanned == len(names))
+    # 11 release-ZIP quick start (after the package tests, so the runtime copy cannot influence them)
+    t = time.time()
+    src_rt = ROOT / 'validation' / 'dev4'
+    be = json.loads((src_rt / 'backend.json').read_text(encoding='utf8'))
+    rels = ['backend.json', be['ngspice']['path'], be['osdi']['path'], be['osdi_build_manifest']['path']] + \
+        [a['path'] for a in be.get('runtime_artifacts', [])]
+    for rp in rels:
+        (pkg / 'validation' / 'dev4' / rp).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src_rt / rp, pkg / 'validation' / 'dev4' / rp)
+    r = subprocess.run([sys.executable, str(pkg / 'tools/rc7/quickstart_check.py'), str(pkg), str(work / 'qs')], cwd=str(pkg),
+                       capture_output=True, text=True, env=clean_env(KLAYOUT_HOME=str(work / 'qs_home')))
+    try:
+        s11 = json.loads([l for l in r.stdout.splitlines() if l.startswith('{')][-1])
+    except Exception:
+        s11 = dict(PASS=False, stdout=r.stdout[-800:], stderr=r.stderr[-1500:])
+    s11.update(runtime_files_copied=len(rels), seconds=round(time.time() - t, 1))
+    rec['steps']['11_quick_start'] = s11
     rec['real_home_after'] = tree_hash(REAL_HOME)
     rec['stored_peoc_repo_after'] = stored_peoc_repo()
     rec['real_home_unchanged'] = rec['real_home_after'] == rec['real_home_before']
