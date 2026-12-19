@@ -11,7 +11,7 @@ validation results and software demonstration.
 
 Academic research project developed in the context of *Power Electronics on Chip*, KU Leuven.
 
-**Current software:** `v0.5.0rc7` — academic pre-release candidate (19 Dec 2026), research use only (release notes: [docs/release/rc7/RELEASE_NOTES.md](docs/release/rc7/RELEASE_NOTES.md)). The previous candidate is `v0.5.0rc6` ([notes](docs/SA-008/RELEASE_NOTES.md)). Automated and scripted verification only; independent manual group acceptance was not performed. This project is not silicon-validated, not a production sign-off tool and not an official university or foundry product.
+**Current software:** `v0.5.0rc7.post1` — academic pre-release candidate (19 Dec 2026), research use only; a corrected re-publication of `v0.5.0rc7` (provenance-path privacy correction and release metadata; no change to code behaviour or scientific results) (release notes: [docs/release/rc7/RELEASE_NOTES.md](docs/release/rc7/RELEASE_NOTES.md)). The previous candidate is `v0.5.0rc6` ([notes](docs/SA-008/RELEASE_NOTES.md)). Automated and scripted verification only; independent manual group acceptance was not performed. This project is not silicon-validated, not a production sign-off tool and not an official university or foundry product.
 
 ![Actual current-density maps of uniform and modified NG50 Metal3 routing at matched current and common colour range](https://peoc-vlj.github.io/peoc-layout-toolkit-website/assets/F2_current_density_uniform_vs_optimised.png)
 
@@ -93,7 +93,7 @@ Copy-Item resources\PEoC_Probe_Resistance.lym $macroDir
 [Environment]::SetEnvironmentVariable('PEOC_REPO', $repo, 'User')
 ```
 
-**Repository checkout:** open a **copy** of `Examples/sa002_demo/drain_bus_probes.gds`. In KLayout select **Tools → Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)**. Confirm the title is 0.5.0rc7. Press **Load verified settings**, then **Extract**. Expected R ≈ **8.171 Ω** at h = 0.1 µm and 1 mA. The preset selects A on Metal2 and B on Metal1; arbitrary supported layouts use the general marker workflow.
+**Repository checkout:** open a **copy** of `Examples/sa002_demo/drain_bus_probes.gds`. In KLayout select **Tools → Power-transistor resistance extractor (passive R, MOSFET R_DS(on), fields, Metal3 optimisation)**. Confirm the title is 0.5.0rc7.post1. Press **Load verified settings**, then **Extract**. Expected R ≈ **8.171 Ω** at h = 0.1 µm and 1 mA. The preset selects A on Metal2 and B on Metal1; arbitrary supported layouts use the general marker workflow.
 
 **Release ZIP:** `drain_bus_probes.gds` derives from `Examples/1.gds`, whose redistribution rights are unconfirmed, so it is not in the ZIP. Open a **copy** of `Examples/sa003_nmos/NMOS_NG1_W5_L013.gds` instead, press **Load verified settings**, then **Extract**. Expected R_DS(on) ≈ **141.5 Ω** at V_DS 0.1 V, V_GS 1.2 V (MOSFET mode: needs the runtime check above to report `AVAILABLE`). This quick start was reproduced from the extracted release ZIP (`docs/release/rc7/install_verification.json`, step 11). Without the MOSFET runtime, try the Resistance Explorer example on `Examples/sa005_benchmarks/PS_NG10.gds` ([guide](docs/SA-011/USER_GUIDE.md), section 10).
 

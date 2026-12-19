@@ -1,8 +1,14 @@
-# Release notes: 0.5.0rc7 (integrated academic pre-release candidate)
+# Release notes: 0.5.0rc7.post1 (integrated academic pre-release candidate)
 
 **Status: academic pre-release candidate (19 Dec 2026).** Research use only. Not a stable, production or sign-off
 release; not production-qualified, not silicon-validated, not an official university or foundry product. Verification is
 automated and scripted; independent manual group acceptance was not performed (not a release gate).
+
+**0.5.0rc7.post1 is a corrected re-publication of 0.5.0rc7** (published 2026-12-17, tag `v0.5.0rc7`, superseded). Changes: the 10
+provenance records `Examples/sa006_results/*.json` name their source by a repository-relative path (only that field;
+identity checks unchanged); two SA-010 closeout raw-record archives with private machine paths are no longer in the ZIP;
+release metadata and installation text. The solver, models, profiles, algorithms and results are unchanged; the five
+workflows and all scope statements below are those of rc7.
 
 ## 1. What is in rc7
 
@@ -62,14 +68,14 @@ and optimisation NOT_AVAILABLE).
 
 ## 4. Distribution contents and exclusions
 
-The source ZIP `peoc-layout-toolkit-0.5.0rc7.zip` contains the committed source tree of the release-preparation commit,
+The source ZIP `peoc-layout-toolkit-0.5.0rc7.post1.zip` contains the committed source tree of the release-preparation commit,
 byte-identical to git, with these exceptions. The exceptions stay in the private repository.
 
 | Excluded | Why | Effect |
 |---|---|---|
-| `Examples/1.gds`, `Examples/inverter.gds` and 3 layouts derived from `1.gds` (incl. `Examples/sa002_demo/drain_bus_probes.gds`, `Examples/library/demo/drain_bus_probes_metal2_plus_0p1um.gds`) | redistribution rights UNCONFIRMED | The passive "Load verified settings" demonstration (README quick start, SA-008 demo/acceptance guides) needs the repository checkout. With the ZIP, use `Examples/sa005_benchmarks/PS_NG50.gds` (MOSFET mode, Metal3 optimisation), the Resistance Explorer, or the two co-design workflows. 14 test files read these layouts or excluded records and need the repository checkout (listed in the release manifest) |
+| `Examples/1.gds`, `Examples/inverter.gds` and 3 layouts derived from `1.gds` (incl. `Examples/sa002_demo/drain_bus_probes.gds`, `Examples/library/demo/drain_bus_probes_metal2_plus_0p1um.gds`) | redistribution rights UNCONFIRMED | The passive "Load verified settings" demonstration (SA-008 demo/acceptance guides) needs the repository checkout. With the ZIP, the quick start uses `Examples/sa003_nmos/NMOS_NG1_W5_L013.gds` (section 5 C); also `Examples/sa005_benchmarks/PS_NG50.gds`, the Resistance Explorer and the two co-design workflows. 14 test files read these layouts or excluded records and need the repository checkout (listed in the release manifest) |
 | Review and archive ZIPs under `docs/` (SA-009 … SA-013) | historical archives | none (no code or test reads them) |
-| Committed files that contain private machine paths or host names: 229 files, mostly historical evidence records (raw JSON, logs, session records), plus 7 documents: `docs/SA-009/REPORT.md`, `docs/BACKEND_SETUP.md`, `docs/DEV5_INSTALL.md`, `docs/MOS_PEX_ARCHITECTURE.md`, `docs/TESTING_KLAYOUT.md`, `docs/migration/MIGRATION_REPORT.md`, `docs/migration/REPOSITORY_INTEGRATION_REPORT.md`; also 6 developer scripts in `tools/backend/` with a hard-coded local path, the SA-003/SA-005 generation records and 4 saved field mappings in `Examples/library/current_density/` | privacy | None of them is read by the plug-in or linked from the user documents. The SA-009 report and the developer setup notes are available in the private repository. Exception, kept and disclosed as an open item: the 10 provenance sidecars `Examples/sa006_results/*.json`, which the Metal3-optimisation library examples need at run time. Full list: `release-manifest.json` |
+| Committed files that contain private machine paths or host names: 236 files (5 of them also archive ZIPs), mostly historical evidence records (raw JSON, logs, session records), plus 7 documents: `docs/SA-009/REPORT.md`, `docs/BACKEND_SETUP.md`, `docs/DEV5_INSTALL.md`, `docs/MOS_PEX_ARCHITECTURE.md`, `docs/TESTING_KLAYOUT.md`, `docs/migration/MIGRATION_REPORT.md`, `docs/migration/REPOSITORY_INTEGRATION_REPORT.md`; also 6 developer scripts in `tools/backend/` with a hard-coded local path, the SA-003/SA-005 generation records and 4 saved field mappings in `Examples/library/current_density/` | privacy | None of them is read by the plug-in or linked from the user documents. The SA-009 report and the developer setup notes are available in the private repository. Also excluded: the SA-010 closeout raw-record archives `docs/SA-010/closeout/raw_records_PS_NG{50,200}.tar.gz` (private paths inside archive members). The 10 provenance records `Examples/sa006_results/*.json` were corrected and are included. Full list: `release-manifest.json` |
 
 **Licences.** The distribution is not exclusively Apache-2.0. Project code and documentation are Apache-2.0 (`LICENSE`,
 `NOTICE`). The vendored IHP PDK subsets are Apache-2.0. `pycell4klayout-api` and 11 PCell callback files are GPL-3.0,
@@ -94,7 +100,7 @@ $clone = 'C:\path\to\peoc-layout-toolkit'          # your clone
 git -C $clone status --short                       # must print nothing; commit or stash your own changes first
 git -C $clone fetch origin
 git -C $clone switch main
-git -C $clone pull --ff-only origin main           # the released revision (tag v0.5.0rc7)
+git -C $clone pull --ff-only origin main           # the released revision (tag v0.5.0rc7.post1)
 ```
 
 Restart KLayout. The macro is byte-identical to rc6's, so it need not be copied again. The checkout also contains the
@@ -104,14 +110,14 @@ demonstration layouts that the ZIP excludes.
 
 1. Check the downloads: `(Get-FileHash <file> -Algorithm SHA256).Hash` must equal the value in `SHA256SUMS.txt` for
    the ZIP, `PEoC_Probe_Resistance.lym` and `release-manifest.json`.
-2. Extract: `Expand-Archive peoc-layout-toolkit-0.5.0rc7.zip -DestinationPath C:\path\to\PEoC` creates the folder
-   `$dest = 'C:\path\to\PEoC\peoc-layout-toolkit-0.5.0rc7'`.
+2. Extract: `Expand-Archive peoc-layout-toolkit-0.5.0rc7.post1.zip -DestinationPath C:\path\to\PEoC` creates the folder
+   `$dest = 'C:\path\to\PEoC\peoc-layout-toolkit-0.5.0rc7.post1'`.
 3. Close KLayout. Back up any existing `$macros\PEoC_Probe_Resistance.lym`, then `Copy-Item PEoC_Probe_Resistance.lym $macros`.
 4. `[Environment]::SetEnvironmentVariable('PEOC_REPO', $dest, 'User')`
 5. For MOSFET mode, set up the runtime in `$dest\validation\dev4` and check it (requirements above).
 
 **C. Confirm** (both ways): start KLayout and open **Tools > Power-transistor resistance extractor …**. The title reads
-*Power-transistor resistance extractor 0.5.0rc7*. The **Workflow** selector lists Manual probes, Resistance Explorer,
+*Power-transistor resistance extractor 0.5.0rc7.post1*. The **Workflow** selector lists Manual probes, Resistance Explorer,
 Device + Metal3 co-design and Multilayer & Via co-design; Metal3 optimisation is a tab of the manual workflow.
 Quick start from the ZIP: open a copy of `Examples/sa003_nmos/NMOS_NG1_W5_L013.gds`, **Load verified settings**,
 **Extract**: R_DS(on) ≈ 141.5 Ω at V_DS 0.1 V, V_GS 1.2 V (needs the runtime). KLayout settings (window geometry,

@@ -252,7 +252,7 @@ def main():
         if len(z.namelist()) != len(files):
             problems.append('ZIP entry count differs from manifest')
     manifest = dict(
-        schema='peoc.rc7_release_manifest/1', version=ver, proposed_tag=f'v{ver}', status='PREPARED, NOT RELEASED',
+        schema='peoc.rc7_release_manifest/1', version=ver, proposed_tag=f'v{ver}', status='academic pre-release package (published only after verification)',
         source_commit=commit, source_tree=tree,
         note=('Package built from source_commit. The manifest, checksums and verification records are committed afterwards '
               '(evidence-only, docs/release/rc7/); the proposed release tag goes on the main merge commit, whose tree must '

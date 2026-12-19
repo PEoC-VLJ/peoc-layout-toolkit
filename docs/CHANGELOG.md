@@ -1,4 +1,14 @@
-# 0.5.0rc7 — integrated release candidate: Resistance Explorer, Device + Metal3 and Multilayer & Via co-design (academic pre-release, 2026-12-19)
+# 0.5.0rc7.post1 — corrected re-publication of 0.5.0rc7 (academic pre-release, 2026-12-19)
+
+- `Examples/sa006_results/*.json` (10 provenance records): the source path is repository-relative instead of a former
+  machine-specific absolute path. Only that field changed; source SHA-256, geometry hash and identity checks are unchanged
+  (`docs/release/rc7/sidecar_correction.json`).
+- The two SA-010 closeout raw-record archives are no longer distributed in the ZIP (private machine paths inside;
+  kept in the repository). The release builder now scans inside packaged archives.
+- Release metadata: CITATION date, installation (checkout update, ZIP install, rc6 rollback), ZIP quick start.
+- No change to the solver, models, profiles, algorithms or results.
+
+# 0.5.0rc7 — integrated release candidate: Resistance Explorer, Device + Metal3 and Multilayer & Via co-design (published 2026-12-17; superseded by 0.5.0rc7.post1)
 
 Academic pre-release candidate (research use; not production-qualified, not silicon-validated). Adds the accepted
 SA-011 Resistance Explorer (passive candidate search, PASSIVE_LINEAR / PAIR_EQUIPOTENTIAL, common mesh), the SA-012
